@@ -11,54 +11,54 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Pre-Compiled Tailwind CSS (v3.4.17 Static Build — Option A) -->
-  <link rel="stylesheet" href="assets/css/tailwind.min.css?v=0.11.0-beta.13" />
+  <link rel="stylesheet" href="assets/css/tailwind.min.css?v=0.11.0-beta.14" />
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Self-Hosted Lucide Icons (v0.469.0 — Zero External JS CDN Dependency) -->
+  <script src="assets/vendor/lucide.min.js?v=0.11.0-beta.14"></script>
 
-  <!-- PDF.js CDN (Client-side architectural PDF rendering) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- Self-Hosted PDF.js (v3.11.174 — Client-Side Architectural PDF Rendering) -->
+  <script src="assets/vendor/pdf.min.js?v=0.11.0-beta.14"></script>
   <script>
     if (window.pdfjsLib) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/vendor/pdf.worker.min.js?v=0.11.0-beta.14';
     }
   </script>
 
   <!-- Application Custom Stylesheet -->
-  <link rel="stylesheet" href="assets/css/app.css?v=0.11.0-beta.13" />
+  <link rel="stylesheet" href="assets/css/app.css?v=0.11.0-beta.14" />
 
   <!-- ========================================== -->
   <!-- DATA CATALOGS (DOMAINS)                    -->
   <!-- ========================================== -->
   <!-- Networking Domain -->
-  <script src="data/networking/data_unifi.js?v=0.11.0-beta.13"></script>
-  <script src="data/networking/data_ruckus.js?v=0.11.0-beta.13"></script>
-  <script src="data/networking/data_meraki.js?v=0.11.0-beta.13"></script>
-  <script src="data/networking/data_cisco.js?v=0.11.0-beta.13"></script>
-  <script src="data/networking/data_juniper.js?v=0.11.0-beta.13"></script>
-  <script src="data/networking/data_amg.js?v=0.11.0-beta.13"></script>
-  <script src="data/networking/data_allied.js?v=0.11.0-beta.13"></script>
-  <script src="data/networking/data_firewalls.js?v=0.11.0-beta.13"></script>
-  <script src="data/networking/data_wireless.js?v=0.11.0-beta.13"></script>
-  <script src="data/networking/data_interconnects.js?v=0.11.0-beta.13"></script>
+  <script src="data/networking/data_unifi.js?v=0.11.0-beta.14"></script>
+  <script src="data/networking/data_ruckus.js?v=0.11.0-beta.14"></script>
+  <script src="data/networking/data_meraki.js?v=0.11.0-beta.14"></script>
+  <script src="data/networking/data_cisco.js?v=0.11.0-beta.14"></script>
+  <script src="data/networking/data_juniper.js?v=0.11.0-beta.14"></script>
+  <script src="data/networking/data_amg.js?v=0.11.0-beta.14"></script>
+  <script src="data/networking/data_allied.js?v=0.11.0-beta.14"></script>
+  <script src="data/networking/data_firewalls.js?v=0.11.0-beta.14"></script>
+  <script src="data/networking/data_wireless.js?v=0.11.0-beta.14"></script>
+  <script src="data/networking/data_interconnects.js?v=0.11.0-beta.14"></script>
 
   <!-- Infrastructure Domain -->
-  <script src="data/infrastructure/data_ups_pdu.js?v=0.11.0-beta.13"></script>
-  <script src="data/infrastructure/data_racks_mounts.js?v=0.11.0-beta.13"></script>
-  <script src="data/infrastructure/data_media_poe.js?v=0.11.0-beta.13"></script>
-  <script src="data/infrastructure/data_accessories.js?v=0.11.0-beta.13"></script>
-  <script src="data/infrastructure/data_cabling.js?v=0.11.0-beta.13"></script>
+  <script src="data/infrastructure/data_ups_pdu.js?v=0.11.0-beta.14"></script>
+  <script src="data/infrastructure/data_racks_mounts.js?v=0.11.0-beta.14"></script>
+  <script src="data/infrastructure/data_media_poe.js?v=0.11.0-beta.14"></script>
+  <script src="data/infrastructure/data_accessories.js?v=0.11.0-beta.14"></script>
+  <script src="data/infrastructure/data_cabling.js?v=0.11.0-beta.14"></script>
 
   <!-- Compute & Storage Domain -->
-  <script src="data/compute_storage/data_servers.js?v=0.11.0-beta.13"></script>
+  <script src="data/compute_storage/data_servers.js?v=0.11.0-beta.14"></script>
 
   <!-- Physical Security Domain -->
-  <script src="data/physical_security/data_cameras.js?v=0.11.0-beta.13"></script>
-  <script src="data/physical_security/data_access.js?v=0.11.0-beta.13"></script>
+  <script src="data/physical_security/data_cameras.js?v=0.11.0-beta.14"></script>
+  <script src="data/physical_security/data_access.js?v=0.11.0-beta.14"></script>
 
   <!-- Central Domain Catalog Registry & Assets -->
-  <script src="data/data_assets.js?v=0.11.0-beta.13"></script>
-  <script src="data/registry.js?v=0.11.0-beta.13"></script>
+  <script src="data/data_assets.js?v=0.11.0-beta.14"></script>
+  <script src="data/registry.js?v=0.11.0-beta.14"></script>
   <script>
     CatalogRegistry.init();
   </script>
@@ -78,7 +78,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-xs sm:text-sm font-bold text-white tracking-tight truncate max-w-[140px] sm:max-w-none">OSS Network Design Tool</h1>
-            <button type="button" id="appVersionBadge" onclick="openChangelogModal()" class="text-[10px] font-mono bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 px-1.5 py-0.5 rounded hidden sm:inline-flex items-center gap-1 cursor-pointer transition-colors" title="Click to view What's New &amp; Release Notes">v0.11.0-beta.13</button>
+            <button type="button" id="appVersionBadge" onclick="openChangelogModal()" class="text-[10px] font-mono bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 px-1.5 py-0.5 rounded hidden sm:inline-flex items-center gap-1 cursor-pointer transition-colors" title="Click to view What's New &amp; Release Notes">v0.11.0-beta.14</button>
           </div>
           <div class="flex items-center gap-1.5 sm:gap-2 mt-0.5">
             <button onclick="toggleProjectModal()" class="text-left group flex items-center gap-1 hover:text-white cursor-pointer" title="Switch or Manage Projects">
@@ -88,6 +88,10 @@
             <button type="button" id="activeProjectVisibilityBadge" onclick="openProjectPermissionsModal()" class="px-1.5 py-0.5 rounded-md bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer transition-all" title="Project Visibility &amp; Sharing Permissions (Default: Private)">
               <i data-lucide="lock" class="w-2.5 h-2.5"></i>
               <span>Private</span>
+            </button>
+            <button type="button" id="headerSaveStatusPill" onclick="saveCurrentProject(true)" class="hidden md:inline-flex px-1.5 py-0.5 rounded-md bg-slate-900/90 hover:bg-emerald-950/70 text-slate-400 hover:text-emerald-300 border border-slate-800 hover:border-emerald-700/60 text-[10px] font-mono items-center gap-1 cursor-pointer transition-all" title="Click or press Ctrl+S to save active project snapshot">
+              <i data-lucide="check-circle-2" class="w-2.5 h-2.5 text-emerald-400"></i>
+              <span id="headerSaveStatusText">Auto-Saved</span>
             </button>
             <button onclick="openProjectWizardModal('create')" class="px-1.5 py-0.5 rounded-md bg-brand-600/20 hover:bg-brand-600 text-brand-300 hover:text-white border border-brand-500/40 text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-all" title="Start a New Project and configure all Scope &amp; Technical Defaults">
               <i data-lucide="plus" class="w-2.5 h-2.5"></i>
@@ -1428,7 +1432,7 @@
   </div>
 
   <!-- Comparison Matrix Modal -->
-  <div id="compareModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="compareModal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target === this && typeof toggleCompareModal === 'function') toggleCompareModal()">
     <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-5xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-2">
@@ -1447,7 +1451,7 @@
   </div>
 
   <!-- Project Manager Modal -->
-  <div id="projectModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="projectModal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target === this && typeof toggleProjectModal === 'function') toggleProjectModal()">
     <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-lg flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
       
       <!-- Modal Header -->
@@ -3080,7 +3084,7 @@
   </div>
 
   <!-- Quick Add Enclosure / Rack Modal (Opens directly inside visualizer without kicking user out) -->
-  <div id="quickAddEnclosureModal" class="hidden fixed inset-0 z-[70] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="quickAddEnclosureModal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-[70] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target === this && typeof closeQuickAddEnclosureModal === 'function') closeQuickAddEnclosureModal()">
     <div class="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
       <!-- Header with X Close Button -->
       <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between bg-slate-950/70">
@@ -3153,7 +3157,7 @@
   </div>
 
   <!-- Licenses & Cloud Terms Modal -->
-  <div id="licenseModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="licenseModal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target === this && typeof toggleLicenseModal === 'function') toggleLicenseModal()">
     <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-3xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-2">
@@ -3229,7 +3233,7 @@
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <a id="datasheetPopoutBtn" href="#" target="_blank" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg border border-slate-700 flex items-center gap-1.5 transition-colors" title="Open PDF in new browser tab">
+          <a id="datasheetPopoutBtn" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg border border-slate-700 flex items-center gap-1.5 transition-colors" title="Open PDF in new browser tab">
             <i data-lucide="external-link" class="w-3.5 h-3.5 text-cyan-400"></i> Pop Out
           </a>
           <a id="datasheetDownloadBtn" href="#" download class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg border border-slate-700 flex items-center gap-1.5 transition-colors" title="Download PDF document">
@@ -3356,72 +3360,76 @@
     </div>
   </div>
 
+  <!-- Global Enterprise Dialog Modal Container -->
+  <div id="ossEnterpriseDialogModal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-[120] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4" onclick="if(event.target === this && typeof OSSDialog !== 'undefined') OSSDialog.cancel()"></div>
+
   <!-- Global Toast Notification -->
-  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 border border-slate-700 text-white text-xs px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2 pointer-events-none">
-    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-    <span id="toastMessage">Action completed.</span>
+  <div id="toastNotification" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-[130] transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 border border-slate-700 text-white text-xs px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 pointer-events-none max-w-md">
+    <span id="toastIconContainer" class="shrink-0 flex items-center"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i></span>
+    <span id="toastMessage" class="leading-snug">Action completed.</span>
   </div>
 
   <!-- Core Subsystem Registry, Data Stores & Persistence -->
-  <script src="js/core/namespace.js?v=0.11.0-beta.13"></script>
-  <script src="js/core/storage.js?v=0.11.0-beta.13"></script>
-  <script src="js/core/facility.js?v=0.11.0-beta.13"></script>
-  <script src="js/core/facility_ui.js?v=0.11.0-beta.13"></script>
+  <script src="js/core/namespace.js?v=0.11.0-beta.14"></script>
+  <script src="js/core/dialogs.js?v=0.11.0-beta.14"></script>
+  <script src="js/core/storage.js?v=0.11.0-beta.14"></script>
+  <script src="js/core/facility.js?v=0.11.0-beta.14"></script>
+  <script src="js/core/facility_ui.js?v=0.11.0-beta.14"></script>
 
   <!-- Sizing & Filtering Engines -->
-  <script src="js/engines/device_taxonomy.js?v=0.11.0-beta.13"></script>
-  <script src="js/engines/port_engine.js?v=0.11.0-beta.13"></script>
-  <script src="js/sizers/sizer_network_ups.js?v=0.11.0-beta.13"></script>
-  <script src="js/sizers/sizer_video_storage.js?v=0.11.0-beta.13"></script>
-  <script src="js/sizers/sizer_genetec.js?v=0.11.0-beta.13"></script>
-  <script src="js/sizers/sizer_milestone.js?v=0.11.0-beta.13"></script>
-  <script src="js/sizers/sizer_workstation.js?v=0.11.0-beta.13"></script>
-  <script src="js/engines/search_filter.js?v=0.11.0-beta.13"></script>
-  <script src="js/engines/global_search.js?v=0.11.0-beta.13"></script>
+  <script src="js/engines/device_taxonomy.js?v=0.11.0-beta.14"></script>
+  <script src="js/engines/port_engine.js?v=0.11.0-beta.14"></script>
+  <script src="js/sizers/sizer_network_ups.js?v=0.11.0-beta.14"></script>
+  <script src="js/sizers/sizer_video_storage.js?v=0.11.0-beta.14"></script>
+  <script src="js/sizers/sizer_genetec.js?v=0.11.0-beta.14"></script>
+  <script src="js/sizers/sizer_milestone.js?v=0.11.0-beta.14"></script>
+  <script src="js/sizers/sizer_workstation.js?v=0.11.0-beta.14"></script>
+  <script src="js/engines/search_filter.js?v=0.11.0-beta.14"></script>
+  <script src="js/engines/global_search.js?v=0.11.0-beta.14"></script>
 
   <!-- Presentation Renderers -->
-  <script src="js/renderers/render_compare.js?v=0.11.0-beta.13"></script>
-  <script src="js/renderers/render_cards.js?v=0.11.0-beta.13"></script>
-  <script src="js/renderers/render_sidebar.js?v=0.11.0-beta.13"></script>
+  <script src="js/renderers/render_compare.js?v=0.11.0-beta.14"></script>
+  <script src="js/renderers/render_cards.js?v=0.11.0-beta.14"></script>
+  <script src="js/renderers/render_sidebar.js?v=0.11.0-beta.14"></script>
 
   <!-- Interactive Canvas Tools & Specialized Studios -->
-  <script src="js/tools/topology.js?v=0.11.0-beta.13"></script>
-  <script src="js/tools/topology_inspector.js?v=0.11.0-beta.13"></script>
-  <script src="js/tools/port_matrix.js?v=0.11.0-beta.13"></script>
-  <script src="js/tools/physical_layout.js?v=0.11.0-beta.13"></script>
-  <script src="js/tools/physical_layout_routing.js?v=0.11.0-beta.13"></script>
-  <script src="js/tools/physical_layout_canvas.js?v=0.11.0-beta.13"></script>
-  <script src="js/tools/rack.js?v=0.11.0-beta.13"></script>
-  <script src="js/tools/rack_power.js?v=0.11.0-beta.13"></script>
-  <script src="js/tools/rack_telemetry.js?v=0.11.0-beta.13"></script>
-  <script src="js/tools/bom.js?v=0.11.0-beta.13"></script>
-  <script src="js/tools/bom_views.js?v=0.11.0-beta.13"></script>
-  <script src="js/tools/bom_configurator.js?v=0.11.0-beta.13"></script>
-  <script src="js/tools/project_health.js?v=0.11.0-beta.13"></script>
-  <script src="js/tools/project_wizard.js?v=0.11.0-beta.13"></script>
-  <script src="js/tools/cable_schedule.js?v=0.11.0-beta.13"></script>
-  <script src="js/tools/revisions.js?v=0.11.0-beta.13"></script>
-  <script src="js/tools/submittal_generator.js?v=0.11.0-beta.13"></script>
-  <script src="js/tools/walk_reconciliation.js?v=0.11.0-beta.13"></script>
-  <script src="js/tools/engineering_workbook_export.js?v=0.11.0-beta.13"></script>
+  <script src="js/tools/topology.js?v=0.11.0-beta.14"></script>
+  <script src="js/tools/topology_inspector.js?v=0.11.0-beta.14"></script>
+  <script src="js/tools/port_matrix.js?v=0.11.0-beta.14"></script>
+  <script src="js/tools/physical_layout.js?v=0.11.0-beta.14"></script>
+  <script src="js/tools/physical_layout_routing.js?v=0.11.0-beta.14"></script>
+  <script src="js/tools/physical_layout_canvas.js?v=0.11.0-beta.14"></script>
+  <script src="js/tools/rack.js?v=0.11.0-beta.14"></script>
+  <script src="js/tools/rack_power.js?v=0.11.0-beta.14"></script>
+  <script src="js/tools/rack_telemetry.js?v=0.11.0-beta.14"></script>
+  <script src="js/tools/bom.js?v=0.11.0-beta.14"></script>
+  <script src="js/tools/bom_views.js?v=0.11.0-beta.14"></script>
+  <script src="js/tools/bom_configurator.js?v=0.11.0-beta.14"></script>
+  <script src="js/tools/project_health.js?v=0.11.0-beta.14"></script>
+  <script src="js/tools/project_wizard.js?v=0.11.0-beta.14"></script>
+  <script src="js/tools/cable_schedule.js?v=0.11.0-beta.14"></script>
+  <script src="js/tools/revisions.js?v=0.11.0-beta.14"></script>
+  <script src="js/tools/submittal_generator.js?v=0.11.0-beta.14"></script>
+  <script src="js/tools/walk_reconciliation.js?v=0.11.0-beta.14"></script>
+  <script src="js/tools/engineering_workbook_export.js?v=0.11.0-beta.14"></script>
 
   <!-- Core UI Utilities & Master Application Orchestrator -->
-  <script src="js/core/ui_resizers.js?v=0.11.0-beta.13"></script>
-  <script src="js/core/app.js?v=0.11.0-beta.13"></script>
-  <script src="js/core/changelog.js?v=0.11.0-beta.13"></script>
+  <script src="js/core/ui_resizers.js?v=0.11.0-beta.14"></script>
+  <script src="js/core/app.js?v=0.11.0-beta.14"></script>
+  <script src="js/core/changelog.js?v=0.11.0-beta.14"></script>
 
   <!-- Engineering Sizer & Schedule UI Controllers -->
-  <script src="js/sizers/ui/calculator_strip_ui.js?v=0.11.0-beta.13"></script>
-  <script src="js/sizers/ui/genetec_builder_ui.js?v=0.11.0-beta.13"></script>
-  <script src="js/sizers/ui/milestone_builder_ui.js?v=0.11.0-beta.13"></script>
-  <script src="js/sizers/ui/workstation_sizer_ui.js?v=0.11.0-beta.13"></script>
-  <script src="js/sizers/ui/door_schedule_ui.js?v=0.11.0-beta.13"></script>
+  <script src="js/sizers/ui/calculator_strip_ui.js?v=0.11.0-beta.14"></script>
+  <script src="js/sizers/ui/genetec_builder_ui.js?v=0.11.0-beta.14"></script>
+  <script src="js/sizers/ui/milestone_builder_ui.js?v=0.11.0-beta.14"></script>
+  <script src="js/sizers/ui/workstation_sizer_ui.js?v=0.11.0-beta.14"></script>
+  <script src="js/sizers/ui/door_schedule_ui.js?v=0.11.0-beta.14"></script>
   
   <!-- Workspace Tab-Based Navigation Engine -->
-  <script src="js/core/tab_manager.js?v=0.11.0-beta.13"></script>
+  <script src="js/core/tab_manager.js?v=0.11.0-beta.14"></script>
 
   <!-- Azure Static Web Apps Corporate Authentication & Domain Guard -->
-  <script src="js/core/auth.js?v=0.11.0-beta.13"></script>
+  <script src="js/core/auth.js?v=0.11.0-beta.14"></script>
   
   <script>
     // Notify physical canvas when switching projects so blueprints reload

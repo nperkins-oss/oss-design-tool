@@ -27,7 +27,8 @@ $env:ELECTRON_RUN_AS_NODE = "1"; & "C:\Users\nperkins\AppData\Local\Programs\ant
 
 ### B. Core Subsystems (`js/core/`)
 - `js/core/namespace.js`: `window.OSS` root namespace & event bus.
-- `js/core/storage.js`: `StorageService` (`localStorage` persistence, multi-project save/load, JSON import/export, first-time vs. returning user startup prompt).
+- `js/core/dialogs.js`: `OSSDialog` SharePoint-iframe-safe dark-slate modal service (`alert`, `confirm`, `prompt`, `form` — replaces all native browser dialogs).
+- `js/core/storage.js`: `StorageService` (Schema `v2.2.0` bundling across BOM, Facility, Canvas, Rack Zero-U/PDU SKUs, Sizer Studios & Revisions; `guardWriteAccess` Read-Only / Submittal-Lock enforcement; startup prompt).
 - `js/core/facility.js`: `FacilityStore`, `MOUNTING_HOST_TYPES`, `EDGE_ENDPOINT_TYPES`, floor/space/enclosure state & cascading workspace event dispatcher.
 - `js/core/facility_ui.js`: Facility Manager modal UI (`renderFacilityManager`), drag-and-drop hardware assignment, and Quick-Add Enclosure modal.
 - `js/core/app.js`: `APP_VERSION`, `BUILD_NUMBER`, `SCHEMA_VERSION`, `DOMContentLoaded` bootstrap, global state, and catalog view orchestrator.

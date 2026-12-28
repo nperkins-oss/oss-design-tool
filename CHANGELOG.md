@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.11.0-beta.14] - 2026-12-28
+
+### Enterprise Readiness Pass: Security, Read-Only Guards, Schema v2.2 State Isolation & Unified Dialogs
+- **Zero-CDN Self-Hosted Vendor Libraries & Hardened Security Headers (`assets/vendor/`, `staticwebapp.config.json`, `index.html`)**:
+  - Self-hosted `lucide.min.js` (`v0.469.0`), `pdf.min.js` (`v3.11.174`), and `pdf.worker.min.js` locally in `assets/vendor/` with automated `?v=` cache-busting so the platform runs with zero external JavaScript CDN dependencies behind corporate firewalls.
+  - Hardened `staticwebapp.config.json` with `Strict-Transport-Security` (HSTS) and a comprehensive `Content-Security-Policy` (`default-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, SharePoint `frame-ancestors`), added `rel="noopener noreferrer"` across all 45 external/PDF links, standardized `escapeJSAttr` across inline event handlers, and added deep recursive JSON import sanitization (`_sanitizeImportedValue`).
+- **Workspace-Wide Read-Only & Submittal-Lock Enforcement (`js/core/storage.js`, `js/tools/*`, `js/core/facility.js`)**:
+  - Added centralized `StorageService.guardWriteAccess()` enforced across BOM mutations, Hardware Swap, Facility hierarchy edits, Rack drag-and-drop/mounting/power, Physical Floorplan drawing/calibration/deletion, Topology link overrides, Port Matrix patching, Project Standards, and Revisions whenever a project is opened in **Read-Only Mode** (`OSS.Viewer`) or frozen in **Submittal Lock**, guiding users to **Clone as My Private Copy**.
+- **Schema v2.2 Complete Project Bundling & Cross-Project State Isolation (`js/core/storage.js`, `js/tools/rack_power.js`, `js/tools/topology_inspector.js`)**:
+  - Isolated Rack 0U vertical channels, PDU layout modes, and custom PDU SKU overrides per-project (`netselect_rack_*_${projId}_${rackId}`) to eliminate cross-project `MDF • Rack-1` collisions.
+  - Upgraded `bundleCurrentProject` & `applyProjectBundle` (`SCHEMA_VERSION = "2.2.0"`) to persist and restore **Video Storage Sizer**, **Genetec 5.14 Licensing Sizer**, **Milestone XProtect Sizer**, **Client Workstation Decoding Grids**, **Revision Milestones**, **Rack 0U/PDU SKUs**, and **Camera Design Mode** per project.
+  - Fixed 4-argument `openRackPowerMatrixModal` navigation calls in Topology Inspector so clicking **Power Matrix** on any rack or device immediately focuses that exact rack and device PSU receptacles, and ensured print views await image decoding before invoking `print()`.
+- **SharePoint-Safe Orion Enterprise Dialogs, Severity Toasts & `Ctrl+S` Ergonomics (`js/core/dialogs.js`, `js/core/app.js`)**:
+  - Built `OSSDialog` (`alert`, `confirm`, `prompt`, `form`) and replaced all **37** native browser `prompt()`, `confirm()`, and `alert()` popups (including consolidating the 4-popup Revision Milestone flow into a single glassmorphic form modal), enforced via CI audit (`0 native dialogs`).
+  - Upgraded `showToast` with `success` / `warning` / `error` / `info` severity themes, added universal `Ctrl+S` / `Cmd+S` snapshot saving with a live header save-status pill (`#headerSaveStatusPill`), and completed z-index priority `Escape` key handling across all modals and popovers.
+
+---
+
 ## [0.11.0-beta.13] - 2026-11-06
 
 ### Microsoft Entra ID Role-Based Access Control (RBAC) & Private-by-Default Project Permissions

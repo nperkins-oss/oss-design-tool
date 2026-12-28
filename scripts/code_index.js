@@ -226,11 +226,27 @@ function runCrossModuleAudit() {
     }
   }
 
+  // 3. Check for raw native browser prompt/alert/confirm dialogs outside OSSDialog
+  const nativeDialogViolations = [];
+  for (const relScript of scriptPaths) {
+    if (relScript === 'js/core/dialogs.js') continue;
+    const lines = fs.readFileSync(path.join(ROOT, relScript), 'utf8').replace(/\r\n/g, '\n').split('\n');
+    for (let i = 0; i < lines.length; i++) {
+      const trimmed = lines[i].trim();
+      if (trimmed.startsWith('//') || trimmed.startsWith('*')) continue;
+      const m = lines[i].match(/(?:^|[^A-Za-z0-9_$.])(prompt|alert|confirm)\s*\(/);
+      if (m) {
+        nativeDialogViolations.push({ file: relScript, line: i + 1, call: m[1], snippet: trimmed.slice(0, 90) });
+      }
+    }
+  }
+
   return {
     scriptCount: scriptPaths.length,
     uniqueTopLevelFunctions: topFnMap.size,
     duplicateFns,
-    missingHandlers
+    missingHandlers,
+    nativeDialogViolations
   };
 }
 
@@ -290,7 +306,11 @@ if (require.main === module) {
       console.error('Missing HTML inline event handlers found:', res.missingHandlers);
       process.exit(1);
     }
-    console.log('✓ 0 duplicate top-level functions & 100% of HTML inline handlers resolved.');
+    if (res.nativeDialogViolations.length > 0) {
+      console.error('Native browser prompt/alert/confirm calls found (use OSSDialog instead):', res.nativeDialogViolations);
+      process.exit(1);
+    }
+    console.log('✓ 0 duplicate top-level functions, 0 native dialogs & 100% of HTML inline handlers resolved.');
   } else {
     const { fileReports, allSymbols } = buildFullIndex();
     console.log('==================================================================');

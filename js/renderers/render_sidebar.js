@@ -1677,19 +1677,19 @@ function buildServersSidebar(container, baseSet) {
       <!-- Genetec Reference Datasheets -->
       <div class="pt-3 border-t border-slate-800/80 space-y-1.5">
         <span class="text-[10px] font-bold text-indigo-400 uppercase tracking-wider block mb-1">Genetec Engineering Docs</span>
-        <a href="Datasheets/Genetec/SystemRequirements.pdf" target="_blank" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-300 transition">
+        <a href="Datasheets/Genetec/SystemRequirements.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-300 transition">
           <span>System Requirements 5.14</span>
           <i data-lucide="external-link" class="w-3 h-3 text-indigo-400"></i>
         </a>
-        <a href="Datasheets/Genetec/ProductCompatability.pdf" target="_blank" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-300 transition">
+        <a href="Datasheets/Genetec/ProductCompatability.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-300 transition">
           <span>Product Compatibility Matrix</span>
           <i data-lucide="external-link" class="w-3 h-3 text-indigo-400"></i>
         </a>
-        <a href="Datasheets/Genetec/SupportedPlugins.pdf" target="_blank" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-300 transition">
+        <a href="Datasheets/Genetec/SupportedPlugins.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-300 transition">
           <span>Supported Plugins & Integrations</span>
           <i data-lucide="external-link" class="w-3 h-3 text-indigo-400"></i>
         </a>
-        <a href="Datasheets/Genetec/RSA.pdf" target="_blank" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-300 transition">
+        <a href="Datasheets/Genetec/RSA.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-300 transition">
           <span>Restricted Security Area (RSA)</span>
           <i data-lucide="external-link" class="w-3 h-3 text-indigo-400"></i>
         </a>
@@ -1736,19 +1736,19 @@ function buildDomainPlaceholderSidebar(container, mode) {
       ` : ''}
       <div class="pt-3 border-t border-slate-800/80 space-y-1.5">
         <span class="text-[10px] font-bold text-indigo-400 uppercase tracking-wider block mb-1">Official Genetec Reference Docs</span>
-        <a href="Datasheets/Genetec/SystemRequirements.pdf" target="_blank" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-300 transition">
+        <a href="Datasheets/Genetec/SystemRequirements.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-300 transition">
           <span>System Requirements 5.14</span>
           <i data-lucide="external-link" class="w-3 h-3 text-indigo-400"></i>
         </a>
-        <a href="Datasheets/Genetec/ProductCompatability.pdf" target="_blank" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-300 transition">
+        <a href="Datasheets/Genetec/ProductCompatability.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-300 transition">
           <span>Product Compatibility Matrix</span>
           <i data-lucide="external-link" class="w-3 h-3 text-indigo-400"></i>
         </a>
-        <a href="Datasheets/Genetec/SupportedPlugins.pdf" target="_blank" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-300 transition">
+        <a href="Datasheets/Genetec/SupportedPlugins.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-300 transition">
           <span>Supported Plugins & Drivers</span>
           <i data-lucide="external-link" class="w-3 h-3 text-indigo-400"></i>
         </a>
-        <a href="Datasheets/Genetec/RSA.pdf" target="_blank" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-300 transition">
+        <a href="Datasheets/Genetec/RSA.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-300 transition">
           <span>RSA Surveillance Datasheet</span>
           <i data-lucide="external-link" class="w-3 h-3 text-indigo-400"></i>
         </a>

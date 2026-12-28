@@ -183,6 +183,7 @@ function getProjectFiberType() {
 }
 
 function setProjectFiberType(type, skipConfirm = false, silentLoad = false) {
+  if (!silentLoad && typeof guardWriteAccess === "function" && !guardWriteAccess("Change project fiber standard")) return;
   const targetFiber = (type === "smf") ? "smf" : "mmf";
   const currentFiber = getProjectFiberType();
   const labelForFiber = (f) => f === "smf" ? "OS2 Single-Mode (LR, 1310nm)" : "OM4 Multi-Mode (SR, 850nm)";
@@ -368,6 +369,7 @@ function getLinkInterconnectOverride(linkId) {
 }
 
 function updateLinkOverride(linkId, key, value) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify topology interconnect link")) return;
   TopologyHistory.pushState(`Update Link ${key}`);
   if (!linkInterconnectOverrides) linkInterconnectOverrides = {};
   if (!linkInterconnectOverrides[linkId]) linkInterconnectOverrides[linkId] = {};

@@ -60,8 +60,9 @@ assert(
 );
 
 // Extract all local CSS and JS asset references from index.html
-const localAssetRegex = /(?:src|href)="((?:js|data|assets\/css)\/[^"?]+\.(?:js|css))(?:\?v=([^"]*))?"/g;
+const localAssetRegex = /(?:src|href)="((?:js|data|assets\/css|assets\/vendor)\/[^"?]+\.(?:js|css))(?:\?v=([^"]*))?"/g;
 const localScripts = [];
+const localVendorScripts = [];
 const localCssFiles = [];
 const staleVersionTags = [];
 let assetMatch;
@@ -72,18 +73,22 @@ while ((assetMatch = localAssetRegex.exec(indexHtml)) !== null) {
   if (tagVer !== expectedVersion) {
     staleVersionTags.push(`${relPath}?v=${tagVer || 'MISSING'}`);
   }
-  if (relPath.endsWith('.js')) {
+  if (relPath.startsWith('assets/vendor/')) {
+    localVendorScripts.push(relPath);
+  } else if (relPath.endsWith('.js')) {
     localScripts.push(relPath);
   } else if (relPath.endsWith('.css')) {
     localCssFiles.push(relPath);
   }
 }
+assert(existsRel('assets/vendor/pdf.worker.min.js'), 'Missing self-hosted assets/vendor/pdf.worker.min.js');
+assert(!/https?:\/\/(?:unpkg\.com|cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net)/i.test(indexHtml), 'External JS CDN found in index.html; all JS libraries must be self-hosted.');
 assert.strictEqual(
   staleVersionTags.length,
   0,
   `Stale or missing ?v=${expectedVersion} cache-bust params in index.html:\n  ` + staleVersionTags.join('\n  ')
 );
-console.log(`✓ [1/5] Version Sync Verified: v${expectedVersion} across VERSION.json, package.json, app.js & ${localScripts.length + localCssFiles.length} HTML asset tags.`);
+console.log(`✓ [1/5] Version Sync Verified: v${expectedVersion} across VERSION.json, package.json, app.js & ${localScripts.length + localVendorScripts.length + localCssFiles.length} HTML asset tags (0 external JS CDNs).`);
 
 // ---------------------------------------------------------------------------
 // 2. HTML Structure, Modals & 5-Step Project Wizard Audit
@@ -120,7 +125,13 @@ assert.strictEqual(
   `Unresolved HTML inline event handlers in index.html:\n  ` +
     moduleAudit.missingHandlers.map(m => `L${m.line}: ${m.identifier} in "${m.handler}"`).join('\n  ')
 );
-console.log(`✓ [3/5] JS Syntax & Cross-Module Integrity Verified: ${localScripts.length} scripts, ${moduleAudit.uniqueTopLevelFunctions} unique top-level functions (0 collisions, 100% HTML handlers resolved).`);
+assert.strictEqual(
+  moduleAudit.nativeDialogViolations.length,
+  0,
+  `Native browser prompt/alert/confirm calls found (use OSSDialog instead):\n  ` +
+    moduleAudit.nativeDialogViolations.map(v => `${v.file}#L${v.line}: ${v.call}() -> ${v.snippet}`).join('\n  ')
+);
+console.log(`✓ [3/5] JS Syntax & Cross-Module Integrity Verified: ${localScripts.length} scripts, ${moduleAudit.uniqueTopLevelFunctions} unique top-level functions (0 collisions, 0 native dialogs, 100% HTML handlers resolved).`);
 
 // ---------------------------------------------------------------------------
 // 4. Headless VM Boot, CatalogRegistry & Asset File Existence Audit
@@ -201,6 +212,7 @@ const ctx = vm.createContext(sandbox);
 const bootScripts = localScripts.filter(s =>
   s.startsWith('data/') ||
   s === 'js/core/namespace.js' ||
+  s === 'js/core/dialogs.js' ||
   s === 'js/core/storage.js' ||
   s === 'js/core/facility.js' ||
   s === 'js/core/facility_ui.js' ||
@@ -217,6 +229,7 @@ const bootScripts = localScripts.filter(s =>
   s.startsWith('js/studios/rack/') ||
   s.startsWith('js/tools/bom') ||
   s.startsWith('js/bom/') ||
+  s === 'js/tools/revisions.js' ||
   s === 'js/tools/project_wizard.js' ||
   s === 'js/core/auth.js'
 );
@@ -421,6 +434,64 @@ vm.runInContext(`
   assert(coEditorCheck.canView === true && coEditorCheck.canEdit === true && coEditorCheck.isReadOnly === false, 'Invited editor collaborator with Designer Entra role must have full edit access');
   const cappedViewerCheck = AuthManager.getEffectiveProjectPermission(editorPerms, 'jsmith@orionsecuritysolutions.com', 'viewer');
   assert(cappedViewerCheck.canView === true && cappedViewerCheck.isReadOnly === true && cappedViewerCheck.canEdit === false, 'Entra OSS.Viewer role must enforce hard Read-Only ceiling even when shared as editor');
+
+  // 5E-4. Strict Read-Only & Submittal-Lock Mutation Guard Verification across BOM, Facility & Rack
+  window.__OSS_HEADLESS_TEST__ = true;
+  const bomCountBeforeLock = projectBOM.length;
+  const floorsCountBeforeLock = FacilityStore.getFloors().length;
+  StorageService.toggleProjectSubmittalLock();
+  assert(StorageService.isActiveProjectReadOnly() === true, 'Submittal Lock must put active project into Read-Only mode');
+
+  addToProjectBOM('c9300-24p-m', 'MDF • Rack-1', 1, true);
+  assert(projectBOM.length === bomCountBeforeLock, 'Read-Only Guard must block addToProjectBOM when Submittal Locked');
+  const blockedFloor = FacilityStore.addFloor('Unauthorized Floor');
+  assert(blockedFloor === null && FacilityStore.getFloors().length === floorsCountBeforeLock, 'Read-Only Guard must block FacilityStore.addFloor when Submittal Locked');
+  assert(StorageService.saveCurrentProject(false) === false, 'Read-Only Guard must block overwriting locked project snapshot');
+
+  // Unlock Submittal Freeze and test OSS.Viewer simulated role hard block
+  StorageService.toggleProjectSubmittalLock();
+  assert(StorageService.isActiveProjectReadOnly() === false, 'Unlocking Submittal Lock must restore edit mode for Owner');
+  AuthManager.setSimulatedIdentity('viewer');
+  assert(StorageService.isActiveProjectReadOnly() === true, 'Simulated OSS.Viewer role must activate Read-Only mode');
+  addToProjectBOM('c9300-24p-m', 'MDF • Rack-1', 1, true);
+  assert(projectBOM.length === bomCountBeforeLock, 'OSS.Viewer role must block BOM mutations');
+  assert(StorageService.createNewBlankProject('Blocked Viewer Project') === null, 'OSS.Viewer role must block project creation');
+  AuthManager.setSimulatedIdentity('reset');
+
+  // 5E-5. Per-Project Rack PDU Isolation & Schema v2.2 Sizer/Revision Bundling
+  const projAId = StorageService.getActiveProjectId();
+  activeRackId = 'MDF • Rack-1';
+  setRackPduConfig('quad_pdu');
+  setRackPduCatalogSku('PDU-A', 'PDUMNV20');
+  VideoStorageSizer.state.retentionDays = 90;
+  ClientWorkstationSizer.state.monitorCount = 4;
+  RevisionEngine.captureCurrentSnapshot('Rev A', '90-Day Security Baseline', 'Enterprise test', 'nperkins@orionsecuritysolutions.com');
+  StorageService.saveCurrentProject(false);
+
+  // Switch to a brand-new Project B -> must NOT inherit Project A's quad_pdu or 90-day retention
+  StorageService.createNewBlankProject('Project B Clean Isolation');
+  closeProjectWizardModal();
+  activeRackId = 'MDF • Rack-1';
+  assert(getRackPduConfig('MDF • Rack-1') !== 'quad_pdu', 'Project B must not suffer cross-project rack PDU config bleed from Project A');
+  assert(VideoStorageSizer.state.retentionDays === 30, 'Project B must reset VideoStorageSizer retentionDays to clean 30-day default');
+  assert(ClientWorkstationSizer.state.monitorCount === 2, 'Project B must reset ClientWorkstationSizer monitorCount to clean 2-monitor default');
+  assert(RevisionEngine.getRevisions().length === 0, 'Project B must start with 0 revisions');
+
+  // Switch back to Project A -> must restore quad_pdu, 90-day retention, 4 monitors & Rev A milestone!
+  StorageService.loadProjectSnapshot(projAId, { suppressToast: true });
+  activeRackId = 'MDF • Rack-1';
+  assert(getRackPduConfig('MDF • Rack-1') === 'quad_pdu', 'Reloading Project A must restore its isolated quad_pdu rack config');
+  assert(VideoStorageSizer.state.retentionDays === 90, 'Reloading Project A must restore VideoStorageSizer 90-day retention');
+  assert(ClientWorkstationSizer.state.monitorCount === 4, 'Reloading Project A must restore ClientWorkstationSizer 4-monitor state');
+  assert(RevisionEngine.getRevisions().length === 1 && RevisionEngine.getRevisions()[0].code === 'Rev A', 'Reloading Project A must restore its Rev A milestone');
+
+  // 5E-6. Deep JSON Import Sanitization Check
+  const dirtyTree = StorageService._sanitizeImportedValue({
+    name: '<script>evil()</script>HQ',
+    image: 'javascript:alert(1)',
+    validImg: 'data:image/webp;base64,AAAA'
+  });
+  assert(!dirtyTree.name.includes('<') && dirtyTree.image === '' && dirtyTree.validImg === 'data:image/webp;base64,AAAA', 'Import sanitizer must strip angle brackets and reject non-image javascript: URLs');
 `, ctx);
 
 // 5F. Live Changelog Parser, Unread Version Badge Dot & What's New Modal Verification

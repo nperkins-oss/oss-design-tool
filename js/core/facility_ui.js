@@ -733,8 +733,8 @@ function handleSpaceCardDrop(event, targetSpaceId) {
   const duplicate = encs.some(e => e.id !== enc.id && e.spaceId === targetSpaceId && e.name.trim().toLowerCase() === enc.name.trim().toLowerCase());
   if (duplicate) {
     const msg = `Cannot move: An enclosure named "${enc.name}" already exists in "${targetSpace.name}". Please rename it first.`;
-    if (typeof showToast === "function") showToast(msg);
-    else alert(msg);
+    if (typeof showToast === "function") showToast(msg, "warning");
+    else if (typeof OSSDialog !== "undefined") OSSDialog.alert({ title: "Duplicate Enclosure Name", message: msg, variant: "warning" });
     return;
   }
 
@@ -1704,11 +1704,19 @@ function promptAddEnclosure(spaceId) {
   openFacilityAddForm("add_host");
 }
 
-function renameFacilityFloor(floorId, newName = null) {
+async function renameFacilityFloor(floorId, newName = null) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Rename floor/building")) return;
   const floors = FacilityStore.getFloors();
   const floor = floors.find(f => f.id === floorId);
   if (!floor) return;
-  const targetName = newName || prompt("Rename Floor/Building:", floor.name);
+  const targetName = newName !== null
+    ? newName
+    : await OSSDialog.prompt({
+        title: "Rename Floor / Building",
+        label: "Floor or Building Name",
+        defaultValue: floor.name,
+        confirmLabel: "Rename Floor"
+      });
   if (!targetName || !targetName.trim() || targetName.trim() === floor.name) return;
   const result = FacilityStore.updateFloor(floorId, { name: targetName.trim() });
   if (result) {
@@ -1717,11 +1725,18 @@ function renameFacilityFloor(floorId, newName = null) {
   }
 }
 
-function deleteFacilityFloor(floorId) {
+async function deleteFacilityFloor(floorId) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Delete floor/building")) return;
   const floors = FacilityStore.getFloors();
   const floor = floors.find(f => f.id === floorId);
   if (!floor) return;
-  if (confirm(`Delete floor/building "${floor.name}"? Associated spaces will be reassigned or unassigned.`)) {
+  const ok = await OSSDialog.confirm({
+    title: `Delete "${floor.name}"?`,
+    message: `Associated telecom spaces and field drops on "${floor.name}" will be reassigned or moved to Unassigned.`,
+    danger: true,
+    confirmLabel: "Delete Floor"
+  });
+  if (ok) {
     FacilityStore.deleteFloor(floorId);
     const remaining = FacilityStore.getFloors();
     activeFacilityFloorId = remaining.length > 0 ? remaining[0].id : null;
@@ -1731,11 +1746,19 @@ function deleteFacilityFloor(floorId) {
   }
 }
 
-function renameFacilitySpace(spaceId, newName = null) {
+async function renameFacilitySpace(spaceId, newName = null) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Rename telecom space")) return;
   const spaces = FacilityStore.getSpaces();
   const space = spaces.find(s => s.id === spaceId);
   if (!space) return;
-  const targetName = newName || prompt("Rename Telecom Space / Closet:", space.name);
+  const targetName = newName !== null
+    ? newName
+    : await OSSDialog.prompt({
+        title: "Rename Telecom Space / Closet",
+        label: "Space or Closet Name",
+        defaultValue: space.name,
+        confirmLabel: "Rename Space"
+      });
   if (!targetName || !targetName.trim() || targetName.trim() === space.name) return;
   const result = FacilityStore.updateSpace(spaceId, { name: targetName.trim() });
   if (result) {
@@ -1744,11 +1767,18 @@ function renameFacilitySpace(spaceId, newName = null) {
   }
 }
 
-function deleteFacilitySpace(spaceId) {
+async function deleteFacilitySpace(spaceId) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Delete telecom space")) return;
   const spaces = FacilityStore.getSpaces();
   const space = spaces.find(s => s.id === spaceId);
   if (!space) return;
-  if (confirm(`Delete telecom space "${space.name}"? All associated equipment will be unassigned.`)) {
+  const ok = await OSSDialog.confirm({
+    title: `Delete Telecom Space "${space.name}"?`,
+    message: `All enclosures inside "${space.name}" will be removed and assigned hardware moved to Unassigned.`,
+    danger: true,
+    confirmLabel: "Delete Space"
+  });
+  if (ok) {
     FacilityStore.deleteSpace(spaceId);
     const remaining = FacilityStore.getSpaces();
     activeFacilitySpaceId = remaining.length > 0 ? remaining[0].id : null;
@@ -1758,11 +1788,19 @@ function deleteFacilitySpace(spaceId) {
   }
 }
 
-function renameFacilityEnclosure(enclosureId, newName = null) {
+async function renameFacilityEnclosure(enclosureId, newName = null) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Rename enclosure")) return;
   const encs = FacilityStore.getEnclosures();
   const enc = encs.find(e => e.id === enclosureId);
   if (!enc) return;
-  const targetName = newName || prompt("Rename Enclosure / Rack:", enc.name);
+  const targetName = newName !== null
+    ? newName
+    : await OSSDialog.prompt({
+        title: "Rename Enclosure / Rack",
+        label: "Enclosure or Rack Name",
+        defaultValue: enc.name,
+        confirmLabel: "Rename Enclosure"
+      });
   if (!targetName || !targetName.trim() || targetName.trim() === enc.name) return;
   const result = FacilityStore.updateHost(enclosureId, { name: targetName.trim() });
   if (result) {
@@ -1771,11 +1809,18 @@ function renameFacilityEnclosure(enclosureId, newName = null) {
   }
 }
 
-function deleteFacilityEnclosure(enclosureId) {
+async function deleteFacilityEnclosure(enclosureId) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Delete enclosure")) return;
   const encs = FacilityStore.getEnclosures();
   const enc = encs.find(e => e.id === enclosureId);
   if (!enc) return;
-  if (confirm(`Delete host / enclosure "${enc.name}"? Assigned hardware will be moved to Unassigned.`)) {
+  const ok = await OSSDialog.confirm({
+    title: `Delete Enclosure "${enc.name}"?`,
+    message: `Assigned hardware in "${enc.name}" will be moved to Unassigned Staging.`,
+    danger: true,
+    confirmLabel: "Delete Enclosure"
+  });
+  if (ok) {
     FacilityStore.deleteEnclosure(enclosureId);
     facilityActiveForm = null;
     renderFacilityManager();

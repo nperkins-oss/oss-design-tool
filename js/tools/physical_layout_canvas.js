@@ -1652,7 +1652,7 @@ function filterPhysCanvasSearch(query) {
       html += `
         <button
           type="button"
-          onclick="selectAndCenterPhysNode('${item.id}', '${item.floorId || ''}', ${item.isUnplaced ? 'true' : 'false'})"
+          onclick="selectAndCenterPhysNode('${escapeJSAttr(item.id)}', '${escapeJSAttr(item.floorId || '')}', ${item.isUnplaced ? 'true' : 'false'})"
           class="w-full text-left px-2 py-1.5 rounded-lg flex items-center justify-between gap-2 text-xs transition-colors hover:bg-slate-850 hover:text-white text-slate-200 group cursor-pointer"
         >
           <div class="flex items-center gap-2 min-w-0">
@@ -1896,22 +1896,34 @@ function executeBulkClearWaypoints() {
   }
 }
 
-function executeBulkDeleteNodes() {
+async function executeBulkDeleteNodes() {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Delete floorplan elements")) return;
   const floor = getActiveFloor();
   if (!floor || !selectedNodeIds || selectedNodeIds.size === 0) return;
   const count = selectedNodeIds.size;
-  if (!confirm(`Are you sure you want to delete all ${count} selected elements?`)) return;
+
+  const closetCount = floor.nodes.filter(n => n.type === "closet" && selectedNodeIds.has(n.id)).length;
+  const totalClosets = getAllClosetsAcrossFacility().length;
+  if (closetCount > 0 && closetCount >= totalClosets) {
+    await OSSDialog.alert({
+      title: "Cannot Delete All Closets",
+      message: "At least one telecommunications closet must remain in the project.",
+      variant: "warning"
+    });
+    return;
+  }
+
+  const ok = await OSSDialog.confirm({
+    title: `Delete ${count} Selected Elements?`,
+    message: `Are you sure you want to delete all ${count} selected floorplan elements?`,
+    danger: true,
+    confirmLabel: `Delete ${count} Elements`
+  });
+  if (!ok) return;
 
   const toDelete = new Set(selectedNodeIds);
   selectedNodeIds.clear();
   selectedNodeId = null;
-
-  const closetCount = floor.nodes.filter(n => n.type === "closet" && toDelete.has(n.id)).length;
-  const totalClosets = getAllClosetsAcrossFacility().length;
-  if (closetCount > 0 && closetCount >= totalClosets) {
-    alert("Cannot delete all closets. At least one closet must remain.");
-    return;
-  }
 
   floor.nodes = floor.nodes.filter(n => !toDelete.has(n.id));
 

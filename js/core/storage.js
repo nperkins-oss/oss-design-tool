@@ -342,6 +342,7 @@ const StorageService = {
    * Schedules a debounced snapshot save
    */
   queueAutoSave() {
+    if (this.isActiveProjectReadOnly()) return;
     clearTimeout(this._autoSaveTimer);
     this._autoSaveTimer = setTimeout(() => {
       this.saveStateToLocalStorage();
@@ -352,6 +353,7 @@ const StorageService = {
    * Persists active workspace state to LocalStorage (project-isolated)
    */
   saveStateToLocalStorage() {
+    if (this.isActiveProjectReadOnly()) return;
     try {
       const projId = this.getActiveProjectId();
       const projName = this.getActiveProjectName();
@@ -361,11 +363,17 @@ const StorageService = {
         demandCounts: (typeof demandCounts !== "undefined") ? demandCounts : {},
         extraHeadroomPercent: (typeof extraHeadroomPercent !== "undefined") ? extraHeadroomPercent : 20,
         globalSelectedTerm: typeof globalSelectedTerm !== "undefined" ? globalSelectedTerm : "1YR",
+        cameraDesignMode: typeof window.cameraDesignMode !== "undefined" ? window.cameraDesignMode : "generic",
+        sizers: this._captureRuntimeSizersState(),
         timestamp: Date.now()
       };
       this.safeSetItem(`netselect_active_state_${projId}`, JSON.stringify(state));
       this.safeSetItem("netselect_active_project_id", projId);
       this.safeSetItem("netselect_active_project_name", projName);
+      this._lastSavedAt = state.timestamp;
+      if (typeof this.updateHeaderSaveStatusPill === "function") {
+        this.updateHeaderSaveStatusPill();
+      }
     } catch (e) {
       console.warn("[StorageService] Failed to save active state:", e);
     }
@@ -407,6 +415,13 @@ const StorageService = {
       }
       if (parsed.globalSelectedTerm && typeof globalSelectedTerm !== "undefined") {
         globalSelectedTerm = parsed.globalSelectedTerm;
+      }
+      if (parsed.cameraDesignMode && (parsed.cameraDesignMode === "generic" || parsed.cameraDesignMode === "specific")) {
+        window.cameraDesignMode = parsed.cameraDesignMode;
+        if (typeof cameraDesignMode !== "undefined") cameraDesignMode = parsed.cameraDesignMode;
+      }
+      if (parsed.sizers) {
+        this._restoreRuntimeSizersState(parsed.sizers);
       }
     } catch (e) {
       console.warn("[StorageService] Failed to restore active state:", e);
@@ -671,6 +686,9 @@ const StorageService = {
   setProjectDefaults(defaults, projId = null, opts = {}) {
     if (!defaults) return;
     const pId = projId || this.getActiveProjectId();
+    if (!opts.skipEngineSync && !this._isApplyingBundle && pId === this.getActiveProjectId() && !this.guardWriteAccess("Update project technical standards")) {
+      return null;
+    }
     this.safeSetItem(`netselect_project_defaults_${pId}`, JSON.stringify(defaults));
 
     if (defaults.metadata?.projectName) {
@@ -802,13 +820,70 @@ const StorageService = {
     };
   },
 
+  _isApplyingBundle: false,
+  _lastReadOnlyNoticeAt: 0,
+
   isActiveProjectReadOnly() {
+    if (this._isApplyingBundle) return false;
     return Boolean(this.getEffectiveProjectAccess().isReadOnly);
+  },
+
+  /**
+   * Central Enterprise Write-Access Guard across all studios (BOM, Facility, Rack, Floorplan, Topology, Port Matrix, Revisions).
+   * Returns true when editing is permitted, or false (with user guidance) when in Read-Only / Submittal-Locked mode.
+   */
+  guardWriteAccess(actionLabel = "Modify project") {
+    if (this._isApplyingBundle) return true;
+    const access = this.getEffectiveProjectAccess();
+    if (!access || !access.isReadOnly) return true;
+
+    const now = Date.now();
+    if (now - this._lastReadOnlyNoticeAt > 1200) {
+      this._lastReadOnlyNoticeAt = now;
+      const canClone = !(typeof AuthManager !== "undefined" && typeof AuthManager.getOrgRoleMeta === "function" && !AuthManager.getOrgRoleMeta().canCreateProjects);
+      const hint = access.isSubmittalLocked
+        ? `Submittal Locked: Unlock Submittal Freeze${canClone ? ' or click "Clone as My Private Copy" in the top banner' : ''} to ${actionLabel.toLowerCase()}.`
+        : `Read-Only Mode (${access.label}): ${canClone ? 'Click "Clone as My Private Copy" in the top banner to make edits.' : 'Your Entra ID role (OSS.Viewer) is Read-Only.'}`;
+      if (typeof showToast === "function") {
+        showToast(hint, "warning");
+      }
+      const banner = document.getElementById("projectReadOnlyBanner");
+      if (banner && !banner.classList.contains("hidden")) {
+        banner.classList.add("ring-2", "ring-amber-400");
+        setTimeout(() => banner.classList.remove("ring-2", "ring-amber-400"), 900);
+      }
+    }
+    return false;
   },
 
   /**
    * Updates the visibility badge next to the active project name and toggles the Read-Only banner
    */
+  _lastSavedAt: null,
+
+  /**
+   * Updates the subtle Save Status Pill in the primary top header
+   */
+  updateHeaderSaveStatusPill() {
+    const pill = document.getElementById("headerSaveStatusPill");
+    const textEl = document.getElementById("headerSaveStatusText");
+    if (!pill || !textEl) return;
+    if (this.isActiveProjectReadOnly()) {
+      textEl.textContent = "Read-Only";
+      pill.title = "Project opened in Read-Only mode";
+      return;
+    }
+    if (this._lastSavedAt) {
+      const d = new Date(this._lastSavedAt);
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      textEl.textContent = `Saved ${hh}:${mm}`;
+      pill.title = `Last saved at ${d.toLocaleTimeString()} • Click or press Ctrl+S to save project snapshot`;
+    } else {
+      textEl.textContent = "Auto-Saved";
+    }
+  },
+
   refreshProjectPermissionIndicators() {
     const perms = this.getActiveProjectPermissions();
     const access = this.getEffectiveProjectAccess();
@@ -878,6 +953,7 @@ const StorageService = {
         banner.classList.remove("flex");
       }
     }
+    this.updateHeaderSaveStatusPill();
   },
 
   /**
@@ -1263,7 +1339,85 @@ const StorageService = {
   },
 
   /**
-   * Gathers all subsystem data for the active project into a complete, portable bundle
+   * Captures live in-memory state of all engineering sizer studios for per-project persistence
+   */
+  _captureRuntimeSizersState() {
+    const out = {};
+    try {
+      if (typeof VideoStorageSizer !== "undefined" && VideoStorageSizer.state) {
+        out.videoStorage = JSON.parse(JSON.stringify(VideoStorageSizer.state));
+      }
+      if (typeof window.genetecLicensingConfig === "object" && window.genetecLicensingConfig) {
+        out.genetecLicensing = JSON.parse(JSON.stringify(window.genetecLicensingConfig));
+      } else if (typeof GenetecLicensingSizer !== "undefined" && typeof GenetecLicensingSizer.getDefaultConfig === "function") {
+        out.genetecLicensing = GenetecLicensingSizer.getDefaultConfig();
+      }
+      if (typeof window.milestoneLicensingConfig === "object" && window.milestoneLicensingConfig) {
+        out.milestoneLicensing = JSON.parse(JSON.stringify(window.milestoneLicensingConfig));
+      } else if (typeof MilestoneLicensingSizer !== "undefined" && typeof MilestoneLicensingSizer.getDefaultConfig === "function") {
+        out.milestoneLicensing = MilestoneLicensingSizer.getDefaultConfig();
+      }
+      if (typeof window.activeVmsLicensingVendor === "string") {
+        out.activeVmsLicensingVendor = window.activeVmsLicensingVendor;
+      }
+      if (typeof ClientWorkstationSizer !== "undefined" && ClientWorkstationSizer.state) {
+        out.workstation = JSON.parse(JSON.stringify(ClientWorkstationSizer.state));
+      }
+    } catch (e) {}
+    return out;
+  },
+
+  /**
+   * Restores engineering sizer studio states when switching or loading a project
+   */
+  _restoreRuntimeSizersState(sizers) {
+    try {
+      const s = (sizers && typeof sizers === "object") ? sizers : {};
+      if (typeof VideoStorageSizer !== "undefined" && VideoStorageSizer.state) {
+        if (!this._defaultVideoStorageState) {
+          this._defaultVideoStorageState = JSON.parse(JSON.stringify(VideoStorageSizer.state));
+        }
+        Object.assign(
+          VideoStorageSizer.state,
+          JSON.parse(JSON.stringify(this._defaultVideoStorageState)),
+          s.videoStorage ? JSON.parse(JSON.stringify(s.videoStorage)) : {}
+        );
+      }
+      if (typeof GenetecLicensingSizer !== "undefined" && typeof GenetecLicensingSizer.getDefaultConfig === "function") {
+        window.genetecLicensingConfig = Object.assign(
+          GenetecLicensingSizer.getDefaultConfig(),
+          s.genetecLicensing ? JSON.parse(JSON.stringify(s.genetecLicensing)) : {}
+        );
+      } else if (s.genetecLicensing) {
+        window.genetecLicensingConfig = JSON.parse(JSON.stringify(s.genetecLicensing));
+      }
+      if (typeof MilestoneLicensingSizer !== "undefined" && typeof MilestoneLicensingSizer.getDefaultConfig === "function") {
+        window.milestoneLicensingConfig = Object.assign(
+          MilestoneLicensingSizer.getDefaultConfig(),
+          s.milestoneLicensing ? JSON.parse(JSON.stringify(s.milestoneLicensing)) : {}
+        );
+      } else if (s.milestoneLicensing) {
+        window.milestoneLicensingConfig = JSON.parse(JSON.stringify(s.milestoneLicensing));
+      }
+      if (s.activeVmsLicensingVendor === "milestone" || s.activeVmsLicensingVendor === "genetec") {
+        window.activeVmsLicensingVendor = s.activeVmsLicensingVendor;
+        window.videoVmsVendor = s.activeVmsLicensingVendor;
+      }
+      if (typeof ClientWorkstationSizer !== "undefined" && ClientWorkstationSizer.state) {
+        if (!this._defaultWorkstationState) {
+          this._defaultWorkstationState = JSON.parse(JSON.stringify(ClientWorkstationSizer.state));
+        }
+        Object.assign(
+          ClientWorkstationSizer.state,
+          JSON.parse(JSON.stringify(this._defaultWorkstationState)),
+          s.workstation ? JSON.parse(JSON.stringify(s.workstation)) : {}
+        );
+      }
+    } catch (e) {}
+  },
+
+  /**
+   * Gathers all subsystem data for the active project into a complete, portable bundle (Schema v2.2.0)
    */
   bundleCurrentProject(nameOverride = null) {
     const projId = this.getActiveProjectId();
@@ -1312,27 +1466,58 @@ const StorageService = {
 
     const rackHeights = {};
     const rackPdus = {};
+    const rackVerticalChannels = {};
+    const rackPduSkus = {};
     try {
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
-        if (k && k.startsWith(`netselect_rack_height_${projId}_`)) {
+        if (!k) continue;
+        if (k.startsWith(`netselect_rack_height_${projId}_`)) {
           const rackId = k.replace(`netselect_rack_height_${projId}_`, '');
           rackHeights[rackId] = parseInt(localStorage.getItem(k), 10) || 42;
-        } else if (k && k.startsWith("rack_pdu_config_")) {
-          const rackId = k.replace("rack_pdu_config_", '');
+        } else if (k.startsWith(`netselect_rack_pdu_${projId}_`)) {
+          const rackId = k.replace(`netselect_rack_pdu_${projId}_`, '');
           rackPdus[rackId] = localStorage.getItem(k);
+        } else if (k.startsWith(`netselect_rack_vchan_${projId}_`)) {
+          const rackId = k.replace(`netselect_rack_vchan_${projId}_`, '');
+          try { rackVerticalChannels[rackId] = JSON.parse(localStorage.getItem(k)); } catch (e) {}
+        } else if (k.startsWith(`netselect_rack_pdu_sku_a_${projId}_`)) {
+          const rackId = k.replace(`netselect_rack_pdu_sku_a_${projId}_`, '');
+          rackPduSkus[rackId] = Object.assign(rackPduSkus[rackId] || {}, { a: localStorage.getItem(k) });
+        } else if (k.startsWith(`netselect_rack_pdu_sku_b_${projId}_`)) {
+          const rackId = k.replace(`netselect_rack_pdu_sku_b_${projId}_`, '');
+          rackPduSkus[rackId] = Object.assign(rackPduSkus[rackId] || {}, { b: localStorage.getItem(k) });
+        } else if (k.startsWith(`netselect_rack_pdu_sku_horiz_${projId}_`)) {
+          const rackId = k.replace(`netselect_rack_pdu_sku_horiz_${projId}_`, '');
+          rackPduSkus[rackId] = Object.assign(rackPduSkus[rackId] || {}, { horiz: localStorage.getItem(k) });
         }
       }
     } catch (e) {}
 
+    let revisionsList = [];
+    try {
+      const rawRevs = localStorage.getItem(`netselect_project_revisions_${projId}`);
+      if (rawRevs) {
+        const parsedRevs = JSON.parse(rawRevs);
+        if (Array.isArray(parsedRevs)) revisionsList = parsedRevs;
+      }
+    } catch (e) {}
+
+    let walkAuditState = null;
+    try {
+      const rawWalk = localStorage.getItem(`netselect_walk_audit_${projId}`);
+      if (rawWalk) walkAuditState = JSON.parse(rawWalk);
+    } catch (e) {}
+
     return {
-      schemaVersion: window.SCHEMA_VERSION || "2.1.0",
-      appVersion: window.APP_VERSION || "0.11.0-beta.1",
+      schemaVersion: window.SCHEMA_VERSION || "2.2.0",
+      appVersion: window.APP_VERSION || "0.11.0-beta.14",
       projectId: projId,
       projectName: projName,
       createdAt: new Date().toISOString(),
       updatedAt: Date.now(),
       globalSelectedTerm: typeof globalSelectedTerm !== "undefined" ? globalSelectedTerm : "1YR",
+      cameraDesignMode: typeof window.cameraDesignMode !== "undefined" ? window.cameraDesignMode : "generic",
       calculator: {
         demandCounts: typeof demandCounts !== "undefined" ? JSON.parse(JSON.stringify(demandCounts)) : { af: 0, at: 0, bt60: 0, bt90: 0 },
         extraHeadroomPercent: typeof extraHeadroomPercent !== "undefined" ? extraHeadroomPercent : 20
@@ -1345,8 +1530,13 @@ const StorageService = {
       },
       rackSettings: {
         heights: rackHeights,
-        pdus: rackPdus
+        pdus: rackPdus,
+        verticalChannels: rackVerticalChannels,
+        pduSkus: rackPduSkus
       },
+      sizers: this._captureRuntimeSizersState(),
+      revisions: revisionsList,
+      walkAudit: walkAuditState,
       projectFiberType: (typeof getProjectFiberType === "function") ? getProjectFiberType() : "mmf",
       linkInterconnectOverrides: (typeof getLinkInterconnectOverrides === "function") ? getLinkInterconnectOverrides() : {},
       projectDefaults: this.getProjectDefaults(projId),
@@ -1359,6 +1549,8 @@ const StorageService = {
    */
   applyProjectBundle(bundle) {
     if (!bundle || typeof bundle !== "object") return;
+    this._isApplyingBundle = true;
+    try {
 
     clearTimeout(this._autoSaveTimer);
     if (typeof FacilityStore !== "undefined" && FacilityStore._notifyTimer) {
@@ -1439,7 +1631,7 @@ const StorageService = {
       this.safeSetItem(`netselect_topo_pos_${projId}`, JSON.stringify(bundle.topology.positions));
     }
 
-    // 8. Restore Rack Settings
+    // 8. Restore Rack Settings (project-isolated)
     if (bundle.rackSettings?.heights) {
       Object.entries(bundle.rackSettings.heights).forEach(([rackId, h]) => {
         this.safeSetItem(`netselect_rack_height_${projId}_${rackId}`, String(h));
@@ -1447,8 +1639,37 @@ const StorageService = {
     }
     if (bundle.rackSettings?.pdus) {
       Object.entries(bundle.rackSettings.pdus).forEach(([rackId, pdu]) => {
-        this.safeSetItem(`rack_pdu_config_${rackId}`, String(pdu));
+        this.safeSetItem(`netselect_rack_pdu_${projId}_${rackId}`, String(pdu));
       });
+    }
+    if (bundle.rackSettings?.verticalChannels) {
+      Object.entries(bundle.rackSettings.verticalChannels).forEach(([rackId, ch]) => {
+        if (ch && typeof ch === "object") {
+          this.safeSetItem(`netselect_rack_vchan_${projId}_${rackId}`, JSON.stringify(ch));
+        }
+      });
+    }
+    if (bundle.rackSettings?.pduSkus) {
+      Object.entries(bundle.rackSettings.pduSkus).forEach(([rackId, skus]) => {
+        if (!skus || typeof skus !== "object") return;
+        if (skus.a) this.safeSetItem(`netselect_rack_pdu_sku_a_${projId}_${rackId}`, String(skus.a));
+        if (skus.b) this.safeSetItem(`netselect_rack_pdu_sku_b_${projId}_${rackId}`, String(skus.b));
+        if (skus.horiz) this.safeSetItem(`netselect_rack_pdu_sku_horiz_${projId}_${rackId}`, String(skus.horiz));
+      });
+    }
+
+    // 8a-2. Restore Engineering Sizer Studios, Revisions, Walk Audit & Camera Mode
+    this._restoreRuntimeSizersState(bundle.sizers || null);
+    if (Array.isArray(bundle.revisions)) {
+      this.safeSetItem(`netselect_project_revisions_${projId}`, JSON.stringify(bundle.revisions));
+    }
+    if (bundle.walkAudit && typeof bundle.walkAudit === "object") {
+      this.safeSetItem(`netselect_walk_audit_${projId}`, JSON.stringify(bundle.walkAudit));
+    }
+    if (bundle.cameraDesignMode === "specific" || bundle.cameraDesignMode === "generic") {
+      window.cameraDesignMode = bundle.cameraDesignMode;
+      if (typeof cameraDesignMode !== "undefined") cameraDesignMode = bundle.cameraDesignMode;
+      if (typeof renderGlobalDesignModeToggle === "function") renderGlobalDesignModeToggle();
     }
 
     // 8b. Restore Project Fiber Specification & Link Interconnect Overrides (silent during bundle load)
@@ -1522,18 +1743,33 @@ const StorageService = {
     const resolvedPerms = bundle.permissions || this.getProjectPermissions(projId);
     this.setProjectPermissions(resolvedPerms, projId);
 
-    // 9. Persist active state cache
-    this.saveStateToLocalStorage();
-
-    // 10. Single-pass UI & runtime engine synchronization (avoids redundant hidden-modal redraws)
+    // 9. Single-pass UI & runtime engine synchronization (baseline defaults first, then project-specific sizer & mode overrides)
     if (typeof syncRuntimeEnginesFromProjectDefaults === "function") {
       syncRuntimeEnginesFromProjectDefaults(resolvedDefaults);
-    } else {
-      if (typeof buildCalculatorStrip === "function") buildCalculatorStrip();
-      if (typeof runActiveFilter === "function") runActiveFilter();
-      if (typeof applyProjectFocusMode === "function") applyProjectFocusMode();
-      if (typeof updateProjectHealthUI === "function") updateProjectHealthUI();
     }
+
+    const hasSavedSizerOverrides = bundle.sizers && typeof bundle.sizers === "object" && Object.keys(bundle.sizers).length > 0;
+    if (hasSavedSizerOverrides) {
+      this._restoreRuntimeSizersState(bundle.sizers);
+      if (typeof VideoStorageSizer !== "undefined" && VideoStorageSizer.state && typeof VideoStorageSizer.state.retentionDays === "number") {
+        window.videoRetentionDays = VideoStorageSizer.state.retentionDays;
+      }
+      if (typeof VideoStorageSizer !== "undefined" && VideoStorageSizer.state && VideoStorageSizer.state.failoverStructure) {
+        window.videoFailoverStructure = VideoStorageSizer.state.failoverStructure;
+      }
+    }
+    if (bundle.cameraDesignMode === "specific" || bundle.cameraDesignMode === "generic") {
+      window.cameraDesignMode = bundle.cameraDesignMode;
+      if (typeof cameraDesignMode !== "undefined") cameraDesignMode = bundle.cameraDesignMode;
+      if (typeof renderGlobalDesignModeToggle === "function") renderGlobalDesignModeToggle();
+    }
+
+    // 10. Persist active state cache (captures final merged sizers + BOM) and refresh studio views
+    this.saveStateToLocalStorage();
+    if (typeof buildCalculatorStrip === "function") buildCalculatorStrip();
+    if (typeof runActiveFilter === "function") runActiveFilter();
+    if (typeof applyProjectFocusMode === "function") applyProjectFocusMode();
+    if (typeof updateProjectHealthUI === "function") updateProjectHealthUI();
 
     if (typeof FacilityStore !== "undefined" && typeof FacilityStore.notifyWorkspaceChange === "function") {
       FacilityStore.notifyWorkspaceChange(true);
@@ -1543,6 +1779,10 @@ const StorageService = {
 
     if (typeof renderProjectDefaultsSummary === "function") {
       renderProjectDefaultsSummary();
+    }
+    } finally {
+      this._isApplyingBundle = false;
+      this.refreshProjectPermissionIndicators();
     }
   },
 
@@ -1714,11 +1954,18 @@ const StorageService = {
     });
 
     try {
-      const prefix = `netselect_rack_height_${deletedId}_`;
+      const prefixes = [
+        `netselect_rack_height_${deletedId}_`,
+        `netselect_rack_pdu_${deletedId}_`,
+        `netselect_rack_vchan_${deletedId}_`,
+        `netselect_rack_pdu_sku_a_${deletedId}_`,
+        `netselect_rack_pdu_sku_b_${deletedId}_`,
+        `netselect_rack_pdu_sku_horiz_${deletedId}_`
+      ];
       const keysToRemove = [];
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
-        if (k && k.startsWith(prefix)) {
+        if (k && prefixes.some(p => k.startsWith(p))) {
           keysToRemove.push(k);
         }
       }
@@ -1765,12 +2012,13 @@ const StorageService = {
       : "C6A-CMP-1K-BL";
 
     return {
-      schemaVersion: "2.1.0",
+      schemaVersion: window.SCHEMA_VERSION || "2.2.0",
       projectId: newId,
       projectName: safeName,
       createdAt: new Date().toISOString(),
       updatedAt: Date.now(),
       globalSelectedTerm: mergedDefaults.licensing?.globalSelectedTerm || "1YR",
+      cameraDesignMode: mergedDefaults.vms?.cameraDesignMode === "specific" ? "specific" : "generic",
       calculator: {
         demandCounts: { af: 0, at: 0, bt60: 0, bt90: 0 },
         extraHeadroomPercent: parseInt(mergedDefaults.network?.poeHeadroomPercent, 10) || 20
@@ -1793,8 +2041,12 @@ const StorageService = {
       },
       rackSettings: {
         heights: {},
-        pdus: {}
+        pdus: {},
+        verticalChannels: {},
+        pduSkus: {}
       },
+      sizers: {},
+      revisions: [],
       projectFiberType: mergedDefaults.cabling?.fiberType || "mmf",
       linkInterconnectOverrides: {},
       projectDefaults: mergedDefaults,
@@ -1881,6 +2133,8 @@ const StorageService = {
     if (typeof saveFacilityState === "function") saveFacilityState(true);
 
     this._upsertSavedQuote(projId, projName, bundle);
+    this._lastSavedAt = Date.now();
+    this.updateHeaderSaveStatusPill();
     this.renderSavedProjectsList();
 
     if (showNotification && typeof showToast === "function") {
@@ -1893,6 +2147,12 @@ const StorageService = {
    * Saves active project state as a brand new named snapshot / project
    */
   saveCurrentAsNewProject() {
+    if (typeof AuthManager !== "undefined" && typeof AuthManager.getOrgRoleMeta === "function" && !AuthManager.getOrgRoleMeta().canCreateProjects) {
+      if (typeof showToast === "function") {
+        showToast("Read-Only Role (OSS.Viewer): Your Entra ID role cannot create new projects.", "warning");
+      }
+      return;
+    }
     const nameInput = document.getElementById("newProjectNameInput");
     const name = nameInput ? nameInput.value.trim() : null;
     if (!name) {
@@ -1929,6 +2189,12 @@ const StorageService = {
    * Supports interactive launch of the Project Wizard, or direct invocation with custom defaults
    */
   createNewBlankProject(customDefaults = null) {
+    if (typeof AuthManager !== "undefined" && typeof AuthManager.getOrgRoleMeta === "function" && !AuthManager.getOrgRoleMeta().canCreateProjects) {
+      if (typeof showToast === "function") {
+        showToast("Read-Only Role (OSS.Viewer): Your Entra ID role cannot create new projects.", "warning");
+      }
+      return null;
+    }
     let defaults = customDefaults;
 
     // Backward-compatibility: if called with string as first arg (e.g. from tests)
@@ -2099,9 +2365,15 @@ const StorageService = {
   /**
    * Renames the currently active project
    */
-  renameActiveProject() {
+  async renameActiveProject() {
+    if (!this.guardWriteAccess("Rename project")) return;
     const currentName = this.getActiveProjectName();
-    const newName = prompt("Rename active project:", currentName);
+    const newName = await OSSDialog.prompt({
+      title: "Rename Active Project",
+      label: "Project Name",
+      defaultValue: currentName,
+      confirmLabel: "Save Name"
+    });
     if (!newName || !newName.trim() || newName.trim() === currentName) return;
     const safeName = this.setActiveProjectName(newName);
     this.saveCurrentProject(false);
@@ -2216,7 +2488,15 @@ const StorageService = {
         this.renderSavedProjectsList();
         return;
       }
-      if (typeof confirm === "function" && !confirm(`Are you sure you want to delete "${projName}"? This action cannot be undone.`)) {
+      if (typeof OSSDialog !== "undefined") {
+        OSSDialog.confirm({
+          title: `Delete Project "${projName}"?`,
+          message: `This permanently removes "${projName}" from saved project snapshots. This action cannot be undone.`,
+          danger: true,
+          confirmLabel: "Delete Project"
+        }).then((ok) => {
+          if (ok) this.deleteProjectSnapshot(deletedId, true);
+        });
         return;
       }
     }
@@ -2344,11 +2624,59 @@ const StorageService = {
   },
 
   /**
+   * Deeply sanitizes imported JSON sub-trees against prototype pollution, dangerous URL schemes, and raw HTML tags
+   */
+  _sanitizeImportedValue(val, keyName = "", depth = 0) {
+    if (depth > 14 || val === null || val === undefined) return val;
+    if (typeof val === "string") {
+      if (keyName === "image" || keyName === "blueprint" || keyName === "dataUrl") {
+        const trimmed = val.trim();
+        if (!trimmed) return "";
+        if (trimmed.startsWith("data:image/") || trimmed.startsWith("idb://bp_")) {
+          return trimmed;
+        }
+        return "";
+      }
+      if (/^(?:href|url|src)$/i.test(keyName) && /^\s*(?:javascript|vbscript|data:text\/html):/i.test(val)) {
+        return "";
+      }
+      return val.replace(/[<>]/g, "");
+    }
+    if (typeof val === "number") {
+      return Number.isFinite(val) ? val : 0;
+    }
+    if (typeof val === "boolean") {
+      return val;
+    }
+    if (Array.isArray(val)) {
+      return val.map(entry => this._sanitizeImportedValue(entry, keyName, depth + 1));
+    }
+    if (typeof val === "object") {
+      const cleanObj = {};
+      for (const [k, v] of Object.entries(val)) {
+        if (k === "__proto__" || k === "constructor" || k === "prototype") continue;
+        const safeKey = String(k).replace(/[<>]/g, "").slice(0, 140);
+        cleanObj[safeKey] = this._sanitizeImportedValue(v, safeKey, depth + 1);
+      }
+      return cleanObj;
+    }
+    return undefined;
+  },
+
+  /**
    * Imports a project configuration JSON file with schema validation and sanitization
    */
   importProjectJSON(event) {
     const file = event.target.files?.[0];
     if (!file) return;
+
+    if (typeof AuthManager !== "undefined" && typeof AuthManager.getOrgRoleMeta === "function" && !AuthManager.getOrgRoleMeta().canCreateProjects) {
+      if (typeof showToast === "function") {
+        showToast("Read-Only Role (OSS.Viewer): Your Entra ID role cannot import or create new projects.", "warning");
+      }
+      if (event.target) event.target.value = "";
+      return;
+    }
 
     const reader = new FileReader();
     reader.onload = (e) => {
@@ -2363,9 +2691,10 @@ const StorageService = {
         // Deep sanitize and validate each BOM item against injection
         const sanitizedBOM = rawBOM.map(item => {
           if (!item || typeof item !== "object" || Array.isArray(item)) return null;
+          const cleanBase = this._sanitizeImportedValue(item, "bomItem", 1);
           return {
+            ...cleanBase,
             id: String(item.id || '').replace(/[<>"'/]/g, '').slice(0, 100),
-            ...item,
             instanceId: String(item.instanceId || `inst-${Date.now()}-${Math.random().toString(36).substr(2, 6)}`).replace(/[^a-zA-Z0-9_\-:.]/g, '_').slice(0, 80),
             sku: String(item.sku || '').replace(/[<>"'/]/g, '').slice(0, 100),
             model: String(item.model || '').replace(/[<>"']/g, '').slice(0, 120),
@@ -2384,8 +2713,8 @@ const StorageService = {
             closetName: item.closetName ? String(item.closetName).replace(/[<>"']/g, '').slice(0, 60) : "Unassigned",
             rackId: item.rackId ? String(item.rackId).replace(/[<>"']/g, '').slice(0, 60) : null,
             mountMethod: item.mountMethod ? String(item.mountMethod).replace(/[<>"']/g, '').slice(0, 60) : null,
-            slotNumber: typeof item.slotNumber !== "undefined" ? parseInt(item.slotNumber, 10) : null,
-            rackUnit: typeof item.rackUnit !== "undefined" ? parseInt(item.rackUnit, 10) : null,
+            slotNumber: typeof item.slotNumber !== "undefined" && item.slotNumber !== null ? parseInt(item.slotNumber, 10) : null,
+            rackUnit: typeof item.rackUnit !== "undefined" && item.rackUnit !== null ? parseInt(item.rackUnit, 10) : null,
             notes: item.notes ? String(item.notes).replace(/[<>"']/g, '').slice(0, 255) : ""
           };
         }).filter(Boolean);
@@ -2394,14 +2723,33 @@ const StorageService = {
         const safeProjectName = String(rawName).replace(/[<>"']/g, '').trim().slice(0, 80) || "Imported Project";
         const newProjId = `proj-${Date.now()}`;
 
-        // Construct complete bundle
+        const rawFacilityHierarchy = parsed.facilityHierarchy
+          ? this._sanitizeImportedValue(parsed.facilityHierarchy, "facilityHierarchy")
+          : {
+              floors: (typeof FacilityStore !== "undefined") ? JSON.parse(JSON.stringify(FacilityStore.defaultFloors)) : [],
+              spaces: (typeof FacilityStore !== "undefined") ? JSON.parse(JSON.stringify(FacilityStore.defaultSpaces)) : [],
+              enclosures: (typeof FacilityStore !== "undefined") ? JSON.parse(JSON.stringify(FacilityStore.defaultEnclosures)) : [],
+              endpoints: []
+            };
+
+        const rawPhysicalCanvas = (parsed.physicalCanvas || parsed.facilityData)
+          ? this._sanitizeImportedValue(parsed.physicalCanvas || parsed.facilityData, "physicalCanvas")
+          : {
+              activeFloorId: "floor-1",
+              activeCableSku: "CAT6A-UTP-PLEN",
+              useOrthogonalRouting: false,
+              facilityFloors: Array.isArray(parsed.facilityFloors) ? this._sanitizeImportedValue(parsed.facilityFloors, "facilityFloors") : []
+            };
+
+        // Construct complete bundle (imported projects always belong to the importing user as Private by default)
         const importedBundle = {
-          schemaVersion: parsed.schemaVersion || "2.0.0",
+          schemaVersion: parsed.schemaVersion || window.SCHEMA_VERSION || "2.2.0",
           projectId: newProjId,
           projectName: safeProjectName,
-          createdAt: parsed.createdAt || new Date().toISOString(),
+          createdAt: parsed.createdAt ? String(parsed.createdAt).replace(/[<>"']/g, '').slice(0, 40) : new Date().toISOString(),
           updatedAt: Date.now(),
-          globalSelectedTerm: parsed.globalSelectedTerm || parsed.metadata?.globalSelectedTerm || "1YR",
+          globalSelectedTerm: String(parsed.globalSelectedTerm || parsed.metadata?.globalSelectedTerm || "1YR").replace(/[<>"']/g, '').slice(0, 12),
+          cameraDesignMode: parsed.cameraDesignMode === "specific" ? "specific" : "generic",
           calculator: {
             demandCounts: {
               af: Math.max(0, parseInt(parsed.calculator?.demandCounts?.af ?? parsed.demandCounts?.af, 10) || 0),
@@ -2412,26 +2760,22 @@ const StorageService = {
             extraHeadroomPercent: Math.min(100, Math.max(0, parseFloat(parsed.calculator?.extraHeadroomPercent ?? parsed.extraHeadroomPercent) || 20))
           },
           projectBOM: sanitizedBOM,
-          facilityHierarchy: parsed.facilityHierarchy || {
-            floors: (typeof FacilityStore !== "undefined") ? JSON.parse(JSON.stringify(FacilityStore.defaultFloors)) : [],
-            spaces: (typeof FacilityStore !== "undefined") ? JSON.parse(JSON.stringify(FacilityStore.defaultSpaces)) : [],
-            enclosures: (typeof FacilityStore !== "undefined") ? JSON.parse(JSON.stringify(FacilityStore.defaultEnclosures)) : [],
-            endpoints: []
+          facilityHierarchy: rawFacilityHierarchy,
+          physicalCanvas: rawPhysicalCanvas,
+          topology: parsed.topology ? this._sanitizeImportedValue(parsed.topology, "topology") : {
+            positions: parsed.topologyPositions ? this._sanitizeImportedValue(parsed.topologyPositions, "positions") : {}
           },
-          physicalCanvas: parsed.physicalCanvas || parsed.facilityData || {
-            activeFloorId: "floor-1",
-            activeCableSku: "CAT6A-UTP-PLEN",
-            useOrthogonalRouting: false,
-            facilityFloors: Array.isArray(parsed.facilityFloors) ? parsed.facilityFloors : []
-          },
-          topology: parsed.topology || {
-            positions: parsed.topologyPositions || {}
-          },
-          rackSettings: parsed.rackSettings || {
+          rackSettings: parsed.rackSettings ? this._sanitizeImportedValue(parsed.rackSettings, "rackSettings") : {
             heights: {},
-            pdus: {}
+            pdus: {},
+            verticalChannels: {},
+            pduSkus: {}
           },
-          projectDefaults: parsed.projectDefaults || undefined
+          sizers: parsed.sizers ? this._sanitizeImportedValue(parsed.sizers, "sizers") : undefined,
+          revisions: Array.isArray(parsed.revisions) ? this._sanitizeImportedValue(parsed.revisions, "revisions") : undefined,
+          walkAudit: parsed.walkAudit ? this._sanitizeImportedValue(parsed.walkAudit, "walkAudit") : undefined,
+          projectDefaults: parsed.projectDefaults ? this._sanitizeImportedValue(parsed.projectDefaults, "projectDefaults") : undefined,
+          permissions: this.getDefaultProjectPermissions()
         };
 
         // 1. Auto-save outgoing project first if it has work or is already saved
@@ -2627,3 +2971,4 @@ window.openReturningUserModal = () => StorageService.openReturningUserModal();
 window.closeReturningUserModal = () => StorageService.closeReturningUserModal();
 window.openProjectPermissionsModal = (projId) => StorageService.openProjectPermissionsModal(projId);
 window.closeProjectPermissionsModal = () => StorageService.closeProjectPermissionsModal();
+window.guardWriteAccess = (actionLabel) => StorageService.guardWriteAccess(actionLabel);

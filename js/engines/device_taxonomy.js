@@ -353,17 +353,24 @@ const DeviceTaxonomy = {
   /**
    * Prompts user from any screen to edit friendly name
    */
-  promptEditDeviceFriendlyName(instanceId) {
+  async promptEditDeviceFriendlyName(instanceId) {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Rename device")) return;
     if (!instanceId || typeof projectBOM === "undefined") return;
     const item = projectBOM.find(i => i.instanceId === instanceId);
     if (!item) return;
 
     const currentName = item.customFriendlyName ? this.sanitizeSegment(item.customFriendlyName) : this.getDefaultFriendlyName(item);
     const defaultName = this.getDefaultFriendlyName(item);
-    const input = prompt(
-      `Edit Friendly Name for ${item.model} (${item.deviceNumber || ''}):\n(Format: Location-SKU-DeviceNumber, strictly no spaces)\n\n(Leave empty to reset to default: "${defaultName}")`,
-      currentName
-    );
+    const input = await OSSDialog.prompt({
+      title: `Edit Friendly Name — ${item.model}`,
+      message: `Format: Location-SKU-DeviceNumber (spaces are automatically converted to hyphens). Leave empty to reset to "${defaultName}".`,
+      label: "Device Friendly Tag",
+      defaultValue: currentName,
+      placeholder: defaultName,
+      mono: true,
+      required: false,
+      confirmLabel: "Update Tag"
+    });
 
     if (input === null) return; // User cancelled
 

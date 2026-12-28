@@ -735,13 +735,27 @@ const WalkReconciliationEngine = {
   /**
    * Prompts user to paste walk data (CSV / TSV)
    */
-  promptPasteImport() {
-    const raw = prompt("Paste your camera walk audit table (from Excel, CSV, or Bluebeam):\nExpected columns: Tag / Name [tab or comma] Model [tab] Location [tab] Notes / Status");
+  async promptPasteImport() {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Import walk audit table")) return;
+    const raw = await OSSDialog.prompt({
+      title: "Import Onsite Camera Walk Audit Table",
+      message: "Paste your camera walk audit rows (from Excel, CSV, or Bluebeam). Expected columns: Tag / Name [tab or comma] Model [tab] Location [tab] Notes / Status:",
+      label: "Pasted CSV / TSV Rows",
+      type: "textarea",
+      rows: 7,
+      mono: true,
+      placeholder: "CAM-01\tP3265-LVE\tMain Lobby\tVerified",
+      confirmLabel: "Import Walk Data"
+    });
     if (!raw) return;
 
     const parsed = this.parseInputText(raw);
     if (parsed.length === 0) {
-      alert("No valid camera records detected. Please ensure lines have at least a camera tag or name.");
+      await OSSDialog.alert({
+        title: "No Valid Records Detected",
+        message: "Please ensure pasted lines contain at least a camera tag or device name.",
+        variant: "warning"
+      });
       return;
     }
 

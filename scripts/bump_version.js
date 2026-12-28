@@ -110,7 +110,8 @@ if (fs.existsSync(INDEX_HTML_FILE)) {
   let idxText = fs.readFileSync(INDEX_HTML_FILE, 'utf8');
   idxText = idxText
     .replace(/(<(?:span|button)[^>]*id="appVersionBadge"[^>]*>)[^<]*(<\/(?:span|button)>)/, `$1v${newVer}$2`)
-    .replace(/((?:src|href)="(?:js|data|assets\/css)\/[^"?]+\.(?:js|css))(?:\?v=[^"]*)?(")/g, `$1?v=${newVer}$2`);
+    .replace(/((?:src|href)="(?:js|data|assets\/css|assets\/vendor)\/[^"?]+\.(?:js|css))(?:\?v=[^"]*)?(")/g, `$1?v=${newVer}$2`)
+    .replace(/(assets\/vendor\/pdf\.worker\.min\.js)(?:\?v=[^'"]*)?/g, `$1?v=${newVer}`);
   fs.writeFileSync(INDEX_HTML_FILE, idxText, 'utf8');
 }
 

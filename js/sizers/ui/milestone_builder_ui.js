@@ -314,11 +314,11 @@ function renderMilestoneLicensingBuilderHtml(licRes, isCompactDrawer = false) {
               <span class="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-500/30 text-sky-300 text-[10px] font-mono font-bold">
                 Edition: ${ed.label || 'XProtect Corporate'} &bull; ${licRes.totalDeviceLicenses ?? licRes.cameraUnits ?? 0} Device Licenses &bull; ${licRes.careYears}Y Care Plus (${licRes.multiYearDiscountPct ?? licRes.careDiscountPct ?? 0}% Multi-Year Discount)
               </span>
-              <a href="Datasheets/Milestone/Milestone_XProtect_VMS_Product_Comparison_Chart.pdf" target="_blank" class="text-[10px] text-sky-400 hover:text-sky-300 underline flex items-center gap-1">
+              <a href="Datasheets/Milestone/Milestone_XProtect_VMS_Product_Comparison_Chart.pdf" target="_blank" rel="noopener noreferrer" class="text-[10px] text-sky-400 hover:text-sky-300 underline flex items-center gap-1">
                 <i data-lucide="file-text" class="w-3 h-3"></i>
                 <span>2026 R2 Comparison Chart</span>
               </a>
-              <a href="Datasheets/Milestone/XProtect_Price List_USD-US_January 1_2027.xlsx" target="_blank" class="text-[10px] text-emerald-400 hover:text-emerald-300 underline flex items-center gap-1">
+              <a href="Datasheets/Milestone/XProtect_Price List_USD-US_January 1_2027.xlsx" target="_blank" rel="noopener noreferrer" class="text-[10px] text-emerald-400 hover:text-emerald-300 underline flex items-center gap-1">
                 <i data-lucide="dollar-sign" class="w-3 h-3"></i>
                 <span>Official USD Price List (Jan 2027)</span>
               </a>
@@ -479,7 +479,7 @@ function renderMilestoneLicensingBuilderHtml(licRes, isCompactDrawer = false) {
         <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 space-y-2">
           <div class="text-[10px] font-bold uppercase tracking-wider text-purple-400 flex items-center justify-between">
             <span>4. LPR, Rapid REVIEW &amp; BriefCam Analytics</span>
-            <a href="Datasheets/Milestone/8_Husky XA20T-XA20R Specification Sheet.pdf" target="_blank" class="text-[9px] text-purple-300 hover:underline">Husky XA PDF</a>
+            <a href="Datasheets/Milestone/8_Husky XA20T-XA20R Specification Sheet.pdf" target="_blank" rel="noopener noreferrer" class="text-[9px] text-purple-300 hover:underline">Husky XA PDF</a>
           </div>
 
           <div class="rounded-lg border ${licRes.enableLpr ? 'border-purple-500/40 bg-purple-950/20' : 'border-slate-800/90 bg-slate-900/50'} p-2 space-y-1.5">
@@ -525,7 +525,7 @@ function renderMilestoneLicensingBuilderHtml(licRes, isCompactDrawer = false) {
         <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 space-y-2">
           <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 flex items-center justify-between">
             <span>5. Interconnect, POS &amp; Arcules Cloud</span>
-            <a href="Datasheets/Milestone/Husky GW Units Flyer.pdf" target="_blank" class="text-[9px] text-emerald-300 hover:underline">Husky GW PDF</a>
+            <a href="Datasheets/Milestone/Husky GW Units Flyer.pdf" target="_blank" rel="noopener noreferrer" class="text-[9px] text-emerald-300 hover:underline">Husky GW PDF</a>
           </div>
 
           <div class="rounded-lg border ${licRes.enableInterconnect ? 'border-emerald-500/40 bg-emerald-950/20' : 'border-slate-800/90 bg-slate-900/50'} p-2 space-y-1.5">
@@ -580,7 +580,7 @@ function renderMilestoneLicensingBuilderHtml(licRes, isCompactDrawer = false) {
               <div class="text-[10px] text-slate-300 leading-snug">${hp.recordingReason || hp.recorderReason || ''}</div>
               ${typeof renderApplianceBuildOptionsAndAccessoriesHtml === 'function' ? renderApplianceBuildOptionsAndAccessoriesHtml(prim) : ''}
               <div class="flex items-center justify-between pt-1">
-                <a href="${prim.datasheetPath}" target="_blank" class="text-[10px] text-sky-400 hover:underline flex items-center gap-1">
+                <a href="${prim.datasheetPath}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-sky-400 hover:underline flex items-center gap-1">
                   <i data-lucide="external-link" class="w-3 h-3"></i>
                   <span>Official Husky IVO Datasheet</span>
                 </a>

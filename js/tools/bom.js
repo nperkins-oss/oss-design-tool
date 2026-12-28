@@ -47,6 +47,7 @@ function checkMerakiCompliance() {
 }
 
 function autoFixMerakiLicenses() {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify licenses")) return;
   const merakiDevices = projectBOM.filter(i => !i.parentInstanceId && (i.vendor === "Meraki" || (i.vendor === "Cisco" && i.selectedMgmtProfile !== "standalone")));
   merakiDevices.forEach(dev => {
     dev.selectedMgmtProfile = "cloud";
@@ -315,6 +316,10 @@ function handleLocationDropdownChange(selectEl, callback, context) {
 }
 
 function setItemLocation(instanceId, combinedKey) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Reassign hardware location")) {
+    if (typeof updateBOMView === "function") updateBOMView();
+    return;
+  }
   if (combinedKey === "new_location") return;
 
   const normalized = typeof FacilityStore !== "undefined" ? FacilityStore.normalize(combinedKey) : combinedKey;
@@ -1020,6 +1025,7 @@ function calculateSwitchPoeBudgetForPsus(item, primarySku, secondarySku, tertiar
 }
 
 function applyBomItemPsuConfig(instanceId, opts = {}) {
+  if (!opts.silent && typeof guardWriteAccess === "function" && !guardWriteAccess("Modify PSU configuration")) return;
   if (!instanceId || typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item) return;
@@ -1160,6 +1166,7 @@ function applyBomItemPsuConfig(instanceId, opts = {}) {
 }
 
 function addToProjectBOM(id, targetLocation = null, batchCount = 1, skipConfirm = false) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Add hardware to BOM")) return;
   const sw = (typeof CatalogRegistry !== "undefined" && typeof CatalogRegistry.getSwitch === "function" ? CatalogRegistry.getSwitch(id) : null) ||
              (typeof CatalogRegistry !== "undefined" && typeof CatalogRegistry.get === "function" ? CatalogRegistry.get(id) : null) ||
              (typeof SWITCH_DATABASE !== "undefined" ? SWITCH_DATABASE.find(s => s.id === id || s.sku === id) : null);
@@ -1759,6 +1766,7 @@ function syncPerChassisChildQuantities(parentItem) {
 window.syncPerChassisChildQuantities = syncPerChassisChildQuantities;
 
 function updateStackedCount(instanceId, count) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify switch stack size")) return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item) return;
 
@@ -2239,6 +2247,7 @@ function autoResolveUplinks() {
 }
 
 function addFirewallToBOM(sku, targetLocation = null, batchCount = 1, skipConfirm = false) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Add firewall to BOM")) return;
   const fw = (typeof CatalogRegistry !== "undefined" && CatalogRegistry.get(sku)) ||
              (typeof FIREWALL_DATABASE !== "undefined" ? FIREWALL_DATABASE.find(f => f.sku === sku || f.id === sku) : null);
   if (!fw) return;
@@ -2341,6 +2350,7 @@ function addFirewallToBOM(sku, targetLocation = null, batchCount = 1, skipConfir
 }
 
 function addOpticsToBOM(sku, name, msrp, qty, vendor) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Add optics to BOM")) return;
   const instanceId = `opt-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
   projectBOM.push({
     instanceId: instanceId,
@@ -2360,6 +2370,7 @@ function addOpticsToBOM(sku, name, msrp, qty, vendor) {
 }
 
 function addServerToBOM(serverId, targetLocation = null, qty = 1, skipConfirm = false) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Add server/software to BOM")) return;
   const srv = (typeof CatalogRegistry !== "undefined" && typeof CatalogRegistry.get === "function" ? CatalogRegistry.get(serverId) : null) ||
               (typeof SERVERS_DATABASE !== "undefined" ? SERVERS_DATABASE : []).find(s => s.id === serverId || s.sku === serverId) ||
               (typeof WORKSTATIONS_DATABASE !== "undefined" ? WORKSTATIONS_DATABASE : []).find(w => w.id === serverId || w.sku === serverId);
@@ -2549,6 +2560,7 @@ function addServerToBOM(serverId, targetLocation = null, qty = 1, skipConfirm = 
 }
 
 function addToBOM(idOrSku, qty = 1, targetLocation = null, skipConfirm = false) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Add item to BOM")) return;
   if (!idOrSku) return;
   const count = Math.max(1, parseInt(qty, 10) || 1);
 
@@ -2666,6 +2678,7 @@ function addToBOM(idOrSku, qty = 1, targetLocation = null, skipConfirm = false) 
 }
 
 function addCameraToBOM(cameraId, targetLocation = null, uplinkTargetId = null, qty = 1, skipConfirm = false) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Add camera to BOM")) return;
   const cam = (typeof CatalogRegistry !== "undefined" && typeof CatalogRegistry.get === "function" ? CatalogRegistry.get(cameraId) : null) ||
               (typeof GENERIC_CAMERA_TYPES !== "undefined" ? GENERIC_CAMERA_TYPES : []).find(c => c.id === cameraId || c.sku === cameraId) ||
               (typeof CAMERAS_DATABASE !== "undefined" ? CAMERAS_DATABASE : []).find(c => c.id === cameraId || c.sku === cameraId);
@@ -2900,6 +2913,7 @@ function applyCameraCatalogSpecToBomInstance(bomCam, targetCatCam) {
  * Bulk-upgrades all quoted cameras of a given generic camera type to a selected actual catalog SKU.
  */
 function upgradeGenericCameraTypeBulk(genericTypeId, targetSkuOverride = null) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Upgrade camera SKUs")) return;
   if (!genericTypeId || typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return;
 
   const selectEl = document.getElementById(`bulk-upgrade-select-${genericTypeId}`) || document.getElementById(`bulkUpgradeSelect-${genericTypeId}`);
@@ -2964,6 +2978,7 @@ window.upgradeGenericCameraTypeBulk = upgradeGenericCameraTypeBulk;
  * (or their primary recommended catalog SKU).
  */
 function upgradeAllGenericCamerasToRecommended() {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Bulk-convert camera SKUs")) return;
   if (typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return;
 
   const genericTypesInBom = new Set();
@@ -3027,6 +3042,7 @@ window.upgradeAllGenericCamerasToRecommended = upgradeAllGenericCamerasToRecomme
  * or Inspector) to any specific catalog SKU or generic camera type while preserving its closet/port/drop.
  */
 function upgradeSingleCameraInstance(instanceId, targetSkuOrId) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Swap camera SKU")) return;
   if (!instanceId || !targetSkuOrId || typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return;
   const bomCam = projectBOM.find(i => i.instanceId === instanceId);
   if (!bomCam) return;
@@ -3064,6 +3080,7 @@ function upgradeSingleCameraInstance(instanceId, targetSkuOrId) {
 window.upgradeSingleCameraInstance = upgradeSingleCameraInstance;
 
 function addAccessDeviceToBOM(accessId, targetLocation = null, uplinkTargetId = null, batchCount = 1, skipConfirm = false) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Add access device to BOM")) return;
   const dev = (typeof CatalogRegistry !== "undefined" && typeof CatalogRegistry.get === "function" ? CatalogRegistry.get(accessId) : null) ||
               (typeof ACCESS_CONTROL_DATABASE !== "undefined" ? ACCESS_CONTROL_DATABASE : []).find(a => a.id === accessId || a.sku === accessId);
   if (!dev) return;
@@ -3156,6 +3173,7 @@ function addAccessDeviceToBOM(accessId, targetLocation = null, uplinkTargetId = 
 }
 
 function addWirelessToBOM(radioId, isMatchedPair = false, targetLocation = null) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Add wireless link to BOM")) return;
   const radio = (typeof CatalogRegistry !== "undefined" && typeof CatalogRegistry.get === "function" ? CatalogRegistry.get(radioId) : null) ||
                 (typeof WIRELESS_DATABASE !== "undefined" ? WIRELESS_DATABASE : []).find(r => r.id === radioId || r.sku === radioId);
   if (!radio) return;
@@ -3365,6 +3383,7 @@ function unbundleMultiQtyCameras(bom = null) {
 }
 
 function changeBomQty(instanceId, delta) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Change BOM quantity")) return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item) return;
 
@@ -3429,6 +3448,7 @@ function changeBomQty(instanceId, delta) {
 }
 
 function changeBomUplinkModule(parentInstanceId, newModuleSku) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Change modular uplink")) return;
   if (!parentInstanceId || typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return;
   const parent = projectBOM.find(i => i.instanceId === parentInstanceId);
   if (!parent) return;
@@ -3495,12 +3515,21 @@ function removeBomItem(instanceId) {
 }
 
 function deleteDeviceFromBOM(instanceId, skipConfirm = false) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Remove device from BOM")) return;
   if (!instanceId || typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   const name = item ? (item.friendlyName || item.model || "Device") : "Device";
 
   if (!skipConfirm) {
-    if (!confirm(`Are you sure you want to permanently delete "${name}" from the project quote BOM?`)) {
+    if (typeof OSSDialog !== "undefined") {
+      OSSDialog.confirm({
+        title: `Remove "${name}" from BOM?`,
+        message: `This will permanently remove "${name}" and any attached accessories or floorplan drops from the project quote.`,
+        danger: true,
+        confirmLabel: "Remove Device"
+      }).then((ok) => {
+        if (ok) deleteDeviceFromBOM(instanceId, true);
+      });
       return;
     }
   }
@@ -3554,9 +3583,20 @@ function deleteDeviceFromBOM(instanceId, skipConfirm = false) {
   }
 }
 
-function clearBom() {
+function clearBom(skipConfirm = false) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Clear project BOM")) return;
   if (projectBOM.length === 0) return;
-  if (!confirm("Are you sure you want to clear the entire Project BOM?")) return;
+  if (!skipConfirm && typeof OSSDialog !== "undefined") {
+    OSSDialog.confirm({
+      title: "Clear Entire Project BOM?",
+      message: `This will remove all ${projectBOM.length} line items and clear placed floorplan hardware drops from the active project.`,
+      danger: true,
+      confirmLabel: "Clear Entire BOM"
+    }).then((ok) => {
+      if (ok) clearBom(true);
+    });
+    return;
+  }
   projectBOM = [];
   if (typeof clearPhysicalLayoutDrops === "function") {
     clearPhysicalLayoutDrops();

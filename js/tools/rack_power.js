@@ -17,8 +17,15 @@ const DEFAULT_VERTICAL_CHANNELS = {
   rearRight: "pdu"
 };
 
+function _getRackPowerProjId() {
+  return (typeof FacilityStore !== "undefined" && typeof FacilityStore.getProjectId === "function")
+    ? FacilityStore.getProjectId()
+    : "default";
+}
+
 function getRackVerticalChannels(rackId = activeRackId) {
   if (!rackId) return { ...DEFAULT_VERTICAL_CHANNELS };
+  const projKey = _getRackPowerProjId();
   const parsed = FacilityStore.parse(rackId);
   const enclosures = FacilityStore.getEnclosures();
   const activeEnc = enclosures.find(e => e.id === parsed.hostId) || enclosures.find(e => e.name.toLowerCase() === (parsed.hostName || '').toLowerCase()) || null;
@@ -27,7 +34,7 @@ function getRackVerticalChannels(rackId = activeRackId) {
     return { ...DEFAULT_VERTICAL_CHANNELS, ...activeEnc.verticalChannels };
   }
 
-  const saved = localStorage.getItem(`rack_vertical_channels_${rackId}`);
+  const saved = localStorage.getItem(`netselect_rack_vchan_${projKey}_${rackId}`) || localStorage.getItem(`rack_vertical_channels_${rackId}`);
   if (saved) {
     try {
       const parsedChannels = JSON.parse(saved);
@@ -39,7 +46,10 @@ function getRackVerticalChannels(rackId = activeRackId) {
     }
   }
 
-  const legacyPdu = (activeEnc && activeEnc.pduConfig) || localStorage.getItem(`rack_pdu_config_${rackId}`) || "dual_vertical";
+  const legacyPdu = (activeEnc && activeEnc.pduConfig)
+    || localStorage.getItem(`netselect_rack_pdu_${projKey}_${rackId}`)
+    || localStorage.getItem(`rack_pdu_config_${rackId}`)
+    || "dual_vertical";
   if (legacyPdu === "single_vertical") {
     return {
       frontLeft: "vertical_cable_mgr",
@@ -74,11 +84,13 @@ function getRackVerticalChannels(rackId = activeRackId) {
 }
 
 function setRackVerticalChannel(slotKey, value, rackId = activeRackId) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Configure rack 0U vertical channel")) return;
   if (!rackId) return;
+  const projKey = _getRackPowerProjId();
   const current = getRackVerticalChannels(rackId);
   current[slotKey] = value;
 
-  localStorage.setItem(`rack_vertical_channels_${rackId}`, JSON.stringify(current));
+  localStorage.setItem(`netselect_rack_vchan_${projKey}_${rackId}`, JSON.stringify(current));
 
   const parsed = FacilityStore.parse(rackId);
   if (parsed.hostId) {
@@ -99,7 +111,7 @@ function setRackVerticalChannel(slotKey, value, rackId = activeRackId) {
     legacyVal = cableCount > 0 ? "all_cable" : "horizontal";
   }
 
-  localStorage.setItem(`rack_pdu_config_${rackId}`, legacyVal);
+  localStorage.setItem(`netselect_rack_pdu_${projKey}_${rackId}`, legacyVal);
   if (parsed.hostId) {
     FacilityStore.updateHost(parsed.hostId, { pduConfig: legacyVal });
   }
@@ -126,9 +138,11 @@ function setRackVerticalChannel(slotKey, value, rackId = activeRackId) {
 }
 
 function setRackVerticalChannels(channels, rackId = activeRackId) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Configure rack 0U vertical channels")) return;
   if (!rackId) return;
+  const projKey = _getRackPowerProjId();
   const merged = { ...DEFAULT_VERTICAL_CHANNELS, ...channels };
-  localStorage.setItem(`rack_vertical_channels_${rackId}`, JSON.stringify(merged));
+  localStorage.setItem(`netselect_rack_vchan_${projKey}_${rackId}`, JSON.stringify(merged));
 
   const parsed = FacilityStore.parse(rackId);
   if (parsed.hostId) {
@@ -149,7 +163,7 @@ function setRackVerticalChannels(channels, rackId = activeRackId) {
     legacyVal = cableCount > 0 ? "all_cable" : "horizontal";
   }
 
-  localStorage.setItem(`rack_pdu_config_${rackId}`, legacyVal);
+  localStorage.setItem(`netselect_rack_pdu_${projKey}_${rackId}`, legacyVal);
   if (parsed.hostId) {
     FacilityStore.updateHost(parsed.hostId, { pduConfig: legacyVal });
   }
@@ -162,18 +176,21 @@ function setRackVerticalChannels(channels, rackId = activeRackId) {
 
 function getRackPduConfig(rackIdOverride = null) {
   const targetRackId = rackIdOverride || activeRackId;
+  const projKey = _getRackPowerProjId();
   const parsed = FacilityStore.parse(targetRackId);
   const enclosures = FacilityStore.getEnclosures();
   const activeEnc = enclosures.find(e => e.id === parsed.hostId) || enclosures.find(e => e.name.toLowerCase() === (parsed.hostName || '').toLowerCase()) || null;
-  const saved = localStorage.getItem(`rack_pdu_config_${targetRackId}`);
-  if (saved) return saved;
   if (activeEnc && activeEnc.pduConfig) return activeEnc.pduConfig;
+  const saved = localStorage.getItem(`netselect_rack_pdu_${projKey}_${targetRackId}`) || localStorage.getItem(`rack_pdu_config_${targetRackId}`);
+  if (saved) return saved;
   return "front_cable_rear_pdu";
 }
 
 function setRackPduConfig(val) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Configure rack PDU layout")) return;
+  const projKey = _getRackPowerProjId();
   const parsed = FacilityStore.parse(activeRackId);
-  localStorage.setItem(`rack_pdu_config_${activeRackId}`, val);
+  localStorage.setItem(`netselect_rack_pdu_${projKey}_${activeRackId}`, val);
   if (parsed.hostId) {
     FacilityStore.updateHost(parsed.hostId, { pduConfig: val });
   }
@@ -226,7 +243,7 @@ function setRackPduConfig(val) {
   }
 
   if (newChannels) {
-    localStorage.setItem(`rack_vertical_channels_${activeRackId}`, JSON.stringify(newChannels));
+    localStorage.setItem(`netselect_rack_vchan_${projKey}_${activeRackId}`, JSON.stringify(newChannels));
     if (parsed.hostId) {
       FacilityStore.updateHost(parsed.hostId, { verticalChannels: newChannels });
     }
@@ -719,6 +736,7 @@ function getDevicePowerConnections(item) {
 }
 
 function toggleDevicePsuFeed(instanceId, psuNum) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify device PSU feed")) return;
   if (typeof projectBOM === "undefined") return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item) return;
@@ -747,6 +765,7 @@ function toggleDevicePsuFeed(instanceId, psuNum) {
 window.toggleDevicePsuFeed = toggleDevicePsuFeed;
 
 function setDevicePsuFeedDirect(instanceId, psuNum, feedVal) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify device PSU feed")) return;
   if (typeof projectBOM === "undefined") return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item) return;
@@ -761,6 +780,7 @@ function setDevicePsuFeedDirect(instanceId, psuNum, feedVal) {
 window.setDevicePsuFeedDirect = setDevicePsuFeedDirect;
 
 function setDevicePsuOutlet(instanceId, psuNum, targetOutletNumber) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Assign PDU receptacle")) return;
   if (typeof projectBOM === "undefined") return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item) return;
@@ -849,13 +869,16 @@ function resolveRackCatalogPdus(assignedItems, activeEnc, pduConfig, rackIdOverr
   const bomPdus = (assignedItems || []).filter(it => it && (it.isPdu || it.category === "pdus" || it.type === "pdu"));
   const matchingBomPdus = bomPdus.filter(it => isHoriz ? (parseInt(it.rackUnits, 10) || 0) >= 1 : (parseInt(it.rackUnits, 10) || 0) === 0);
 
+  const projKey = _getRackPowerProjId();
   const savedSkuA = (activeEnc && (isHoriz ? activeEnc.pduHorizSku : activeEnc.pduASku))
+    || localStorage.getItem(`netselect_rack_pdu_sku_${isHoriz ? 'horiz' : 'a'}_${projKey}_${targetRackId}`)
     || localStorage.getItem(`rack_pdu_sku_${isHoriz ? 'horiz' : 'a'}_${targetRackId}`)
     || (matchingBomPdus[0] && matchingBomPdus[0].sku)
     || (bomPdus[0] && bomPdus[0].sku)
     || null;
 
   const savedSkuB = (activeEnc && activeEnc.pduBSku)
+    || localStorage.getItem(`netselect_rack_pdu_sku_b_${projKey}_${targetRackId}`)
     || localStorage.getItem(`rack_pdu_sku_b_${targetRackId}`)
     || (matchingBomPdus[1] ? matchingBomPdus[1].sku : (matchingBomPdus[0] && matchingBomPdus[0].sku))
     || savedSkuA
@@ -1023,29 +1046,31 @@ function resolveCatalogPowerCord(deviceInletType, outletSocketType, isFeedA, pdu
 }
 
 function setRackPduCatalogSku(feedTarget, newSku) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Change rack PDU model")) return;
   if (!newSku) return;
+  const projKey = _getRackPowerProjId();
   const pduConfig = getRackPduConfig();
   const isHoriz = (pduConfig === "horizontal");
   const parsed = FacilityStore.parse(activeRackId);
 
   if (isHoriz) {
-    localStorage.setItem(`rack_pdu_sku_horiz_${activeRackId}`, newSku);
+    localStorage.setItem(`netselect_rack_pdu_sku_horiz_${projKey}_${activeRackId}`, newSku);
     if (parsed && parsed.hostId) {
       FacilityStore.updateHost(parsed.hostId, { pduHorizSku: newSku });
     }
   } else if (feedTarget === "PDU-A") {
-    localStorage.setItem(`rack_pdu_sku_a_${activeRackId}`, newSku);
+    localStorage.setItem(`netselect_rack_pdu_sku_a_${projKey}_${activeRackId}`, newSku);
     if (parsed && parsed.hostId) {
       FacilityStore.updateHost(parsed.hostId, { pduASku: newSku });
     }
   } else if (feedTarget === "PDU-B") {
-    localStorage.setItem(`rack_pdu_sku_b_${activeRackId}`, newSku);
+    localStorage.setItem(`netselect_rack_pdu_sku_b_${projKey}_${activeRackId}`, newSku);
     if (parsed && parsed.hostId) {
       FacilityStore.updateHost(parsed.hostId, { pduBSku: newSku });
     }
   } else {
-    localStorage.setItem(`rack_pdu_sku_a_${activeRackId}`, newSku);
-    localStorage.setItem(`rack_pdu_sku_b_${activeRackId}`, newSku);
+    localStorage.setItem(`netselect_rack_pdu_sku_a_${projKey}_${activeRackId}`, newSku);
+    localStorage.setItem(`netselect_rack_pdu_sku_b_${projKey}_${activeRackId}`, newSku);
     if (parsed && parsed.hostId) {
       FacilityStore.updateHost(parsed.hostId, { pduASku: newSku, pduBSku: newSku });
     }
@@ -1064,6 +1089,7 @@ function setRackPduCatalogSku(feedTarget, newSku) {
 window.setRackPduCatalogSku = setRackPduCatalogSku;
 
 function syncRackPdusAndCordsToBom() {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Sync rack PDUs & power cords to BOM")) return;
   if (typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return;
   const metrics = window._lastRackPduMetrics;
   if (!metrics) return;
@@ -1214,6 +1240,7 @@ function findPreferredOutletForDevice(outletsArr, inletType, startFromIndex = 1)
 }
 
 function autoBalanceRackPowerFeeds() {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Auto-balance rack power feeds")) return;
   if (typeof projectBOM === "undefined") return;
   const allRackItems = projectBOM.filter(i => !i.parentInstanceId && FacilityStore.normalize(i.closetName || i.rackId) === activeRackId);
   const assigned = allRackItems
@@ -1678,6 +1705,11 @@ window.getRackPduMetricsForLocation = getRackPduMetricsForLocation;
 // and Orion 2-Line Brady (M21-750-499) Power Cord Schedule
 // =========================================================================
 function openRackPowerMatrixModal(focusPduKey = null, focusOutletNum = null, focusInstanceId = null, targetRackId = null) {
+  // Smart single-arg fallback: if caller passed a rack/location string as arg 1 with no other args, treat as targetRackId
+  if (focusPduKey && !focusOutletNum && !focusInstanceId && !targetRackId && !/^PDU-/i.test(String(focusPduKey))) {
+    targetRackId = focusPduKey;
+    focusPduKey = null;
+  }
   let modal = document.getElementById("rackPowerMatrixModal");
   if (!modal) {
     const viewport = document.getElementById("workspaceMainViewport") || document.body;

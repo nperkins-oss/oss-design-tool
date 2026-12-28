@@ -1215,6 +1215,15 @@ function openNewProjectWizardModal(originMode = "blank", sourceProjId = null) {
  * Opens the Project Wizard modal in 'create' (blank or revision project) or 'edit' (active project defaults) mode
  */
 function openProjectWizardModal(mode = "create", options = {}) {
+  if (mode === "edit" && typeof guardWriteAccess === "function" && !guardWriteAccess("Edit project technical defaults")) {
+    return;
+  }
+  if (mode === "create" && typeof AuthManager !== "undefined" && typeof AuthManager.getOrgRoleMeta === "function" && !AuthManager.getOrgRoleMeta().canCreateProjects) {
+    if (typeof showToast === "function") {
+      showToast("Read-Only Role (OSS.Viewer): Your Entra ID role cannot create new projects.", "warning");
+    }
+    return;
+  }
   currentWizardMode = mode;
   currentWizardStep = 1;
 
@@ -2236,13 +2245,21 @@ function isProjectWizardOpen() {
 function confirmProjectDefaultChange(opts = {}) {
   const modal = document.getElementById("projectDefaultConfirmModal");
   if (!modal) {
-    // Fallback if DOM modal is unavailable
-    const ok = window.confirm(`${opts.message || `Project default was set to "${opts.defaultLabel}". Are you sure you want to change it to "${opts.newLabel}"?`}`);
-    if (ok) {
-      if (typeof opts.onUpdateDefault === "function") opts.onUpdateDefault();
-      else if (typeof opts.onLocalOverride === "function") opts.onLocalOverride();
-    } else if (typeof opts.onCancel === "function") {
-      opts.onCancel();
+    if (typeof OSSDialog !== "undefined") {
+      OSSDialog.confirm({
+        title: opts.title || "Update Project Default?",
+        message: opts.message || `Project default was set to "${opts.defaultLabel}". Change to "${opts.newLabel}"?`,
+        confirmLabel: opts.updateDefaultLabel || "Confirm"
+      }).then((ok) => {
+        if (ok) {
+          if (typeof opts.onUpdateDefault === "function") opts.onUpdateDefault();
+          else if (typeof opts.onLocalOverride === "function") opts.onLocalOverride();
+        } else if (typeof opts.onCancel === "function") {
+          opts.onCancel();
+        }
+      });
+    } else if (typeof opts.onLocalOverride === "function") {
+      opts.onLocalOverride();
     }
     return;
   }

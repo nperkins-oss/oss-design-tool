@@ -949,8 +949,12 @@ function printCableSchedule() {
     </html>
   `);
   w.document.close();
-  w.focus();
-  w.print();
+  try { w.opener = null; } catch (e) {}
+  const imgs = Array.from(w.document.images || []);
+  Promise.all(imgs.map(img => img.complete ? Promise.resolve() : new Promise(res => { img.onload = res; img.onerror = res; }))).then(() => {
+    w.focus();
+    w.print();
+  });
 }
 
 // Window Compatibility Exports

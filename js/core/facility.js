@@ -206,6 +206,7 @@ const FacilityStore = {
   },
 
   addFloor(name, levelIndex = 1, options = {}) {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Add building floor")) return null;
     const list = this.getFloors();
     const cleanName = (name || `Level ${list.length + 1}`).trim();
     if (list.some(f => f.name.trim().toLowerCase() === cleanName.toLowerCase())) {
@@ -229,6 +230,7 @@ const FacilityStore = {
   },
 
   updateFloor(floorId, updates = {}) {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Update building floor")) return false;
     const list = this.getFloors();
     const floor = list.find(f => f.id === floorId);
     if (!floor) return false;
@@ -282,6 +284,7 @@ const FacilityStore = {
   },
 
   deleteFloor(floorId) {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Delete building floor")) return false;
     let list = this.getFloors();
     const targetFloor = list.find(f => f.id === floorId);
     if (!targetFloor) return false;
@@ -371,6 +374,7 @@ const FacilityStore = {
   },
 
   addSpace(name, type = "idf", floorId = null, options = {}) {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Add telecom space")) return null;
     if (!name || !name.trim()) return null;
     const cleanName = name.trim();
     const floors = this.getFloors();
@@ -431,6 +435,7 @@ const FacilityStore = {
   },
 
   updateSpace(spaceId, updates = {}) {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Update telecom space")) return false;
     const list = this.getSpaces();
     const space = list.find(s => s.id === spaceId);
     if (!space) return false;
@@ -534,6 +539,7 @@ const FacilityStore = {
   },
 
   deleteSpace(spaceId, fallbackSpaceId = null) {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Delete telecom space")) return false;
     let spaces = this.getSpaces();
     const targetSpace = spaces.find(s => s.id === spaceId);
     if (!targetSpace) return false;
@@ -722,6 +728,7 @@ const FacilityStore = {
    * Assigns a real catalog hardware product to an enclosure
    */
   setEnclosureCatalogPart(enclosureId, skuOrPart, autoSyncBOM = false) {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Change enclosure model")) return false;
     const list = this.getEnclosures();
     const enc = list.find(e => e.id === enclosureId);
     if (!enc) return false;
@@ -784,6 +791,7 @@ const FacilityStore = {
    * Adds or removes this enclosure hardware as a real priced line item in projectBOM
    */
   syncEnclosureToBOM(enclosureId, shouldBeInBOM = true) {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Toggle enclosure in BOM")) return false;
     if (typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return false;
     const list = this.getEnclosures();
     const enc = list.find(e => e.id === enclosureId);
@@ -889,6 +897,7 @@ const FacilityStore = {
   },
 
   addEnclosure(name, type = "rack_4post", spaceId = "space-mdf", heightU = 24, maxWatts = 3000, options = {}) {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Add rack or enclosure")) return null;
     if (!name || !name.trim()) return null;
     const cleanName = name.trim();
     const list = this.getEnclosures();
@@ -969,6 +978,7 @@ const FacilityStore = {
   },
 
   updateHost(hostId, updates = {}) {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Update enclosure settings")) return false;
     const list = this.getEnclosures();
     const host = list.find(h => h.id === hostId);
     if (!host) return false;
@@ -1023,6 +1033,7 @@ const FacilityStore = {
   },
 
   deleteEnclosure(enclosureId, fallbackEnclosureId = null) {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Delete rack or enclosure")) return false;
     let encs = this.getEnclosures();
     const targetEnc = encs.find(e => e.id === enclosureId);
     if (!targetEnc) return false;
@@ -1091,6 +1102,7 @@ const FacilityStore = {
   },
 
   addEndpoint(name, endpointType = "door_portal", floorId = "floor-1", options = {}) {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Add field endpoint")) return null;
     if (!name || !name.trim()) return null;
     const list = this.getEndpoints();
     const id = `ep-${Date.now()}-${Math.random().toString(36).substring(2, 5)}`;
@@ -1117,6 +1129,7 @@ const FacilityStore = {
   },
 
   updateEndpoint(endpointId, updates = {}) {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Update field endpoint")) return false;
     const list = this.getEndpoints();
     const ep = list.find(e => e.id === endpointId);
     if (!ep) return false;
@@ -1127,6 +1140,7 @@ const FacilityStore = {
   },
 
   deleteEndpoint(endpointId) {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Delete field endpoint")) return false;
     let list = this.getEndpoints();
     list = list.filter(e => e.id !== endpointId);
     this.saveEndpoints(list);

@@ -1297,6 +1297,7 @@ function renderReplaceBomItemModalContent() {
 }
 
 function replaceBomHardwareItem(instanceId, newCatalogKey, options = {}) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Swap BOM hardware item")) return null;
   if (!instanceId || !newCatalogKey || typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return null;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item) return null;

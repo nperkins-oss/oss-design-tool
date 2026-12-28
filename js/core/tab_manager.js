@@ -938,6 +938,10 @@ const TabManager = (() => {
 
     // Power Matrix Studio
     window.openRackPowerMatrixModal = function(focusPduKey = null, focusOutletNum = null, focusInstanceId = null, targetRackId = null) {
+      if (focusPduKey && !focusOutletNum && !focusInstanceId && !targetRackId && !/^PDU-/i.test(String(focusPduKey))) {
+        targetRackId = focusPduKey;
+        focusPduKey = null;
+      }
       const ctx = (focusPduKey || focusOutletNum || focusInstanceId || targetRackId)
         ? { focusPduKey, focusOutletNum, focusInstanceId, targetRackId }
         : null;

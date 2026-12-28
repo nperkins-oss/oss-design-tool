@@ -731,41 +731,53 @@ function promptCreateNewRack() {
   }
 
   const currentCount = FacilityStore.getLocations().length;
-  const name = prompt(
-    "Enter new Enclosure name (e.g. IDF-2 • Rack-1, MDF • Security-Cab-1, Pole 1 • NEMA-Box):",
-    `IDF-${currentCount} • Rack-1`
-  );
-  if (!name || !name.trim()) return;
+  OSSDialog.prompt({
+    title: "Quick-Add Rack or Enclosure",
+    message: "Enter new Enclosure name (e.g., IDF-2 • Rack-1, MDF • Security-Cab-1, Pole 1 • NEMA-Box):",
+    label: "Enclosure Location & Name",
+    defaultValue: `IDF-${currentCount} • Rack-1`,
+    confirmLabel: "Create Enclosure"
+  }).then((name) => {
+    if (!name || !name.trim()) return;
+    const trimmed = name.trim();
+    let hostType = "equipment_rack";
+    const lower = trimmed.toLowerCase();
+    if (lower.includes("nema") || lower.includes("din")) hostType = "industrial_din";
+    else if (lower.includes("panel") || lower.includes("trove") || lower.includes("sec") || lower.includes("ac-")) hostType = "security_cabinet";
+    else if (lower.includes("pole") || lower.includes("mast")) hostType = "structural_mount";
+    else if (lower.includes("backboard") || lower.includes("plywood")) hostType = "architectural_backboard";
 
-  const trimmed = name.trim();
-  let hostType = "equipment_rack";
-  const lower = trimmed.toLowerCase();
-  if (lower.includes("nema") || lower.includes("din")) hostType = "industrial_din";
-  else if (lower.includes("panel") || lower.includes("trove") || lower.includes("sec") || lower.includes("ac-")) hostType = "security_cabinet";
-  else if (lower.includes("pole") || lower.includes("mast")) hostType = "structural_mount";
-  else if (lower.includes("backboard") || lower.includes("plywood")) hostType = "architectural_backboard";
-
-  const createdName = FacilityStore.addLocation(trimmed, hostType);
-  activeRackId = createdName;
-  syncRackSelectorOptions();
-  renderRackVisualizer();
-  if (typeof showToast === "function") {
-    showToast(`Created ${createdName} (${FacilityStore.HOST_TYPES[hostType].label})`);
-  }
+    const createdName = FacilityStore.addLocation(trimmed, hostType);
+    activeRackId = createdName;
+    syncRackSelectorOptions();
+    renderRackVisualizer();
+    if (typeof showToast === "function") {
+      showToast(`Created ${createdName} (${FacilityStore.HOST_TYPES[hostType].label})`);
+    }
+  });
 }
 
-function deleteActiveRackElevation() {
+async function deleteActiveRackElevation() {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Delete rack or enclosure")) return;
   const locations = FacilityStore.getLocationNames(false);
   if (locations.length <= 1) {
-    alert("You must retain at least one rack or enclosure in the project.");
+    await OSSDialog.alert({
+      title: "Cannot Delete Final Enclosure",
+      message: "You must retain at least one rack or enclosure in the project.",
+      variant: "warning"
+    });
     return;
   }
 
   const fallbackRack = locations.find(r => r !== activeRackId) || "MDF • Rack-1";
 
-  if (!confirm(`Delete enclosure "${activeRackId}"? All assigned hardware will be moved to "${fallbackRack}".`)) {
-    return;
-  }
+  const ok = await OSSDialog.confirm({
+    title: `Delete Enclosure "${activeRackId}"?`,
+    message: `All assigned hardware in "${activeRackId}" will be safely moved to "${fallbackRack}".`,
+    danger: true,
+    confirmLabel: "Delete Enclosure"
+  });
+  if (!ok) return;
 
   const success = FacilityStore.deleteLocation(activeRackId, fallbackRack);
   if (success) {
@@ -783,6 +795,7 @@ function deleteActiveRackElevation() {
 // Top-to-Bottom Logic: ISP > Firewalls > Core > Aggregation > Access (by port count desc) > Servers > UPSes
 // -----------------------------------------------------------
 function autoMountAllToActiveRack() {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Auto-mount rack equipment")) return;
   if (typeof projectBOM === "undefined") return;
 
   const parsed = FacilityStore.parse(activeRackId);
@@ -928,6 +941,7 @@ function clearRackPodAdjacentRoles(hostLoc) {
 }
 
 function unmountAllFromActiveRack() {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Unmount rack equipment")) return;
   if (typeof projectBOM === "undefined") return;
 
   let clearedCount = 0;
@@ -950,6 +964,7 @@ function unmountAllFromActiveRack() {
 }
 
 function unmountRackItem(instanceId) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Unmount rack item")) return;
   if (typeof projectBOM === "undefined") return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (item) {
@@ -990,6 +1005,10 @@ function handleLocationTransferDrop(e, targetLocationName) {
   const el = e.currentTarget;
   if (el) {
     el.classList.remove("ring-2", "ring-indigo-400", "scale-[1.02]", "bg-indigo-950/80");
+  }
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Transfer hardware between racks")) {
+    draggedRackItemInstanceId = null;
+    return;
   }
 
   const instanceId = draggedRackItemInstanceId || e.dataTransfer.getData("text/plain");
@@ -1176,7 +1195,7 @@ function renderEnclosureHardwareBar(activeEnc, parsed) {
       <div class="flex items-center gap-2 ml-auto">
         <select 
           id="enclosureModelSelect" 
-          onchange="window.handleEnclosureHardwareChange('${activeEnc.id}', this.value)"
+          onchange="window.handleEnclosureHardwareChange('${escapeJSAttr(activeEnc.id)}', this.value)"
           class="bg-slate-900 border border-slate-700 hover:border-indigo-500 text-slate-200 text-[11px] rounded-lg px-2 py-1 font-medium focus:outline-none focus:border-indigo-500 transition-colors cursor-pointer max-w-[220px] truncate"
           title="Select physical enclosure hardware from catalog"
         >
@@ -1185,7 +1204,7 @@ function renderEnclosureHardwareBar(activeEnc, parsed) {
         <span class="text-[11px] font-mono font-bold text-emerald-400 px-1.5">$${msrp.toLocaleString()}</span>
         <button 
           type="button"
-          onclick="window.toggleEnclosureBOM('${activeEnc.id}')"
+          onclick="window.toggleEnclosureBOM('${escapeJSAttr(activeEnc.id)}')"
           class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all flex items-center gap-1 cursor-pointer ${inBOM ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-800 hover:bg-indigo-600 text-slate-300 hover:text-white border border-slate-700'}"
           title="${inBOM ? 'Physical enclosure included in Project BOM Quote. Click to remove.' : 'Click to include physical enclosure frame in Project BOM & Quote'}"
         >
@@ -2988,7 +3007,7 @@ function renderStructuralMountFrame(frame, assignedItems, unassignedItems, parse
               <div class="flex items-center gap-1 bg-slate-950 px-2 py-0.5 rounded border border-cyan-800 text-[10px]">
                 <span class="text-slate-400 font-medium">Height:</span>
                 <select 
-                  onchange="updatePoleZoneHeight('${currentSpace ? currentSpace.id : ''}', 'Mid-Pole', parseInt(this.value, 10))"
+                  onchange="updatePoleZoneHeight('${escapeJSAttr(currentSpace ? currentSpace.id : '')}', 'Mid-Pole', parseInt(this.value, 10))"
                   class="bg-slate-900 border border-slate-700 text-cyan-300 font-bold rounded px-1.5 py-0.2 text-[10px] font-mono focus:outline-none focus:border-cyan-500 cursor-pointer"
                   title="Adjust Mid-Pole mounting height AGL"
                 >
@@ -3001,7 +3020,7 @@ function renderStructuralMountFrame(frame, assignedItems, unassignedItems, parse
               <div class="flex items-center gap-1 bg-slate-950 px-2 py-0.5 rounded border border-cyan-800 text-[10px]">
                 <span class="text-slate-400 font-medium">Height:</span>
                 <select 
-                  onchange="updatePoleZoneHeight('${currentSpace ? currentSpace.id : ''}', 'Upper-Pole', parseInt(this.value, 10))"
+                  onchange="updatePoleZoneHeight('${escapeJSAttr(currentSpace ? currentSpace.id : '')}', 'Upper-Pole', parseInt(this.value, 10))"
                   class="bg-slate-900 border border-slate-700 text-cyan-300 font-bold rounded px-1.5 py-0.2 text-[10px] font-mono focus:outline-none focus:border-cyan-500 cursor-pointer"
                   title="Adjust Upper-Pole mounting height AGL"
                 >
@@ -3429,6 +3448,7 @@ function renderHostStagingDrawer(unassignedItems, parsed, activeEnc) {
 }
 
 function mountItemToFirstAvailableSlot(instanceId) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Mount equipment in rack")) return;
   if (!instanceId || typeof projectBOM === "undefined") return;
   const parsed = FacilityStore.parse(activeRackId);
   const hostType = parsed.hostType || "equipment_rack";

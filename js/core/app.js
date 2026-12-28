@@ -5,9 +5,9 @@
 // =========================================================================
 
 // Version & Build Information (Single Source of Truth — synced via scripts/bump_version.py)
-const APP_VERSION = "0.11.0-beta.13";
-const BUILD_NUMBER = "2026.11.06.1540";
-const SCHEMA_VERSION = "2.1.0";
+const APP_VERSION = "0.11.0-beta.14";
+const BUILD_NUMBER = "2026.12.28.0952";
+const SCHEMA_VERSION = "2.2.0";
 
 function getAppEnvironment() {
   const host = (typeof window !== "undefined" && window.location && window.location.hostname) ? window.location.hostname.toLowerCase() : "";
@@ -1197,21 +1197,56 @@ function runActiveFilter() {
 }
 
 // -----------------------------------------------------------
-// Global Toast Notification Utility
+// Global Toast Notification Utility (Severity-Aware: success | warning | error | info)
 // -----------------------------------------------------------
 let toastTimer = null;
-function showToast(msg) {
+function showToast(msg, variantOrDuration = null) {
   const toast = document.getElementById("toastNotification");
   const toastMsg = document.getElementById("toastMessage");
   if (!toast || !toastMsg) return;
 
-  toastMsg.innerText = msg;
-  toast.classList.remove("translate-y-20", "opacity-0");
+  const text = String(msg ?? "");
+  let variant = "success";
+  let durationMs = 3000;
+
+  if (typeof variantOrDuration === "number" && variantOrDuration > 0) {
+    durationMs = variantOrDuration;
+  } else if (typeof variantOrDuration === "string") {
+    const v = variantOrDuration.toLowerCase();
+    if (v === "error" || v === "danger") { variant = "error"; durationMs = 4200; }
+    else if (v === "warning" || v === "warn") { variant = "warning"; durationMs = 3800; }
+    else if (v === "info") { variant = "info"; durationMs = 3000; }
+  } else {
+    // Auto-infer severity from message semantics when callers pass only 1 arg
+    if (/^(?:error|failed|access denied|import failed|could not|invalid)/i.test(text)) {
+      variant = "error";
+      durationMs = 4200;
+    } else if (/^(?:read-only|submittal locked|cannot|warning|notice|please\s)/i.test(text) || /exceeds|quota limit/i.test(text)) {
+      variant = "warning";
+      durationMs = 3800;
+    }
+  }
+
+  const themes = {
+    success: { border: "border-emerald-500/50", icon: "check-circle", iconColor: "text-emerald-400" },
+    warning: { border: "border-amber-500/60", icon: "alert-triangle", iconColor: "text-amber-400" },
+    error:   { border: "border-rose-500/60", icon: "alert-octagon", iconColor: "text-rose-400" },
+    info:    { border: "border-indigo-500/50", icon: "info", iconColor: "text-indigo-400" }
+  };
+  const t = themes[variant] || themes.success;
+
+  toastMsg.textContent = text;
+  toast.className = `fixed bottom-5 right-5 z-[130] transform transition-all duration-300 bg-slate-900/95 backdrop-blur-md border ${t.border} text-white text-xs px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 pointer-events-none max-w-md`;
+  const iconWrap = document.getElementById("toastIconContainer");
+  if (iconWrap) {
+    iconWrap.innerHTML = `<i data-lucide="${t.icon}" class="w-4 h-4 ${t.iconColor} shrink-0"></i>`;
+    if (typeof safeCreateIcons === "function") safeCreateIcons(iconWrap);
+  }
 
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     toast.classList.add("translate-y-20", "opacity-0");
-  }, 2800);
+  }, durationMs);
 }
 
 // ===========================================================
@@ -1363,9 +1398,72 @@ const NavigationHistory = {
 };
 window.NavigationHistory = NavigationHistory;
 
-// Universal Master ESC Listener with Overlay Dismiss & Canvas Deselection (Tab-Safe)
+// Universal Master ESC & Ctrl+S / Cmd+S Listener with Overlay Dismiss & Canvas Deselection (Tab-Safe)
 document.addEventListener("keydown", (e) => {
+  // Global Ctrl+S / Cmd+S -> Save Active Project Snapshot (prevents browser "Save Webpage As" dialog)
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === "s" || e.key === "S")) {
+    e.preventDefault();
+    if (typeof StorageService !== "undefined" && typeof StorageService.saveCurrentProject === "function") {
+      StorageService.saveCurrentProject(true);
+    }
+    return;
+  }
+
   if (e.key === "Escape") {
+    // 0. Highest-Priority Enterprise Dialog Service (#ossEnterpriseDialogModal, z-[120])
+    if (typeof OSSDialog !== "undefined" && typeof OSSDialog.isOpen === "function" && OSSDialog.isOpen()) {
+      e.preventDefault();
+      OSSDialog.cancel();
+      return;
+    }
+
+    // 0b. Project Default Change Confirmation Modal (#projectDefaultConfirmModal, z-[110])
+    const defConfirmModal = document.getElementById("projectDefaultConfirmModal");
+    if (defConfirmModal && !defConfirmModal.classList.contains("hidden")) {
+      e.preventDefault();
+      if (typeof cancelProjectDefaultConfirm === "function") cancelProjectDefaultConfirm();
+      else defConfirmModal.classList.add("hidden");
+      return;
+    }
+
+    // 0c. Returning User & New Project Wizard Modals (z-[100])
+    const retUserModal = document.getElementById("returningUserModal");
+    if (retUserModal && !retUserModal.classList.contains("hidden")) {
+      e.preventDefault();
+      if (typeof closeReturningUserModal === "function") closeReturningUserModal();
+      else retUserModal.classList.add("hidden");
+      return;
+    }
+
+    const newProjWizModal = document.getElementById("newProjectModal");
+    if (newProjWizModal && !newProjWizModal.classList.contains("hidden")) {
+      e.preventDefault();
+      if (typeof closeProjectWizardModal === "function") closeProjectWizardModal();
+      else newProjWizModal.classList.add("hidden");
+      return;
+    }
+
+    // 0d. Identity / Entra Role Popover (z-[90])
+    const authPop = document.getElementById("authIdentityPopover");
+    if (authPop && !authPop.classList.contains("hidden")) {
+      e.preventDefault();
+      if (typeof AuthManager !== "undefined" && typeof AuthManager.closeIdentityPopover === "function") {
+        AuthManager.closeIdentityPopover();
+      } else {
+        authPop.classList.add("hidden");
+      }
+      return;
+    }
+
+    // 0e. Project Permissions & Sharing Modal (z-[80])
+    const permsModal = document.getElementById("projectPermissionsModal");
+    if (permsModal && !permsModal.classList.contains("hidden")) {
+      e.preventDefault();
+      if (typeof closeProjectPermissionsModal === "function") closeProjectPermissionsModal();
+      else permsModal.classList.add("hidden");
+      return;
+    }
+
     // 1. Close New Tab dropdown menu if open
     const newTabDropdown = document.getElementById("newTabMenuDropdown");
     if (newTabDropdown && !newTabDropdown.classList.contains("hidden")) {
@@ -1382,10 +1480,15 @@ document.addEventListener("keydown", (e) => {
       return;
     }
 
-    // 2b. Catalog & Facility Menus
+    // 2b. Catalog, Calculators & Facility Menus
     if (typeof isCatalogExpanded !== "undefined" && isCatalogExpanded) {
       e.preventDefault();
       toggleCatalogExpand(false);
+      return;
+    }
+    if (typeof isCalculatorsExpanded !== "undefined" && isCalculatorsExpanded && typeof toggleCalculatorsExpand === "function") {
+      e.preventDefault();
+      toggleCalculatorsExpand(false);
       return;
     }
     if (typeof isFacilityExpanded !== "undefined" && isFacilityExpanded) {
@@ -1458,12 +1561,29 @@ document.addEventListener("keydown", (e) => {
       return;
     }
 
-    const wizModal = document.getElementById("projectWizardModal");
-    if (wizModal && !wizModal.classList.contains("hidden")) {
+    const quickEncModal = document.getElementById("quickAddEnclosureModal");
+    if (quickEncModal && !quickEncModal.classList.contains("hidden")) {
       e.preventDefault();
-      if (typeof closeProjectWizardModal === "function") closeProjectWizardModal();
-      else wizModal.classList.add("hidden");
+      if (typeof closeQuickAddEnclosureModal === "function") closeQuickAddEnclosureModal();
+      else quickEncModal.classList.add("hidden");
       return;
+    }
+
+    const dynModals = [
+      { id: "cableScheduleModal", close: () => typeof closeCablePullScheduleModal === "function" && closeCablePullScheduleModal() },
+      { id: "revisionModal", close: () => typeof closeRevisionModal === "function" && closeRevisionModal() },
+      { id: "submittalModal", close: () => typeof closeSubmittalModal === "function" && closeSubmittalModal() },
+      { id: "walkReconciliationModal", close: () => typeof WalkReconciliationEngine !== "undefined" && WalkReconciliationEngine.closeModal && WalkReconciliationEngine.closeModal() },
+      { id: "rackVerticalChannelsModal", close: () => typeof closeRackVerticalChannelsModal === "function" && closeRackVerticalChannelsModal() }
+    ];
+    for (const dm of dynModals) {
+      const dmEl = document.getElementById(dm.id);
+      if (dmEl && !dmEl.classList.contains("hidden")) {
+        e.preventDefault();
+        dm.close();
+        dmEl.classList.add("hidden");
+        return;
+      }
     }
 
     const compareModal = document.getElementById("compareModal");

@@ -741,6 +741,9 @@ function saveFacilityState(immediate = false) {
 }
 
 function _doSaveFacilityState() {
+  if (typeof StorageService !== "undefined" && typeof StorageService.isActiveProjectReadOnly === "function" && StorageService.isActiveProjectReadOnly()) {
+    return;
+  }
   try {
     const projId = (typeof FacilityStore !== "undefined" && typeof FacilityStore.getProjectId === "function") 
       ? FacilityStore.getProjectId() : "default";
@@ -816,6 +819,7 @@ let isPhysViewportPanning = false;
 let physPanStart = { x: 0, y: 0, scrollLeft: 0, scrollTop: 0 };
 
 function deleteSelectedPhysicalItems() {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Delete floorplan elements")) return;
   if (selectedNodeIds && selectedNodeIds.size > 1) {
     executeBulkDeleteNodes();
     return;
@@ -1001,6 +1005,7 @@ function handlePhysMouseDown(e) {
   // 0. Interactive Camera FOV Aim / Range Grip Handle
   const fovHandleEl = e.target.closest(".draggable-fov-handle");
   if (fovHandleEl) {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Aim camera FOV")) return;
     const nodeId = fovHandleEl.getAttribute("data-node-id");
     const camNode = (floor.nodes || []).find(n => n.id === nodeId);
     if (camNode) {
@@ -1018,6 +1023,7 @@ function handlePhysMouseDown(e) {
 
   // 1. Fiber Backbone Tool
   if (activeCableTool === "fiber") {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Draw fiber backbone")) return;
     const closetEl = e.target.closest(".draggable-canvas-node");
     if (closetEl) {
       const nodeId = closetEl.getAttribute("data-node-id");
@@ -1066,6 +1072,7 @@ function handlePhysMouseDown(e) {
 
   // 1b. Floor Plan Scale Calibration Tool
   if (activeCableTool === "calibrate") {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Calibrate floorplan scale")) return;
     if (!scaleCalibrationStartPoint) {
       scaleCalibrationStartPoint = { x: pos.x, y: pos.y };
       renderCableCanvas();
@@ -1086,33 +1093,45 @@ function handlePhysMouseDown(e) {
         return;
       }
 
-      const input = prompt(`Measured calibration vector: ${Math.round(distPx)} pixels.\nEnter real-world distance in feet (e.g. 10 for corridor, 3 for door opening, 30 for building bay):`, "10");
-      if (input !== null) {
-        const realFeet = parseFloat(input);
-        if (realFeet > 0) {
-          CanvasHistory.pushState("Calibrate Floor Scale");
-          const scaleFtFor100Px = (realFeet / distPx) * 100;
-          floor.scaleFt = Math.round(scaleFtFor100Px * 10) / 10;
-          const scaleInput = document.getElementById("cableScaleFt");
-          if (scaleInput) scaleInput.value = floor.scaleFt;
-          syncFloorControlInputs();
-          recalculateCurrentFloorCables();
-          renderCableCanvas();
-          saveFacilityState();
-          setCableTool("select");
-          if (typeof showToast === "function") {
-            showToast(`Scale Calibrated! 100px = ${floor.scaleFt} ft (${Math.round((distPx / realFeet) * 10) / 10} px/ft)`);
+      OSSDialog.prompt({
+        title: "Calibrate Floorplan Scale",
+        message: `Measured calibration vector: ${Math.round(distPx)} pixels. Enter the real-world distance in feet (e.g., 10 for corridor width, 3 for standard door opening, 30 for structural bay):`,
+        label: "Real-World Distance (Feet)",
+        type: "number",
+        step: "0.1",
+        min: "0.1",
+        defaultValue: "10",
+        mono: true,
+        confirmLabel: "Apply Scale"
+      }).then((input) => {
+        if (input !== null) {
+          const realFeet = parseFloat(input);
+          if (realFeet > 0) {
+            CanvasHistory.pushState("Calibrate Floor Scale");
+            const scaleFtFor100Px = (realFeet / distPx) * 100;
+            floor.scaleFt = Math.round(scaleFtFor100Px * 10) / 10;
+            const scaleInput = document.getElementById("cableScaleFt");
+            if (scaleInput) scaleInput.value = floor.scaleFt;
+            syncFloorControlInputs();
+            recalculateCurrentFloorCables();
+            renderCableCanvas();
+            saveFacilityState();
+            setCableTool("select");
+            if (typeof showToast === "function") {
+              showToast(`Scale Calibrated! 100px = ${floor.scaleFt} ft (${Math.round((distPx / realFeet) * 10) / 10} px/ft)`);
+            }
           }
+        } else {
+          renderCableCanvas();
         }
-      } else {
-        renderCableCanvas();
-      }
+      });
     }
     return;
   }
 
   // 1c. Main Pathway Trunk Corridor Tool
   if (activeCableTool === "pathway") {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Draw pathway trunk")) return;
     floor.pathwayTrunks = floor.pathwayTrunks || [];
     if (!activeDrawingPathwayId) {
       CanvasHistory.pushState("Draw Pathway Trunk");
@@ -1153,6 +1172,7 @@ function handlePhysMouseDown(e) {
   // 1c. Click Pathway Corridor or Joint
   const jointEl = e.target.closest(".draggable-pathway-joint");
   if (jointEl) {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify pathway trunk")) return;
     const pId = jointEl.getAttribute("data-pathway-id");
     const jIdx = parseInt(jointEl.getAttribute("data-joint-idx"), 10);
     const trunk = (floor.pathwayTrunks || []).find(t => t.id === pId);
@@ -1195,6 +1215,7 @@ function handlePhysMouseDown(e) {
 
   // 2. Add Drop
   if (activeCableTool === "device") {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Place floorplan drop")) return;
     CanvasHistory.pushState("Place Drop");
     const allClosets = getAllClosetsAcrossFacility();
     const newDrop = {
@@ -1222,6 +1243,7 @@ function handlePhysMouseDown(e) {
 
   // 3. Add Closet
   if (activeCableTool === "mdf") {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Place telecom closet")) return;
     CanvasHistory.pushState("Place Closet");
     const allClosets = getAllClosetsAcrossFacility();
     const newClosetName = `IDF-${allClosets.length + 1} • Wallbox`;
@@ -1250,6 +1272,7 @@ function handlePhysMouseDown(e) {
   // 4. Click Waypoint Handle
   const wpEl = e.target.closest(".draggable-waypoint-handle");
   if (wpEl) {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Adjust cable bend")) return;
     const dropId = wpEl.getAttribute("data-drop-id");
     const wpIdx = parseInt(wpEl.getAttribute("data-waypoint-idx"));
     const drop = floor.nodes.find(n => n.id === dropId);
@@ -1278,6 +1301,7 @@ function handlePhysMouseDown(e) {
   // 5. Click Line -> Insert Bend Point
   const lineTarget = e.target.closest(".cable-path-line");
   if (lineTarget) {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Insert cable bend")) return;
     const dropId = lineTarget.getAttribute("data-drop-id");
     const drop = floor.nodes.find(n => n.id === dropId);
     if (drop) {
@@ -1304,6 +1328,7 @@ function handlePhysMouseDown(e) {
   // Fiber Backbone Delete Button Click (floating pill or on-badge circle X)
   const delBtn = e.target.closest("[data-action='delete-fiber']") || e.target.closest(".fiber-link-delete-btn");
   if (delBtn) {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Delete fiber backbone")) return;
     const fiberId = delBtn.getAttribute("data-fiber-id") || (delBtn.closest(".fiber-backbone-link") ? delBtn.closest(".fiber-backbone-link").getAttribute("data-fiber-id") : null);
     if (fiberId) {
       e.preventDefault();
@@ -1357,6 +1382,15 @@ function handlePhysMouseDown(e) {
           selectedNodeIds.add(nodeId);
           selectedNodeId = nodeId;
         }
+      }
+
+      if (typeof StorageService !== "undefined" && typeof StorageService.isActiveProjectReadOnly === "function" && StorageService.isActiveProjectReadOnly()) {
+        // Allow selecting & inspecting nodes on floorplan in Read-Only Mode, but do not drag/move them
+        renderInspector();
+        renderSidebarTabContent();
+        renderCableCanvas();
+        e.stopPropagation();
+        return;
       }
 
       CanvasHistory.pushState(`Move ${node.name || "Node"}`);
@@ -1693,19 +1727,28 @@ function handlePhysMouseUp() {
 // -----------------------------------------------------------
 // Closet / Rack Deletion with Safe Orphan Reassignment
 // -----------------------------------------------------------
-function deleteClosetWithReassignment(closetId) {
+async function deleteClosetWithReassignment(closetId) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Delete telecom closet")) return;
   const allClosets = getAllClosetsAcrossFacility();
   if (allClosets.length <= 1) {
-    alert("You must retain at least one telecommunications closet/cabinet.");
+    await OSSDialog.alert({
+      title: "Cannot Delete Final Closet",
+      message: "You must retain at least one telecommunications closet or cabinet in the facility.",
+      variant: "warning"
+    });
     return;
   }
 
   const closetToDelete = allClosets.find(c => c.id === closetId);
   const remainingCloset = allClosets.find(c => c.id !== closetId);
 
-  if (!confirm(`Delete "${closetToDelete?.name}"? All drops terminating here will be re-routed to "${remainingCloset?.name}".`)) {
-    return;
-  }
+  const ok = await OSSDialog.confirm({
+    title: `Delete Closet "${closetToDelete?.name}"?`,
+    message: `All horizontal cable drops terminating at "${closetToDelete?.name}" will be automatically re-routed to "${remainingCloset?.name}".`,
+    danger: true,
+    confirmLabel: "Delete & Re-Route"
+  });
+  if (!ok) return;
 
   facilityFloors.forEach(f => {
     f.nodes.filter(n => n.type === "device" && n.assignedClosetId === closetId).forEach(d => {
@@ -1789,9 +1832,15 @@ function switchActiveFloor(floorId) {
   saveFacilityState();
 }
 
-function promptAddNewFloor() {
+async function promptAddNewFloor() {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Add building floor")) return;
   const nextNum = facilityFloors.length + 1;
-  const name = prompt(`Enter Floor / Building Name:`, `Level ${nextNum}`);
+  const name = await OSSDialog.prompt({
+    title: "Add New Floor / Building Level",
+    label: "Floor or Building Name",
+    defaultValue: `Level ${nextNum}`,
+    confirmLabel: "Create Floor"
+  });
   if (!name || !name.trim()) return;
 
   const newFloor = {
@@ -1829,13 +1878,19 @@ function promptAddNewFloor() {
   }
 }
 
-function promptRenameActiveFloor() {
+async function promptRenameActiveFloor() {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Rename building floor")) return;
   const floor = getActiveFloor();
   if (!floor) {
-    if (typeof showToast === "function") showToast("No floor/building level available to rename.");
+    if (typeof showToast === "function") showToast("No floor/building level available to rename.", "warning");
     return;
   }
-  const newName = prompt("Rename Floor/Building:", floor.name);
+  const newName = await OSSDialog.prompt({
+    title: "Rename Active Floor / Building",
+    label: "Floor or Building Name",
+    defaultValue: floor.name,
+    confirmLabel: "Rename Floor"
+  });
   if (!newName || !newName.trim() || newName.trim() === floor.name) return;
   const cleanName = newName.trim();
   
@@ -1860,15 +1915,20 @@ function promptRenameActiveFloor() {
   if (typeof showToast === "function") showToast(`Renamed floor/building to "${cleanName}"`);
 }
 
-function promptDeleteActiveFloor() {
+async function promptDeleteActiveFloor() {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Delete building floor")) return;
   const floor = getActiveFloor();
   if (!floor) {
-    if (typeof showToast === "function") showToast("No floor/building level available to delete.");
+    if (typeof showToast === "function") showToast("No floor/building level available to delete.", "warning");
     return;
   }
-  if (!confirm(`Delete floor/building "${floor.name}" and all associated cable runs/nodes?`)) {
-    return;
-  }
+  const ok = await OSSDialog.confirm({
+    title: `Delete "${floor.name}"?`,
+    message: `This will permanently delete floor/building "${floor.name}" along with its floorplan image and cable runs.`,
+    danger: true,
+    confirmLabel: "Delete Floor"
+  });
+  if (!ok) return;
   const deletedFloorId = floor.id;
   const deletedFloorName = floor.name;
 
@@ -2246,7 +2306,11 @@ async function handleUniversalPlanUpload(event) {
       }
     } catch (err) {
       if (spinner) spinner.classList.add("hidden");
-      alert("Could not render PDF blueprint. Ensure file is a valid document.");
+      if (typeof showToast === "function") {
+        showToast("Could not render PDF blueprint. Ensure the file is a valid unencrypted PDF document.", "error");
+      } else if (typeof OSSDialog !== "undefined") {
+        OSSDialog.alert({ title: "PDF Render Error", message: "Could not render PDF blueprint. Ensure file is a valid document.", variant: "danger" });
+      }
     }
   } else {
     const spinner = document.getElementById("pdfRenderSpinner");

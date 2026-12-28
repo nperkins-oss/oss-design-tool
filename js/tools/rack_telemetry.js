@@ -155,6 +155,10 @@ function calculateRackBumpDisplacements(otherItems, newItemId, targetU, newItemH
 
 function handleRackSlotDrop(e, targetU) {
   e.preventDefault();
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Move equipment in rack")) {
+    draggedRackItemInstanceId = null;
+    return;
+  }
   const instanceId = draggedRackItemInstanceId || e.dataTransfer.getData("text/plain");
   if (!instanceId || typeof projectBOM === "undefined") return;
 
@@ -247,6 +251,7 @@ function handleRackSlotDrop(e, targetU) {
 }
 
 function updateSwitchStackFromRack(instanceId, newCount) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify switch stack")) return;
   if (typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item) return;
@@ -354,6 +359,7 @@ function updateSwitchStackFromRack(instanceId, newCount) {
 }
 
 function toggleStackPatchPanel(instanceId) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify rack patch panels")) return;
   if (typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item || !item.stackedUnits || item.stackedUnits < 2) return;
@@ -438,6 +444,7 @@ function toggleStackPatchPanel(instanceId) {
 }
 
 function toggleStackCableManager(instanceId) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify rack cable managers")) return;
   if (typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item || !item.stackedUnits || item.stackedUnits < 2) return;
@@ -515,6 +522,7 @@ function toggleStackCableManager(instanceId) {
 }
 
 function toggleSwitchStandardPod(instanceId) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify Standard Pod")) return;
   if (typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item) return;
@@ -600,6 +608,7 @@ function toggleSwitchStandardPod(instanceId) {
 }
 
 function applyStandardPodsToActiveRack() {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Apply Standard Pods to rack")) return;
   if (typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return;
   const hostId = FacilityStore.normalize(activeRackId);
 
@@ -784,6 +793,7 @@ function applyStandardPodsToActiveRack() {
 }
 
 function toggleFiberFirewallCableManager(instanceId) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify horizontal cable manager")) return;
   if (typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item) return;
@@ -902,6 +912,10 @@ function toggleFiberFirewallCableManager(instanceId) {
 
 function handleBaySlotDrop(e, bayNumber) {
   e.preventDefault();
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Mount equipment in cabinet")) {
+    draggedRackItemInstanceId = null;
+    return;
+  }
   const instanceId = draggedRackItemInstanceId || e.dataTransfer.getData("text/plain");
   if (!instanceId || typeof projectBOM === "undefined") return;
 
@@ -922,6 +936,10 @@ function handleBaySlotDrop(e, bayNumber) {
 
 function handleDinRailDrop(e, railNumber) {
   e.preventDefault();
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Mount equipment on DIN rail")) {
+    draggedRackItemInstanceId = null;
+    return;
+  }
   const instanceId = draggedRackItemInstanceId || e.dataTransfer.getData("text/plain");
   if (!instanceId || typeof projectBOM === "undefined") return;
 
@@ -942,6 +960,10 @@ function handleDinRailDrop(e, railNumber) {
 
 function handlePoleZoneDrop(e, zoneId) {
   e.preventDefault();
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Mount equipment on pole")) {
+    draggedRackItemInstanceId = null;
+    return;
+  }
   const instanceId = draggedRackItemInstanceId || e.dataTransfer.getData("text/plain");
   if (!instanceId || typeof projectBOM === "undefined") return;
 
@@ -962,6 +984,10 @@ function handlePoleZoneDrop(e, zoneId) {
 
 function handleBackboardQuadDrop(e, quadId) {
   e.preventDefault();
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Mount equipment on backboard")) {
+    draggedRackItemInstanceId = null;
+    return;
+  }
   const instanceId = draggedRackItemInstanceId || e.dataTransfer.getData("text/plain");
   if (!instanceId || typeof projectBOM === "undefined") return;
 
@@ -2659,8 +2685,15 @@ function renderServedEndpoints(parsed, activeEnc) {
   `;
 }
 
-function promptAddEndpointToActiveHost() {
-  const name = prompt("Enter Endpoint Name (e.g. Door 101 - Main Entrance, Cam-04 Exterior East, AP-12):", "Door 101");
+async function promptAddEndpointToActiveHost() {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Add field endpoint")) return;
+  const name = await OSSDialog.prompt({
+    title: "Add Field Endpoint to Active Host",
+    message: "Enter Endpoint Name (e.g., Door 101 - Main Entrance, Cam-04 Exterior East, AP-12):",
+    label: "Endpoint Tag / Name",
+    defaultValue: "Door 101",
+    confirmLabel: "Create & Home Endpoint"
+  });
   if (!name || !name.trim()) return;
 
   const lower = name.toLowerCase();

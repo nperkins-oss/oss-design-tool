@@ -367,7 +367,7 @@ function renderTopologyInspector() {
             <span>Open Elevation</span>
           </button>
           <button 
-            onclick="panClusterIntoView('${escapeHTML(loc)}')"
+            onclick="panClusterIntoView('${escapeJSAttr(loc)}')"
             class="px-2.5 py-1.5 bg-slate-900 hover:bg-slate-850 border border-slate-700 text-slate-300 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer"
             title="Center this enclosure cluster on the topology canvas"
           >
@@ -376,7 +376,7 @@ function renderTopologyInspector() {
           </button>
           ${!parsed.isDin ? `
             <button 
-              onclick="if (typeof openRackPowerMatrixModal === 'function') openRackPowerMatrixModal('${escapeJSAttr(loc)}');"
+              onclick="if (typeof openRackPowerMatrixModal === 'function') openRackPowerMatrixModal(null, null, null, '${escapeJSAttr(loc)}');"
               class="px-2.5 py-1.5 bg-amber-950/50 hover:bg-amber-900/70 border border-amber-500/50 text-amber-300 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer"
               title="Open 1:1 Rack Power & PDU Matrix Studio for this rack"
             >
@@ -384,7 +384,7 @@ function renderTopologyInspector() {
               <span>Power Matrix</span>
             </button>
             <button 
-              onclick="if (typeof openPortMatrixStudio === 'function') openPortMatrixStudio(${firstSwitchInRack ? `'${firstSwitchInRack.instanceId}'` : ''});"
+              onclick="if (typeof openPortMatrixStudio === 'function') openPortMatrixStudio(${firstSwitchInRack ? `'${escapeJSAttr(firstSwitchInRack.instanceId)}'` : ''});"
               class="px-2.5 py-1.5 bg-sky-950/50 hover:bg-sky-900/70 border border-sky-500/50 text-sky-300 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer"
               title="Open Port & Patch Panel Matrix Studio"
             >
@@ -669,7 +669,7 @@ function renderTopologyInspector() {
               </button>
               <button 
                 type="button" 
-                onclick="if (typeof openRackPowerMatrixModal === 'function') openRackPowerMatrixModal('${escapeJSAttr(srvLoc)}');"
+                onclick="if (typeof openRackPowerMatrixModal === 'function') openRackPowerMatrixModal(null, null, '${escapeJSAttr(item.instanceId)}', '${escapeJSAttr(srvLoc)}');"
                 class="flex-1 min-w-[95px] px-2 py-1 bg-amber-950/60 hover:bg-amber-900/80 text-amber-200 border border-amber-500/50 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer"
                 title="Open 1:1 Rack Power & PDU Matrix Studio"
               >
@@ -722,7 +722,7 @@ function renderTopologyInspector() {
             ${srvPduOutlets.length > 0 ? `
               <button 
                 type="button" 
-                onclick="if (typeof openRackPowerMatrixModal === 'function') openRackPowerMatrixModal('${escapeJSAttr(srvLoc)}');"
+                onclick="if (typeof openRackPowerMatrixModal === 'function') openRackPowerMatrixModal(null, null, '${escapeJSAttr(item.instanceId)}', '${escapeJSAttr(srvLoc)}');"
                 class="px-1.5 py-0.5 bg-amber-950/60 hover:bg-amber-900/80 text-amber-300 border border-amber-700/60 rounded text-[9px] font-mono font-bold flex items-center gap-1 cursor-pointer transition-colors"
                 title="Open Dedicated 1:1 Power Matrix Studio"
               >
@@ -782,7 +782,7 @@ function renderTopologyInspector() {
               const active = hostedRoles.includes(r.name);
               return `
                 <div 
-                  onclick="toggleServerRole('${item.instanceId}', '${r.name}')" 
+                  onclick="toggleServerRole('${escapeJSAttr(item.instanceId)}', '${escapeJSAttr(r.name)}')" 
                   class="flex items-start gap-2 p-2 rounded-xl border ${active ? 'border-purple-500/50 bg-purple-500/10' : 'border-slate-800 bg-slate-950/60 opacity-60'} cursor-pointer hover:opacity-100 transition-all text-xs"
                 >
                   <input type="checkbox" ${active ? 'checked' : ''} class="mt-0.5 rounded border-slate-700 bg-slate-900 text-purple-500 pointer-events-none" />
@@ -1321,7 +1321,7 @@ function renderTopologyInspector() {
           <div class="pt-1 pb-1.5 flex items-center gap-1.5 flex-wrap">
             <button 
               type="button" 
-              onclick="openRackViewerFor('${item.closetName || item.rackId}')"
+              onclick="openRackViewerFor('${escapeJSAttr(item.closetName || item.rackId)}')"
               class="flex-1 min-w-[95px] px-2 py-1 bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-200 border border-indigo-500/40 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer"
               title="Open Enclosure Visualizer at this rack"
             >
@@ -1329,7 +1329,7 @@ function renderTopologyInspector() {
             </button>
             <button 
               type="button" 
-              onclick="if (typeof openRackPowerMatrixModal === 'function') openRackPowerMatrixModal('${escapeJSAttr(swLoc)}');"
+              onclick="if (typeof openRackPowerMatrixModal === 'function') openRackPowerMatrixModal(null, null, '${escapeJSAttr(item.instanceId)}', '${escapeJSAttr(swLoc)}');"
               class="flex-1 min-w-[95px] px-2 py-1 bg-amber-950/60 hover:bg-amber-900/80 text-amber-200 border border-amber-500/50 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer"
               title="Open 1:1 Rack Power & PDU Matrix Studio"
             >
@@ -1337,7 +1337,7 @@ function renderTopologyInspector() {
             </button>
             <button 
               type="button" 
-              onclick="jumpToFacilitySpace('${item.closetName || item.rackId}')"
+              onclick="jumpToFacilitySpace('${escapeJSAttr(item.closetName || item.rackId)}')"
               class="px-2 py-1 bg-cyan-600/20 hover:bg-cyan-600/40 text-cyan-200 border border-cyan-500/40 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer"
               title="View Space Hierarchy & Unenclosed Devices"
             >
@@ -1417,7 +1417,7 @@ function renderTopologyInspector() {
           ${swPduOutlets.length > 0 ? `
             <button 
               type="button" 
-              onclick="if (typeof openRackPowerMatrixModal === 'function') openRackPowerMatrixModal('${escapeJSAttr(swLoc)}');"
+              onclick="if (typeof openRackPowerMatrixModal === 'function') openRackPowerMatrixModal(null, null, '${escapeJSAttr(item.instanceId)}', '${escapeJSAttr(swLoc)}');"
               class="px-1.5 py-0.5 bg-amber-950/60 hover:bg-amber-900/80 text-amber-300 border border-amber-700/60 rounded text-[9px] font-mono font-bold flex items-center gap-1 cursor-pointer transition-colors"
               title="Open Dedicated 1:1 Power Matrix Studio"
             >

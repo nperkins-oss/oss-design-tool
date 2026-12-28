@@ -604,7 +604,7 @@ function renderDoorBuilderStudioHtml(isFullStudio = true) {
               <span class="px-2 py-0.5 rounded-md bg-amber-950/80 border border-amber-700/50 text-[10px] font-mono font-bold text-amber-300">
                 ${rollup.totalDoors} Doors &bull; ${rollup.totalReaders} OSDP Readers &bull; ${rollup.totalMercuryControllers} Mercury LP/MP &bull; ${rollup.edgePoEDoors} Axis PoE+ &bull; ${rollup.totalCloudLinksRequired} Cloud Link(s)
               </span>
-              <a href="Datasheets/Genetec/EN.Synergis Supported Hardware and Features 12.0_3.3_5.14.xlsx" target="_blank" class="text-[10px] text-purple-400 hover:underline flex items-center gap-1">
+              <a href="Datasheets/Genetec/EN.Synergis Supported Hardware and Features 12.0_3.3_5.14.xlsx" target="_blank" rel="noopener noreferrer" class="text-[10px] text-purple-400 hover:underline flex items-center gap-1">
                 <i data-lucide="file-spreadsheet" class="w-3 h-3"></i>
                 <span>Synergis 12.0 / SCL 3.3 Hardware Matrix</span>
               </a>

@@ -425,15 +425,15 @@ function renderGenetecLicensingBuilderHtml(licRes, isEmbeddedInServers = false) 
               <span class="px-2 py-0.5 rounded border text-[10px] font-bold ${needsSqlStd ? 'bg-amber-500/20 border-amber-500/40 text-amber-300' : 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'}">
                 ${needsSqlStd ? 'Database: Microsoft SQL Server Standard ($1,418 • Full Core Failover)' : 'Database: Microsoft SQL Server 2025 Express (50 GB Cap • Included Default, Not on BOM)'}
               </span>
-              <a href="Datasheets/Genetec/ProductCompatability.pdf" target="_blank" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-semibold flex items-center gap-1 transition">
+              <a href="Datasheets/Genetec/ProductCompatability.pdf" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-semibold flex items-center gap-1 transition">
                 <i data-lucide="file-text" class="w-3 h-3 text-indigo-400"></i>
                 <span>Product Compatibility</span>
               </a>
-              <a href="Datasheets/Genetec/SystemRequirements.pdf" target="_blank" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-semibold flex items-center gap-1 transition">
+              <a href="Datasheets/Genetec/SystemRequirements.pdf" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-semibold flex items-center gap-1 transition">
                 <i data-lucide="file-text" class="w-3 h-3 text-purple-400"></i>
                 <span>System Requirements</span>
               </a>
-              <a href="Datasheets/Genetec/SupportedPlugins.pdf" target="_blank" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-semibold flex items-center gap-1 transition">
+              <a href="Datasheets/Genetec/SupportedPlugins.pdf" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-semibold flex items-center gap-1 transition">
                 <i data-lucide="plug" class="w-3 h-3 text-emerald-400"></i>
                 <span>Supported Plugins</span>
               </a>
@@ -640,7 +640,7 @@ function renderGenetecLicensingBuilderHtml(licRes, isEmbeddedInServers = false) 
                 <span class="text-[11px] font-bold ${licRes.enableSipelia ? 'text-sky-300' : 'text-slate-300'}">Sipelia SIP Intercom (Standard / Advanced / Unified)</span>
               </label>
               <div class="flex items-center gap-1.5">
-                <a href="Datasheets/Genetec/Plugins/EN.Sipelia User Guide 2.14.0.0.pdf" target="_blank" class="text-[9px] text-sky-400 hover:underline">2.14 PDF</a>
+                <a href="Datasheets/Genetec/Plugins/EN.Sipelia User Guide 2.14.0.0.pdf" target="_blank" rel="noopener noreferrer" class="text-[9px] text-sky-400 hover:underline">2.14 PDF</a>
                 <span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${licRes.enableSipelia ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40' : 'bg-slate-800 text-slate-400'}">${licRes.enableSipelia ? 'ON' : 'OFF'}</span>
               </div>
             </div>
@@ -819,7 +819,7 @@ function renderGenetecLicensingBuilderHtml(licRes, isEmbeddedInServers = false) 
                 <span class="text-[11px] font-bold ${licRes.enableBiometricsIdentity ? 'text-purple-300' : 'text-slate-300'}">Biometrics (Suprema, IDEMIA, iDBridge, Princeton) &amp; ID/XpressEntry</span>
               </label>
               <div class="flex items-center gap-1.5">
-                <a href="Datasheets/Genetec/Plugins/Suprema_Genetec_Security_Center_Integration.pdf" target="_blank" class="text-[9px] text-purple-300 hover:underline">Suprema PDF</a>
+                <a href="Datasheets/Genetec/Plugins/Suprema_Genetec_Security_Center_Integration.pdf" target="_blank" rel="noopener noreferrer" class="text-[9px] text-purple-300 hover:underline">Suprema PDF</a>
                 <span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${licRes.enableBiometricsIdentity ? 'bg-purple-500/20 text-purple-300 border border-purple-500/40' : 'bg-slate-800 text-slate-400'}">${licRes.enableBiometricsIdentity ? 'ON' : 'OFF'}</span>
               </div>
             </div>
@@ -890,7 +890,7 @@ function renderGenetecLicensingBuilderHtml(licRes, isEmbeddedInServers = false) 
                 <span class="text-[11px] font-bold ${licRes.enableClearId ? 'text-emerald-300' : 'text-slate-300'}">ClearID Identity Governance &amp; Visitor Kiosks</span>
               </label>
               <div class="flex items-center gap-1.5">
-                <a href="Datasheets/Genetec/Plugins/Genetec_ClearID_Plugin_Datasheet.pdf" target="_blank" class="text-[9px] text-emerald-300 hover:underline">PDF</a>
+                <a href="Datasheets/Genetec/Plugins/Genetec_ClearID_Plugin_Datasheet.pdf" target="_blank" rel="noopener noreferrer" class="text-[9px] text-emerald-300 hover:underline">PDF</a>
                 <span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${licRes.enableClearId ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-slate-800 text-slate-400'}">${licRes.enableClearId ? 'ON' : 'OFF'}</span>
               </div>
             </div>
@@ -920,7 +920,7 @@ function renderGenetecLicensingBuilderHtml(licRes, isEmbeddedInServers = false) 
                 <span class="text-[11px] font-bold ${licRes.enableKeyManagement ? 'text-amber-300' : 'text-slate-300'}">Medeco XT Intelligent Keys &amp; Key Cabinets</span>
               </label>
               <div class="flex items-center gap-1.5">
-                <a href="Datasheets/Genetec/Plugins/Genetec_Medeco_Key_Asset_Management_Datasheet.pdf" target="_blank" class="text-[9px] text-amber-300 hover:underline">PDF</a>
+                <a href="Datasheets/Genetec/Plugins/Genetec_Medeco_Key_Asset_Management_Datasheet.pdf" target="_blank" rel="noopener noreferrer" class="text-[9px] text-amber-300 hover:underline">PDF</a>
                 <span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${licRes.enableKeyManagement ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-slate-800 text-slate-400'}">${licRes.enableKeyManagement ? 'ON' : 'OFF'}</span>
               </div>
             </div>
@@ -947,7 +947,7 @@ function renderGenetecLicensingBuilderHtml(licRes, isEmbeddedInServers = false) 
         <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 space-y-2">
           <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 flex items-center justify-between">
             <span>4. Multi-Select Partner SDKs, PSIM &amp; IIoT</span>
-            <a href="Datasheets/Genetec/SupportedPlugins.pdf" target="_blank" class="text-[9px] text-emerald-300 hover:underline">Supported Plugins PDF</a>
+            <a href="Datasheets/Genetec/SupportedPlugins.pdf" target="_blank" rel="noopener noreferrer" class="text-[9px] text-emerald-300 hover:underline">Supported Plugins PDF</a>
           </div>
 
           <!-- Feature Toggle: Multi-Select Certified Partner SDKs (GSC-1SDK-* & GSC-1SDK) -->
@@ -986,7 +986,7 @@ function renderGenetecLicensingBuilderHtml(licRes, isEmbeddedInServers = false) 
                             <div class="text-[9px] text-slate-400 flex items-center gap-1.5">
                               <code class="text-emerald-300">${opt.sku}</code>
                               ${opt.ruleHint ? `<span class="truncate">&bull; ${opt.ruleHint}</span>` : ''}
-                              ${opt.datasheet ? `<a href="${opt.datasheet}" target="_blank" onclick="event.stopPropagation()" class="text-sky-400 hover:underline shrink-0">PDF</a>` : ''}
+                              ${opt.datasheet ? `<a href="${opt.datasheet}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-sky-400 hover:underline shrink-0">PDF</a>` : ''}
                             </div>
                           </div>
                         </label>
@@ -1025,7 +1025,7 @@ function renderGenetecLicensingBuilderHtml(licRes, isEmbeddedInServers = false) 
                 <span class="text-[11px] font-bold ${licRes.enableBuildingPsim ? 'text-sky-300' : 'text-slate-300'}">WinGuard PSIM, Mission Control, Elevator &amp; OPC</span>
               </label>
               <div class="flex items-center gap-1.5">
-                <a href="Datasheets/Genetec/Plugins/Advancis_WinGuard_PSIM_Genetec_Integration.pdf" target="_blank" class="text-[9px] text-sky-300 hover:underline">PDF</a>
+                <a href="Datasheets/Genetec/Plugins/Advancis_WinGuard_PSIM_Genetec_Integration.pdf" target="_blank" rel="noopener noreferrer" class="text-[9px] text-sky-300 hover:underline">PDF</a>
                 <span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${licRes.enableBuildingPsim ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40' : 'bg-slate-800 text-slate-400'}">${licRes.enableBuildingPsim ? 'ON' : 'OFF'}</span>
               </div>
             </div>
@@ -1091,8 +1091,8 @@ function renderGenetecLicensingBuilderHtml(licRes, isEmbeddedInServers = false) 
           <div class="text-[10px] font-bold uppercase tracking-wider text-amber-400 flex items-center justify-between gap-2">
             <span>5. Restricted Security Area (RSA) &amp; Intrusion</span>
             <div class="flex items-center gap-2 shrink-0">
-              <a href="Datasheets/Genetec/RSA.pdf" target="_blank" class="text-[9px] text-amber-300 hover:underline">RSA Guide PDF</a>
-              <a href="Datasheets/Genetec/Plugins/Genetec_RSA_Surveillance_Plugin_Datasheet.pdf" target="_blank" class="text-[9px] text-amber-300 hover:underline">Plugin PDF</a>
+              <a href="Datasheets/Genetec/RSA.pdf" target="_blank" rel="noopener noreferrer" class="text-[9px] text-amber-300 hover:underline">RSA Guide PDF</a>
+              <a href="Datasheets/Genetec/Plugins/Genetec_RSA_Surveillance_Plugin_Datasheet.pdf" target="_blank" rel="noopener noreferrer" class="text-[9px] text-amber-300 hover:underline">Plugin PDF</a>
             </div>
           </div>
 
@@ -1104,7 +1104,7 @@ function renderGenetecLicensingBuilderHtml(licRes, isEmbeddedInServers = false) 
                 <span class="text-[11px] font-bold ${licRes.enableRsa ? 'text-amber-300' : 'text-slate-300'}">Restricted Security Area (Quanergy, SpotterRF, SW Microwave)</span>
               </label>
               <div class="flex items-center gap-1.5">
-                <a href="Datasheets/Genetec/Plugins/Quanergy_Genetec_RSA_Integration.pdf" target="_blank" class="text-[9px] text-amber-300 hover:underline">LiDAR PDF</a>
+                <a href="Datasheets/Genetec/Plugins/Quanergy_Genetec_RSA_Integration.pdf" target="_blank" rel="noopener noreferrer" class="text-[9px] text-amber-300 hover:underline">LiDAR PDF</a>
                 <span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${licRes.enableRsa ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-slate-800 text-slate-400'}">${licRes.enableRsa ? 'ON' : 'OFF'}</span>
               </div>
             </div>
@@ -1211,7 +1211,7 @@ function renderGenetecLicensingBuilderHtml(licRes, isEmbeddedInServers = false) 
               <div class="text-[10px] text-slate-300 leading-snug">${svPlan.archiverReason}</div>
               ${typeof renderApplianceBuildOptionsAndAccessoriesHtml === 'function' ? renderApplianceBuildOptionsAndAccessoriesHtml(prim) : ''}
               <div class="flex items-center justify-between pt-1">
-                <a href="${prim.datasheetPath}" target="_blank" class="text-[10px] text-indigo-400 hover:underline flex items-center gap-1">
+                <a href="${prim.datasheetPath}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-indigo-400 hover:underline flex items-center gap-1">
                   <i data-lucide="external-link" class="w-3 h-3"></i>
                   <span>Official Hardware Datasheet</span>
                 </a>
@@ -1250,7 +1250,7 @@ function renderGenetecLicensingBuilderHtml(licRes, isEmbeddedInServers = false) 
                     <div>
                       <span class="font-bold text-indigo-300">${rp.name}</span> (+${rp.cores}C / +${rp.ramGb}GB): ${rp.rule}
                     </div>
-                    ${rp.datasheet ? `<a href="${rp.datasheet}" target="_blank" class="text-sky-400 hover:underline shrink-0">PDF</a>` : ''}
+                    ${rp.datasheet ? `<a href="${rp.datasheet}" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline shrink-0">PDF</a>` : ''}
                   </div>
                 `).join('')}
               </div>
@@ -1271,21 +1271,21 @@ function renderGenetecLicensingBuilderHtml(licRes, isEmbeddedInServers = false) 
           <span>Plugin &amp; Multi-Role Server Sizing Datasheets:</span>
         </span>
         <div class="flex flex-wrap items-center gap-1.5">
-          <a href="Datasheets/Genetec/EN.Security Center Administrator Guide 5.14.pdf" target="_blank" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-indigo-500/50 text-indigo-300 font-semibold">SC 5.14 Admin Guide</a>
-          <a href="Datasheets/Genetec/EN.Synergis Supported Hardware and Features 12.0_3.3_5.14.xlsx" target="_blank" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-purple-500/50 text-purple-300 font-semibold">Synergis 12.0 / SCL 3.3 Matrix</a>
-          <a href="Datasheets/Genetec/Plugins/EN.Sipelia User Guide 2.14.0.0.pdf" target="_blank" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-sky-500/50 text-sky-300 font-semibold">Sipelia 2.14 User Guide</a>
-          <a href="Datasheets/Genetec/Plugins/EN.DMP Intrusion Panel Extension Guide 4.5.0.pdf" target="_blank" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-amber-500/50 text-amber-300 font-semibold">DMP Intrusion 4.5.0 Guide</a>
-          <a href="Datasheets/Genetec/Plugins/EN.Genetec Mission Control Deployment Guide 3.4.1.0.pdf" target="_blank" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-emerald-500/50 text-emerald-300 font-semibold">Mission Control 3.4.1.0 Guide</a>
-          <a href="Datasheets/Genetec/Plugins/Genetec_RSA_Surveillance_Plugin_Datasheet.pdf" target="_blank" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 font-semibold">RSA / SpotterRF / SWM</a>
-          <a href="Datasheets/Genetec/Plugins/Quanergy_Genetec_RSA_Integration.pdf" target="_blank" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 font-semibold">Quanergy LiDAR RSA</a>
-          <a href="Datasheets/Genetec/Plugins/Suprema_Genetec_Security_Center_Integration.pdf" target="_blank" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-purple-300 font-semibold">Suprema Plugin v1.00</a>
-          <a href="Datasheets/Genetec/Plugins/Corsight Syfty Genetec - User Guide 2026.pdf" target="_blank" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-indigo-300 font-semibold">Corsight Syfty 2026</a>
-          <a href="Datasheets/Genetec/Plugins/StreamConnect_for_Genetec_v2_1_User_Guide.pdf" target="_blank" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-emerald-300 font-semibold">Allied Telesis StreamConnect v2.1</a>
-          <a href="Datasheets/Genetec/Plugins/Genetec_Identity_Biometrics_Plugins_Datasheet.pdf" target="_blank" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-purple-300 font-semibold">IDEMIA / iDBridge / Princeton / ID Scanner</a>
-          <a href="Datasheets/Genetec/Plugins/Genetec_ClearID_Plugin_Datasheet.pdf" target="_blank" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-emerald-300 font-semibold">ClearID &amp; Card Sync</a>
-          <a href="Datasheets/Genetec/Plugins/Telaeris_XPressEntry_Genetec_Integration.pdf" target="_blank" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-emerald-300 font-semibold">Telaeris XpressEntry</a>
-          <a href="Datasheets/Genetec/Plugins/Genetec_Medeco_Key_Asset_Management_Datasheet.pdf" target="_blank" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 font-semibold">Medeco XT &amp; Key Cabinets</a>
-          <a href="Datasheets/Genetec/Plugins/BriefCam_Corsight_Video_Analytics_Genetec_Integration.pdf" target="_blank" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-indigo-300 font-semibold">BriefCam Analytics</a>
+          <a href="Datasheets/Genetec/EN.Security Center Administrator Guide 5.14.pdf" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-indigo-500/50 text-indigo-300 font-semibold">SC 5.14 Admin Guide</a>
+          <a href="Datasheets/Genetec/EN.Synergis Supported Hardware and Features 12.0_3.3_5.14.xlsx" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-purple-500/50 text-purple-300 font-semibold">Synergis 12.0 / SCL 3.3 Matrix</a>
+          <a href="Datasheets/Genetec/Plugins/EN.Sipelia User Guide 2.14.0.0.pdf" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-sky-500/50 text-sky-300 font-semibold">Sipelia 2.14 User Guide</a>
+          <a href="Datasheets/Genetec/Plugins/EN.DMP Intrusion Panel Extension Guide 4.5.0.pdf" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-amber-500/50 text-amber-300 font-semibold">DMP Intrusion 4.5.0 Guide</a>
+          <a href="Datasheets/Genetec/Plugins/EN.Genetec Mission Control Deployment Guide 3.4.1.0.pdf" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-emerald-500/50 text-emerald-300 font-semibold">Mission Control 3.4.1.0 Guide</a>
+          <a href="Datasheets/Genetec/Plugins/Genetec_RSA_Surveillance_Plugin_Datasheet.pdf" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 font-semibold">RSA / SpotterRF / SWM</a>
+          <a href="Datasheets/Genetec/Plugins/Quanergy_Genetec_RSA_Integration.pdf" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 font-semibold">Quanergy LiDAR RSA</a>
+          <a href="Datasheets/Genetec/Plugins/Suprema_Genetec_Security_Center_Integration.pdf" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-purple-300 font-semibold">Suprema Plugin v1.00</a>
+          <a href="Datasheets/Genetec/Plugins/Corsight Syfty Genetec - User Guide 2026.pdf" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-indigo-300 font-semibold">Corsight Syfty 2026</a>
+          <a href="Datasheets/Genetec/Plugins/StreamConnect_for_Genetec_v2_1_User_Guide.pdf" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-emerald-300 font-semibold">Allied Telesis StreamConnect v2.1</a>
+          <a href="Datasheets/Genetec/Plugins/Genetec_Identity_Biometrics_Plugins_Datasheet.pdf" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-purple-300 font-semibold">IDEMIA / iDBridge / Princeton / ID Scanner</a>
+          <a href="Datasheets/Genetec/Plugins/Genetec_ClearID_Plugin_Datasheet.pdf" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-emerald-300 font-semibold">ClearID &amp; Card Sync</a>
+          <a href="Datasheets/Genetec/Plugins/Telaeris_XPressEntry_Genetec_Integration.pdf" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-emerald-300 font-semibold">Telaeris XpressEntry</a>
+          <a href="Datasheets/Genetec/Plugins/Genetec_Medeco_Key_Asset_Management_Datasheet.pdf" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 font-semibold">Medeco XT &amp; Key Cabinets</a>
+          <a href="Datasheets/Genetec/Plugins/BriefCam_Corsight_Video_Analytics_Genetec_Integration.pdf" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-indigo-300 font-semibold">BriefCam Analytics</a>
         </div>
       </div>
 

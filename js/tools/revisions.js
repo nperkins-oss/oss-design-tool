@@ -110,6 +110,7 @@ const RevisionEngine = {
   },
 
   captureCurrentSnapshot(code, name, notes, author = "Lead Designer") {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Create revision snapshot")) return null;
     const projId = typeof StorageService !== "undefined" ? StorageService.getActiveProjectId() : "default";
     const projName = typeof StorageService !== "undefined" ? StorageService.getActiveProjectName() : "Project";
 
@@ -135,11 +136,13 @@ const RevisionEngine = {
   },
 
   deleteRevision(revId, projId = null) {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Delete revision snapshot")) return;
     const list = this.getRevisions(projId).filter(r => r.id !== revId);
     this.saveRevisions(list, projId);
   },
 
   restoreRevision(revId, projId = null) {
+    if (typeof guardWriteAccess === "function" && !guardWriteAccess("Restore revision snapshot")) return false;
     const list = this.getRevisions(projId);
     const target = list.find(r => r.id === revId);
     if (!target || !target.data) return false;
@@ -586,35 +589,65 @@ function renderRevisionTimeline() {
   if (window.lucide) lucide.createIcons();
 }
 
-function promptCreateRevisionSnapshot() {
+async function promptCreateRevisionSnapshot() {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Capture revision milestone")) return;
   const revCount = RevisionEngine.getRevisions().length;
   const defaultCode = revCount === 0 ? "Rev 0" : `Rev ${String.fromCharCode(64 + revCount)}`;
-  const code = prompt("Enter Revision / Milestone Code (e.g. Rev 0, Rev A, CO-01):", defaultCode);
-  if (!code) return;
+  const defaultAuthor = (typeof AuthManager !== "undefined" && typeof AuthManager.getUserEmail === "function")
+    ? AuthManager.getUserEmail()
+    : "Lead Systems Engineer";
 
-  const name = prompt("Milestone Name / Purpose (e.g. 50% DD Submittal, Client Value Engineering):", `${code} Submittal Baseline`);
-  if (!name) return;
+  const formRes = await OSSDialog.form({
+    title: "Capture Project Revision Milestone",
+    message: "Freeze an immutable baseline snapshot of the current BOM, floorplans, and topology for change-order comparisons.",
+    icon: "git-branch",
+    confirmLabel: "Capture Milestone",
+    fields: [
+      { name: "code", label: "Revision / Milestone Code", defaultValue: defaultCode, placeholder: "e.g. Rev 0, Rev A, CO-01", mono: true, required: true },
+      { name: "name", label: "Milestone Name / Purpose", defaultValue: `${defaultCode} Submittal Baseline`, placeholder: "e.g. 50% DD Submittal, Client Value Engineering", required: true },
+      { name: "author", label: "Author / Lead Engineer", defaultValue: defaultAuthor, required: true },
+      { name: "notes", label: "Revision Notes & Scope Summary", type: "textarea", rows: 3, defaultValue: "Design milestone freeze snapshot.", required: false }
+    ]
+  });
+  if (!formRes) return;
 
-  const notes = prompt("Revision Notes / Scope Summary:", "Design milestone freeze snapshot.");
-  const author = prompt("Author / Designer Name:", "Lead Systems Engineer") || "Lead Systems Engineer";
-
-  RevisionEngine.captureCurrentSnapshot(code.trim(), name.trim(), (notes || '').trim(), author.trim());
+  RevisionEngine.captureCurrentSnapshot(
+    String(formRes.code || defaultCode).trim(),
+    String(formRes.name || `${defaultCode} Submittal Baseline`).trim(),
+    String(formRes.notes || "").trim(),
+    String(formRes.author || defaultAuthor).trim()
+  );
   renderRevisionTimeline();
   if (typeof showToast === "function") {
-    showToast(`Captured milestone snapshot: ${code}`);
+    showToast(`Captured milestone snapshot: ${formRes.code}`);
   }
 }
 
-function deleteRevisionItem(revId) {
-  if (!confirm("Are you sure you want to delete this revision milestone?")) return;
+async function deleteRevisionItem(revId) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Delete revision milestone")) return;
+  const ok = await OSSDialog.confirm({
+    title: "Delete Revision Milestone?",
+    message: "Are you sure you want to permanently delete this historical revision snapshot?",
+    danger: true,
+    confirmLabel: "Delete Revision"
+  });
+  if (!ok) return;
   RevisionEngine.deleteRevision(revId);
   renderRevisionTimeline();
 }
 
-function confirmRestoreRevision(revId) {
-  if (!confirm("WARNING: Reverting will replace the current active BOM and physical layout with this historical snapshot. Continue?")) return;
-  const ok = RevisionEngine.restoreRevision(revId);
-  if (ok) {
+async function confirmRestoreRevision(revId) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Restore revision milestone")) return;
+  const ok = await OSSDialog.confirm({
+    title: "Restore Workspace to Historical Revision?",
+    message: "Reverting will replace the active working BOM, floorplan layout, and topology with this historical milestone snapshot.",
+    variant: "warning",
+    icon: "rotate-ccw",
+    confirmLabel: "Restore Milestone"
+  });
+  if (!ok) return;
+  const restored = RevisionEngine.restoreRevision(revId);
+  if (restored) {
     closeRevisionModal();
     if (typeof showToast === "function") {
       showToast("Workspace successfully restored to historical revision!");
@@ -946,8 +979,12 @@ function printChangeOrderReport() {
     </html>
   `);
   w.document.close();
-  w.focus();
-  w.print();
+  try { w.opener = null; } catch (e) {}
+  const imgs = Array.from(w.document.images || []);
+  Promise.all(imgs.map(img => img.complete ? Promise.resolve() : new Promise(res => { img.onload = res; img.onerror = res; }))).then(() => {
+    w.focus();
+    w.print();
+  });
 }
 
 // Window Compatibility Exports

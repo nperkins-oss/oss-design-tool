@@ -900,7 +900,8 @@ function selectMatrixTracePort(switchInstanceId, portNum, event) {
   renderPortMatrixStudioContent(switchInstanceId);
 }
 
-function promptOverridePortPatchMapping(switchInstanceId, portNum) {
+async function promptOverridePortPatchMapping(switchInstanceId, portNum) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Override patch panel mapping")) return;
   const sw = projectBOM.find(i => i.instanceId === switchInstanceId);
   if (!sw) return;
   const ports = (typeof PortEngine !== "undefined") ? PortEngine.initSwitchPorts(sw) : (sw.physicalPorts || []);
@@ -915,11 +916,19 @@ function promptOverridePortPatchMapping(switchInstanceId, portNum) {
   const currentPanel = p.customPatchPanelId || pm.patchPanelId || "PP-U1-TOP";
   const currentJack = p.customKeystoneJack || pm.keystoneJackNumber || (((p.unitPortNumber || p.portNumber) - 1) % 24) + 1;
 
-  const newPanel = prompt(`Custom Patch Panel ID for ${p.shortLabel || `Port ${portNum}`} (leave blank to reset to automatic):`, currentPanel);
-  if (newPanel === null) return;
+  const formRes = await OSSDialog.form({
+    title: `Patch Panel Override — ${p.shortLabel || `Port ${portNum}`}`,
+    message: "Specify a custom Patch Panel ID and Keystone Jack # (or clear Patch Panel ID to reset to automatic Sandwich/Pod mapping).",
+    confirmLabel: "Save Mapping",
+    fields: [
+      { name: "panelId", label: "Patch Panel ID", defaultValue: currentPanel, placeholder: "Leave empty for automatic", mono: true, required: false },
+      { name: "jackNum", label: "Keystone Jack # (1–48)", type: "number", min: 1, max: 48, defaultValue: String(currentJack), mono: true, required: false }
+    ]
+  });
+  if (!formRes) return;
 
-  const newJackStr = prompt(`Keystone Jack # (1-48) on ${newPanel.trim() || currentPanel}:`, String(currentJack));
-  if (newJackStr === null) return;
+  const newPanel = String(formRes.panelId || "");
+  const newJackStr = String(formRes.jackNum || currentJack);
 
   if (!newPanel.trim()) {
     delete p.customPatchPanelId;
@@ -943,6 +952,7 @@ function promptOverridePortPatchMapping(switchInstanceId, portNum) {
 }
 
 function updateMatrixPortVlan(switchInstanceId, portNumber, vlanVal) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify port VLAN")) return;
   const sw = projectBOM.find(i => i.instanceId === switchInstanceId);
   if (!sw) return;
   const ports = sw.physicalPorts || sw.portsList || [];
@@ -1018,6 +1028,7 @@ function jumpFromMatrixStudioToTopology() {
 }
 
 function disconnectMatrixPort(switchInstanceId, portNumber) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Disconnect switch port")) return;
   const sw = projectBOM.find(i => i.instanceId === switchInstanceId);
   if (!sw) return;
 
@@ -1043,6 +1054,7 @@ function disconnectMatrixPort(switchInstanceId, portNumber) {
 }
 
 function connectDeviceFromMatrix(switchInstanceId, portNumber, deviceInstanceId) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Connect device to switch port")) return;
   if (!deviceInstanceId) return;
   const sw = projectBOM.find(i => i.instanceId === switchInstanceId);
   const dev = projectBOM.find(i => i.instanceId === deviceInstanceId);

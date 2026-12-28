@@ -988,7 +988,8 @@ function changeRawSkuQty(skuKey, delta) {
   }
 }
 
-function deleteRawSkuFromBOM(skuKey) {
+function deleteRawSkuFromBOM(skuKey, skipConfirm = false) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Remove SKU from BOM")) return;
   if (typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return;
 
   const matchingItems = projectBOM.filter(item => {
@@ -1000,7 +1001,15 @@ function deleteRawSkuFromBOM(skuKey) {
 
   const skuName = matchingItems[0].model || skuKey;
   const totalUnits = matchingItems.reduce((acc, x) => acc + (x.qty || 1), 0);
-  if (!confirm(`Are you sure you want to remove all ${totalUnits} unit(s) of ${skuName} from the project BOM?`)) {
+  if (!skipConfirm && typeof OSSDialog !== "undefined") {
+    OSSDialog.confirm({
+      title: `Remove All ${totalUnits}x ${skuName}?`,
+      message: `This will remove every instance of "${skuName}" (${totalUnits} total unit${totalUnits === 1 ? "" : "s"}) from the project quote BOM.`,
+      danger: true,
+      confirmLabel: "Remove All Units"
+    }).then((ok) => {
+      if (ok) deleteRawSkuFromBOM(skuKey, true);
+    });
     return;
   }
 
