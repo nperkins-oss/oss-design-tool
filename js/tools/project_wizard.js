@@ -224,6 +224,8 @@ const DEFAULT_PROJECT_STANDARDS = {
     cameraVendors: ["Axis Communications", "Hanwha Vision", "Avigilon"],
     retentionDays: 30,
     promptAnalytics: true,
+    includeGenericCameraBudgetaryPricing: true,
+    genericCameraPriceOverrides: {},
     serversInScope: true,
     licensingInScope: true,
     headEndInScope: true
@@ -1246,6 +1248,9 @@ function openProjectWizardModal(mode = "create", options = {}) {
   } else {
     wizardDraftState = JSON.parse(JSON.stringify(DEFAULT_PROJECT_STANDARDS));
     wizardDraftState.metadata.projectName = "New Security Design";
+    if (typeof window.FEATURE_FLAGS !== "undefined" && !window.FEATURE_FLAGS.enableAccessControl) {
+      wizardDraftState.accessControl.enabled = false;
+    }
   }
 
   // Update Header UI elements & Start Mode Row
@@ -1334,10 +1339,16 @@ function validateWizardStep1Inputs() {
   return true;
 }
 
+function isWizardAccessControlFeatureEnabled() {
+  return typeof window.FEATURE_FLAGS === "undefined" || window.FEATURE_FLAGS.enableAccessControl !== false;
+}
+
 /**
- * Transitions between wizard steps (1, 2, 3, 4, or 5)
+ * Transitions between wizard steps (1, 2, 3, 4, or 5; skips 3 when enableAccessControl === false)
  */
 function setProjectWizardStep(step, skipSync = false) {
+  const acsFeatureEnabled = isWizardAccessControlFeatureEnabled();
+
   // Validate step 1 before proceeding forward
   if (step > 1 && currentWizardStep === 1) {
     if (!validateWizardStep1Inputs()) return;
@@ -1348,14 +1359,37 @@ function setProjectWizardStep(step, skipSync = false) {
     updateWizardStateFromUI();
   }
 
-  currentWizardStep = Math.max(1, Math.min(WIZARD_TOTAL_STEPS, step));
+  let targetStep = Math.max(1, Math.min(WIZARD_TOTAL_STEPS, step));
+  if (!acsFeatureEnabled && targetStep === 3) {
+    targetStep = (step >= currentWizardStep) ? 4 : 2;
+  }
+  currentWizardStep = targetStep;
+
+  const pill3 = document.getElementById("wizStepPill-3");
+  if (pill3) {
+    pill3.classList.toggle("hidden", !acsFeatureEnabled);
+    if (pill3.previousElementSibling) {
+      pill3.previousElementSibling.classList.toggle("hidden", !acsFeatureEnabled);
+    }
+  }
+  const acsToggleEl = document.getElementById("wizAcsToggle");
+  if (acsToggleEl && typeof acsToggleEl.closest === "function") {
+    const acsScopeCard = acsToggleEl.closest("div.rounded-xl");
+    if (acsScopeCard) acsScopeCard.classList.toggle("hidden", !acsFeatureEnabled);
+  }
+
+  const visibleSteps = acsFeatureEnabled ? [1, 2, 3, 4, 5] : [1, 2, 4, 5];
 
   // Update step indicators
   for (let i = 1; i <= WIZARD_TOTAL_STEPS; i++) {
     const pill = document.getElementById(`wizStepPill-${i}`);
     const checkIcon = document.getElementById(`wizStepCheck-${i}`);
     const numBadge = document.getElementById(`wizStepNum-${i}`);
-    if (pill) {
+    if (numBadge) {
+      const displayIdx = visibleSteps.indexOf(i);
+      if (displayIdx >= 0) numBadge.textContent = String(displayIdx + 1);
+    }
+    if (pill && (acsFeatureEnabled || i !== 3)) {
       if (i === currentWizardStep) {
         pill.className = "flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-brand-600 text-white shadow-md shadow-brand-500/20 border border-brand-400/40 transition-all shrink-0";
         if (checkIcon) checkIcon.classList.add("hidden");
@@ -1387,8 +1421,9 @@ function setProjectWizardStep(step, skipSync = false) {
   const nextBtn = document.getElementById("wizardNextBtn");
   const submitBtn = document.getElementById("wizardSubmitBtn");
 
+  const visiblePos = Math.max(1, visibleSteps.indexOf(currentWizardStep) + 1);
   if (stepCounter) {
-    stepCounter.textContent = `Step ${currentWizardStep} of ${WIZARD_TOTAL_STEPS}`;
+    stepCounter.textContent = `Step ${visiblePos} of ${visibleSteps.length}`;
   }
   if (quickBtn) {
     quickBtn.classList.toggle("hidden", currentWizardMode !== "create" || currentWizardStep === WIZARD_TOTAL_STEPS);
@@ -1401,7 +1436,9 @@ function setProjectWizardStep(step, skipSync = false) {
     if (currentWizardStep === 1) {
       nextBtn.innerHTML = '<span>Next: Video &amp; VMS</span><i data-lucide="arrow-right" class="w-4 h-4"></i>';
     } else if (currentWizardStep === 2) {
-      nextBtn.innerHTML = '<span>Next: Access Control</span><i data-lucide="arrow-right" class="w-4 h-4"></i>';
+      nextBtn.innerHTML = acsFeatureEnabled
+        ? '<span>Next: Access Control</span><i data-lucide="arrow-right" class="w-4 h-4"></i>'
+        : '<span>Next: Switching &amp; VLANs</span><i data-lucide="arrow-right" class="w-4 h-4"></i>';
     } else if (currentWizardStep === 3) {
       nextBtn.innerHTML = '<span>Next: Switching &amp; VLANs</span><i data-lucide="arrow-right" class="w-4 h-4"></i>';
     } else if (currentWizardStep === 4) {
@@ -1683,6 +1720,7 @@ function updateWizardStateFromUI() {
   const serversInScope = srvToggle ? srvToggle.checked : true;
   const licensingInScope = licToggle ? licToggle.checked : true;
 
+  const prevVms = wizardDraftState.vms || {};
   wizardDraftState.vms = {
     enabled: vmsToggle ? vmsToggle.checked : true,
     cameraDesignMode: camModeEl?.value === "specific" ? "specific" : "generic",
@@ -1692,6 +1730,10 @@ function updateWizardStateFromUI() {
     cameraVendors: checkedCamVendors.length > 0 ? checkedCamVendors : ["Axis Communications", "Hanwha Vision"],
     retentionDays: vmsRetention ? (parseInt(vmsRetention.value, 10) || 30) : 30,
     promptAnalytics: vmsAnalytics ? vmsAnalytics.checked : true,
+    includeGenericCameraBudgetaryPricing: prevVms.includeGenericCameraBudgetaryPricing !== false,
+    genericCameraPriceOverrides: (prevVms.genericCameraPriceOverrides && typeof prevVms.genericCameraPriceOverrides === "object")
+      ? Object.assign({}, prevVms.genericCameraPriceOverrides)
+      : {},
     serversInScope,
     licensingInScope,
     headEndInScope: serversInScope || licensingInScope
@@ -2593,7 +2635,10 @@ function syncRuntimeEnginesFromProjectDefaults(defaults = null) {
     }
   }
 
-  // 6. Cabling, Fiber, Optics Sourcing & DOR Scope Selectors
+  // 6. Cabling, Fiber, Optics Sourcing, Generic Camera Budgetary Pricing & DOR Scope Selectors
+  if (typeof syncGenericCameraBudgetaryPricesToWorkspace === "function") {
+    syncGenericCameraBudgetaryPricesToWorkspace(true);
+  }
   syncAllOpticsAndScopeUI();
   applyProjectFocusMode();
 

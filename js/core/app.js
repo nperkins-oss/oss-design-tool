@@ -5,8 +5,8 @@
 // =========================================================================
 
 // Version & Build Information (Single Source of Truth — synced via scripts/bump_version.py)
-const APP_VERSION = "0.11.0-beta.14";
-const BUILD_NUMBER = "2026.12.28.0952";
+const APP_VERSION = "0.11.0-beta.15";
+const BUILD_NUMBER = "2026.12.28.1328";
 const SCHEMA_VERSION = "2.2.0";
 
 function getAppEnvironment() {
@@ -193,11 +193,32 @@ function applyFeatureFlagsToDOM() {
     if (el) el.classList.toggle("hidden", !FEATURE_FLAGS.enableWalkAudit);
   });
 
-  // 2. Hide/show Access Control layer filter on Physical Layout
-  ["layerBtn-access", "physLayerLabel-access"].forEach(id => {
+  // 2. Hide/show Access Control layer filter, BOM category option, Wizard Step 3 & Door Builder navigation pills
+  ["layerBtn-access", "physLayerLabel-access", "calc-nav-doors", "wizStepPill-3"].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.classList.toggle("hidden", !FEATURE_FLAGS.enableAccessControl);
+    if (el) {
+      el.classList.toggle("hidden", !FEATURE_FLAGS.enableAccessControl);
+      if (id === "wizStepPill-3" && el.previousElementSibling) {
+        el.previousElementSibling.classList.toggle("hidden", !FEATURE_FLAGS.enableAccessControl);
+      }
+    }
   });
+  const acsToggleEl = document.getElementById("wizAcsToggle");
+  if (acsToggleEl && typeof acsToggleEl.closest === "function") {
+    const acsScopeCard = acsToggleEl.closest("div.rounded-xl");
+    if (acsScopeCard) acsScopeCard.classList.toggle("hidden", !FEATURE_FLAGS.enableAccessControl);
+  }
+  const bomCatEl = document.getElementById("bomCategoryFilter");
+  if (bomCatEl && typeof bomCatEl.querySelector === "function") {
+    const acsOpt = bomCatEl.querySelector('option[value="access_control"]');
+    if (acsOpt) {
+      acsOpt.hidden = !FEATURE_FLAGS.enableAccessControl;
+      acsOpt.disabled = !FEATURE_FLAGS.enableAccessControl;
+    }
+    if (!FEATURE_FLAGS.enableAccessControl && bomCatEl.value === "access_control") {
+      bomCatEl.value = "all";
+    }
+  }
 
   // 3. Hide/show Optical FOV/DORI details on Physical Layout if disabled
   ["physToggleFovBtn", "btnToggleCameraFov", "btnToggleDoriBands"].forEach(id => {

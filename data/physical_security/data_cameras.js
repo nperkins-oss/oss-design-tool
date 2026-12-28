@@ -33,7 +33,8 @@ const GENERIC_CAMERA_TYPES = [
     powerConsumptionWatts: 9.0,
     maxPowerWatts: 12.95,
     fieldOfViewDeg: 100,
-    msrp: 0,
+    budgetaryMsrp: 650,
+    msrp: 650,
     recommendedUpgradeSkus: ["02327-001", "XNO-6080R"],
     keyFeatures: [
       "Standard 1080p (2MP) single-sensor IP camera baseline for initial design",
@@ -65,7 +66,8 @@ const GENERIC_CAMERA_TYPES = [
     powerConsumptionWatts: 10.5,
     maxPowerWatts: 12.95,
     fieldOfViewDeg: 100,
-    msrp: 0,
+    budgetaryMsrp: 795,
+    msrp: 795,
     recommendedUpgradeSkus: ["5.0C-H5A-DO1", "02327-001"],
     keyFeatures: [
       "Standard 4MP (2K QHD) single-sensor IP camera baseline for initial design",
@@ -97,7 +99,8 @@ const GENERIC_CAMERA_TYPES = [
     powerConsumptionWatts: 11.0,
     maxPowerWatts: 12.95,
     fieldOfViewDeg: 95,
-    msrp: 0,
+    budgetaryMsrp: 950,
+    msrp: 950,
     recommendedUpgradeSkus: ["5.0C-H5A-DO1"],
     keyFeatures: [
       "Standard 5MP single-sensor IP camera baseline for initial design",
@@ -129,7 +132,8 @@ const GENERIC_CAMERA_TYPES = [
     powerConsumptionWatts: 15.0,
     maxPowerWatts: 25.5,
     fieldOfViewDeg: 100,
-    msrp: 0,
+    budgetaryMsrp: 1250,
+    msrp: 1250,
     recommendedUpgradeSkus: ["02131-001", "XNV-8081Z", "NDV-5704-AL"],
     keyFeatures: [
       "4K UHD (8MP) single-sensor IP camera baseline with IR/heater headroom",
@@ -161,7 +165,8 @@ const GENERIC_CAMERA_TYPES = [
     powerConsumptionWatts: 11.5,
     maxPowerWatts: 12.95,
     fieldOfViewDeg: 360,
-    msrp: 0,
+    budgetaryMsrp: 750,
+    msrp: 750,
     recommendedUpgradeSkus: ["02329-001", "XNF-9010RV"],
     keyFeatures: [
       "6MP 360° hemispherical fisheye camera baseline for full-room overview",
@@ -193,7 +198,8 @@ const GENERIC_CAMERA_TYPES = [
     powerConsumptionWatts: 16.0,
     maxPowerWatts: 25.5,
     fieldOfViewDeg: 360,
-    msrp: 0,
+    budgetaryMsrp: 950,
+    msrp: 950,
     recommendedUpgradeSkus: ["02330-001", "XNF-9010RV"],
     keyFeatures: [
       "12MP high-resolution 360° fisheye camera baseline with IR illumination",
@@ -225,7 +231,8 @@ const GENERIC_CAMERA_TYPES = [
     powerConsumptionWatts: 16.5,
     maxPowerWatts: 25.5,
     fieldOfViewDeg: 180,
-    msrp: 0,
+    budgetaryMsrp: 995,
+    msrp: 995,
     recommendedUpgradeSkus: ["02483-001", "PNM-7082RVZD"],
     keyFeatures: [
       "Bi-directional / hallway Dual-Sensor (2x 2MP 1080p) camera baseline on a single IP drop",
@@ -257,7 +264,8 @@ const GENERIC_CAMERA_TYPES = [
     powerConsumptionWatts: 22.0,
     maxPowerWatts: 25.5,
     fieldOfViewDeg: 270,
-    msrp: 0,
+    budgetaryMsrp: 1695,
+    msrp: 1695,
     recommendedUpgradeSkus: ["02813-001", "PNM-C16083RVQ"],
     keyFeatures: [
       "Quad-head (4x 4MP = 16MP) 180°/270°/360° multi-sensor camera on a single network drop",
@@ -289,7 +297,8 @@ const GENERIC_CAMERA_TYPES = [
     powerConsumptionWatts: 48.0,
     maxPowerWatts: 60.0,
     fieldOfViewDeg: 360,
-    msrp: 0,
+    budgetaryMsrp: 3650,
+    msrp: 3650,
     recommendedUpgradeSkus: ["PNM-9322VQP", "01980-004"],
     keyFeatures: [
       "4x multi-directional overview sensors plus 1x motorized optical zoom PTZ on a single drop",
@@ -321,7 +330,8 @@ const GENERIC_CAMERA_TYPES = [
     powerConsumptionWatts: 22.0,
     maxPowerWatts: 30.0,
     fieldOfViewDeg: 65,
-    msrp: 0,
+    budgetaryMsrp: 1895,
+    msrp: 1895,
     recommendedUpgradeSkus: ["XNV-8081Z", "01980-004"],
     keyFeatures: [
       "Motorized Pan-Tilt-Zoom (PTZ) camera baseline (30fps continuous motion tracking)",
@@ -353,7 +363,8 @@ const GENERIC_CAMERA_TYPES = [
     powerConsumptionWatts: 45.0,
     maxPowerWatts: 60.0,
     fieldOfViewDeg: 35,
-    msrp: 0,
+    budgetaryMsrp: 1650,
+    msrp: 1650,
     recommendedUpgradeSkus: ["01751-001", "XNO-6123R"],
     keyFeatures: [
       "Dedicated LPR / ANPR vehicle capture camera with high-output pulsed IR & environmental heater",

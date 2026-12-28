@@ -27,29 +27,29 @@ function addDoorPackageToBom(skipConfirm = false) {
   if (typeof addToBOM !== "function") return;
 
   if (preset === "ip_edge_door") {
-    addToBOM("axis-a1001", doors);
-    addToBOM("hid-signo-40", doors);
-    addToBOM("hes-1006-electric-strike", doors);
-    addToBOM("bosch-ds160-rex", doors);
-    addToBOM("gri-180-12-dps", doors);
+    addToBOM("axis-a1001-network-controller", doors);
+    addToBOM("hid-signo-40-smart-reader", doors);
+    addToBOM("hes-1006-mortise-strike", doors);
+    addToBOM("bosch-ds160-rex-sensor", doors);
+    addToBOM("gri-180-12-dps-contact", doors);
   } else {
     const controllersNeeded = Math.ceil(doors / 2);
-    addToBOM("mercury-lp1502", controllersNeeded);
+    addToBOM("mercury-lp1502-poe-controller", controllersNeeded);
     if (controllersNeeded >= 2) {
-      addToBOM("altronix-trove2m2", Math.ceil(controllersNeeded / 4));
+      addToBOM("altronix-trove2v2", Math.ceil(controllersNeeded / 4));
     }
-    addToBOM("hid-signo-40", doors);
+    addToBOM("hid-signo-40-smart-reader", doors);
     if (preset === "rim_exit_strike") {
-      addToBOM("hes-9600-surface-strike", doors);
-      addToBOM("gri-180-12-dps", doors);
+      addToBOM("hes-9600-rim-strike", doors);
+      addToBOM("gri-180-12-dps-contact", doors);
     } else if (preset === "perimeter_maglock") {
       addToBOM("securitron-m62-maglock", doors);
-      addToBOM("sentrol-1078c-dps", doors);
+      addToBOM("sentrol-1078c-dps-contact", doors);
     } else {
-      addToBOM("hes-1006-electric-strike", doors);
-      addToBOM("gri-180-12-dps", doors);
+      addToBOM("hes-1006-mortise-strike", doors);
+      addToBOM("gri-180-12-dps-contact", doors);
     }
-    addToBOM("bosch-ds160-rex", doors);
+    addToBOM("bosch-ds160-rex-sensor", doors);
   }
 
   if (typeof showToast === "function") {
@@ -71,102 +71,102 @@ const DOOR_BUILDER_PRESETS = {
     id: "standard_strike",
     vendor: "mercury",
     label: "Mercury LP1502 • Standard Interior / Mortise Strike Door (2-Door Panel)",
-    controllerId: "mercury-lp1502",
+    controllerId: "mercury-lp1502-poe-controller",
     controllerLabel: "Mercury LP1502 (2-Door Intelligent Controller via Cloud Link)",
     doorsPerController: 2,
     requiresCloudLink: true,
     isGenetecSuppliedHardware: true,
-    readerId: "hid-signo-40",
+    readerId: "hid-signo-40-smart-reader",
     readerLabel: "HID Signo 40 OSDP/BLE Wall Reader",
-    lockId: "hes-1006-electric-strike",
+    lockId: "hes-1006-mortise-strike",
     lockLabel: "HES 1006 Series Heavy-Duty Electric Strike",
-    rexId: "bosch-ds160-rex",
+    rexId: "bosch-ds160-rex-sensor",
     rexLabel: "Bosch DS160 Request-to-Exit PIR Sensor",
-    dpsId: "gri-180-12-dps",
+    dpsId: "gri-180-12-dps-contact",
     dpsLabel: "GRI 180-12 Recessed Door Position Switch",
-    enclosureId: "altronix-trove2m2",
-    enclosureLabel: "Altronix Trove2M2 Enclosure (Up to 8 Doors / 4 Panels)",
+    enclosureId: "altronix-trove2v2",
+    enclosureLabel: "Altronix Trove2 Enclosure (Up to 8 Doors / 4 Panels)",
     lockMilliamps12v: 450
   },
   rim_exit_strike: {
     id: "rim_exit_strike",
     vendor: "mercury",
     label: "Mercury LP1502 • Crash-Bar Rim Exit Device Door (2-Door Panel)",
-    controllerId: "mercury-lp1502",
+    controllerId: "mercury-lp1502-poe-controller",
     controllerLabel: "Mercury LP1502 (2-Door Intelligent Controller via Cloud Link)",
     doorsPerController: 2,
     requiresCloudLink: true,
     isGenetecSuppliedHardware: true,
-    readerId: "hid-signo-40",
+    readerId: "hid-signo-40-smart-reader",
     readerLabel: "HID Signo 40 OSDP/BLE Wall Reader",
-    lockId: "hes-9600-surface-strike",
+    lockId: "hes-9600-rim-strike",
     lockLabel: "HES 9600 Surface-Mount Rim Exit Strike",
-    rexId: "bosch-ds160-rex",
+    rexId: "bosch-ds160-rex-sensor",
     rexLabel: "Bosch DS160 Request-to-Exit PIR Sensor",
-    dpsId: "gri-180-12-dps",
+    dpsId: "gri-180-12-dps-contact",
     dpsLabel: "GRI 180-12 Recessed Door Position Switch",
-    enclosureId: "altronix-trove2m2",
-    enclosureLabel: "Altronix Trove2M2 Enclosure (Up to 8 Doors / 4 Panels)",
+    enclosureId: "altronix-trove2v2",
+    enclosureLabel: "Altronix Trove2 Enclosure (Up to 8 Doors / 4 Panels)",
     lockMilliamps12v: 450
   },
   perimeter_maglock: {
     id: "perimeter_maglock",
     vendor: "mercury",
     label: "Mercury LP1502 • Perimeter / Double-Glass Maglock Door (1200 lb)",
-    controllerId: "mercury-lp1502",
+    controllerId: "mercury-lp1502-poe-controller",
     controllerLabel: "Mercury LP1502 (2-Door Intelligent Controller via Cloud Link)",
     doorsPerController: 2,
     requiresCloudLink: true,
     isGenetecSuppliedHardware: true,
-    readerId: "hid-signo-40",
+    readerId: "hid-signo-40-smart-reader",
     readerLabel: "HID Signo 40 OSDP/BLE Wall Reader",
     lockId: "securitron-m62-maglock",
     lockLabel: "Securitron M62 1200lb Weatherproof Maglock",
-    rexId: "bosch-ds160-rex",
+    rexId: "bosch-ds160-rex-sensor",
     rexLabel: "Bosch DS160 Request-to-Exit PIR Sensor",
-    dpsId: "sentrol-1078c-dps",
+    dpsId: "sentrol-1078c-dps-contact",
     dpsLabel: "Sentrol 1078C Armored Steel Door Contact",
-    enclosureId: "altronix-trove2m2",
-    enclosureLabel: "Altronix Trove2M2 Enclosure (Up to 8 Doors / 4 Panels)",
+    enclosureId: "altronix-trove2v2",
+    enclosureLabel: "Altronix Trove2 Enclosure (Up to 8 Doors / 4 Panels)",
     lockMilliamps12v: 250
   },
   mercury_mp1502_strike: {
     id: "mercury_mp1502_strike",
     vendor: "mercury_mp",
     label: "Mercury MP1502 (SC 5.12.1+ Native) • Next-Gen 2-Door OSDP Controller Kit",
-    controllerId: "mercury-lp1502",
+    controllerId: "mercury-lp1502-poe-controller",
     controllerLabel: "Mercury MP1502 Next-Gen 2-Door Controller (Up to 32/Cloud Link)",
     doorsPerController: 2,
     requiresCloudLink: true,
     isGenetecSuppliedHardware: true,
-    readerId: "hid-signo-40",
+    readerId: "hid-signo-40-smart-reader",
     readerLabel: "HID Signo 40 OSDP Secure Channel Reader",
-    lockId: "hes-1006-electric-strike",
+    lockId: "hes-1006-mortise-strike",
     lockLabel: "HES 1006 Series Heavy-Duty Electric Strike",
-    rexId: "bosch-ds160-rex",
+    rexId: "bosch-ds160-rex-sensor",
     rexLabel: "Bosch DS160 Request-to-Exit PIR Sensor",
-    dpsId: "gri-180-12-dps",
+    dpsId: "gri-180-12-dps-contact",
     dpsLabel: "GRI 180-12 Recessed Door Position Switch",
-    enclosureId: "altronix-trove2m2",
-    enclosureLabel: "Altronix Trove2M2 Enclosure (Up to 8 Doors / 4 MP Panels)",
+    enclosureId: "altronix-trove2v2",
+    enclosureLabel: "Altronix Trove2 Enclosure (Up to 8 Doors / 4 MP Panels)",
     lockMilliamps12v: 450
   },
   axis_pbg_a1610: {
     id: "axis_pbg_a1610",
     vendor: "axis_pbg",
     label: "Axis A1610 Powered by Genetec • 2-Door PoE+ Direct IP (0 Cloud Links Needed!)",
-    controllerId: "axis-a1001",
+    controllerId: "axis-a1001-network-controller",
     controllerLabel: "Axis A1610 Powered by Genetec (2-Door • 250k Cardholders • Direct to Access Mgr)",
     doorsPerController: 2,
     requiresCloudLink: false,
     isGenetecSuppliedHardware: true,
-    readerId: "hid-signo-40",
+    readerId: "hid-signo-40-smart-reader",
     readerLabel: "HID Signo 40 OSDP/BLE Wall Reader",
-    lockId: "hes-1006-electric-strike",
+    lockId: "hes-1006-mortise-strike",
     lockLabel: "HES 1006 Series Heavy-Duty Electric Strike",
-    rexId: "bosch-ds160-rex",
+    rexId: "bosch-ds160-rex-sensor",
     rexLabel: "Bosch DS160 Request-to-Exit PIR Sensor",
-    dpsId: "gri-180-12-dps",
+    dpsId: "gri-180-12-dps-contact",
     dpsLabel: "GRI 180-12 Recessed Door Position Switch",
     enclosureId: null,
     enclosureLabel: "Plenum PoE+ Edge Mount (Direct IP to Security Center — 0 Cloud Links)",
@@ -176,18 +176,18 @@ const DOOR_BUILDER_PRESETS = {
     id: "ip_edge_door",
     vendor: "axis",
     label: "Axis A1001 • Single-Door PoE+ IP Edge Controller Kit",
-    controllerId: "axis-a1001",
+    controllerId: "axis-a1001-network-controller",
     controllerLabel: "Axis A1001 Network PoE+ Door Controller (30/Cloud Link or Milestone Secure Entry)",
     doorsPerController: 1,
     requiresCloudLink: true,
     isGenetecSuppliedHardware: false,
-    readerId: "hid-signo-40",
+    readerId: "hid-signo-40-smart-reader",
     readerLabel: "HID Signo 40 OSDP/BLE Wall Reader",
-    lockId: "hes-1006-electric-strike",
+    lockId: "hes-1006-mortise-strike",
     lockLabel: "HES 1006 Series Heavy-Duty Electric Strike",
-    rexId: "bosch-ds160-rex",
+    rexId: "bosch-ds160-rex-sensor",
     rexLabel: "Bosch DS160 Request-to-Exit PIR Sensor",
-    dpsId: "gri-180-12-dps",
+    dpsId: "gri-180-12-dps-contact",
     dpsLabel: "GRI 180-12 Recessed Door Position Switch",
     enclosureId: null,
     enclosureLabel: "Plenum Above-Door PoE+ Edge Mount",
@@ -197,18 +197,18 @@ const DOOR_BUILDER_PRESETS = {
     id: "axis_rim_exit",
     vendor: "axis",
     label: "Axis A1001 • Crash-Bar Rim Exit PoE+ IP Edge Door Kit",
-    controllerId: "axis-a1001",
+    controllerId: "axis-a1001-network-controller",
     controllerLabel: "Axis A1001 Network PoE+ Door Controller",
     doorsPerController: 1,
     requiresCloudLink: true,
     isGenetecSuppliedHardware: false,
-    readerId: "hid-signo-40",
+    readerId: "hid-signo-40-smart-reader",
     readerLabel: "HID Signo 40 OSDP/BLE Wall Reader",
-    lockId: "hes-9600-surface-strike",
+    lockId: "hes-9600-rim-strike",
     lockLabel: "HES 9600 Surface-Mount Rim Exit Strike",
-    rexId: "bosch-ds160-rex",
+    rexId: "bosch-ds160-rex-sensor",
     rexLabel: "Bosch DS160 Request-to-Exit PIR Sensor",
-    dpsId: "gri-180-12-dps",
+    dpsId: "gri-180-12-dps-contact",
     dpsLabel: "GRI 180-12 Recessed Door Position Switch",
     enclosureId: null,
     enclosureLabel: "Plenum Above-Door PoE+ Edge Mount",
@@ -223,15 +223,15 @@ const DOOR_BUILDER_PRESETS = {
     doorsPerController: 24,
     requiresCloudLink: false,
     isGenetecSuppliedHardware: true,
-    readerId: "hid-signo-40",
+    readerId: "hid-signo-40-smart-reader",
     readerLabel: "HID Signo 40 OSDP Direct RS-485 Bus Reader",
-    lockId: "hes-1006-electric-strike",
+    lockId: "hes-1006-mortise-strike",
     lockLabel: "HES 1006 Series Heavy-Duty Electric Strike",
-    rexId: "bosch-ds160-rex",
+    rexId: "bosch-ds160-rex-sensor",
     rexLabel: "Bosch DS160 Request-to-Exit PIR Sensor",
-    dpsId: "gri-180-12-dps",
+    dpsId: "gri-180-12-dps-contact",
     dpsLabel: "GRI 180-12 Recessed Door Position Switch",
-    enclosureId: "altronix-trove2m2",
+    enclosureId: "altronix-trove2v2",
     enclosureLabel: "Synergis Cloud Link-312 Direct RS-485 OSDP Architecture",
     lockMilliamps12v: 450
   }

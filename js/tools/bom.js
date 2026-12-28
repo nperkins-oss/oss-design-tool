@@ -72,11 +72,14 @@ const BOM_CATEGORIES = {
   racks_power: { id: "racks_power", label: "Racks, Power & PDUs", icon: "server", color: "purple" },
   optics_cabling: { id: "optics_cabling", label: "Transceivers, DACs & Structured Cabling", icon: "cable", color: "emerald" },
   licensing: { id: "licensing", label: "Software Licenses & Subscriptions", icon: "key", color: "fuchsia" },
-  other: { id: "other", label: "Accessories & Supporting Hardware", icon: "box", color: "slate" }
+  other: { id: "other", label: "Accessories, Labor & Custom Write-Ins", icon: "box", color: "slate" }
 };
 
 function getBomItemCategoryKey(item) {
   if (!item) return "other";
+  if (item.bomCategoryOverride && BOM_CATEGORIES[item.bomCategoryOverride]) {
+    return item.bomCategoryOverride;
+  }
   const cat = String(item.category || "").toLowerCase();
   const role = String(item.role || "").toLowerCase();
 
@@ -358,7 +361,7 @@ function setItemLocation(instanceId, combinedKey) {
 // Universal Catalog Enrichment & Hardware Line Item Creation
 // -----------------------------------------------------------
 function enrichBOMItemFromCatalog(item) {
-  if (!item) return item;
+  if (!item || item.isCustomWriteIn) return item;
 
   const lookupKey = item.sku || item.id || item.model;
   let catItem = null;
@@ -2764,6 +2767,10 @@ function addCameraToBOM(cameraId, targetLocation = null, uplinkTargetId = null, 
   for (let idx = 0; idx < count; idx++) {
     const instanceId = `cam-${Date.now()}-${Math.random().toString(36).substring(2, 6)}${count > 1 ? `-${idx + 1}` : ''}`;
 
+    const resolvedCamMsrp = cam.isGenericCamera && typeof getGenericCameraEffectiveMsrp === "function"
+      ? getGenericCameraEffectiveMsrp(cam)
+      : cam.msrp;
+
     const newCam = {
       instanceId: instanceId,
       id: cam.id,
@@ -2772,7 +2779,7 @@ function addCameraToBOM(cameraId, targetLocation = null, uplinkTargetId = null, 
       role: "Camera",
       category: "camera",
       vendor: cam.vendor,
-      msrp: cam.msrp,
+      msrp: resolvedCamMsrp,
       ports: 1,
       isGenericCamera: Boolean(cam.isGenericCamera),
       genericCameraTypeId: cam.genericCameraTypeId || (cam.isGenericCamera ? cam.id : null),
@@ -2870,7 +2877,11 @@ function applyCameraCatalogSpecToBomInstance(bomCam, targetCatCam) {
   bomCam.sku = targetCatCam.sku;
   bomCam.model = targetCatCam.model;
   bomCam.vendor = targetCatCam.vendor;
-  bomCam.msrp = targetCatCam.msrp;
+  bomCam.hasCustomMsrpOverride = false;
+  bomCam.hasIndividualMsrpOverride = false;
+  bomCam.msrp = (targetCatCam.isGenericCamera && typeof getGenericCameraEffectiveMsrp === "function")
+    ? getGenericCameraEffectiveMsrp(targetCatCam)
+    : targetCatCam.msrp;
   bomCam.isGenericCamera = Boolean(targetCatCam.isGenericCamera);
   if (targetCatCam.isGenericCamera) {
     bomCam.genericCameraTypeId = targetCatCam.genericCameraTypeId || targetCatCam.id;
@@ -3732,4 +3743,610 @@ function setPowerSource(childInstanceId, powerType) {
     FacilityStore.notifyWorkspaceChange();
   }
 }
+
+// -----------------------------------------------------------
+// Custom Write-In / Manual BOM Line Items & Unit Price Editing
+// -----------------------------------------------------------
+const CUSTOM_BOM_CATEGORY_OPTIONS = [
+  { value: "other", label: "Accessories, Mounts, Labor & Misc. Write-Ins", defaultRole: "Custom Write-In" },
+  { value: "surveillance", label: "Video Surveillance & Camera Accessories", defaultRole: "Surveillance Write-In" },
+  { value: "switches", label: "Switches & Active Networking", defaultRole: "Networking Write-In" },
+  { value: "servers", label: "Servers, Storage & Workstations", defaultRole: "Compute Write-In" },
+  { value: "racks_power", label: "Racks, Enclosures, PDUs & UPS", defaultRole: "Infrastructure Write-In" },
+  { value: "optics_cabling", label: "Optics, Fiber, Conduit & Cabling", defaultRole: "Cabling Write-In" },
+  { value: "wireless", label: "Wireless APs & PtP Bridges", defaultRole: "Wireless Write-In" },
+  { value: "firewalls", label: "Firewalls & Security Gateways", defaultRole: "Security Write-In" },
+  { value: "licensing", label: "Software Licenses, Subscriptions & Services", defaultRole: "License / Service Write-In" }
+];
+
+function generateNextCustomBomSku() {
+  const existing = (Array.isArray(projectBOM) ? projectBOM : []).filter(i => i && i.isCustomWriteIn);
+  let idx = existing.length + 1;
+  while (existing.some(i => String(i.sku || "").toUpperCase() === `CUSTOM-${String(idx).padStart(2, "0")}`)) {
+    idx++;
+  }
+  return `CUSTOM-${String(idx).padStart(2, "0")}`;
+}
+
+function addCustomWriteInToBOM(spec = {}) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Add custom write-in BOM item")) return null;
+  if (typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return null;
+
+  const cleanModel = String(spec.model || spec.description || "").trim() || "Custom Write-In Item";
+  const cleanSku = (String(spec.sku || "").trim() || generateNextCustomBomSku()).slice(0, 64);
+  const cleanVendor = (String(spec.vendor || "").trim() || "Custom / Write-In").slice(0, 64);
+  const catKey = BOM_CATEGORIES[spec.category] ? spec.category : (BOM_CATEGORIES[spec.bomCategoryOverride] ? spec.bomCategoryOverride : "other");
+  const catMeta = CUSTOM_BOM_CATEGORY_OPTIONS.find(o => o.value === catKey) || CUSTOM_BOM_CATEGORY_OPTIONS[0];
+  const cleanRole = String(spec.role || "").trim() || catMeta.defaultRole;
+
+  const rawPrice = Number(spec.msrp ?? spec.unitPrice ?? 0);
+  const cleanMsrp = Number.isFinite(rawPrice) && rawPrice >= 0 ? Math.round(rawPrice * 100) / 100 : 0;
+  const cleanQty = Math.max(1, Math.min(9999, parseInt(spec.qty, 10) || 1));
+  const cleanRu = Math.max(0, Math.min(48, parseInt(spec.rackUnits, 10) || 0));
+  const cleanWatts = Math.max(0, Math.min(25000, Math.round(Number(spec.baseWatts ?? spec.powerWatts ?? 0) || 0)));
+  const cleanNotes = String(spec.notes || "").trim().slice(0, 240);
+
+  const rawLoc = spec.location || spec.closetName || spec.rackId || (typeof FacilityStore !== "undefined" ? FacilityStore.UNASSIGNED : "Unassigned");
+  const assignedLoc = (typeof FacilityStore !== "undefined" && typeof FacilityStore.normalize === "function")
+    ? FacilityStore.normalize(rawLoc)
+    : (rawLoc || "Unassigned");
+
+  const instanceId = `custom-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
+  const newItem = {
+    instanceId,
+    id: cleanSku,
+    sku: cleanSku,
+    model: cleanModel,
+    vendor: cleanVendor,
+    role: cleanRole,
+    category: catKey,
+    bomCategoryOverride: catKey,
+    isCustomWriteIn: true,
+    hasCustomMsrpOverride: true,
+    msrp: cleanMsrp,
+    qty: cleanQty,
+    rackUnits: cleanRu,
+    baseWatts: cleanWatts,
+    powerWatts: cleanWatts,
+    poeBudget: 0,
+    closetName: assignedLoc,
+    rackId: assignedLoc,
+    notes: cleanNotes
+  };
+
+  projectBOM.push(newItem);
+
+  if (typeof DeviceTaxonomy !== "undefined" && typeof DeviceTaxonomy.recalculateNumbers === "function") {
+    DeviceTaxonomy.recalculateNumbers(projectBOM);
+  }
+  if (typeof FacilityStore !== "undefined" && typeof FacilityStore.notifyWorkspaceChange === "function") {
+    FacilityStore.notifyWorkspaceChange();
+  }
+  if (typeof updateBOMView === "function") {
+    updateBOMView();
+  }
+  saveBOMState();
+
+  if (!spec.silent && typeof showToast === "function") {
+    showToast(`Added custom item "${cleanModel}" (${cleanQty}x @ $${cleanMsrp.toLocaleString()}) to ${assignedLoc}`, "success");
+  }
+  return newItem;
+}
+window.addCustomWriteInToBOM = addCustomWriteInToBOM;
+
+async function promptAddCustomBomItem(defaultLocation = null) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Add custom write-in BOM item")) return null;
+  if (typeof OSSDialog === "undefined" || typeof OSSDialog.form !== "function") return null;
+
+  const allLocs = (typeof FacilityStore !== "undefined" && typeof FacilityStore.getLocationNames === "function")
+    ? FacilityStore.getLocationNames(true)
+    : ["Unassigned"];
+  const activeFilterLoc = (typeof bomSelectedLocation !== "undefined" && bomSelectedLocation && bomSelectedLocation !== "all")
+    ? bomSelectedLocation
+    : null;
+  const initialLoc = defaultLocation || activeFilterLoc || (allLocs.includes("Unassigned") ? "Unassigned" : allLocs[0]);
+  const initialCat = (typeof bomSelectedCategory !== "undefined" && bomSelectedCategory && bomSelectedCategory !== "all" && BOM_CATEGORIES[bomSelectedCategory])
+    ? bomSelectedCategory
+    : "other";
+
+  const locOptions = allLocs.map(l => ({
+    value: l,
+    label: l === "Unassigned" ? "Unassigned (Staging)" : l
+  }));
+
+  const values = await OSSDialog.form({
+    title: "Add Custom / Write-In BOM Item",
+    message: "Add non-catalog hardware, specialty brackets, customer-requested parts, or subcontract/labor items directly to your Quote BOM.",
+    icon: "file-plus-2",
+    variant: "success",
+    columns: 2,
+    maxWidthClass: "max-w-xl",
+    confirmLabel: "Add to Quote BOM",
+    fields: [
+      {
+        name: "model",
+        label: "Item Name / Description",
+        placeholder: "e.g. Custom Pole Mount Adapter, Conduit Subcontract, or Special Order Part",
+        required: true,
+        colSpan: 2
+      },
+      {
+        name: "sku",
+        label: "Part Number / SKU",
+        defaultValue: generateNextCustomBomSku(),
+        placeholder: "e.g. CUSTOM-01 or Vendor Part #",
+        mono: true,
+        required: true
+      },
+      {
+        name: "vendor",
+        label: "Manufacturer / Vendor",
+        defaultValue: "Custom / Write-In",
+        placeholder: "e.g. Custom / Write-In, Hoffman, Labor"
+      },
+      {
+        name: "category",
+        label: "BOM Category",
+        type: "select",
+        defaultValue: initialCat,
+        options: CUSTOM_BOM_CATEGORY_OPTIONS.map(o => ({ value: o.value, label: o.label }))
+      },
+      {
+        name: "location",
+        label: "Location / Enclosure",
+        type: "select",
+        defaultValue: initialLoc,
+        options: locOptions
+      },
+      {
+        name: "msrp",
+        label: "Unit Price / Est. MSRP ($)",
+        type: "number",
+        defaultValue: "0",
+        min: 0,
+        step: "0.01",
+        mono: true
+      },
+      {
+        name: "qty",
+        label: "Quantity",
+        type: "number",
+        defaultValue: "1",
+        min: 1,
+        max: 9999,
+        step: "1",
+        mono: true
+      },
+      {
+        name: "rackUnits",
+        label: "Rack Units (0 = Non-Rack)",
+        type: "number",
+        defaultValue: "0",
+        min: 0,
+        max: 48,
+        step: "1",
+        mono: true
+      },
+      {
+        name: "baseWatts",
+        label: "Power Draw (Watts)",
+        type: "number",
+        defaultValue: "0",
+        min: 0,
+        max: 25000,
+        step: "1",
+        mono: true
+      },
+      {
+        name: "notes",
+        label: "Procurement / Engineering Notes (Optional)",
+        placeholder: "Optional quote reference, distributor note, or scope clarification",
+        colSpan: 2
+      }
+    ]
+  });
+
+  if (!values) return null;
+  return addCustomWriteInToBOM(values);
+}
+window.promptAddCustomBomItem = promptAddCustomBomItem;
+
+function setBomItemUnitPrice(instanceId, newMsrp, options = {}) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Edit BOM item unit price")) return false;
+  if (typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return false;
+
+  const item = projectBOM.find(i => i.instanceId === instanceId);
+  if (!item) return false;
+
+  const parsed = Number(newMsrp);
+  if (!Number.isFinite(parsed) || parsed < 0) return false;
+  const cleanPrice = Math.round(parsed * 100) / 100;
+
+  if (item.isGenericCamera && options.applyToGenericType && typeof setGenericCameraTypeBudgetaryPrice === "function") {
+    const typeId = item.genericCameraTypeId || item.id || item.sku;
+    setGenericCameraTypeBudgetaryPrice(typeId, cleanPrice);
+    return true;
+  }
+
+  item.msrp = cleanPrice;
+  item.hasCustomMsrpOverride = true;
+  if (item.isGenericCamera) {
+    item.hasIndividualMsrpOverride = true;
+  }
+
+  if (typeof FacilityStore !== "undefined" && typeof FacilityStore.notifyWorkspaceChange === "function") {
+    FacilityStore.notifyWorkspaceChange();
+  }
+  if (typeof updateBOMView === "function") {
+    updateBOMView();
+  }
+  saveBOMState();
+
+  if (!options.silent && typeof showToast === "function") {
+    showToast(`Updated unit price for ${item.friendlyName || item.model} to $${cleanPrice.toLocaleString()}`, "success");
+  }
+  return true;
+}
+window.setBomItemUnitPrice = setBomItemUnitPrice;
+
+async function promptEditBomItemDetails(instanceId) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Edit BOM line item")) return false;
+  if (typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return false;
+  const item = projectBOM.find(i => i.instanceId === instanceId);
+  if (!item || typeof OSSDialog === "undefined") return false;
+
+  if (item.isCustomWriteIn) {
+    const values = await OSSDialog.form({
+      title: "Edit Custom / Write-In BOM Item",
+      icon: "edit-3",
+      variant: "info",
+      columns: 2,
+      maxWidthClass: "max-w-xl",
+      confirmLabel: "Save Changes",
+      fields: [
+        {
+          name: "model",
+          label: "Item Name / Description",
+          defaultValue: item.model || "",
+          required: true,
+          colSpan: 2
+        },
+        {
+          name: "sku",
+          label: "Part Number / SKU",
+          defaultValue: item.sku || "",
+          mono: true,
+          required: true
+        },
+        {
+          name: "vendor",
+          label: "Manufacturer / Vendor",
+          defaultValue: item.vendor || "Custom / Write-In"
+        },
+        {
+          name: "category",
+          label: "BOM Category",
+          type: "select",
+          defaultValue: getBomItemCategoryKey(item),
+          options: CUSTOM_BOM_CATEGORY_OPTIONS.map(o => ({ value: o.value, label: o.label }))
+        },
+        {
+          name: "qty",
+          label: "Quantity",
+          type: "number",
+          defaultValue: String(item.qty || 1),
+          min: 1,
+          max: 9999,
+          step: "1",
+          mono: true
+        },
+        {
+          name: "msrp",
+          label: "Unit Price / Est. MSRP ($)",
+          type: "number",
+          defaultValue: String(item.msrp ?? 0),
+          min: 0,
+          step: "0.01",
+          mono: true
+        },
+        {
+          name: "rackUnits",
+          label: "Rack Units (0 = Non-Rack)",
+          type: "number",
+          defaultValue: String(item.rackUnits || 0),
+          min: 0,
+          max: 48,
+          step: "1",
+          mono: true
+        },
+        {
+          name: "baseWatts",
+          label: "Power Draw (Watts)",
+          type: "number",
+          defaultValue: String(item.baseWatts || 0),
+          min: 0,
+          max: 25000,
+          step: "1",
+          mono: true
+        },
+        {
+          name: "notes",
+          label: "Procurement / Engineering Notes",
+          defaultValue: item.notes || "",
+          colSpan: 2
+        }
+      ]
+    });
+    if (!values) return false;
+
+    const catKey = BOM_CATEGORIES[values.category] ? values.category : "other";
+    const catMeta = CUSTOM_BOM_CATEGORY_OPTIONS.find(o => o.value === catKey) || CUSTOM_BOM_CATEGORY_OPTIONS[0];
+    item.model = String(values.model || "").trim() || item.model;
+    item.sku = String(values.sku || "").trim() || item.sku;
+    item.id = item.sku;
+    item.vendor = String(values.vendor || "").trim() || "Custom / Write-In";
+    item.category = catKey;
+    item.bomCategoryOverride = catKey;
+    item.role = catMeta.defaultRole;
+    item.qty = Math.max(1, Math.min(9999, parseInt(values.qty, 10) || 1));
+    const parsedPrice = Number(values.msrp);
+    item.msrp = Number.isFinite(parsedPrice) && parsedPrice >= 0 ? Math.round(parsedPrice * 100) / 100 : 0;
+    item.rackUnits = Math.max(0, Math.min(48, parseInt(values.rackUnits, 10) || 0));
+    item.baseWatts = Math.max(0, Math.min(25000, Math.round(Number(values.baseWatts) || 0)));
+    item.powerWatts = item.baseWatts;
+    item.notes = String(values.notes || "").trim().slice(0, 240);
+
+    if (typeof FacilityStore !== "undefined" && typeof FacilityStore.notifyWorkspaceChange === "function") {
+      FacilityStore.notifyWorkspaceChange();
+    }
+    if (typeof updateBOMView === "function") {
+      updateBOMView();
+    }
+    saveBOMState();
+    if (typeof showToast === "function") {
+      showToast(`Updated custom item "${item.model}"`, "success");
+    }
+    return true;
+  }
+
+  // Standard catalog item or Generic Camera unit price override
+  if (item.isGenericCamera) {
+    const genTypeId = item.genericCameraTypeId || item.id || item.sku;
+    const values = await OSSDialog.form({
+      title: `Budgetary Unit Price — ${item.model}`,
+      message: "Set a budgetary unit price estimate ($) for Initial/Quick Design ROM quoting.",
+      icon: "dollar-sign",
+      variant: "info",
+      confirmLabel: "Apply Price",
+      fields: [
+        {
+          name: "msrp",
+          label: "Budgetary Unit Price ($)",
+          type: "number",
+          defaultValue: String(item.msrp ?? 0),
+          min: 0,
+          step: "1",
+          mono: true,
+          required: true
+        },
+        {
+          name: "scope",
+          label: "Apply To",
+          type: "select",
+          defaultValue: "type",
+          options: [
+            { value: "type", label: `All "${item.model}" generic cameras in this project` },
+            { value: "single", label: `Only this camera (${item.friendlyName || item.deviceNumber || item.instanceId})` }
+          ]
+        }
+      ]
+    });
+    if (!values) return false;
+    return setBomItemUnitPrice(instanceId, values.msrp, {
+      applyToGenericType: values.scope === "type" && Boolean(genTypeId)
+    });
+  }
+
+  const newVal = await OSSDialog.prompt({
+    title: `Override Unit Price — ${item.friendlyName || item.model}`,
+    message: `Enter custom unit price / MSRP ($) for ${item.vendor ? item.vendor + " " : ""}${item.model} (SKU: ${item.sku}).`,
+    label: "Unit Price ($)",
+    type: "number",
+    defaultValue: String(item.msrp ?? 0),
+    min: 0,
+    step: "0.01",
+    mono: true,
+    icon: "dollar-sign",
+    confirmLabel: "Update Unit Price"
+  });
+  if (newVal === null) return false;
+  return setBomItemUnitPrice(instanceId, newVal);
+}
+window.promptEditBomItemDetails = promptEditBomItemDetails;
+
+// -----------------------------------------------------------
+// Generic Camera Optional Budgetary ROM Pricing Engine
+// -----------------------------------------------------------
+function isGenericCameraBudgetaryPricingEnabled() {
+  const defs = (typeof StorageService !== "undefined" && typeof StorageService.getProjectDefaults === "function")
+    ? StorageService.getProjectDefaults()
+    : null;
+  return defs?.vms?.includeGenericCameraBudgetaryPricing !== false;
+}
+window.isGenericCameraBudgetaryPricingEnabled = isGenericCameraBudgetaryPricingEnabled;
+
+function getGenericCameraBaselineMsrp(camOrId) {
+  const genericList = typeof GENERIC_CAMERA_TYPES !== "undefined" && Array.isArray(GENERIC_CAMERA_TYPES) ? GENERIC_CAMERA_TYPES : [];
+  const g = (camOrId && typeof camOrId === "object")
+    ? (genericList.find(x => x.id === camOrId.id || x.sku === camOrId.sku || x.id === camOrId.genericCameraTypeId) || camOrId)
+    : genericList.find(x => x.id === camOrId || x.sku === camOrId);
+  if (!g) return 0;
+  return Number.isFinite(Number(g.budgetaryMsrp)) ? Number(g.budgetaryMsrp) : (Number(g.msrp) || 0);
+}
+window.getGenericCameraBaselineMsrp = getGenericCameraBaselineMsrp;
+
+function getGenericCameraEffectiveMsrp(camOrId) {
+  const genericList = typeof GENERIC_CAMERA_TYPES !== "undefined" && Array.isArray(GENERIC_CAMERA_TYPES) ? GENERIC_CAMERA_TYPES : [];
+  const g = (camOrId && typeof camOrId === "object")
+    ? (genericList.find(x => x.id === camOrId.id || x.sku === camOrId.sku || x.id === camOrId.genericCameraTypeId) || camOrId)
+    : genericList.find(x => x.id === camOrId || x.sku === camOrId);
+  if (!g) return 0;
+  if (!isGenericCameraBudgetaryPricingEnabled()) return 0;
+
+  const defs = (typeof StorageService !== "undefined" && typeof StorageService.getProjectDefaults === "function")
+    ? StorageService.getProjectDefaults()
+    : null;
+  const overrides = defs?.vms?.genericCameraPriceOverrides;
+  if (overrides && typeof overrides === "object" && g.id in overrides) {
+    const ov = Number(overrides[g.id]);
+    if (Number.isFinite(ov) && ov >= 0) return Math.round(ov * 100) / 100;
+  }
+  return getGenericCameraBaselineMsrp(g);
+}
+window.getGenericCameraEffectiveMsrp = getGenericCameraEffectiveMsrp;
+
+function syncGenericCameraBudgetaryPricesToWorkspace(silent = true) {
+  const genericList = typeof GENERIC_CAMERA_TYPES !== "undefined" && Array.isArray(GENERIC_CAMERA_TYPES) ? GENERIC_CAMERA_TYPES : [];
+  const priceById = new Map();
+  genericList.forEach(g => {
+    const eff = getGenericCameraEffectiveMsrp(g);
+    g.msrp = eff;
+    priceById.set(g.id, eff);
+    if (g.sku) priceById.set(g.sku, eff);
+  });
+
+  if (typeof projectBOM !== "undefined" && Array.isArray(projectBOM)) {
+    projectBOM.forEach(item => {
+      if (!item || item.parentInstanceId || !item.isGenericCamera) return;
+      if (item.hasIndividualMsrpOverride) return;
+      const key = item.genericCameraTypeId || item.id || item.sku;
+      if (priceById.has(key)) {
+        item.msrp = priceById.get(key);
+      }
+    });
+  }
+
+  if (!silent) {
+    if (typeof FacilityStore !== "undefined" && typeof FacilityStore.notifyWorkspaceChange === "function") {
+      FacilityStore.notifyWorkspaceChange();
+    }
+    if (typeof buildCalculatorStrip === "function") buildCalculatorStrip();
+    if (typeof runActiveFilter === "function") runActiveFilter();
+    if (typeof updateBOMView === "function") updateBOMView();
+  }
+}
+window.syncGenericCameraBudgetaryPricesToWorkspace = syncGenericCameraBudgetaryPricesToWorkspace;
+
+function toggleGenericCameraBudgetaryPricing(forceVal = null) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Toggle generic camera budgetary pricing")) return false;
+  const current = isGenericCameraBudgetaryPricingEnabled();
+  const nextVal = typeof forceVal === "boolean" ? forceVal : !current;
+
+  if (typeof updateSingleProjectDefault === "function") {
+    updateSingleProjectDefault(d => {
+      if (!d.vms) d.vms = {};
+      d.vms.includeGenericCameraBudgetaryPricing = nextVal;
+    }, true);
+  } else if (typeof StorageService !== "undefined" && typeof StorageService.getProjectDefaults === "function") {
+    const defs = StorageService.getProjectDefaults() || {};
+    if (!defs.vms) defs.vms = {};
+    defs.vms.includeGenericCameraBudgetaryPricing = nextVal;
+    StorageService.setProjectDefaults(defs, null, { skipEngineSync: true });
+    StorageService.saveCurrentProject(false);
+  }
+
+  syncGenericCameraBudgetaryPricesToWorkspace(false);
+  saveBOMState();
+  if (typeof showToast === "function") {
+    showToast(
+      nextVal
+        ? "ROM Budgetary Camera Pricing ON — generic cameras now include budgetary MSRP estimates."
+        : "ROM Budgetary Camera Pricing OFF — generic cameras set to $0 placeholders.",
+      "info"
+    );
+  }
+  return nextVal;
+}
+window.toggleGenericCameraBudgetaryPricing = toggleGenericCameraBudgetaryPricing;
+
+function setGenericCameraTypeBudgetaryPrice(genericTypeId, newPrice, options = {}) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Edit generic camera budgetary price")) return false;
+  const genericList = typeof GENERIC_CAMERA_TYPES !== "undefined" && Array.isArray(GENERIC_CAMERA_TYPES) ? GENERIC_CAMERA_TYPES : [];
+  const g = genericList.find(x => x.id === genericTypeId || x.sku === genericTypeId);
+  if (!g) return false;
+
+  const parsed = Number(newPrice);
+  if (!Number.isFinite(parsed) || parsed < 0) return false;
+  const cleanPrice = Math.round(parsed * 100) / 100;
+
+  const applyDef = (d) => {
+    if (!d.vms) d.vms = {};
+    if (!d.vms.genericCameraPriceOverrides || typeof d.vms.genericCameraPriceOverrides !== "object") {
+      d.vms.genericCameraPriceOverrides = {};
+    }
+    if (options.resetToDefault) {
+      delete d.vms.genericCameraPriceOverrides[g.id];
+    } else {
+      d.vms.genericCameraPriceOverrides[g.id] = cleanPrice;
+      if (cleanPrice > 0 && d.vms.includeGenericCameraBudgetaryPricing === false) {
+        d.vms.includeGenericCameraBudgetaryPricing = true;
+      }
+    }
+  };
+
+  if (typeof updateSingleProjectDefault === "function") {
+    updateSingleProjectDefault(applyDef, true);
+  } else if (typeof StorageService !== "undefined" && typeof StorageService.getProjectDefaults === "function") {
+    const defs = StorageService.getProjectDefaults() || {};
+    applyDef(defs);
+    StorageService.setProjectDefaults(defs, null, { skipEngineSync: true });
+    StorageService.saveCurrentProject(false);
+  }
+
+  // Clear individual overrides on matching generic cameras when updating the type-wide budgetary price
+  if (typeof projectBOM !== "undefined" && Array.isArray(projectBOM)) {
+    projectBOM.forEach(item => {
+      if (item && !item.parentInstanceId && item.isGenericCamera && (item.genericCameraTypeId === g.id || item.id === g.id || item.sku === g.sku)) {
+        item.hasIndividualMsrpOverride = false;
+      }
+    });
+  }
+
+  syncGenericCameraBudgetaryPricesToWorkspace(false);
+  saveBOMState();
+
+  if (!options.silent && typeof showToast === "function") {
+    const eff = getGenericCameraEffectiveMsrp(g);
+    showToast(`Set budgetary price for ${g.shortLabel || g.model} to $${eff.toLocaleString()} ea`, "success");
+  }
+  return true;
+}
+window.setGenericCameraTypeBudgetaryPrice = setGenericCameraTypeBudgetaryPrice;
+
+async function promptEditGenericCameraBudgetaryPrice(genericTypeId) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Edit generic camera budgetary price")) return false;
+  if (typeof OSSDialog === "undefined") return false;
+  const genericList = typeof GENERIC_CAMERA_TYPES !== "undefined" && Array.isArray(GENERIC_CAMERA_TYPES) ? GENERIC_CAMERA_TYPES : [];
+  const g = genericList.find(x => x.id === genericTypeId || x.sku === genericTypeId);
+  if (!g) return false;
+
+  const baseline = getGenericCameraBaselineMsrp(g);
+  const current = getGenericCameraEffectiveMsrp(g);
+  const newVal = await OSSDialog.prompt({
+    title: `Budgetary Unit Price — ${g.shortLabel || g.model}`,
+    message: `Set the ROM budgetary unit price ($) for "${g.model}" across this project (Orion baseline: $${baseline.toLocaleString()} ea). Enter 0 for a $0 placeholder.`,
+    label: "Budgetary Unit Price ($)",
+    type: "number",
+    defaultValue: String(current),
+    min: 0,
+    step: "1",
+    mono: true,
+    icon: "dollar-sign",
+    confirmLabel: "Save Budgetary Price"
+  });
+  if (newVal === null) return false;
+  return setGenericCameraTypeBudgetaryPrice(g.id, newVal);
+}
+window.promptEditGenericCameraBudgetaryPrice = promptEditGenericCameraBudgetaryPrice;
+
 

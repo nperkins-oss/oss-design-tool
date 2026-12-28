@@ -154,7 +154,15 @@ function makeEl(id, tag = 'div') {
       add(...cls) { cls.forEach(c => this._set.add(c)); },
       remove(...cls) { cls.forEach(c => this._set.delete(c)); },
       contains(c) { return this._set.has(c); },
-      toggle(c) { if (this._set.has(c)) this._set.delete(c); else this._set.add(c); }
+      toggle(c, force) {
+        if (force !== undefined) {
+          if (force) this._set.add(c); else this._set.delete(c);
+          return Boolean(force);
+        }
+        if (this._set.has(c)) { this._set.delete(c); return false; }
+        this._set.add(c);
+        return true;
+      }
     },
     appendChild(child) { if (child && child.id) elementsById.set(child.id, child); return child; },
     querySelector() { return null; },
@@ -168,7 +176,7 @@ function makeEl(id, tag = 'div') {
   return el;
 }
 
-['bomModal', 'bomItemsList', 'bomLocationFilter', 'bomCountBadge', 'bomItemAccessoriesModal', 'bomReplaceItemModal', 'returningUserModal', 'returningUserActiveProjectSummary', 'returningUserContinueActiveLabel', 'returningUserSavedCountBadge', 'returningUserSavedProjectsList', 'newProjectModal', 'projectModal'].forEach(id => makeEl(id));
+['bomModal', 'bomItemsList', 'bomLocationFilter', 'bomCountBadge', 'bomItemAccessoriesModal', 'bomReplaceItemModal', 'returningUserModal', 'returningUserActiveProjectSummary', 'returningUserContinueActiveLabel', 'returningUserSavedCountBadge', 'returningUserSavedProjectsList', 'newProjectModal', 'wizProjectName', 'wizStepPill-3', 'projectModal'].forEach(id => makeEl(id));
 elementsById.get('bomModal').classList.remove('hidden');
 
 const sandbox = {
@@ -231,6 +239,7 @@ const bootScripts = localScripts.filter(s =>
   s.startsWith('js/bom/') ||
   s === 'js/tools/revisions.js' ||
   s === 'js/tools/project_wizard.js' ||
+  s === 'js/sizers/ui/door_schedule_ui.js' ||
   s === 'js/core/auth.js'
 );
 
@@ -492,6 +501,76 @@ vm.runInContext(`
     validImg: 'data:image/webp;base64,AAAA'
   });
   assert(!dirtyTree.name.includes('<') && dirtyTree.image === '' && dirtyTree.validImg === 'data:image/webp;base64,AAAA', 'Import sanitizer must strip angle brackets and reject non-image javascript: URLs');
+
+  // 5E-7. Custom Write-In BOM Items, Unit Price Editing, Generic Camera ROM Pricing & Sealed Beta Feature Flags
+  // (a) Verify all 11 generic camera templates carry realistic non-zero budgetaryMsrp baselines
+  assert(Array.isArray(GENERIC_CAMERA_TYPES) && GENERIC_CAMERA_TYPES.length === 11, 'Expected 11 GENERIC_CAMERA_TYPES templates');
+  GENERIC_CAMERA_TYPES.forEach(g => {
+    assert(Number(g.budgetaryMsrp) > 0, 'Generic camera ' + g.id + ' must have a positive budgetaryMsrp baseline');
+  });
+
+  // (b) Custom Write-In BOM line item creation, unit price override & Read-Only guard
+  const customItem = addCustomWriteInToBOM({
+    sku: 'CUST-POLE-BRKT',
+    model: 'Custom Stainless Pole Adapter Bracket',
+    vendor: 'Orion Fabrication',
+    category: 'surveillance',
+    location: 'IDF-1 • Rack-1',
+    msrp: 185,
+    qty: 4,
+    rackUnits: 0,
+    baseWatts: 0,
+    notes: 'Per quote #QF-882',
+    silent: true
+  });
+  assert(customItem && customItem.isCustomWriteIn === true && customItem.msrp === 185 && customItem.qty === 4, 'addCustomWriteInToBOM must create custom write-in BOM entry (got ' + JSON.stringify(customItem) + ', ro=' + StorageService.isActiveProjectReadOnly() + ')');
+  assert(getBomItemCategoryKey(customItem) === 'surveillance', 'Custom write-in bomCategoryOverride must map cleanly in getBomItemCategoryKey');
+  assert(setBomItemUnitPrice(customItem.instanceId, 210, { silent: true }) === true && customItem.msrp === 210, 'setBomItemUnitPrice must update unit price');
+
+  // Read-only mode must block custom write-ins and unit price mutations
+  AuthManager.setSimulatedIdentity('viewer');
+  assert(addCustomWriteInToBOM({ model: 'Blocked Write-In', msrp: 99, silent: true }) === null, 'OSS.Viewer role must block addCustomWriteInToBOM');
+  assert(setBomItemUnitPrice(customItem.instanceId, 999, { silent: true }) === false && customItem.msrp === 210, 'OSS.Viewer role must block setBomItemUnitPrice');
+  AuthManager.setSimulatedIdentity('reset');
+
+  // (c) Generic Camera Optional Budgetary ROM Pricing: default ON, per-type override, $0 toggle, and catalog SKU upgrade
+  addCameraToBOM('gen-cam-2mp-1080p', 'IDF-1 • Rack-1', null, 2, true);
+  const addedGenCams = projectBOM.filter(i => i.isGenericCamera && i.genericCameraTypeId === 'gen-cam-2mp-1080p');
+  assert(addedGenCams.length >= 2 && addedGenCams.every(c => c.msrp === 650), 'Generic 2MP cameras must quote at $650 budgetary baseline by default');
+
+  setGenericCameraTypeBudgetaryPrice('gen-cam-2mp-1080p', 575, { silent: true });
+  assert(addedGenCams.every(c => c.msrp === 575), 'setGenericCameraTypeBudgetaryPrice must update all matching generic cameras in projectBOM');
+
+  toggleGenericCameraBudgetaryPricing(false);
+  assert(addedGenCams.every(c => c.msrp === 0), 'Disabling ROM Budgetary Camera Pricing must set generic camera prices to $0');
+
+  toggleGenericCameraBudgetaryPricing(true);
+  assert(addedGenCams.every(c => c.msrp === 575), 'Re-enabling ROM Budgetary Camera Pricing must restore project override ($575)');
+
+  upgradeGenericCameraTypeBulk('gen-cam-2mp-1080p', '02327-001');
+  assert(addedGenCams.every(c => !c.isGenericCamera && c.sku === '02327-001' && c.msrp === 699), 'Upgrading generic cameras to Axis P3265-LVE (02327-001) must apply exact $699 catalog MSRP');
+
+  // (d) Sealed Beta Feature Flags (enableAccessControl === false by default) & Door Preset Catalog Integrity
+  window.FEATURE_FLAGS = window.FEATURE_FLAGS || { enableAccessControl: false, enableSpecificCameraDetails: false, enableWalkAudit: false, enableStorageDrivesTab: false };
+  assert(window.FEATURE_FLAGS.enableAccessControl === false, 'enableAccessControl Beta flag must remain false by default');
+  openProjectWizardModal('edit');
+  document.getElementById('wizProjectName').value = 'HQ Security Project';
+  setProjectWizardStep(2, true);
+  assert(document.getElementById('wizStepPill-3').classList.contains('hidden') === true, 'wizStepPill-3 must be hidden when enableAccessControl === false');
+  setProjectWizardStep(3, true); // Advancing 2 -> 3 when enableAccessControl === false must auto-skip to Step 4
+  assert(currentWizardStep === 4, 'Project Wizard must auto-skip Step 3 (Access Control) when enableAccessControl === false');
+  setProjectWizardStep(3, true); // Stepping back 4 -> 3 must auto-skip back to Step 2
+  assert(currentWizardStep === 2, 'Project Wizard Back navigation must skip Step 3 back to Step 2 when enableAccessControl === false');
+  closeProjectWizardModal();
+
+  // Verify Door Schedule presets resolve valid catalog items with zero latent missing IDs
+  Object.values(DOOR_BUILDER_PRESETS).forEach(preset => {
+    ['controllerId', 'readerId', 'lockId', 'rexId', 'dpsId', 'powerId'].forEach(field => {
+      if (preset[field]) {
+        assert(Boolean(CatalogRegistry.get(preset[field])), 'DOOR_BUILDER_PRESETS.' + preset.label + ' field ' + field + '="' + preset[field] + '" must exist in CatalogRegistry');
+      }
+    });
+  });
 `, ctx);
 
 // 5F. Live Changelog Parser, Unread Version Badge Dot & What's New Modal Verification

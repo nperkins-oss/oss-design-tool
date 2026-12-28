@@ -192,6 +192,7 @@ function deriveDemandFromBOM(silent = false) {
   let edgeDeviceCount = 0;
 
   projectBOM.forEach(item => {
+    if (!item || item.isCustomWriteIn) return;
     // Filter out switches, servers, PDUs, UPS, structured cabling, licenses, and optics
     const role = (item.role || "").toLowerCase();
     const cat = (item.category || "").toLowerCase();
@@ -477,6 +478,20 @@ function renderPoeCalculatorStudioHtml() {
             </div>
 
             <div class="flex flex-wrap items-center gap-1.5">
+              ${(() => {
+                const budOn = typeof isGenericCameraBudgetaryPricingEnabled === "function" ? isGenericCameraBudgetaryPricingEnabled() : true;
+                return `
+                  <button
+                    type="button"
+                    onclick="toggleGenericCameraBudgetaryPricing()"
+                    class="px-2.5 py-1 rounded-lg border text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer ${budOn ? 'bg-emerald-950/70 hover:bg-emerald-900/80 border-emerald-500/50 text-emerald-300' : 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-400 hover:text-white'}"
+                    title="Toggle optional ROM Budgetary Unit Pricing ($) on Generic Cameras vs $0 placeholders"
+                  >
+                    <i data-lucide="dollar-sign" class="w-3 h-3"></i>
+                    <span>ROM Pricing: ${budOn ? 'ON' : '$0 Off'}</span>
+                  </button>
+                `;
+              })()}
               <button type="button" onclick="switchDomain('physical_security')" class="px-2.5 py-1 rounded-lg bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-sky-300 text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer" title="Open Physical Security Cameras tab to view camera cards or bulk-upgrade to actual SKUs">
                 <i data-lucide="camera" class="w-3 h-3"></i>
                 <span>Cameras / Upgrade SKUs &rarr;</span>
@@ -505,14 +520,26 @@ function renderPoeCalculatorStudioHtml() {
                 ? "text-rose-300 border-rose-500/40 bg-rose-500/10"
                 : (g.poeTierKey === "at" ? "text-sky-300 border-sky-500/40 bg-sky-500/10" : "text-amber-300 border-amber-500/40 bg-amber-500/10");
               const tierShort = g.poeTierKey === "bt60" ? "60W bt" : (g.poeTierKey === "at" ? "30W at" : "15W af");
+              const effPrice = typeof getGenericCameraEffectiveMsrp === "function" ? getGenericCameraEffectiveMsrp(g) : (g.msrp || 0);
               return `
                 <div class="flex flex-col justify-between p-2 rounded-xl border transition-all ${cnt > 0 ? 'bg-emerald-950/30 border-emerald-500/50 shadow-sm' : 'bg-slate-900/80 border-slate-800 hover:border-slate-700'}">
-                  <div class="flex items-start justify-between gap-1 mb-1.5">
+                  <div class="flex items-start justify-between gap-1 mb-1">
                     <span class="text-[11px] font-bold ${cnt > 0 ? 'text-white' : 'text-slate-300'} leading-tight" title="${escapeHTML(g.model)} (${g.streamBitrateMbps} Mbps)">${escapeHTML(label)}</span>
                     <span class="px-1.5 py-0.2 rounded border text-[9px] font-mono font-bold shrink-0 ${tierColor}">${tierShort}</span>
                   </div>
-                  <div class="flex items-center justify-between gap-1 mt-auto pt-1 border-t border-slate-800/70">
+                  <div class="flex items-center justify-between gap-1 mb-1">
                     <span class="text-[9.5px] font-mono text-slate-400">${g.heads > 1 ? `${g.heads}x${g.mpPerHead}MP` : `${g.sensorMegapixels}MP`} &bull; ${g.streamBitrateMbps}M</span>
+                    <button
+                      type="button"
+                      onclick="promptEditGenericCameraBudgetaryPrice('${g.id}')"
+                      class="text-[10px] font-mono font-bold ${effPrice > 0 ? 'text-emerald-400 hover:text-emerald-300' : 'text-slate-500 hover:text-slate-300'} flex items-center gap-0.5 cursor-pointer"
+                      title="Click to adjust ROM budgetary unit price ($) for ${escapeHTML(label)}"
+                    >
+                      <span>$${effPrice.toLocaleString()}</span>
+                      <i data-lucide="pencil" class="w-2.5 h-2.5 opacity-70"></i>
+                    </button>
+                  </div>
+                  <div class="flex items-center justify-end gap-1 mt-auto pt-1 border-t border-slate-800/70">
                     <div class="flex items-center bg-slate-950 border ${cnt > 0 ? 'border-emerald-500/60' : 'border-slate-700'} rounded-lg overflow-hidden">
                       <button type="button" onclick="adjustGenericCameraTypeCountFromSizer('${g.id}', -1)" class="px-1.5 py-0.5 text-slate-400 hover:text-white hover:bg-slate-800 text-xs font-bold cursor-pointer">-</button>
                       <input
@@ -2861,11 +2888,19 @@ function renderCalculatorStudioIfOpen() {
     catalogJumpAction = "switchDomain('compute_storage'); setMode('vms_software'); if(typeof TabManager!=='undefined') TabManager.openTab('catalog');";
   }
 
+  if (t === "doors" && typeof window.FEATURE_FLAGS !== "undefined" && window.FEATURE_FLAGS.enableAccessControl === false) {
+    t = "poe";
+    bodyHtml = renderPoeStudioHtml();
+    catalogJumpLabel = "Browse PoE Switches in Catalog";
+    catalogJumpAction = "switchDomain('networking'); setMode('access'); if(typeof TabManager!=='undefined') TabManager.openTab('catalog');";
+  }
+
+  const acsEnabled = typeof window.FEATURE_FLAGS === "undefined" || window.FEATURE_FLAGS.enableAccessControl !== false;
   const navPills = [
     { id: "sizer_poe", type: "poe", label: "PoE & Switch Calculator", icon: "zap", color: "amber" },
     { id: "sizer_storage", type: "storage", label: "Storage & Failover Calculator", icon: "hard-drive", color: "purple" },
     { id: "sizer_workstation", type: "workstation", label: "Client Workstation Sizer", icon: "monitor", color: "sky" },
-    { id: "sizer_doors", type: "doors", label: "Doors & Access Builder", icon: "door-open", color: "amber" },
+    ...(acsEnabled ? [{ id: "sizer_doors", type: "doors", label: "Doors & Access Builder", icon: "door-open", color: "amber" }] : []),
     { id: "sizer_licensing", type: "licensing", label: "VMS Licensing Sizer", icon: "key", color: "emerald" }
   ];
 

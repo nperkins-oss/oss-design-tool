@@ -1401,9 +1401,21 @@ function renderCardByDomain(item, mode) {
             <h3 class="font-bold text-base text-white">${safeModel}</h3>
             <span class="text-[11px] font-mono text-slate-400">SKU: ${safeSku}</span>
           </div>
-          <div class="text-right">
-            <span class="text-xs text-slate-400 block">${item.isGenericCamera ? 'Budget Est.' : 'Est. MSRP'}</span>
-            <span class="font-mono text-base font-bold text-emerald-400">$${(item.msrp || 0).toLocaleString()}</span>
+          <div class="text-right shrink-0">
+            <span class="text-xs text-slate-400 block">${item.isGenericCamera ? 'Budgetary Est.' : 'Est. MSRP'}</span>
+            <div class="flex items-center justify-end gap-1">
+              <span class="font-mono text-base font-bold text-emerald-400">$${(item.isGenericCamera && typeof getGenericCameraEffectiveMsrp === 'function' ? getGenericCameraEffectiveMsrp(item) : (item.msrp || 0)).toLocaleString()}</span>
+              ${item.isGenericCamera ? `
+                <button
+                  type="button"
+                  onclick="promptEditGenericCameraBudgetaryPrice('${safeId}')"
+                  class="p-1 rounded-md text-slate-400 hover:text-emerald-300 hover:bg-slate-800 transition-colors cursor-pointer"
+                  title="Customize budgetary ROM unit price ($) for this generic camera type"
+                >
+                  <i data-lucide="pencil" class="w-3 h-3"></i>
+                </button>
+              ` : ''}
+            </div>
           </div>
         </div>
 

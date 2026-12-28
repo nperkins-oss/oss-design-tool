@@ -481,6 +481,9 @@ const GlobalSearchEngine = {
     accessories.forEach(i => {
       const cat = (i.category || "").toLowerCase();
       const type = (i.type || "").toLowerCase();
+      if (!acsEnabled && (type === "security_cabinet" || cat === "power_enclosures" || cat === "access_software")) {
+        return;
+      }
       let mode = "accessories";
       if (cat === "power_cords" || type === "power_cord") mode = "power_cords";
       else if (cat === "pdus" || cat === "pdu" || type === "pdu" || i.isPdu) mode = "pdus";

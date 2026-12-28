@@ -535,6 +535,9 @@ const TabManager = (() => {
         if (key === "walk_audit" && typeof window.FEATURE_FLAGS !== "undefined" && window.FEATURE_FLAGS.enableWalkAudit === false) {
           return;
         }
+        if (key === "sizer_doors" && typeof window.FEATURE_FLAGS !== "undefined" && window.FEATURE_FLAGS.enableAccessControl === false) {
+          return;
+        }
         const studio = STUDIO_REGISTRY[key];
         if (studio && !restored.some(t => t.id === key)) {
           restored.push({
@@ -612,7 +615,13 @@ const TabManager = (() => {
   }
 
   function openTab(rawStudioKey, context = null) {
-    const studioKey = TAB_KEY_ALIASES[rawStudioKey] || rawStudioKey;
+    let studioKey = TAB_KEY_ALIASES[rawStudioKey] || rawStudioKey;
+    if (studioKey === "sizer_doors" && typeof window.FEATURE_FLAGS !== "undefined" && window.FEATURE_FLAGS.enableAccessControl === false) {
+      studioKey = "sizer_poe";
+    }
+    if (studioKey === "walk_audit" && typeof window.FEATURE_FLAGS !== "undefined" && window.FEATURE_FLAGS.enableWalkAudit === false) {
+      return;
+    }
     const studio = STUDIO_REGISTRY[studioKey];
     if (!studio) return;
 
@@ -774,7 +783,12 @@ const TabManager = (() => {
       },
       {
         title: "Calculators, Sizers & Builders",
-        keys: ["sizer_poe", "sizer_storage", "sizer_workstation", "sizer_doors", "sizer_licensing"]
+        keys: ["sizer_poe", "sizer_storage", "sizer_workstation", "sizer_doors", "sizer_licensing"].filter(k => {
+          if (k === "sizer_doors" && typeof window.FEATURE_FLAGS !== "undefined" && window.FEATURE_FLAGS.enableAccessControl === false) {
+            return false;
+          }
+          return true;
+        })
       },
       {
         title: "Layout & Infrastructure",

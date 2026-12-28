@@ -118,15 +118,36 @@ const OSSDialog = (function() {
     const fieldsHtml = _activeFields.map(f => {
       const id = `ossDlgField_${escapeSafe(f.name)}`;
       const label = escapeSafe(f.label || f.name);
-      const val = escapeSafe(f.defaultValue ?? "");
+      const rawDefault = String(f.defaultValue ?? "");
+      const val = escapeSafe(rawDefault);
       const ph = escapeSafe(f.placeholder || "");
       const hint = f.hint ? `<p class="text-[10px] text-slate-400 mt-1">${escapeSafe(f.hint)}</p>` : "";
+      const spanClass = (opts.columns === 2 && f.colSpan === 2) ? "sm:col-span-2" : "";
 
       if (f.type === "textarea") {
         return `
-          <div>
+          <div class="${spanClass}">
             <label for="${id}" class="block text-[11px] font-bold text-slate-300 mb-1">${label}${f.required ? ' <span class="text-rose-400">*</span>' : ""}</label>
             <textarea id="${id}" rows="${f.rows || 4}" placeholder="${ph}" class="w-full bg-slate-950 border border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl px-3 py-2 text-xs text-white font-mono focus:outline-none">${val}</textarea>
+            ${hint}
+          </div>
+        `;
+      }
+
+      if (f.type === "select") {
+        const optionsList = Array.isArray(f.options) ? f.options : [];
+        const optionsHtml = optionsList.map(opt => {
+          const optVal = (opt && typeof opt === "object") ? String(opt.value ?? "") : String(opt ?? "");
+          const optLabel = (opt && typeof opt === "object") ? String(opt.label ?? opt.value ?? "") : String(opt ?? "");
+          const selected = optVal === rawDefault ? "selected" : "";
+          return `<option value="${escapeSafe(optVal)}" ${selected}>${escapeSafe(optLabel)}</option>`;
+        }).join("");
+        return `
+          <div class="${spanClass}">
+            <label for="${id}" class="block text-[11px] font-bold text-slate-300 mb-1">${label}${f.required ? ' <span class="text-rose-400">*</span>' : ""}</label>
+            <select id="${id}" class="w-full bg-slate-950 border border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl px-3 py-2 text-xs text-white focus:outline-none cursor-pointer">
+              ${optionsHtml}
+            </select>
             ${hint}
           </div>
         `;
@@ -137,7 +158,7 @@ const OSSDialog = (function() {
       const minAttr = f.min !== undefined ? `min="${escapeSafe(f.min)}"` : "";
       const maxAttr = f.max !== undefined ? `max="${escapeSafe(f.max)}"` : "";
       return `
-        <div>
+        <div class="${spanClass}">
           <label for="${id}" class="block text-[11px] font-bold text-slate-300 mb-1">${label}${f.required ? ' <span class="text-rose-400">*</span>' : ""}</label>
           <input type="${inputType}" id="${id}" value="${val}" placeholder="${ph}" ${stepAttr} ${minAttr} ${maxAttr} autocomplete="off" class="w-full bg-slate-950 border border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl px-3 py-2 text-xs text-white ${f.mono ? "font-mono" : ""} focus:outline-none" />
           ${hint}
@@ -148,9 +169,11 @@ const OSSDialog = (function() {
     const showCancel = opts.showCancel !== false;
     const confirmLabel = escapeSafe(opts.confirmLabel || "Confirm");
     const cancelLabel = escapeSafe(opts.cancelLabel || "Cancel");
+    const maxWidthClass = opts.maxWidthClass || (opts.columns === 2 ? "max-w-xl" : "max-w-md");
+    const fieldsGridClass = opts.columns === 2 ? "grid grid-cols-1 sm:grid-cols-2 gap-3" : "space-y-3";
 
     modal.innerHTML = `
-      <div class="bg-slate-900 border border-slate-700/90 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-150" onclick="event.stopPropagation()">
+      <div class="bg-slate-900 border border-slate-700/90 rounded-2xl shadow-2xl w-full ${maxWidthClass} overflow-hidden animate-in fade-in zoom-in-95 duration-150" onclick="event.stopPropagation()">
         <div class="px-5 py-3.5 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 ${theme.wrap}">
@@ -162,9 +185,9 @@ const OSSDialog = (function() {
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
-        <form onsubmit="event.preventDefault(); OSSDialog.submit();" class="p-5 space-y-3.5">
+        <form onsubmit="event.preventDefault(); OSSDialog.submit();" class="p-5 space-y-3.5 max-h-[85vh] overflow-y-auto">
           ${messageLines ? `<div class="space-y-1.5">${messageLines}</div>` : ""}
-          ${fieldsHtml ? `<div class="space-y-3">${fieldsHtml}</div>` : ""}
+          ${fieldsHtml ? `<div class="${fieldsGridClass}">${fieldsHtml}</div>` : ""}
           <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-800/80">
             ${showCancel ? `
               <button type="button" onclick="OSSDialog.cancel()" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-semibold transition-colors cursor-pointer">
@@ -270,6 +293,8 @@ const OSSDialog = (function() {
       icon: opts.icon || "sliders",
       confirmLabel: opts.confirmLabel || "Apply",
       cancelLabel: opts.cancelLabel || "Cancel",
+      columns: opts.columns || 1,
+      maxWidthClass: opts.maxWidthClass || null,
       fields: Array.isArray(opts.fields) ? opts.fields : []
     });
     if (!res || !res.confirmed) return null;

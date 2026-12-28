@@ -105,7 +105,11 @@ function updateBOMView() {
           <i data-lucide="shopping-bag" class="w-8 h-8 text-brand-400"></i>
         </div>
         <h3 class="text-sm font-bold text-white mb-1">Your Project BOM is Empty</h3>
-        <p class="text-xs text-slate-400 max-w-sm mb-4">Add switches, cameras, wireless access points, or rack hardware from the catalog to populate your equipment schedule.</p>
+        <p class="text-xs text-slate-400 max-w-sm mb-4">Add switches, cameras, wireless access points, or rack hardware from the catalog—or add a custom write-in item directly.</p>
+        <button type="button" onclick="promptAddCustomBomItem()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md transition-all cursor-pointer">
+          <i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i>
+          <span>+ Add Custom / Write-In Item</span>
+        </button>
       </div>
     `;
     if (typeof safeCreateIcons === "function") safeCreateIcons(listContainer);
@@ -378,9 +382,14 @@ function renderBomTableRow(item) {
                 ${escapeHTML(item.vendor)}
               </span>
             ` : ''}
+            ${item.isCustomWriteIn ? `
+              <span class="px-1.5 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/40 text-[9.5px] font-mono font-bold text-emerald-300 uppercase" title="Custom Manual Write-In Line Item">
+                Write-In
+              </span>
+            ` : ''}
           </div>
 
-          <div class="flex items-center gap-2 text-[11px] text-slate-400 font-mono">
+          <div class="flex items-center gap-2 text-[11px] text-slate-400 font-mono flex-wrap">
             ${item.friendlyName && item.friendlyName !== item.model ? `
               <span class="text-slate-300 font-medium">${escapeHTML(item.model)}</span>
               <span>&bull;</span>
@@ -388,7 +397,13 @@ function renderBomTableRow(item) {
             <span class="text-slate-400">SKU: <strong class="text-slate-300 font-semibold">${escapeHTML(item.sku)}</strong></span>
             <span>&bull;</span>
             <span class="px-1.5 py-0.2 rounded bg-slate-900/80 text-slate-400 text-[10px] border border-slate-800">${escapeHTML(item.role || 'Hardware')}</span>
+            ${item.rackUnits > 0 ? `<span class="px-1.5 py-0.2 rounded bg-indigo-950/70 text-indigo-300 text-[10px] border border-indigo-800/60">${item.rackUnits}U</span>` : ''}
           </div>
+          ${item.notes ? `
+            <div class="text-[10.5px] text-slate-300 bg-slate-950/70 border border-slate-800/80 rounded-lg px-2 py-1 italic">
+              Note: ${escapeHTML(item.notes)}
+            </div>
+          ` : ''}
 
           ${cameraSkuSelectorHtml}
 
@@ -590,8 +605,21 @@ function renderBomTableRow(item) {
         <div class="space-y-1.5">
           <div class="flex items-center gap-3">
             <div>
-              <div class="text-sm font-mono font-bold text-emerald-400 tracking-tight" title="${childCost > 0 ? `Hardware: $${totalItemCost.toLocaleString()} + Attached Options: $${childCost.toLocaleString()}` : ''}">$${totalRowCost.toLocaleString()}</div>
-              <div class="text-[10px] text-slate-400 font-mono">($${(item.msrp || 0).toLocaleString()} ea${childCost > 0 ? ` + $${childCost.toLocaleString()} opts` : ''})</div>
+              <div class="flex items-center gap-1.5">
+                <div class="text-sm font-mono font-bold text-emerald-400 tracking-tight" title="${childCost > 0 ? `Hardware: $${totalItemCost.toLocaleString()} + Attached Options: $${childCost.toLocaleString()}` : ''}">$${totalRowCost.toLocaleString()}</div>
+                ${item.isGenericCamera ? `<span class="px-1 py-0.2 rounded bg-emerald-950/70 border border-emerald-600/40 text-[9px] font-mono font-bold text-emerald-300" title="Budgetary ROM Camera Estimate">EST</span>` : ''}
+              </div>
+              <div class="text-[10px] text-slate-400 font-mono flex items-center gap-1">
+                <span>($${(item.msrp || 0).toLocaleString()} ea${childCost > 0 ? ` + $${childCost.toLocaleString()} opts` : ''})</span>
+                <button
+                  type="button"
+                  onclick="promptEditBomItemDetails('${item.instanceId}')"
+                  class="text-slate-500 hover:text-emerald-300 p-0.5 rounded hover:bg-slate-800 transition-colors cursor-pointer"
+                  title="${item.isCustomWriteIn ? 'Edit custom write-in item details & unit price' : (item.isGenericCamera ? 'Edit budgetary camera unit price ($)' : 'Override unit price ($)')}"
+                >
+                  <i data-lucide="pencil" class="w-2.5 h-2.5"></i>
+                </button>
+              </div>
             </div>
 
             <!-- Qty Stepper -->
@@ -607,47 +635,59 @@ function renderBomTableRow(item) {
       <!-- Col 5: Actions -->
       <td class="py-3 px-4 align-top text-right">
         <div class="flex items-center justify-end gap-1">
-          <!-- Configure Accessories, PSUs, Mounts, StackPower & Patch Panels -->
-          <button
-            type="button"
-            onclick="openBomItemAccessoriesModal('${item.instanceId}')"
-            class="px-2 py-1.5 rounded-lg bg-slate-900 hover:bg-cyan-950/80 border border-slate-800 hover:border-cyan-700/70 text-cyan-300 hover:text-cyan-200 text-[10px] font-mono font-bold flex items-center gap-1 transition-colors cursor-pointer"
-            title="Add or change accessories: Power Supplies, Rack Mounts, Uplink Modules, StackPower, 48P Patch Panels &amp; Licenses"
-          >
-            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-            <span class="hidden xl:inline">Options</span>
-          </button>
+          ${item.isCustomWriteIn ? `
+            <button
+              type="button"
+              onclick="promptEditBomItemDetails('${item.instanceId}')"
+              class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-emerald-950/80 border border-slate-800 hover:border-emerald-700/70 text-emerald-300 hover:text-emerald-200 text-[10px] font-mono font-bold flex items-center gap-1 transition-colors cursor-pointer"
+              title="Edit custom write-in SKU, description, category, quantity, power &amp; unit price"
+            >
+              <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+              <span>Edit</span>
+            </button>
+          ` : `
+            <!-- Configure Accessories, PSUs, Mounts, StackPower & Patch Panels -->
+            <button
+              type="button"
+              onclick="openBomItemAccessoriesModal('${item.instanceId}')"
+              class="px-2 py-1.5 rounded-lg bg-slate-900 hover:bg-cyan-950/80 border border-slate-800 hover:border-cyan-700/70 text-cyan-300 hover:text-cyan-200 text-[10px] font-mono font-bold flex items-center gap-1 transition-colors cursor-pointer"
+              title="Add or change accessories: Power Supplies, Rack Mounts, Uplink Modules, StackPower, 48P Patch Panels &amp; Licenses"
+            >
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+              <span class="hidden xl:inline">Options</span>
+            </button>
 
-          <!-- Replace / Swap Hardware Model in Place -->
-          <button
-            type="button"
-            onclick="openReplaceBomItemModal('${item.instanceId}')"
-            class="px-2 py-1.5 rounded-lg bg-slate-900 hover:bg-purple-950/80 border border-slate-800 hover:border-purple-700/70 text-purple-300 hover:text-purple-200 text-[10px] font-mono font-bold flex items-center gap-1 transition-colors cursor-pointer"
-            title="Replace / Swap this hardware model for another catalog part while keeping location, rack slot, connections &amp; drops"
-          >
-            <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
-            <span class="hidden xl:inline">Swap</span>
-          </button>
+            <!-- Replace / Swap Hardware Model in Place -->
+            <button
+              type="button"
+              onclick="openReplaceBomItemModal('${item.instanceId}')"
+              class="px-2 py-1.5 rounded-lg bg-slate-900 hover:bg-purple-950/80 border border-slate-800 hover:border-purple-700/70 text-purple-300 hover:text-purple-200 text-[10px] font-mono font-bold flex items-center gap-1 transition-colors cursor-pointer"
+              title="Replace / Swap this hardware model for another catalog part while keeping location, rack slot, connections &amp; drops"
+            >
+              <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+              <span class="hidden xl:inline">Swap</span>
+            </button>
 
-          <!-- Jump to Topology -->
-          <button 
-            type="button" 
-            onclick="jumpToTopologyTarget('node:${item.instanceId}')" 
-            class="p-1.5 rounded-lg bg-slate-900 hover:bg-indigo-950/80 border border-slate-800 hover:border-indigo-800/60 text-slate-400 hover:text-indigo-300 transition-colors cursor-pointer"
-            title="Inspect ports, wire speeds, and logical uplinks in Topology"
-          >
-            <i data-lucide="network" class="w-3.5 h-3.5"></i>
-          </button>
+            <!-- Jump to Topology -->
+            <button 
+              type="button" 
+              onclick="jumpToTopologyTarget('node:${item.instanceId}')" 
+              class="p-1.5 rounded-lg bg-slate-900 hover:bg-indigo-950/80 border border-slate-800 hover:border-indigo-800/60 text-slate-400 hover:text-indigo-300 transition-colors cursor-pointer"
+              title="Inspect ports, wire speeds, and logical uplinks in Topology"
+            >
+              <i data-lucide="network" class="w-3.5 h-3.5"></i>
+            </button>
 
-          <!-- Jump to Physical Blueprint -->
-          <button 
-            type="button" 
-            onclick="jumpToPhysicalLayoutTarget('${item.instanceId}')" 
-            class="p-1.5 rounded-lg bg-slate-900 hover:bg-amber-950/80 border border-slate-800 hover:border-amber-800/60 text-slate-400 hover:text-amber-300 transition-colors cursor-pointer"
-            title="Inspect blueprint, floor drops, and cable pathways in Physical Layout"
-          >
-            <i data-lucide="map" class="w-3.5 h-3.5"></i>
-          </button>
+            <!-- Jump to Physical Blueprint -->
+            <button 
+              type="button" 
+              onclick="jumpToPhysicalLayoutTarget('${item.instanceId}')" 
+              class="p-1.5 rounded-lg bg-slate-900 hover:bg-amber-950/80 border border-slate-800 hover:border-amber-800/60 text-slate-400 hover:text-amber-300 transition-colors cursor-pointer"
+              title="Inspect blueprint, floor drops, and cable pathways in Physical Layout"
+            >
+              <i data-lucide="map" class="w-3.5 h-3.5"></i>
+            </button>
+          `}
 
           <!-- Delete Item -->
           <button 

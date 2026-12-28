@@ -319,6 +319,35 @@ const ACCESS_CONTROL_DATABASE = [
       "Encapsulated hermetically sealed reed switch prevents moisture and corrosion failure",
       "Special Rare-Earth magnet design resists flux shunt on thick hollow metal frames"
     ]
+  },
+  {
+    id: "genetec-synergis-cloudlink",
+    vendor: "Genetec",
+    model: "Genetec Synergis Cloud Link PoE+ Intelligent IoT Gateway Appliance",
+    sku: "SY-CLOUDLINK",
+    role: "Access Control",
+    category: "access_control",
+    controllerType: "intelligent_gateway",
+    doorCapacity: 32,
+    readerCapacity: 64,
+    readerProtocols: ["OSDP v2 Secure Channel", "RS-485", "IP TLS 1.3"],
+    powerSource: "poe_switch",
+    poeStandard: "802.3at",
+    powerConsumptionWatts: 25.0,
+    maxPowerWatts: 25.5,
+    mounting: "Trove / DIN / Wall / Rack Shelf",
+    weightLbs: 1.9,
+    depthInches: 2.1,
+    certifications: ["UL 294 Listed", "FCC Part 15 Class B", "CE", "FIPS 140-2"],
+    supportedEngines: ["Genetec Synergis", "Genetec Security Center SaaS"],
+    msrp: 1495,
+    taa: true,
+    ndaa: true,
+    keyFeatures: [
+      "Intelligent PoE+ IoT access control gateway appliance bridging Mercury LP/MP, Axis, ASSA ABLOY, Allegion, and Suprema hardware to Security Center",
+      "Offline survivability for up to 600,000 cardholders and 150,000 offline events during WAN/server outages",
+      "Powered over IEEE 802.3at PoE+ (25.5W max) or 12-24VDC enclosure power"
+    ]
   }
 ];
 

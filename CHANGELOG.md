@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.11.0-beta.15] - 2026-12-28
+
+### Custom Write-In BOM Items, ROM Generic Camera Budgetary Pricing & Sealed Beta Feature Flags
+- **Custom / Write-In BOM Line Items & Inline Unit Price Editing (`js/tools/bom.js`, `js/tools/bom_views.js`, `js/core/dialogs.js`, `index.html`)**:
+  - Added a **`+ Custom / Write-In Item`** button (`#bomAddCustomItemBtn`) in the Quote BOM Studio header and empty-BOM view, opening a 2-column `OSSDialog` engineering form (`promptAddCustomBomItem` / `addCustomWriteInToBOM`) for non-catalog hardware, specialty brackets, customer-requested parts, or subcontract/labor items (with editable SKU, Description, Manufacturer/Source, BOM Category, Location/Enclosure, Unit Price `$`, Quantity, Rack Units `0–48U`, Power Draw Watts, and Notes).
+  - Added inline **Unit Price (`$`) & Write-In Detail Editing** (`promptEditBomItemDetails` / `setBomItemUnitPrice`) directly on every BOM table row, protected by `StorageService.guardWriteAccess()` in Read-Only and Submittal-Locked modes.
+  - Enhanced `OSSDialog.form` with `<select>` dropdown fields and responsive 2-column grid layouts (`columns: 2`, `colSpan: 2`).
+- **Optional ROM Budgetary Unit Pricing on Generic Cameras (`data/physical_security/data_cameras.js`, `js/tools/bom.js`, `js/renderers/render_cards.js`, `js/sizers/ui/calculator_strip_ui.js`, `js/tools/project_wizard.js`)**:
+  - Assigned realistic **Orion ROM Budgetary MSRP baselines** (`budgetaryMsrp`) across all 11 **Initial Design Mode** Generic Camera templates (`$650` 2MP 1080p up to `$3,650` 5-Sensor + PTZ) aligned with their recommended catalog upgrade SKUs so Quick/Initial Design ROM quotes no longer price cameras at `$0`.
+  - Added a project-persisted **`ROM Pricing: ON / $0 Off`** toggle (`toggleGenericCameraBudgetaryPricing`) in the PoE & Camera Sizer bar plus 1-click per-type budgetary price customization (`promptEditGenericCameraBudgetaryPrice`) on Generic Camera cards, PoE Sizer tiles, and BOM rows—automatically converting to exact catalog list prices when upgraded to vendor SKUs.
+- **Sealed Deferred Beta Feature-Flag Entry Points & Door Preset Catalog Alignment (`js/core/app.js`, `js/core/tab_manager.js`, `js/tools/project_wizard.js`, `js/sizers/ui/calculator_strip_ui.js`, `js/sizers/ui/door_schedule_ui.js`, `js/engines/global_search.js`)**:
+  - Sealed all remaining UI entry points when `FEATURE_FLAGS.enableAccessControl === false` across the top Calculators menu (`#calc-nav-doors`), `TabManager` (`+ New Tab`, `openTab`, and saved-tab hydration), Calculator Studio sub-navigation, Project Wizard Step 1 scope card & Step 3 auto-skip navigation, BOM category filter, and `Ctrl+K` Omnisearch indexing.
+  - Aligned all catalog IDs in `DOOR_BUILDER_PRESETS` and `addDoorPackageToBom` with `CatalogRegistry` (`mercury-lp1502-poe-controller`, `axis-a1001-network-controller`, `hid-signo-40-smart-reader`, `hes-1006-mortise-strike`, `hes-9600-rim-strike`, `bosch-ds160-rex-sensor`, `gri-180-12-dps-contact`, `sentrol-1078c-dps-contact`, `altronix-trove2v2`), verified by automated CI assertions.
+
+---
+
 ## [0.11.0-beta.14] - 2026-12-28
 
 ### Enterprise Readiness Pass: Security, Read-Only Guards, Schema v2.2 State Isolation & Unified Dialogs

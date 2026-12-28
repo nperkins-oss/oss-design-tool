@@ -27,7 +27,7 @@ const DeviceTaxonomy = {
    */
   isPassiveOrHostInfrastructure(item) {
     if (!item) return false;
-    if (item.isEnclosureFrame || item.isPassive) return true;
+    if (item.isEnclosureFrame || item.isPassive || item.isCustomWriteIn) return true;
     const role = (item.role || "").trim();
     const cat = (item.category || "").toLowerCase().trim();
     const sku = (item.sku || item.id || "").toUpperCase();
