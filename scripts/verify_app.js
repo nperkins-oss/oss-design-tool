@@ -239,6 +239,10 @@ const bootScripts = localScripts.filter(s =>
   s.startsWith('js/bom/') ||
   s === 'js/tools/revisions.js' ||
   s === 'js/tools/project_wizard.js' ||
+  s === 'js/tools/physical_layout.js' ||
+  s === 'js/tools/physical_layout_routing.js' ||
+  s === 'js/tools/cable_schedule.js' ||
+  s === 'js/tools/project_health.js' ||
   s === 'js/sizers/ui/door_schedule_ui.js' ||
   s === 'js/core/auth.js'
 );
@@ -571,6 +575,78 @@ vm.runInContext(`
       }
     });
   });
+
+  // 5E-8. Deep Engineering Math & Cross-Tool Output Consistency Regression Checks
+  // (a) Multi-PSU PoE no double-count, C9350-48HX 4320W 3-PSU cap & N+1 Redundant PSU mode
+  StorageService.createNewBlankProject('Engineering Math Audit Verification');
+  closeProjectWizardModal();
+  addToProjectBOM('c9300-48p-m', 'MDF • Rack-1', 1, true);
+  const mathSw = projectBOM.find(i => !i.parentInstanceId && i.sku === 'C9300-48P-M');
+  applyBomItemPsuConfig(mathSw.instanceId, { primaryPsuSku: 'PWR-C1-715WAC-P-M', secondaryPsuSku: 'PWR-C1-715WAC-P-M', silent: true });
+  const swPoeAudit = NetworkSizer.auditBOMCapacities(projectBOM)[mathSw.instanceId];
+  assert(swPoeAudit && swPoeAudit.totalPoEBudget === mathSw.poeBudget, 'NetworkSizer.auditBOMCapacities must not double-count secondary PSU PoE budget (' + swPoeAudit?.totalPoEBudget + ' vs ' + mathSw.poeBudget + ')');
+
+  const c9350 = CatalogRegistry.getSwitch('C9350-48HX') || CatalogRegistry.getSwitch('c9350-48hx');
+  if (c9350) {
+    assert(calculateSwitchPoeBudgetForPsus(c9350, 'PWR-C2-1600WAC', 'PWR-C2-1600WAC', 'PWR-C2-1600WAC') === 4320, 'C9350-48HX w/ 3x 1600W PSUs must deliver 4320W PoE');
+  }
+  const redundantC9300 = Object.assign({}, mathSw, { psuRedundancyMode: 'redundant' });
+  assert(calculateSwitchPoeBudgetForPsus(redundantC9300, 'PWR-C1-715WAC-P-M', 'PWR-C1-715WAC-P-M', null) < mathSw.poeBudget, 'N+1 redundant PSU mode must hold back largest PSU from active PoE budget');
+
+  // (b) Pure fiber switch 0 copper ports & cumulative PoE tier normalization
+  const fiberAgg = CatalogRegistry.getSwitch('USW-Aggregation') || { sku: 'USW-Aggregation', ports: 8, portsBreakdown: { sfp_plus_10g: 8 } };
+  assert(getSwitchCopperPortCount(fiberAgg) === 0, 'Pure optical fiber switch must report 0 RJ-45 copper ports');
+  const cumSwitch = { instanceId: 'test-amg-cum', id: 'amg-test', sku: 'AMG510-8GBT-16GAT', ports: 24, poeBudget: 460, poeAfPorts: 24, poeAtPorts: 24, poeBt60Ports: 8, poeBt90Ports: 8, portsBreakdown: { rj45_1g: 24, sfp_plus_10g: 4 } };
+  const cumPorts = PortEngine.initSwitchPorts(cumSwitch, true).filter(p => p.role === 'access' && !p.isUplink);
+  const btPortCount = cumPorts.filter(p => p.maxPoeWatts >= 60).length;
+  assert(btPortCount === 8 && cumPorts.length === 24, 'Cumulative PoE catalog counts must normalize to 8x 802.3bt + 16x 802.3at ports (got ' + btPortCount + ' bt ports)');
+
+  // (c) Multi-UPS per-circuit breaker loading & host enclosure non-self-mounting
+  const multiUpsPlan = NetworkSizer.calculateUPSPlan(6500, { preferredVoltage: 120, targetRuntimeMinutes: 15 });
+  assert(multiUpsPlan.upsQty >= 2 && multiUpsPlan.feederCircuit.circuitLoadingPct <= 100, 'Multi-UPS plan must compute branch circuit loading per UPS circuit, not combined across 1 breaker');
+  assert(checkDeviceHostCompatibility({ isEnclosureFrame: true, rackUnits: 42 }, 'equipment_rack').compatible === false, 'Host rack enclosure frame must never mount inside itself');
+
+  // (d) Genetec flat-BOM auto-detection & catalogId integrity, Milestone schema & Express+ 48-cam cap, Workstation MP/s validation
+  addCameraToBOM('01751-001', 'IDF-1 • Rack-1', null, 2, true); // Axis Q1700-LE LPR camera
+  const genCalc = GenetecLicensingSizer.calculate(projectBOM, { enableClearId: true, clearIdIdentities: 250, enableIiot: true, iiotDevices: 10, webClients: 2 });
+  assert(genCalc.effectiveLprCameras >= 2, 'GenetecLicensingSizer must auto-detect flat projectBOM LPR cameras');
+  genCalc.lineItems.forEach(li => {
+    if (li.catalogId && !li.isIncludedZeroCost) {
+      assert(Boolean(CatalogRegistry.get(li.catalogId)), 'Genetec line item catalogId "' + li.catalogId + '" must exist in CatalogRegistry');
+    }
+  });
+
+  const prevVmsVendor = VideoStorageSizer.state.vmsVendor;
+  VideoStorageSizer.state.vmsVendor = 'milestone';
+  VideoStorageSizer.state.encryptionCerts = 1;
+  const msStorageCalc = VideoStorageSizer.calculateFromBOM(projectBOM);
+  assert(Number.isFinite(msStorageCalc.milestone.recommendedArchiverServers) && Number.isFinite(msStorageCalc.milestone.effectiveMaxMbpsPerArchiver), 'Milestone storage schema must export recommendedArchiverServers and effectiveMaxMbpsPerArchiver');
+  VideoStorageSizer.state.vmsVendor = prevVmsVendor;
+
+  assert(MilestoneLicensingSizer.TIERS.express_plus.maxCameras === 48, 'Milestone XProtect Express+ maxCameras must be standardized at 48');
+
+  const wsHeavy4k = ClientWorkstationSizer.calculate({
+    vmsPlatform: 'genetec',
+    workstationCount: 1,
+    monitorsPerWorkstation: 2,
+    displayResolution: '4k',
+    viewedGroups: [{ id: 'g4k', label: '4K Grid', viewedStreams: 16, resolutionMp: 8, fps: 30, codec: 'H.265' }]
+  });
+  const microWs = wsHeavy4k.matchedCatalogWorkstations.find(w => w.id === 'genetec-svw-100e');
+  const auroraWs = wsHeavy4k.matchedCatalogWorkstations.find(w => w.id === 'bcd-aurora-rackmount-workstation-2u');
+  assert((!microWs || microWs.meetsSpec === false) && (!auroraWs || auroraWs.meetsSpec === true), 'Workstation MP/s validation must fail micro SVW-100E and pass dual-GPU BCD Aurora on 16x 4K @ 30fps');
+
+  // (e) Multi-Sensor Quad 4x4MP DORI horizontal pixels (10,240 px) & Revision Diff pure unit-price delta identity
+  addCameraToBOM('gen-cam-quad-4mp', 'IDF-1 • Rack-1', null, 1, true);
+  const quadBomCam = projectBOM.find(i => i.genericCameraTypeId === 'gen-cam-quad-4mp');
+  const quadDori = computeCameraDoriTelemetry({ fovApertureDeg: 270, fovDistanceFt: 60, mountHeightFt: 0 }, quadBomCam, { scaleFt: 10 });
+  assert(quadDori.horizPixels === 10240, 'Quad 4x4MP camera DORI horizontal stitch must equal 10,240 px (got ' + quadDori.horizPixels + ')');
+
+  const revSnap1 = RevisionEngine.captureCurrentSnapshot('Rev 1', 'Before Price Edit', '', 'nperkins@orionsecuritysolutions.com');
+  setBomItemUnitPrice(quadBomCam.instanceId, quadBomCam.msrp + 300, { silent: true });
+  const revSnap2 = RevisionEngine.captureCurrentSnapshot('Rev 2', 'After +$300 Price Edit', '', 'nperkins@orionsecuritysolutions.com');
+  const revDiff = RevisionEngine.diffRevisions(revSnap1, revSnap2);
+  assert(revDiff.modified.length >= 1 && Math.round(revDiff.stats.baseTotalMSRP + revDiff.stats.netMSRPDelta) === Math.round(revDiff.stats.compTotalMSRP), 'RevisionEngine.diffRevisions must track pure unit-price edits and satisfy baseTotalMSRP + netMSRPDelta === compTotalMSRP');
 `, ctx);
 
 // 5F. Live Changelog Parser, Unread Version Badge Dot & What's New Modal Verification

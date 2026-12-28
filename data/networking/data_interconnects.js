@@ -1446,12 +1446,12 @@ const OPTICS_LIST = [
   // ----------------------------------------
   // C. Multimode Fiber (MMF) Transceivers
   // ----------------------------------------
-  { vendor: "UniFi", sku: "UACC-OM-MM-1G-D", name: "UniFi 1G MMF SFP Transceiver (2-Pack)", speed: "1G", speedRank: 1, formFactor: "SFP", medium: "mmf", msrp: 38, industrial: false , datasheetPath: "Datasheets/Network/Ubiquiti/UniFi 1G Multi-Mode Optical Module - Tech Specs.pdf" },
-  { vendor: "UniFi", sku: "UACC-OM-MM-10G-D", name: "UniFi 10G MMF SFP+ Transceiver (2-Pack)", speed: "10G", speedRank: 10, formFactor: "SFP+", medium: "mmf", msrp: 76, industrial: false,
+  { vendor: "UniFi", sku: "UACC-OM-MM-1G-D", name: "UniFi 1G MMF SFP Transceiver (2-Pack)", speed: "1G", speedRank: 1, formFactor: "SFP", medium: "mmf", msrp: 38, packQty: 2, industrial: false , datasheetPath: "Datasheets/Network/Ubiquiti/UniFi 1G Multi-Mode Optical Module - Tech Specs.pdf" },
+  { vendor: "UniFi", sku: "UACC-OM-MM-10G-D", name: "UniFi 10G MMF SFP+ Transceiver (2-Pack)", speed: "10G", speedRank: 10, formFactor: "SFP+", medium: "mmf", msrp: 76, packQty: 2, industrial: false,
         datasheetPath: "Datasheets/Network/Ubiquiti/UniFi 10G Multi-Mode Optical Module - Tech Specs.pdf",
         image: "assets/images/products/unifi_uacc_om_mm_10g_d.webp"
     },
-  { vendor: "UniFi", sku: "UACC-OM-MM-25G-D", name: "UniFi 25G MMF SFP28 Transceiver (2-Pack)", speed: "25G", speedRank: 25, formFactor: "SFP28", medium: "mmf", msrp: 120, industrial: false },
+  { vendor: "UniFi", sku: "UACC-OM-MM-25G-D", name: "UniFi 25G MMF SFP28 Transceiver (2-Pack)", speed: "25G", speedRank: 25, formFactor: "SFP28", medium: "mmf", msrp: 120, packQty: 2, industrial: false },
   { vendor: "UniFi", sku: "UACC-OM-MM-100G-D", name: "UniFi 100G MMF QSFP28 Transceiver", speed: "100G", speedRank: 100, formFactor: "QSFP28", medium: "mmf", msrp: 299, industrial: false },
   { vendor: "Meraki", sku: "MA-SFP-1GB-SX", name: "Meraki 1G Multi-Mode SFP (SX, 500m)", speed: "1G", speedRank: 1, formFactor: "SFP", medium: "mmf", msrp: 230, industrial: false },
   { vendor: "Meraki", sku: "MA-SFP-10GB-SR", name: "Meraki 10G Multi-Mode SFP+ (SR, 300m)", speed: "10G", speedRank: 10, formFactor: "SFP+", medium: "mmf", msrp: 750, industrial: false },
@@ -1480,8 +1480,8 @@ const OPTICS_LIST = [
   // ----------------------------------------
   // D. Single Mode Fiber (SMF) Transceivers
   // ----------------------------------------
-  { vendor: "UniFi", sku: "UACC-OM-SM-1G-D", name: "UniFi 1G Single-Mode SFP Transceiver (2-Pack)", speed: "1G", speedRank: 1, formFactor: "SFP", medium: "smf", msrp: 45, industrial: false },
-  { vendor: "UniFi", sku: "UACC-OM-SM-10G-D", name: "UniFi 10G Single-Mode SFP+ Transceiver (2-Pack)", speed: "10G", speedRank: 10, formFactor: "SFP+", medium: "smf", msrp: 95, industrial: false,
+  { vendor: "UniFi", sku: "UACC-OM-SM-1G-D", name: "UniFi 1G Single-Mode SFP Transceiver (2-Pack)", speed: "1G", speedRank: 1, formFactor: "SFP", medium: "smf", msrp: 45, packQty: 2, industrial: false },
+  { vendor: "UniFi", sku: "UACC-OM-SM-10G-D", name: "UniFi 10G Single-Mode SFP+ Transceiver (2-Pack)", speed: "10G", speedRank: 10, formFactor: "SFP+", medium: "smf", msrp: 95, packQty: 2, industrial: false,
         datasheetPath: "Datasheets/Network/Ubiquiti/UniFi 10G Single-Mode Optical Module - Tech Specs.pdf",
         image: "assets/images/products/unifi_uacc_om_sm_10g_d.webp"
     },
@@ -1590,16 +1590,16 @@ const OPTICS_LIST = [
 const OPTICS_CATALOG = {
   "UniFi": {
     "1G": {
-      "mmf": { sku: "UACC-OM-MM-1G-D", name: "UniFi 1G Multi-Mode SFP", msrp: 38 },
-      "smf": { sku: "UACC-OM-SM-1G-D", name: "UniFi 1G Single-Mode SFP", msrp: 45 },
+      "mmf": { sku: "UACC-OM-MM-1G-D", name: "UniFi 1G Multi-Mode SFP (2-Pack)", msrp: 38, packQty: 2 },
+      "smf": { sku: "UACC-OM-SM-1G-D", name: "UniFi 1G Single-Mode SFP (2-Pack)", msrp: 45, packQty: 2 },
       "dac": null
     },
     "10G": {
-      "mmf": { sku: "UACC-OM-MM-10G-D", name: "UniFi 10G Multi-Mode SFP+", msrp: 76,
+      "mmf": { sku: "UACC-OM-MM-10G-D", name: "UniFi 10G Multi-Mode SFP+ (2-Pack)", msrp: 76, packQty: 2,
         datasheetPath: "Datasheets/Network/Ubiquiti/UniFi 10G Multi-Mode Optical Module - Tech Specs.pdf",
         image: "assets/images/products/unifi_uacc_om_mm_10g_d.webp"
     },
-      "smf": { sku: "UACC-OM-SM-10G-D", name: "UniFi 10G Single-Mode SFP+", msrp: 95,
+      "smf": { sku: "UACC-OM-SM-10G-D", name: "UniFi 10G Single-Mode SFP+ (2-Pack)", msrp: 95, packQty: 2,
         datasheetPath: "Datasheets/Network/Ubiquiti/UniFi 10G Single-Mode Optical Module - Tech Specs.pdf",
         image: "assets/images/products/unifi_uacc_om_sm_10g_d.webp"
     },

@@ -88,23 +88,29 @@ const VIDEO_STORAGE_CONSTANTS = {
     },
     "RAID 50": {
       id: "RAID 50",
-      label: "RAID 50 (Dual RAID-5 Spans)",
+      label: "RAID 50 (Spanned RAID-5 Groups)",
       minDrives: 6,
+      minSpans: 2,
+      parityPerSpan: 1,
+      maxDrivesPerSpan: 14,
       parityDrivesPerGroup: 2,
-      maxDrivesPerGroup: 24,
+      maxDrivesPerGroup: 28,
       mirrorFactor: 1,
       approxRawMultiplier: 1.25,
-      description: "2 parity drives across dual RAID-5 spans; high write throughput."
+      description: "1 parity drive per RAID-5 span (min 2 spans, up to 14 drives/span); high write throughput."
     },
     "RAID 60": {
       id: "RAID 60",
-      label: "RAID 60 (Dual RAID-6 Spans)",
+      label: "RAID 60 (Spanned RAID-6 Groups)",
       minDrives: 8,
+      minSpans: 2,
+      parityPerSpan: 2,
+      maxDrivesPerSpan: 14,
       parityDrivesPerGroup: 4,
-      maxDrivesPerGroup: 24,
+      maxDrivesPerGroup: 28,
       mirrorFactor: 1,
       approxRawMultiplier: 1.40,
-      description: "4 parity drives across dual RAID-6 spans; recommended for 24-bay high-density SANs."
+      description: "2 parity drives per RAID-6 span (min 2 spans, up to 14 drives/span); recommended for 24–28 bay SANs."
     },
     "JBOD": {
       id: "JBOD",
@@ -413,16 +419,18 @@ const MILESTONE_2026_REQUIREMENTS = {
       shortLabel: "Husky IVO 150D",
       cpuSpec: "Intel® Pentium® Gold G7400 (Dual-Core 3.7 GHz)",
       ramGb: 16,
-      nicSpec: "2x 1 GbE RJ45",
+      nicSpec: "1x 2.5 GbE + 1x 1 GbE RJ45",
       maxCamerasPerRole: 20,
       maxBitrateMbpsPerRole: 150,
       maxRolesPerServer: 1,
       maxServerBitrateMbps: 150,
-      maxRawStorageTb: 24,
-      maxUsableStorageTb: 24,
-      supportedRaid: "JBOD (1x 3.5\" Internal Bay: 4 / 8 / 12 / 16 / 20 / 24 TB)",
+      maxRawStorageTb: 16,
+      maxUsableStorageTb: 16,
+      raidSupport: "Single Drive (JBOD)",
+      supportedRaid: "JBOD (1x 3.5\" Internal Bay: 4 / 8 / 12 / 16 TB)",
       catalogId: "milestone-husky-ivo-150d",
       catalogSku: "HIVO-150D-16TB",
+      datasheetPath: "Datasheets/Milestone/1_Husky IVO 150D Specification Sheet.pdf",
       datasheet: "Datasheets/Milestone/1_Husky IVO 150D Specification Sheet.pdf"
     },
     husky_350: {
@@ -431,90 +439,100 @@ const MILESTONE_2026_REQUIREMENTS = {
       shortLabel: "Husky IVO 350T/350R",
       cpuSpec: "Intel® Core™ i3-12100 (350T) / Intel® Xeon® E-2434 (350R)",
       ramGb: 32,
-      nicSpec: "2x 1 GbE RJ45 + 1x iDRAC Mgmt (Optional 4x 1GbE / 2x 10GbE)",
+      nicSpec: "2x 1 GbE RJ45 + 1x iDRAC9 Enterprise",
       maxCamerasPerRole: 50,
       maxBitrateMbpsPerRole: 360,
       maxRolesPerServer: 1,
       maxServerBitrateMbps: 360,
-      maxRawStorageTb: 48,
-      maxUsableStorageTb: 48,
-      supportedRaid: "JBOD, RAID 1 (2x 3.5\" Bays: 4 / 8 / 16 / 24 / 32 / 40 / 48 TB, Single or Dual 600W PSU on 350R)",
+      maxRawStorageTb: 32,
+      maxUsableStorageTb: 32,
+      raidSupport: "JBOD / RAID 1",
+      supportedRaid: "JBOD, RAID 1 (2x 3.5\" Bays: 8 / 16 / 24 / 32 TB Raw)",
       catalogId: "milestone-husky-ivo-350r",
       catalogSku: "HIVO-350R-32TB",
       towerCatalogId: "milestone-husky-ivo-350t",
-      datasheet: "Datasheets/Milestone/3_Husky IVO 350R Specification Sheet.pdf"
+      datasheetPath: "Datasheets/Milestone/5_Husky IVO 350R Specification Sheet.pdf",
+      datasheet: "Datasheets/Milestone/5_Husky IVO 350R Specification Sheet.pdf"
     },
     husky_700r: {
       id: "husky_700r",
       label: "Milestone Husky IVO 700R 1U Rack (720 Mbps / 100 Channels)",
       shortLabel: "Husky IVO 700R",
-      cpuSpec: "Intel® Xeon® E-2436 (Optional Intel® Xeon® E-2488)",
+      cpuSpec: "Intel® Xeon® E-2436 (Optional NVIDIA T1000 GPU for VMD)",
       ramGb: 32,
-      nicSpec: "2x 1 GbE RJ45 + 1x iDRAC (Optional 4x 1GbE / 2x 10GbE Base-T or SFP+)",
+      nicSpec: "6x 1 GbE RJ45 + 1x iDRAC9 Enterprise",
       maxCamerasPerRole: 100,
       maxBitrateMbpsPerRole: 720,
       maxRolesPerServer: 1,
       maxServerBitrateMbps: 720,
-      maxRawStorageTb: 96,
-      maxUsableStorageTb: 72,
-      supportedRaid: "JBOD, RAID 1, 5, 6, 10 (4x 3.5\" Hot-Swap Bays: 16–96 TB Raw, Dual 600W PSU)",
+      maxRawStorageTb: 64,
+      maxUsableStorageTb: 48,
+      raidSupport: "RAID 0/1/5/6/10",
+      supportedRaid: "JBOD, RAID 0, 1, 5, 6, 10 (4x 3.5\" Hot-Swap Bays: 16–64 TB Raw, up to 48 TB RAID-5, Dual 600W PSU)",
       catalogId: "milestone-husky-ivo-700r",
       catalogSku: "HIVO-700R-64TB",
-      datasheet: "Datasheets/Milestone/4_Husky IVO 700R Specification Sheet.pdf"
+      datasheetPath: "Datasheets/Milestone/6_Husky IVO 700R Specification Sheet.pdf",
+      datasheet: "Datasheets/Milestone/6_Husky IVO 700R Specification Sheet.pdf"
     },
     husky_1000r: {
       id: "husky_1000r",
       label: "Milestone Husky IVO 1000R 2U Rack (1,080 Mbps / 150 Channels)",
       shortLabel: "Husky IVO 1000R",
-      cpuSpec: "Intel® Xeon® Silver 4410Y 12C (Optional Dual Xeon Silver 4410Y 24C)",
+      cpuSpec: "Intel® Xeon® Silver 4410Y 12C (Optional NVIDIA T1000 GPU for VMD)",
       ramGb: 32,
-      nicSpec: "2x 1 GbE RJ45 + 1x iDRAC (Optional 4x 1GbE / 2x 10GbE Base-T or SFP+)",
+      nicSpec: "6x 1 GbE RJ45 + 1x iDRAC9 (Optional 2x 10GbE Base-T or SFP+)",
       maxCamerasPerRole: 150,
       maxBitrateMbpsPerRole: 1080,
       maxRolesPerServer: 1,
       maxServerBitrateMbps: 1080,
-      maxRawStorageTb: 192,
-      maxUsableStorageTb: 168,
-      supportedRaid: "JBOD, RAID 1, 5, 6, 10 (8x 3.5\" Hot-Swap Bays: 16–192 TB Raw, Dual 800W PSU)",
+      maxRawStorageTb: 128,
+      maxUsableStorageTb: 96,
+      raidSupport: "RAID 0/1/5/6/10",
+      supportedRaid: "JBOD, RAID 0, 1, 5, 6, 10 (8x 3.5\" Hot-Swap Bays: 32–128 TB Raw, 96 TB RAID-6, Dual 800W PSU)",
       catalogId: "milestone-husky-ivo-1000r",
       catalogSku: "HIVO-1000R-128TB",
-      datasheet: "Datasheets/Milestone/5_Husky IVO 1000R Specification Sheet.pdf"
+      datasheetPath: "Datasheets/Milestone/7_Husky IVO 1000R Specification Sheet.pdf",
+      datasheet: "Datasheets/Milestone/7_Husky IVO 1000R Specification Sheet.pdf"
     },
     husky_1800r: {
       id: "husky_1800r",
       label: "Milestone Husky IVO 1800R 2U Flagship (1,800 Mbps / 250 Channels)",
       shortLabel: "Husky IVO 1800R",
-      cpuSpec: "Intel® Xeon® Silver 4410Y 12C (Optional Dual Xeon Silver 4410Y 24C)",
+      cpuSpec: "Intel® Xeon® Silver 4410Y 12C (Optional NVIDIA T1000 GPU for VMD)",
       ramGb: 32,
-      nicSpec: "2x 10 GbE RJ45 + 2x 1 GbE + 1x iDRAC (Optional 2x 10GbE SFP+)",
+      nicSpec: "2x 10 GbE RJ45/SFP+ + 2x 1 GbE + 1x iDRAC9 Enterprise",
       maxCamerasPerRole: 250,
       maxBitrateMbpsPerRole: 1800,
       maxRolesPerServer: 2,
       maxServerBitrateMbps: 1800,
       maxRawStorageTb: 384,
       maxUsableStorageTb: 352,
-      supportedRaid: "RAID 5, 6, 10, 50, 60 (16x 3.5\" Bays: 32–384 TB Raw, Dual 1100W Hot-Swap PSU)",
+      raidSupport: "RAID 0/1/5/6/10/50/60",
+      supportedRaid: "RAID 0, 1, 5, 6, 10, 50, 60 (12x or 24x 3.5\" Bays: 48–384 TB Raw, up to 352 TB RAID-6, Dual 1100W Hot-Swap PSU)",
       catalogId: "milestone-husky-ivo-1800r-192tb",
       catalogSku: "HIVO-1800R-192TB",
       highCapCatalogId: "milestone-husky-ivo-1800r-384tb",
-      datasheet: "Datasheets/Milestone/6_Husky IVO 1800R Specification Sheet.pdf"
+      datasheetPath: "Datasheets/Milestone/8_Husky IVO 1800R Specification Sheet.pdf",
+      datasheet: "Datasheets/Milestone/8_Husky IVO 1800R Specification Sheet.pdf"
     },
     custom_enterprise: {
       id: "custom_enterprise",
       label: "Custom Enterprise Recording Server w/ NVIDIA VMD (Up to 3,100 Mbps / 300 Ch)",
       shortLabel: "Custom 3.1 Gbps Server",
       cpuSpec: "Dual Intel® Xeon® Gold + NVIDIA® T1000/A2 GPU VMD Offload",
-      ramGb: 64,
+      ramGb: 128,
       nicSpec: "Dual 10 GbE / 25 GbE SFP28",
       maxCamerasPerRole: 300,
       maxBitrateMbpsPerRole: 3100,
       maxRolesPerServer: 2,
       maxServerBitrateMbps: 3100,
-      maxRawStorageTb: 480,
-      maxUsableStorageTb: 400,
+      maxRawStorageTb: 432,
+      maxUsableStorageTb: 360,
+      raidSupport: "RAID 6 / RAID 60",
       supportedRaid: "Enterprise Hardware RAID 6 / RAID 60 (24-Bay 4U SAN)",
-      catalogId: "bcd-224-enterprise-nvr",
-      catalogSku: "BCD424-ESV-384T",
+      catalogId: "supermicro-4u-san-storage",
+      catalogSku: "SS-6049P-E1CR24H",
+      datasheetPath: "Datasheets/Milestone/Milestone_XProtect_Corporate_Datasheet.pdf",
       datasheet: "Datasheets/Milestone/Milestone_XProtect_Corporate_Datasheet.pdf"
     }
   },
@@ -694,16 +712,23 @@ const VideoStorageSizer = {
 
     const retentionDays = Math.max(1, Number(group.retentionDays ?? fallbackDefaults.retentionDays ?? 30) || 30);
     const customBitrate = Number(group.customBitrateMbps ?? fallbackDefaults.customBitratePerCamMbps ?? 0) || 0;
+    const customPerHeadMbps = customBitrate > 0 ? (customBitrate / heads) : 0;
 
     // High / Event Boost Bitrate (at target FPS)
-    const perHeadMbps = this.calculateSingleStreamBitrateMbps(resolutionMp, codec, fps, sceneActivity, customBitrate);
-    const perCameraMbps = Math.round(perHeadMbps * heads * 100) / 100;
+    const perHeadMbps = this.calculateSingleStreamBitrateMbps(resolutionMp, codec, fps, sceneActivity, customPerHeadMbps);
+    const perCameraMbps = customBitrate > 0
+      ? Math.round(customBitrate * 100) / 100
+      : Math.round(perHeadMbps * heads * 100) / 100;
     const totalStreams = qty * heads;
     const peakIngressMbps = Math.round(qty * perCameraMbps * 100) / 100;
 
-    // Low / Idle Baseline Bitrate (at idleFps, e.g. 2 FPS)
-    const idlePerHeadMbps = this.calculateSingleStreamBitrateMbps(resolutionMp, codec, idleFps, sceneActivity, 0);
-    const idlePerCameraMbps = Math.round(idlePerHeadMbps * heads * 100) / 100;
+    // Low / Idle Baseline Bitrate (at idleFps, e.g. 2 FPS — scaled proportionally when customBitrate is active)
+    const idleFpsScale = Math.pow(Math.max(1, idleFps) / Math.max(1, fps), VIDEO_STORAGE_CONSTANTS.FPS_SCALING_EXPONENT);
+    const idleCustomPerHeadMbps = customPerHeadMbps > 0 ? (customPerHeadMbps * idleFpsScale) : 0;
+    const idlePerHeadMbps = this.calculateSingleStreamBitrateMbps(resolutionMp, codec, idleFps, sceneActivity, idleCustomPerHeadMbps);
+    const idlePerCameraMbps = customBitrate > 0
+      ? Math.round(customBitrate * idleFpsScale * 100) / 100
+      : Math.round(idlePerHeadMbps * heads * 100) / 100;
     const idleIngressMbps = Math.round(qty * idlePerCameraMbps * 100) / 100;
 
     // Weighted Average Recording Bitrate (High FPS during motion/event + Low FPS during idle hours)
@@ -752,8 +777,9 @@ const VideoStorageSizer = {
    */
   buildCameraGroupsFromBom(bomList = [], fallbackDefaults = {}) {
     const map = new Map();
+    const useManualRes = Boolean(fallbackDefaults.useManualResolutionOnBom ?? this.state.useManualResolutionOnBom);
     (bomList || []).forEach(item => {
-      if (!item || item.parentInstanceId) return;
+      if (!item || item.parentInstanceId || item.isCustomWriteIn) return;
       const cat = (item.category || "").toLowerCase();
       const role = (item.role || "").toLowerCase();
       if (cat === "cameras" || cat === "camera" || role === "camera" || (typeof isCameraDevice === "function" && isCameraDevice(item))) {
@@ -762,9 +788,12 @@ const VideoStorageSizer = {
           ? CatalogRegistry.get(item.id || item.sku)
           : null;
         const optics = this.parseCameraOptics(item, catRef);
+        const effectiveMpPerHead = useManualRes
+          ? (Number(fallbackDefaults.resolutionMp ?? this.state.resolutionMp ?? optics.mpPerHead) || optics.mpPerHead)
+          : optics.mpPerHead;
         const itemFps = Number(item.defaultFps || catRef?.defaultFps || fallbackDefaults.fps || this.state.fps || 15) || 15;
-        const itemCodec = this.normalizeCodec(item.compression || catRef?.compression || fallbackDefaults.codec || this.state.codec || "H.265");
-        const key = `${item.sku || item.model || "CAM"}_${optics.mpPerHead}_${optics.heads}_${itemFps}`;
+        const itemCodec = this.normalizeCodec(item.recordingCodec || fallbackDefaults.codec || this.state.codec || "H.265");
+        const key = `${item.sku || item.model || "CAM"}_${effectiveMpPerHead}_${optics.heads}_${itemFps}_${itemCodec}`;
         if (map.has(key)) {
           map.get(key).qty += qty;
         } else {
@@ -773,7 +802,7 @@ const VideoStorageSizer = {
             name: item.model || item.sku || `BOM ${optics.totalMp}MP Camera`,
             qty,
             heads: optics.heads,
-            resolutionMp: optics.mpPerHead,
+            resolutionMp: effectiveMpPerHead,
             fps: itemFps,
             codec: itemCodec,
             sceneActivity: fallbackDefaults.sceneActivity || this.state.sceneActivity || "medium",
@@ -861,7 +890,7 @@ const VideoStorageSizer = {
    */
   calculateSingleStreamBitrateMbps(mpPerHead, codecKey, fps, sceneActivityKey, customBitrateOverride = 0) {
     if (customBitrateOverride > 0) {
-      return customBitrateOverride;
+      return Math.round(customBitrateOverride * 100) / 100;
     }
     const mp = Number(mpPerHead) || 4;
     // Lookup closest MP in BASE_H264_30FPS_MBPS_BY_MP or interpolate linearly (~2.35 Mbps per MP @ 30fps H.264)
@@ -901,8 +930,23 @@ const VideoStorageSizer = {
       } else if (raidDef.id === "JBOD") {
         totalDrivesPerServer = Math.max(1, dataDrivesPerServer);
         parityDrivesPerServer = 0;
+      } else if (raidDef.id === "RAID 50" || raidDef.id === "RAID 60") {
+        // Spanned RAID 50 / RAID 60: minSpans = 2, parityPerSpan = 1 (RAID 50) or 2 (RAID 60), max 14 drives/span (24–28 bay servers use 2 spans)
+        const minSpans = raidDef.minSpans || 2;
+        const parityPerSpan = raidDef.parityPerSpan || (raidDef.id === "RAID 60" ? 2 : 1);
+        const maxDrivesPerSpan = raidDef.maxDrivesPerSpan || 14;
+        const maxDataPerSpan = Math.max(2, maxDrivesPerSpan - parityPerSpan);
+        const minData = Math.max(minSpans * 2, raidDef.minDrives - (minSpans * parityPerSpan));
+        dataDrivesPerServer = Math.max(minData, dataDrivesPerServer);
+        const spansPerServer = Math.max(minSpans, Math.ceil(dataDrivesPerServer / maxDataPerSpan));
+        // Enforce equal drives across every span in the RAID 50 / RAID 60 array
+        if (dataDrivesPerServer % spansPerServer !== 0) {
+          dataDrivesPerServer = Math.ceil(dataDrivesPerServer / spansPerServer) * spansPerServer;
+        }
+        parityDrivesPerServer = spansPerServer * parityPerSpan;
+        totalDrivesPerServer = dataDrivesPerServer + parityDrivesPerServer;
       } else {
-        // RAID 5, RAID 6, RAID 50, RAID 60
+        // RAID 5, RAID 6
         // If a single server needs more than maxDrivesPerGroup, split into multiple RAID groups
         const minData = Math.max(1, raidDef.minDrives - raidDef.parityDrivesPerGroup);
         dataDrivesPerServer = Math.max(minData, dataDrivesPerServer);
@@ -910,12 +954,6 @@ const VideoStorageSizer = {
         const raidGroupsPerServer = Math.max(1, Math.ceil(dataDrivesPerServer / maxDataPerGroup));
         parityDrivesPerServer = raidGroupsPerServer * raidDef.parityDrivesPerGroup;
         totalDrivesPerServer = dataDrivesPerServer + parityDrivesPerServer;
-
-        // Enforce even drive count for spanned RAID 50 / RAID 60
-        if ((raidDef.id === "RAID 50" || raidDef.id === "RAID 60") && (totalDrivesPerServer % 2 !== 0)) {
-          totalDrivesPerServer += 1;
-          dataDrivesPerServer += 1;
-        }
       }
 
       const totalDrivesAllServers = totalDrivesPerServer * servers;
@@ -937,7 +975,8 @@ const VideoStorageSizer = {
 
       // Chassis form factor recommendation per server
       let chassisFormFactor = "1U 4-Bay";
-      if (totalDrivesPerServer > 24) chassisFormFactor = `${Math.ceil(totalDrivesPerServer / 24)}x 4U 24-Bay JBOD/SAN`;
+      if (totalDrivesPerServer > 28) chassisFormFactor = `${Math.ceil(totalDrivesPerServer / 24)}x 4U 24-Bay JBOD/SAN`;
+      else if (totalDrivesPerServer > 24) chassisFormFactor = "2U/4U 28-Bay High-Density Rack";
       else if (totalDrivesPerServer > 12) chassisFormFactor = "4U 24-Bay Rack";
       else if (totalDrivesPerServer > 8) chassisFormFactor = "2U 12-Bay Rack";
       else if (totalDrivesPerServer > 4) chassisFormFactor = "2U 8-Bay Rack";
@@ -1016,16 +1055,17 @@ const VideoStorageSizer = {
     let quotedServerCount = 0;
 
     (bomList || []).forEach(item => {
-      if (!item || item.parentInstanceId) return;
+      if (!item || item.parentInstanceId || item.isCustomWriteIn) return;
       const qty = parseInt(item.qty ?? item.quantity, 10) || 1;
       const cat = (item.category || "").toLowerCase();
       const role = (item.role || "").toLowerCase();
 
-      if (cat === "cameras" || role === "camera" || (typeof isCameraDevice === "function" && isCameraDevice(item))) {
+      if (cat === "cameras" || cat === "camera" || role === "camera" || (typeof isCameraDevice === "function" && isCameraDevice(item))) {
         const optics = this.parseCameraOptics(item);
         const mpToUse = this.state.useManualResolutionOnBom ? resolutionMp : optics.mpPerHead;
-        const perHeadMbps = this.calculateSingleStreamBitrateMbps(mpToUse, codec, fps, sceneActivity, customBitratePerCamMbps);
-        const unitPeakMbps = perHeadMbps * optics.heads;
+        const customPerHead = customBitratePerCamMbps > 0 ? (customBitratePerCamMbps / optics.heads) : 0;
+        const perHeadMbps = this.calculateSingleStreamBitrateMbps(mpToUse, codec, fps, sceneActivity, customPerHead);
+        const unitPeakMbps = customBitratePerCamMbps > 0 ? customBitratePerCamMbps : (perHeadMbps * optics.heads);
 
         bomCameraUnits += qty;
         bomSensorHeads += optics.heads * qty;
@@ -1047,6 +1087,7 @@ const VideoStorageSizer = {
 
     const fallbackDefaults = {
       resolutionMp,
+      useManualResolutionOnBom: Boolean(overrides.useManualResolutionOnBom ?? this.state.useManualResolutionOnBom),
       fps,
       idleFps,
       lowFpsUntilMotion: lowFpsUntilMotionDefault,
@@ -1322,15 +1363,18 @@ const VideoStorageSizer = {
     const directoryCoHostViolation = requiresDedicatedDirectoryServer && (genetecProfileKey === "unified_min" || genetecProfileKey === "unified_rec");
 
     // Per-Archiver & Per-Server Load Mapping
+    // Size primary servers' RAID drive matrix using primaryServersCount (netPrimaryUsableTb / primaryServersCount),
+    // NOT dividing requiredUsableTb across (primaryServersCount + dedicatedFailoverServersCount) when failover buffer < full retention!
+    const netPrimaryUsableTb = isDedicatedFailover ? baseRequiredUsableTb : requiredUsableTb;
     const camerasPerArchiverRole = cameraUnits > 0 ? Math.ceil(totalSensorHeads / activeArchiverRoles) : 0;
     const bitratePerArchiverRoleMbps = cameraUnits > 0 ? Math.round((peakIngressMbps / activeArchiverRoles) * 10) / 10 : 0;
-    const usableTbPerArchiverRole = cameraUnits > 0 ? Math.round((requiredUsableTb / activeArchiverRoles) * 100) / 100 : 0;
+    const usableTbPerArchiverRole = cameraUnits > 0 ? Math.round((netPrimaryUsableTb / activeArchiverRoles) * 100) / 100 : 0;
 
-    const usableTbPerServer = cameraUnits > 0 ? Math.round((requiredUsableTb / recommendedArchiverServers) * 100) / 100 : 0;
-    const bitratePerServerMbps = isRingFailover ? normalMbpsPerServer : (cameraUnits > 0 ? Math.round((peakIngressMbps / primaryServersCount) * 10) / 10 : 0);
+    const usableTbPerServer = cameraUnits > 0 ? Math.round((netPrimaryUsableTb / Math.max(1, primaryServersCount)) * 100) / 100 : 0;
+    const bitratePerServerMbps = isRingFailover ? normalMbpsPerServer : (cameraUnits > 0 ? Math.round((peakIngressMbps / Math.max(1, primaryServersCount)) * 10) / 10 : 0);
 
-    // 6. Compute Drive Size Matrix across recommendedArchiverServers & activeArchiverRoles
-    const driveOptionsMatrix = this.calculateRaidDriveMatrix(requiredUsableTb, raidLevel, recommendedArchiverServers, activeArchiverRoles);
+    // 6. Compute Primary Server Drive Size Matrix across primaryServersCount & activeArchiverRoles
+    const driveOptionsMatrix = this.calculateRaidDriveMatrix(netPrimaryUsableTb, raidLevel, Math.max(1, primaryServersCount), activeArchiverRoles);
     const selectedDrivePlan = driveOptionsMatrix.find(d => d.driveSizeTb === preferredDriveSizeTb) || driveOptionsMatrix[3] || driveOptionsMatrix[0];
 
     // Use the exact RAID drive array raw TB when cameras > 0, or theoreticalRawTb
@@ -1408,12 +1452,14 @@ const VideoStorageSizer = {
     const milestoneProfileKey = overrides.milestoneProfile || this.state.milestoneProfile || "husky_1000r";
     const msProfileDef = MILESTONE_2026_REQUIREMENTS.RECORDING_SERVER_PROFILES[milestoneProfileKey] || MILESTONE_2026_REQUIREMENTS.RECORDING_SERVER_PROFILES.husky_1000r;
 
+    const msEncDerate = encryptionCerts >= 5 ? 0.75 : (encryptionCerts >= 1 ? 0.85 : 1.0);
     const msMaxCamsPerServer = msProfileDef.maxCamerasPerRole || 150;
     const msMaxMbpsPerServer = msProfileDef.maxServerBitrateMbps || 1080;
-    const msMaxUsableTbPerServer = msProfileDef.maxUsableStorageTb || 112;
+    const msEffectiveMaxMbps = Math.max(10, Math.floor(msMaxMbpsPerServer * msEncDerate));
+    const msMaxUsableTbPerServer = msProfileDef.maxUsableStorageTb || 96;
 
     const msMinServersByCameras = cameraUnits > 0 ? Math.ceil(totalSensorHeads / msMaxCamsPerServer) : 1;
-    const msMinServersByBitrate = peakIngressMbps > 0 ? Math.ceil(peakIngressMbps / msMaxMbpsPerServer) : 1;
+    const msMinServersByBitrate = peakIngressMbps > 0 ? Math.ceil(peakIngressMbps / msEffectiveMaxMbps) : 1;
     const msMinServersByStorage = baseRequiredUsableTb > 0 ? Math.ceil(baseRequiredUsableTb / msMaxUsableTbPerServer) : 1;
     const msMinPrimaryServers = cameraUnits > 0 ? Math.max(1, msMinServersByCameras, msMinServersByBitrate, msMinServersByStorage) : 1;
 
@@ -1424,26 +1470,33 @@ const VideoStorageSizer = {
     const msCamsPerServer = cameraUnits > 0 ? Math.ceil(totalSensorHeads / msPrimaryServers) : 0;
     const msMbpsPerServer = cameraUnits > 0 ? Math.round((peakIngressMbps / msPrimaryServers) * 10) / 10 : 0;
     const msUsableTbPerServer = cameraUnits > 0 ? Math.round((baseRequiredUsableTb / msPrimaryServers) * 100) / 100 : 0;
-    const msIsServerVerified = msPrimaryServers >= msMinPrimaryServers;
+    const msFailoverSurvivorMbps = isDedicatedFailover
+      ? Math.round(Math.min(peakIngressMbps, msMbpsPerServer * loadsPerFailoverServer) * 10) / 10
+      : msMbpsPerServer;
+    const msMinFailoverServersForK = (isDedicatedFailover && msEffectiveMaxMbps > 0)
+      ? Math.max(1, Math.ceil((msMbpsPerServer * simultaneousFailures) / msEffectiveMaxMbps))
+      : 0;
+    const msIsFailoverVerified = !isDedicatedFailover || (msFailoverSurvivorMbps <= msEffectiveMaxMbps);
+    const msIsServerVerified = (msPrimaryServers >= msMinPrimaryServers) && msIsFailoverVerified;
 
     // Auto-recommend the smallest Husky IVO model that satisfies single-appliance or multi-appliance fit
     const huskyOrder = ["husky_150d", "husky_350", "husky_700r", "husky_1000r", "husky_1800r", "custom_enterprise"];
     let recommendedHuskyProfileKey = "husky_1800r";
     for (const hKey of huskyOrder) {
       const hDef = MILESTONE_2026_REQUIREMENTS.RECORDING_SERVER_PROFILES[hKey];
-      if (hDef && totalSensorHeads <= hDef.maxCamerasPerRole && peakIngressMbps <= hDef.maxServerBitrateMbps && baseRequiredUsableTb <= hDef.maxUsableStorageTb) {
+      if (hDef && totalSensorHeads <= hDef.maxCamerasPerRole && peakIngressMbps <= Math.floor(hDef.maxServerBitrateMbps * msEncDerate) && baseRequiredUsableTb <= hDef.maxUsableStorageTb) {
         recommendedHuskyProfileKey = hKey;
         break;
       }
     }
     const recommendedHuskyProfile = MILESTONE_2026_REQUIREMENTS.RECORDING_SERVER_PROFILES[recommendedHuskyProfileKey] || msProfileDef;
 
-    // Recommended XProtect License Tier based on camera count, Recording Server count, and Failover
+    // Recommended XProtect License Tier based on camera count (Express+ <= 48 cameras), Recording Server count, and Failover
     let recommendedXProtectTier = "Professional+";
     let recommendedXProtectTierReason = "Unlimited cameras & Recording Servers";
-    if (totalSensorHeads <= 100 && msPrimaryServers === 1 && failoverStructure === "none") {
+    if (cameraUnits <= 48 && msPrimaryServers === 1 && failoverStructure === "none") {
       recommendedXProtectTier = "Express+";
-      recommendedXProtectTierReason = "≤100 cameras on a single Recording Server without Failover";
+      recommendedXProtectTierReason = "≤48 cameras on a single Recording Server without Failover";
     } else if (failoverStructure !== "none" || totalSensorHeads > 250 || baseRequiredUsableTb > 100) {
       recommendedXProtectTier = totalSensorHeads > 500 ? "Corporate" : "Expert";
       recommendedXProtectTierReason = failoverStructure !== "none"
@@ -1453,15 +1506,20 @@ const VideoStorageSizer = {
 
     const milestoneFindings = [];
     if (cameraUnits > 0) {
-      if (!msIsServerVerified) {
+      if (msPrimaryServers < msMinPrimaryServers) {
         milestoneFindings.push({
           severity: "critical",
-          text: `${msPrimaryServers}x ${msProfileDef.shortLabel} configured (${msCamsPerServer} channels / ${msMbpsPerServer} Mbps / ${msUsableTbPerServer} TB per unit), exceeding appliance limits (${msMaxCamsPerServer} channels / ${msMaxMbpsPerServer} Mbps / ${msMaxUsableTbPerServer} TB usable). Minimum ${msMinPrimaryServers}x ${msProfileDef.shortLabel} required.`
+          text: `${msPrimaryServers}x ${msProfileDef.shortLabel} configured (${msCamsPerServer} channels / ${msMbpsPerServer} Mbps / ${msUsableTbPerServer} TB per unit), exceeding appliance limits (${msMaxCamsPerServer} channels / ${msEffectiveMaxMbps} Mbps effective / ${msMaxUsableTbPerServer} TB usable). Minimum ${msMinPrimaryServers}x ${msProfileDef.shortLabel} required.`
+        });
+      } else if (!msIsFailoverVerified) {
+        milestoneFindings.push({
+          severity: "critical",
+          text: `Milestone Dedicated Failover Overload: ${simultaneousFailures} simultaneous Primary Server failure(s) across ${dedicatedFailoverServersCount} Failover Recording Server(s) places ${msFailoverSurvivorMbps} Mbps on a single Failover Server, exceeding the ${msEffectiveMaxMbps} Mbps effective limit. Increase Failover Servers (M) to at least ${msMinFailoverServersForK}.`
         });
       } else {
         milestoneFindings.push({
           severity: "info",
-          text: `${msPrimaryServers}x ${msProfileDef.shortLabel} Verified: ${msCamsPerServer}/${msMaxCamsPerServer} channels, ${msMbpsPerServer}/${msMaxMbpsPerServer} Mbps, and ${msUsableTbPerServer}/${msMaxUsableTbPerServer} TB usable per appliance.`
+          text: `${msPrimaryServers}x ${msProfileDef.shortLabel} Verified: ${msCamsPerServer}/${msMaxCamsPerServer} channels, ${msMbpsPerServer}/${msEffectiveMaxMbps} Mbps${msEncDerate < 1 ? ` (${Math.round((1 - msEncDerate) * 100)}% AES-256 encryption derate)` : ''}, and ${msUsableTbPerServer}/${msMaxUsableTbPerServer} TB usable per appliance.`
         });
       }
       if (isDedicatedFailover) {
@@ -1478,10 +1536,10 @@ const VideoStorageSizer = {
           text: `Milestone Failover Architecture Note: Milestone XProtect uses dedicated Hot Standby (1:1) or Cold Standby (N:1 Failover Group) Recording Server roles rather than peer-to-peer Ring co-hosting. Switch Failover Mode to "Dedicated Failover Pool (N+M)" for native XProtect Cold Standby Failover Group sizing.`
         });
       }
-      if (msPrimaryServers > 1 || totalSensorHeads > 100) {
+      if (msPrimaryServers > 1 || cameraUnits > 48) {
         milestoneFindings.push({
           severity: "info",
-          text: `XProtect Tier Requirement: ${totalSensorHeads} streams across ${msPrimaryServers} Recording Server(s) exceeds XProtect Express+ limits (max 100 cameras / 1 Recording Server). Recommended edition: XProtect ${recommendedXProtectTier}.`
+          text: `XProtect Tier Requirement: ${cameraUnits} cameras (${totalSensorHeads} streams) across ${msPrimaryServers} Recording Server(s) exceeds XProtect Express+ limits (max 48 cameras / 1 Recording Server). Recommended edition: XProtect ${recommendedXProtectTier}.`
         });
       }
       if (["husky_350", "husky_700r", "husky_1000r", "husky_1800r"].includes(milestoneProfileKey)) {
@@ -1634,12 +1692,15 @@ const VideoStorageSizer = {
         huskyOverviewPath: MILESTONE_2026_REQUIREMENTS.huskyOverviewPath,
         profileKey: milestoneProfileKey,
         profile: msProfileDef,
+        encryptionCerts,
+        encryptionDerateFactor: msEncDerate,
         recommendedHuskyProfileKey,
         recommendedHuskyProfile,
         recommendedXProtectTier,
         recommendedXProtectTierReason,
         maxCamerasPerServer: msMaxCamsPerServer,
         maxMbpsPerServer: msMaxMbpsPerServer,
+        effectiveMaxMbpsPerServer: msEffectiveMaxMbps,
         maxUsableTbPerServer: msMaxUsableTbPerServer,
         minServersByCameras: msMinServersByCameras,
         minServersByBitrate: msMinServersByBitrate,
@@ -1651,7 +1712,26 @@ const VideoStorageSizer = {
         camerasPerServer: msCamsPerServer,
         bitratePerServerMbps: msMbpsPerServer,
         usableTbPerServer: msUsableTbPerServer,
+        failoverSurvivorMbps: msFailoverSurvivorMbps,
+        minFailoverServersForK: msMinFailoverServersForK,
+        isFailoverVerified: msIsFailoverVerified,
         isServerCountVerified: msIsServerVerified,
+        // Cross-vendor UI compatibility keys
+        recommendedArchiverServers: msTotalServers,
+        minRequiredServers: msMinPrimaryServers + (isDedicatedFailover ? Math.max(dedicatedFailoverServersCount, msMinFailoverServersForK) : 0),
+        activeArchiverRoles: msPrimaryServers,
+        minRequiredArchiverRoles: msMinPrimaryServers,
+        effectiveMaxMbpsPerArchiver: msEffectiveMaxMbps,
+        bitratePerArchiverRoleMbps: msMbpsPerServer,
+        camerasPerArchiverRole: msCamsPerServer,
+        usableTbPerArchiverRole: msUsableTbPerServer,
+        rolesPerServer: 1,
+        volumesPerArchiverRole: 1,
+        volumesPerServer: 1,
+        totalLogicalVolumes: msPrimaryServers,
+        sizePerVolumeTb: msUsableTbPerServer,
+        isArchiverVerified: msIsServerVerified,
+        isArchiverCountVerified: msPrimaryServers >= msMinPrimaryServers,
         findings: milestoneFindings,
         isFullyCompliant: msIsServerVerified
       },

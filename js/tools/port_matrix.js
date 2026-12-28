@@ -202,8 +202,9 @@ function renderPortMatrixStudioContent(switchInstanceId) {
     ? PortEngine.hasDedicatedStackPorts(sw)
     : false;
 
-  const stackUnits = (sw.stackedUnits && sw.stackedUnits >= 2) ? sw.stackedUnits : 1;
-  const isStacked = stackUnits >= 2;
+  const isStacked = (sw.stackedUnits && sw.stackedUnits >= 2) ||
+    (sw.stackedUnits !== 0 && sw.qty >= 2 && (sw.canStack || sw.role === "Access" || sw.role === "Aggregation"));
+  const stackUnits = isStacked ? (sw.stackedUnits || sw.qty) : 1;
   const poeBudget = (parseFloat(sw.poeBudget) || 0) * stackUnits;
   const consumedPoE = parseFloat(sw.consumedPoEWatts) || 0;
   const freePoE = Math.max(0, poeBudget - consumedPoE);
@@ -343,8 +344,27 @@ function renderPortMatrixStudioContent(switchInstanceId) {
 
       <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-1">
         <span class="text-slate-500 text-[10px] uppercase font-mono block">Patch Panel Pairing</span>
-        <div class="font-bold text-purple-300 text-sm font-mono">${patchData.panels ? patchData.panels.length : 1}x 24-Port Modular Panels</div>
-        <div class="text-[10px] text-slate-400 font-mono">${patchData.isStandardPod ? 'Orion TOW Standard 6U Pod (6" Slim Cords)' : '1:1 Keystone-to-Switch Port Mapping'}</div>
+        ${(() => {
+          const panelsList = Array.isArray(patchData.panels) ? patchData.panels : [];
+          const count48 = panelsList.filter(pl => pl.totalJacks === 48 || pl.frameSlots === 48).length;
+          const count24 = panelsList.length - count48;
+          const pairingTitle = patchData.isSandwich48
+            ? (count48 > 0
+                ? `${count24 > 0 ? `${count24}x 24P Cap + ` : ''}${count48}x 48-Port Shared Sandwich`
+                : `${Math.max(1, count24)}x 24-Port Sandwich Cap Panels`)
+            : (panelsList.length > 0
+                ? (count48 > 0 && count24 === 0
+                    ? `${count48}x 48-Port Modular Panel${count48 > 1 ? 's' : ''}`
+                    : `${panelsList.length}x 24-Port Modular Panel${panelsList.length > 1 ? 's' : ''}`)
+                : '1x 24-Port Modular Panel');
+          const pairingSub = patchData.isSandwich48
+            ? 'Orion 48-Port Shared Sandwich Pod (6" Slim Cords)'
+            : (patchData.isStandardPod ? 'Orion TOW Standard Pod (6" Slim Cords)' : '1:1 Keystone-to-Switch Port Mapping');
+          return `
+            <div class="font-bold text-purple-300 text-sm font-mono">${escapeHTML(pairingTitle)}</div>
+            <div class="text-[10px] text-slate-400 font-mono">${escapeHTML(pairingSub)}</div>
+          `;
+        })()}
         <div class="text-slate-400 font-mono text-[11px] pt-0.5">Click any Keystone or Port below to trace</div>
       </div>
     </div>
@@ -472,7 +492,28 @@ function renderPortMatrixStudioContent(switchInstanceId) {
     const topBank = unitCopper.slice(0, 24);
     const botBank = unitCopper.slice(24, 48);
     const topPm = topBank[0] ? patchMappings[topBank[0].portNumber] : null;
+    const topLastPm = topBank.length > 0 ? patchMappings[topBank[topBank.length - 1].portNumber] : null;
     const botPm = botBank[0] ? patchMappings[botBank[0].portNumber] : null;
+    const botLastPm = botBank.length > 0 ? patchMappings[botBank[botBank.length - 1].portNumber] : null;
+    const panelsList = Array.isArray(patchData.panels) ? patchData.panels : [];
+    const topPanelObj = topPm ? panelsList.find(pl => pl.panelId === topPm.patchPanelId) : null;
+    const botPanelObj = botPm ? panelsList.find(pl => pl.panelId === botPm.patchPanelId) : null;
+    const topFirstJack = (topPm && topPm.keystoneJackLabel) || 'J01';
+    const topLastJack = (topLastPm && topLastPm.keystoneJackLabel) || `J${String(topBank.length).padStart(2, '0')}`;
+    const botFirstJack = (botPm && botPm.keystoneJackLabel) || 'J01';
+    const botLastJack = (botLastPm && botLastPm.keystoneJackLabel) || `J${String(botBank.length).padStart(2, '0')}`;
+    const isTopShared48 = Boolean(patchData.isSandwich48 && (topPm?.deck === "between" || topPanelObj?.totalJacks === 48));
+    const isBotShared48 = Boolean(patchData.isSandwich48 && (botPm?.deck === "between" || botPanelObj?.totalJacks === 48));
+    const topPanelDesc = isTopShared48
+      ? `48-Port Shared Sandwich Patch Panel (${topFirstJack}&ndash;${topLastJack} Lower Row)`
+      : (patchData.isSandwich48
+          ? `24-Port Top Cap Sandwich Patch Panel (${topFirstJack}&ndash;${topLastJack})`
+          : `${topPanelObj?.totalJacks === 48 ? '48-Port' : '24-Port'} Modular Keystone Patch Panel (${topFirstJack}&ndash;${topLastJack})`);
+    const botPanelDesc = isBotShared48
+      ? `48-Port Shared Sandwich Patch Panel (${botFirstJack}&ndash;${botLastJack} Upper Row)`
+      : (patchData.isSandwich48
+          ? `24-Port Bottom Cap Sandwich Patch Panel (${botFirstJack}&ndash;${botLastJack})`
+          : `${botPanelObj?.totalJacks === 48 ? '48-Port' : '24-Port'} Modular Keystone Patch Panel (${botFirstJack}&ndash;${botLastJack})`);
 
     return `
             <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-800 space-y-2.5">
@@ -484,16 +525,16 @@ function renderPortMatrixStudioContent(switchInstanceId) {
                 <span class="text-slate-400 text-[11px]">${unitCopper.length} Copper + ${unitOptical.length} Optical</span>
               </div>
 
-              <!-- Top 24-Port Patch Panel Strip (J01 - J24 -> Switch Ports 1 - 24) -->
+              <!-- Top Patch Panel Strip (Switch Ports 1 - 24) -->
               ${topBank.length > 0 ? `
                 <div class="p-2 rounded-lg bg-slate-950/90 border border-purple-500/30 space-y-1">
                   <div class="flex items-center justify-between text-[10px] font-mono">
                     <span class="text-purple-300 font-bold flex items-center gap-1.5">
                       <span class="px-1.5 py-0.5 rounded bg-purple-950 border border-purple-700/70 text-purple-200">${escapeHTML(topPm ? topPm.patchPanelId : `PP-U${u}-TOP`)}</span>
-                      <span>24-Port Modular Keystone Patch Panel (J01&ndash;J${String(topBank.length).padStart(2, '0')})</span>
+                      <span>${topPanelDesc}</span>
                       ${topPm && topPm.patchPanelSlotU ? `<span class="text-slate-400">[${escapeHTML(topPm.patchPanelSlotU)}]</span>` : ''}
                     </span>
-                    <span class="text-slate-400">6" Slim Cat6A &darr; Ports 1&ndash;${topBank.length}</span>
+                    <span class="text-slate-400">${escapeHTML(topPm?.patchCordSpec || '6" Slim Cat6A')} &darr; Ports 1&ndash;${topBank.length}</span>
                   </div>
                   <div class="matrix-24p-grid">
                     ${topBank.map(p => renderKeystoneJackCell(p)).join('')}
@@ -507,7 +548,7 @@ function renderPortMatrixStudioContent(switchInstanceId) {
                   <span class="text-sky-300 font-bold flex items-center gap-1.5">
                     <span class="px-1.5 py-0.5 rounded bg-sky-950 border border-sky-700/70 text-sky-200">SWITCH UNIT ${u}</span>
                     <span>${escapeHTML(sw.model)} RJ45 Matrix</span>
-                    ${sw.rackSlot ? `<span class="text-slate-400">[Rack U${sw.rackSlot}]</span>` : ''}
+                    ${(topPm?.switchSlotU || sw.rackSlot) ? `<span class="text-slate-400">[Rack ${escapeHTML(topPm?.switchSlotU || `U${sw.rackSlot}`)}]</span>` : ''}
                   </span>
                   <span class="text-emerald-400">${unitCopper.filter(p => p.connectedDeviceId).length} / ${unitCopper.length} Ports Active</span>
                 </div>
@@ -521,16 +562,16 @@ function renderPortMatrixStudioContent(switchInstanceId) {
                 ` : ''}
               </div>
 
-              <!-- Bottom 24-Port Patch Panel Strip (J01 - J24 -> Switch Ports 25 - 48) -->
+              <!-- Bottom Patch Panel Strip (Switch Ports 25 - 48) -->
               ${botBank.length > 0 ? `
                 <div class="p-2 rounded-lg bg-slate-950/90 border border-purple-500/30 space-y-1">
                   <div class="flex items-center justify-between text-[10px] font-mono">
                     <span class="text-purple-300 font-bold flex items-center gap-1.5">
                       <span class="px-1.5 py-0.5 rounded bg-purple-950 border border-purple-700/70 text-purple-200">${escapeHTML(botPm ? botPm.patchPanelId : `PP-U${u}-BOT`)}</span>
-                      <span>24-Port Modular Keystone Patch Panel (J01&ndash;J${String(botBank.length).padStart(2, '0')})</span>
+                      <span>${botPanelDesc}</span>
                       ${botPm && botPm.patchPanelSlotU ? `<span class="text-slate-400">[${escapeHTML(botPm.patchPanelSlotU)}]</span>` : ''}
                     </span>
-                    <span class="text-slate-400">6" Slim Cat6A &uarr; Ports 25&ndash;${24 + botBank.length}</span>
+                    <span class="text-slate-400">${escapeHTML(botPm?.patchCordSpec || '6" Slim Cat6A')} &uarr; Ports 25&ndash;${24 + botBank.length}</span>
                   </div>
                   <div class="matrix-24p-grid">
                     ${botBank.map(p => renderKeystoneJackCell(p)).join('')}
@@ -604,7 +645,7 @@ function renderPortMatrixStudioContent(switchInstanceId) {
         <div class="flex items-center gap-2">
           <i data-lucide="list" class="w-4 h-4 text-emerald-400"></i>
           <span class="text-xs font-bold text-white uppercase tracking-wider">End-to-End Patch Schedule &amp; Connected Devices</span>
-          <span class="text-[11px] font-mono text-slate-400">(${ports.filter(p => p.connectedDeviceId || p.isStackPort).length + (isStacked && hasDedicatedStack ? stackUnits : 0)} Active / ${ports.length} Total)</span>
+          <span class="text-[11px] font-mono text-slate-400">(${Math.min(ports.length, ports.filter(p => p.connectedDeviceId || p.isStackPort).length)} Active / ${ports.length} Total${isStacked && hasDedicatedStack ? ` &bull; +${stackUnits} Dedicated Stack Bus` : ''})</span>
         </div>
         <div class="flex items-center gap-1.5">
           <div class="bg-slate-900 p-0.5 rounded-lg border border-slate-800 flex items-center text-[10px] font-mono">

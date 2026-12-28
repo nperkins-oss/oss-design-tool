@@ -324,7 +324,7 @@ function renderVerticalChannelHtml(slotKey, type, pduMetrics, isRear) {
           <span class="text-[10px] font-mono font-bold text-white block">${feed.amps}A / ${maxSafeAmps}A</span>
           <span class="text-[9px] font-mono text-slate-400 block">${feed.watts}W (${feed.pct}%)</span>
           <div class="w-full bg-slate-900 rounded-full h-1 mt-1 overflow-hidden">
-            <div class="${barBg} h-1 rounded-full" style="width: ${feed.pct}%"></div>
+            <div class="${barBg} h-1 rounded-full" style="width: ${Math.min(100, feed.pct)}%"></div>
           </div>
         </div>
 
@@ -609,54 +609,58 @@ function getPsuBtnClass(feed, pduConfig) {
   return "bg-slate-900 border-slate-700 text-slate-500 hover:text-slate-300";
 }
 
+function isHighCurrentInlet(inletType) {
+  const u = String(inletType || "").toUpperCase();
+  return u.includes("C20") || u.includes("C22") || u.includes("C21");
+}
+
 function getDevicePsuSpecs(item) {
-  if (!item) return { psuCount: 1, isDualModular: false, inletType: "C14", cordType: "C13-to-C14", stackUnits: 1 };
-  const role = item.role || "";
-  const model = (item.model || "").toLowerCase();
-  const cat = (item.category || "").toLowerCase();
+  if (!item) return { psuCount: 1, psusPerChassis: 1, isDualModular: false, inletType: "C14 (10A/15A)", cordType: "C13-to-C14", stackUnits: 1 };
   const stackUnits = (item.stackedUnits && item.stackedUnits >= 2) ? item.stackedUnits : 1;
 
-  let psuCount = 1;
-  let isDualModular = false;
+  // Determine active PSUs per chassis without forcing psuCount = 2 on standalone switches when Bay 2 is empty
+  const hasSecondPsu = Boolean(
+    item.hasRedundantPsu ||
+    (item.secondaryPsuSku && item.secondaryPsuSku !== "none") ||
+    (item.dualPsu && item.hasRedundantPsu !== false)
+  );
+  const psusPerChassis = (item.tertiaryPsuSku && item.tertiaryPsuSku !== "none")
+    ? 3
+    : (hasSecondPsu ? 2 : 1);
+  const psuCount = psusPerChassis * stackUnits;
+  const isDualModular = psusPerChassis >= 2;
 
-  if (stackUnits > 1) {
-    psuCount = stackUnits;
-    isDualModular = true;
-  } else if (
-    role === "Core" || 
-    role === "Aggregation" || 
-    role === "Server" || 
-    role.includes("Storage") ||
-    cat.includes("server") ||
-    cat.includes("san") ||
-    model.includes("catalyst") ||
-    model.includes("nexus") ||
-    model.includes("aruba-cx") ||
-    model.includes("ex4") ||
-    model.includes("x530") ||
-    model.includes("redundant") ||
-    model.includes("dual") ||
-    (role === "Firewall" && !model.includes("40f") && !model.includes("60f"))
-  ) {
-    psuCount = 2;
-    isDualModular = true;
-  }
-
-  if (item.tertiaryPsuSku) {
-    psuCount = Math.max(psuCount, 3 * stackUnits);
-    isDualModular = true;
-  } else if (item.hasRedundantPsu || item.secondaryPsuSku) {
-    psuCount = Math.max(psuCount, 2 * stackUnits);
-    isDualModular = true;
-  }
+  const psuSkusStr = [item.primaryPsuSku, item.secondaryPsuSku, item.tertiaryPsuSku, item.defaultPsuSku, item.psuSku]
+    .filter(s => s && s !== "none" && s !== "included")
+    .join(" ");
+  const skuWattMatches = psuSkusStr.match(/(\d{3,4})\s*W/gi) || [];
+  const maxSkuPsuWatts = skuWattMatches.reduce((mx, m) => Math.max(mx, parseInt(m, 10) || 0), 0);
 
   const baseW = parseFloat(item.baseWatts) || 0;
-  const has1900W = /1900w/i.test(item.primaryPsuSku || "") || /1900w/i.test(item.secondaryPsuSku || "") || /1900w/i.test(item.tertiaryPsuSku || "");
-  const inletType = has1900W ? "C22/C21 (16A/20A)" : ((baseW > 1200) ? "C20 (16A/20A)" : "C14 (10A/15A)");
-  const cordType = has1900W ? "C21-to-C20" : (inletType.startsWith("C20") ? "C19-to-C20" : "C13-to-C14");
+  const poeW = parseFloat(item.poeBudget) || 0;
+  const maxW = parseFloat(item.maxPowerWatts) || 0;
+  const peakChassisW = (poeW > 0) ? (baseW + poeW) : Math.max(baseW, maxW);
+  const perPsuPeakW = peakChassisW / Math.max(1, psusPerChassis);
+
+  const has1900W = /1900w/i.test(psuSkusStr) || /c22|c21/i.test(item.inletType || "");
+  const hasHighPowerC20 = !has1900W && (
+    maxSkuPsuWatts > 1200 ||
+    /2000w|1600w|c20/i.test(psuSkusStr) ||
+    /c20/i.test(item.inletType || item.equipmentPlug || "") ||
+    baseW > 1200 ||
+    perPsuPeakW > 1200
+  );
+
+  const inletType = has1900W
+    ? "C22/C21 (16A/20A)"
+    : (hasHighPowerC20 ? "C20 (16A/20A)" : "C14 (10A/15A)");
+  const cordType = has1900W
+    ? "C21-to-C20"
+    : (isHighCurrentInlet(inletType) ? "C19-to-C20" : "C13-to-C14");
 
   return {
     psuCount,
+    psusPerChassis,
     isDualModular,
     inletType,
     cordType,
@@ -847,8 +851,12 @@ window.getCatalogPowerCordsList = getCatalogPowerCordsList;
 function shortSocketLabel(socketType) {
   const s = String(socketType || "NEMA 5-20R").toUpperCase();
   if (s.includes("L5-20R")) return "L5-20R";
+  if (s.includes("L5-30R")) return "L5-30R";
   if (s.includes("L6-20R")) return "L6-20R";
   if (s.includes("L6-30R")) return "L6-30R";
+  if (s.includes("6-15/20R")) return "6-15/20R";
+  if (s.includes("6-20R")) return "6-20R";
+  if (s.includes("6-15R")) return "6-15R";
   if (s.includes("5-15/20R")) return "5-15/20R";
   if (s.includes("5-20R")) return "5-20R";
   if (s.includes("5-15R")) return "5-15R";
@@ -949,7 +957,7 @@ function buildPduSpecFromCatalog(pduDef, pduFullId, pduCode) {
       shortTag: `${pduCode}-R${String(idx + 1).padStart(2, "0")}`,
       socketType: rawSocket,
       shortSocket,
-      isHighCurrentSocket: shortSocket.includes("C19") || shortSocket.includes("L5-20R"),
+      isHighCurrentSocket: shortSocket.includes("C19") || shortSocket.includes("L5-20R") || shortSocket.includes("L5-30R") || shortSocket.includes("L6-20R") || shortSocket.includes("L6-30R"),
       occupied: false,
       isSpof: false,
       assignment: null
@@ -987,35 +995,112 @@ function resolveCatalogPowerCord(deviceInletType, outletSocketType, isFeedA, pdu
   const socket = String(outletSocketType || "NEMA 5-20R").toUpperCase();
   const colorTarget = isFeedA ? "Black" : "Blue";
 
+  const isC21Inlet = inlet.includes("C22") || inlet.includes("C21");
+  const isHighInlet = isHighCurrentInlet(inlet);
+  const isC15Inlet = !isHighInlet && (inlet.includes("C15") || inlet.includes("C16"));
+
   let targetSku = "P006-006";
+  let fallbackMeta = null;
+
   if (socket.includes("C19")) {
-    if (inlet.includes("C20")) {
+    if (isC21Inlet) {
+      targetSku = "C9K-PWR-CAB-AC-BL";
+      fallbackMeta = { vendor: "Cisco", model: "Cisco High-Amperage C20-to-C21 Jumper Cord (Rack PDU)", inputConnector: "IEC C20", outputConnector: "IEC C21", lengthFt: 6, gauge: "12 AWG", msrp: 75 };
+    } else if (isHighInlet) {
       targetSku = isFeedA ? "P005-006" : "P005-006-BLU";
     } else {
       targetSku = "P094-006"; // C20-to-C13 adapter cord
     }
   } else if (socket.includes("C13")) {
-    if (inlet.includes("C15")) {
+    if (isHighInlet) {
+      targetSku = "P036-006";
+      fallbackMeta = { vendor: "Tripp Lite", model: `Tripp Lite 6ft Heavy-Duty IEC C14 to IEC C19 15A Power Cord (${colorTarget})`, inputConnector: "IEC C14", outputConnector: "IEC C19", lengthFt: 6, gauge: "14 AWG", msrp: 18.5 };
+    } else if (isC15Inlet) {
       targetSku = isFeedA ? "P018-006-BLK" : "P018-006-BLU";
     } else if (String(pduVendor || "").toUpperCase().includes("APC")) {
       targetSku = isFeedA ? "PLC13-006-BLK" : "PLC13-006-BLU";
     } else {
       targetSku = isFeedA ? "P004-006" : "P004-006-BLU";
     }
+  } else if (socket.includes("L6-30R")) {
+    if (isHighInlet) {
+      targetSku = "P041-010"; // L6-30P to C19
+    } else {
+      targetSku = "P039-010"; // L6-30P to C13 (250V)
+      fallbackMeta = { vendor: "Tripp Lite", model: "Tripp Lite 10ft Locking NEMA L6-30P to IEC C13 15A 250V Power Cord (Black)", inputConnector: "NEMA L6-30P", outputConnector: "IEC C13", lengthFt: 10, gauge: "14 AWG", msrp: 39 };
+    }
+  } else if (socket.includes("L6-20R")) {
+    if (isHighInlet) {
+      targetSku = "P047-006"; // L6-20P to C19 (20A 250V)
+      fallbackMeta = { vendor: "Tripp Lite", model: "Tripp Lite 6ft Locking NEMA L6-20P to IEC C19 20A 250V Power Cord (Black)", inputConnector: "NEMA L6-20P", outputConnector: "IEC C19", lengthFt: 6, gauge: "12 AWG", msrp: 34 };
+    } else {
+      targetSku = "P043-010"; // L6-20P to C13 (15A 250V)
+    }
+  } else if (socket.includes("6-15/20R") || socket.includes("6-20R") || socket.includes("6-15R")) {
+    const allows620P = socket.includes("20R");
+    if (isHighInlet) {
+      targetSku = allows620P ? "P050-008" : "P033-006";
+      fallbackMeta = allows620P
+        ? { vendor: "Tripp Lite", model: "Tripp Lite 8ft Heavy-Duty NEMA 6-20P to IEC C19 20A 250V Power Cord (Black)", inputConnector: "NEMA 6-20P", outputConnector: "IEC C19", lengthFt: 8, gauge: "12 AWG", msrp: 29 }
+        : { vendor: "Tripp Lite", model: "Tripp Lite 6ft NEMA 6-15P to IEC C19 15A 250V Power Cord (Black)", inputConnector: "NEMA 6-15P", outputConnector: "IEC C19", lengthFt: 6, gauge: "14 AWG", msrp: 24 };
+    } else {
+      targetSku = "P034-010";
+      fallbackMeta = { vendor: "Tripp Lite", model: "Tripp Lite 10ft NEMA 6-15P to IEC C13 15A 250V Power Cord (Black)", inputConnector: "NEMA 6-15P", outputConnector: "IEC C13", lengthFt: 10, gauge: "14 AWG", msrp: 21 };
+    }
+  } else if (socket.includes("L5-30R")) {
+    if (isHighInlet) {
+      targetSku = "P046-010"; // L5-30P to C19
+    } else {
+      targetSku = "P023-010"; // L5-30P to C13
+      fallbackMeta = { vendor: "Tripp Lite", model: "Tripp Lite 10ft Locking NEMA L5-30P to IEC C13 15A 125V Power Cord (Black)", inputConnector: "NEMA L5-30P", outputConnector: "IEC C13", lengthFt: 10, gauge: "14 AWG", msrp: 32 };
+    }
   } else if (socket.includes("L5-20R")) {
-    targetSku = "P040-010"; // L5-20P to C19
-  } else {
-    // NEMA 5-15R or 5-20R or 5-15/20R
-    if (inlet.includes("C20")) {
+    if (isHighInlet) {
+      targetSku = "P040-010"; // L5-20P to C19 (only for C20/C22 inlet!)
+    } else {
+      targetSku = "P022-010"; // L5-20P to C13 (never put C19 connector onto C14 inlet!)
+      fallbackMeta = { vendor: "Tripp Lite", model: "Tripp Lite 10ft Locking NEMA L5-20P to IEC C13 15A 125V Power Cord (Black)", inputConnector: "NEMA L5-20P", outputConnector: "IEC C13", lengthFt: 10, gauge: "14 AWG", msrp: 26 };
+    }
+  } else if (socket.includes("20R")) {
+    // NEMA 5-20R or NEMA 5-15/20R T-slot receptacle (accepts both 5-20P and 5-15P)
+    if (isC21Inlet) {
+      targetSku = "C9K-PWR-CAB-AC-US";
+      fallbackMeta = { vendor: "Cisco", model: "Cisco High-Amperage C21 AC Power Cord (NEMA 5-20P)", inputConnector: "NEMA 5-20P", outputConnector: "IEC C21", lengthFt: 8, gauge: "12 AWG", msrp: 65 };
+    } else if (isHighInlet) {
       targetSku = "P049-006"; // 5-20P to C19
-    } else if (inlet.includes("C15")) {
+    } else if (isC15Inlet) {
+      targetSku = "P019-006"; // 5-15P to C15 High-Temp
+    } else {
+      targetSku = isFeedA ? "P006-006" : "P006-006-BLU"; // 5-15P to C13
+    }
+  } else {
+    // Pure NEMA 5-15R receptacle — NEVER assign a 5-20P horizontal-blade plug into a 5-15R outlet!
+    if (isHighInlet) {
+      targetSku = "P032-007"; // 5-15P to C19 (15A 125V 14 AWG)
+      fallbackMeta = { vendor: "Tripp Lite", model: "Tripp Lite 7ft Heavy-Duty NEMA 5-15P to IEC C19 15A 125V Power Cord (Black)", inputConnector: "NEMA 5-15P", outputConnector: isC21Inlet ? "IEC C21" : "IEC C19", lengthFt: 7, gauge: "14 AWG", msrp: 19.5 };
+    } else if (isC15Inlet) {
       targetSku = "P019-006"; // 5-15P to C15 High-Temp
     } else {
       targetSku = isFeedA ? "P006-006" : "P006-006-BLU"; // 5-15P to C13
     }
   }
 
-  const found = cords.find(c => c.sku === targetSku);
+  const found = cords.find(c => c.sku === targetSku) ||
+    ((typeof POWER_SUPPLY_CATALOG !== "undefined" && POWER_SUPPLY_CATALOG[targetSku]) ? {
+      sku: POWER_SUPPLY_CATALOG[targetSku].sku,
+      id: POWER_SUPPLY_CATALOG[targetSku].sku.toLowerCase(),
+      vendor: POWER_SUPPLY_CATALOG[targetSku].vendor || "Cisco",
+      model: POWER_SUPPLY_CATALOG[targetSku].name,
+      name: POWER_SUPPLY_CATALOG[targetSku].name,
+      msrp: POWER_SUPPLY_CATALOG[targetSku].msrp || 65,
+      inputConnector: fallbackMeta?.inputConnector || shortSocketLabel(outletSocketType),
+      outputConnector: fallbackMeta?.outputConnector || deviceInletType,
+      plugType: `${fallbackMeta?.inputConnector || shortSocketLabel(outletSocketType)} to ${fallbackMeta?.outputConnector || deviceInletType}`,
+      lengthFt: fallbackMeta?.lengthFt || 8,
+      gauge: fallbackMeta?.gauge || "12 AWG",
+      color: "Black"
+    } : null);
+
   if (found) {
     return {
       cordSku: found.sku,
@@ -1026,8 +1111,23 @@ function resolveCatalogPowerCord(deviceInletType, outletSocketType, isFeedA, pdu
       cordLengthFt: found.lengthFt || 6,
       cordGauge: found.gauge || "14 AWG",
       plugToConnector: `${found.inputConnector || found.plugType} ➔ ${found.outputConnector || deviceInletType}`,
-      cordSpec: `${found.sku} • ${found.lengthFt || 6}ft ${found.gauge || '16 AWG'} ${found.plugType} (${found.color || colorTarget})`,
+      cordSpec: `${found.sku} • ${found.lengthFt || 6}ft ${found.gauge || '16 AWG'} ${found.plugType || ''} (${found.color || colorTarget})`,
       msrp: found.msrp || 9.5
+    };
+  }
+
+  if (fallbackMeta) {
+    return {
+      cordSku: targetSku,
+      cordId: targetSku.toLowerCase(),
+      cordVendor: fallbackMeta.vendor,
+      cordModel: fallbackMeta.model,
+      cordColor: colorTarget,
+      cordLengthFt: fallbackMeta.lengthFt,
+      cordGauge: fallbackMeta.gauge,
+      plugToConnector: `${fallbackMeta.inputConnector} ➔ ${fallbackMeta.outputConnector}`,
+      cordSpec: `${targetSku} • ${fallbackMeta.lengthFt}ft ${fallbackMeta.gauge} ${fallbackMeta.inputConnector} to ${fallbackMeta.outputConnector} (${colorTarget})`,
+      msrp: fallbackMeta.msrp
     };
   }
 
@@ -1095,11 +1195,14 @@ function syncRackPdusAndCordsToBom() {
   if (!metrics) return;
 
   const hostNorm = FacilityStore.normalize(activeRackId);
-  const isSingleFeedMode = (metrics.pduConfig === "single_vertical" || metrics.pduConfig === "horizontal");
+  const pduMode = metrics.pduConfig;
+  const isSingleFeedMode = (pduMode === "single_vertical" || pduMode === "horizontal");
+  const perFeedPduQty = (pduMode === "quad_pdu") ? 2 : 1;
 
-  // Remove existing PDU and power_cord items for this rack
+  // Remove existing top-level PDU and power_cord items for this rack (preserve parent-attached child cords like pwr-cord-c21-*)
   for (let i = projectBOM.length - 1; i >= 0; i--) {
     const it = projectBOM[i];
+    if (it && it.parentInstanceId) continue;
     const itNorm = FacilityStore.normalize(it.closetName || it.location || it.rackId);
     if (itNorm === hostNorm && (it.isPdu || it.category === "pdus" || it.type === "pdu" || it.category === "power_cords" || it.type === "power_cord")) {
       projectBOM.splice(i, 1);
@@ -1114,7 +1217,7 @@ function syncRackPdusAndCordsToBom() {
 
   if (pduADef) {
     const sameSkuDual = (!isSingleFeedMode && pduBDef && pduBDef.sku === pduADef.sku);
-    const pduQty = sameSkuDual ? 2 : 1;
+    const pduQty = sameSkuDual ? (perFeedPduQty * 2) : perFeedPduQty;
     projectBOM.push({
       instanceId: `inst-pdu-a-${Date.now()}-${Math.random().toString(36).substr(2, 5)}`,
       id: pduADef.id || pduADef.sku,
@@ -1159,28 +1262,66 @@ function syncRackPdusAndCordsToBom() {
         location: activeRackId,
         rackId: activeRackId,
         msrp: pduBDef.msrp || 849,
-        qty: 1,
+        qty: perFeedPduQty,
         baseWatts: pduBDef.baseWatts || 10,
         powerWatts: pduBDef.powerWatts || 1920,
         weightLbs: pduBDef.weightLbs || 12.0,
         receptacles: pduBDef.receptacles,
         inputConnector: pduBDef.inputConnector
       });
-      addedSummary.push(`1x ${pduBDef.sku}`);
+      addedSummary.push(`${perFeedPduQty}x ${pduBDef.sku}`);
     }
   }
+
+  // Track dedicated C9K-PWR-CAB-AC-US child cords already attached by applyBomItemPsuConfig so we never quote duplicates
+  const existingChildC21ByParent = {};
+  projectBOM.forEach(ch => {
+    if (!ch || !ch.parentInstanceId) return;
+    if (ch.sku === "C9K-PWR-CAB-AC-US" || (ch.instanceId && ch.instanceId.startsWith("pwr-cord-c21-"))) {
+      existingChildC21ByParent[ch.parentInstanceId] = (existingChildC21ByParent[ch.parentInstanceId] || 0) + (parseInt(ch.qty, 10) || 1);
+    }
+  });
 
   // Aggregate active power cords by catalog SKU
   const allCords = getCatalogPowerCordsList();
   const cordCounts = {};
+  const cordFallbackMeta = {};
   (metrics.powerCords || []).forEach(c => {
     if (!c.cordSku) return;
+    const isC21Device = String(c.inletType || "").toUpperCase().includes("C21") || String(c.inletType || "").toUpperCase().includes("C22");
+    if ((isC21Device || c.cordSku === "C9K-PWR-CAB-AC-US") && (existingChildC21ByParent[c.instanceId] || 0) > 0) {
+      // If plugged into a 5-20R/5-15-20R receptacle where C9K-PWR-CAB-AC-US matches, skip duplicate BOM line
+      if (c.cordSku === "C9K-PWR-CAB-AC-US" || !String(c.outletSocketType || "").toUpperCase().includes("C19")) {
+        existingChildC21ByParent[c.instanceId]--;
+        return;
+      }
+    }
     cordCounts[c.cordSku] = (cordCounts[c.cordSku] || 0) + 1;
+    if (!cordFallbackMeta[c.cordSku]) {
+      cordFallbackMeta[c.cordSku] = c;
+    }
   });
 
   Object.keys(cordCounts).forEach(cSku => {
     const qty = cordCounts[cSku];
-    const cordDef = allCords.find(c => c.sku === cSku);
+    const cordDef = allCords.find(c => c.sku === cSku) ||
+      ((typeof POWER_SUPPLY_CATALOG !== "undefined" && POWER_SUPPLY_CATALOG[cSku]) ? {
+        id: POWER_SUPPLY_CATALOG[cSku].sku.toLowerCase(),
+        sku: POWER_SUPPLY_CATALOG[cSku].sku,
+        model: POWER_SUPPLY_CATALOG[cSku].name,
+        name: POWER_SUPPLY_CATALOG[cSku].name,
+        vendor: POWER_SUPPLY_CATALOG[cSku].vendor || "Cisco",
+        msrp: POWER_SUPPLY_CATALOG[cSku].msrp || 65,
+        weightLbs: POWER_SUPPLY_CATALOG[cSku].weightLbs || 0.8
+      } : (cordFallbackMeta[cSku] ? {
+        id: cSku.toLowerCase(),
+        sku: cSku,
+        model: cordFallbackMeta[cSku].cordModel,
+        name: cordFallbackMeta[cSku].cordModel,
+        vendor: cordFallbackMeta[cSku].cordVendor || "Tripp Lite",
+        msrp: cordFallbackMeta[cSku].cordMsrp || 19.5,
+        weightLbs: 0.65
+      } : null));
     if (cordDef && qty > 0) {
       projectBOM.push({
         instanceId: `inst-pwrcord-${cSku}-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`,
@@ -1222,7 +1363,7 @@ function syncRackPdusAndCordsToBom() {
 window.syncRackPdusAndCordsToBom = syncRackPdusAndCordsToBom;
 
 function findPreferredOutletForDevice(outletsArr, inletType, startFromIndex = 1) {
-  const wantsHighCurrent = String(inletType || "").toUpperCase().includes("C20");
+  const wantsHighCurrent = isHighCurrentInlet(inletType);
   // First try matching socket class starting from startFromIndex
   for (let i = Math.max(1, startFromIndex) - 1; i < outletsArr.length; i++) {
     const o = outletsArr[i];
@@ -1273,7 +1414,7 @@ function autoBalanceRackPowerFeeds() {
     } else {
       if (specs.psuCount >= 2) {
         // Find symmetrical outlet number available on both PDU-A and PDU-B matching socket class
-        const wantsHigh = String(specs.inletType || "").toUpperCase().includes("C20");
+        const wantsHigh = isHighCurrentInlet(specs.inletType);
         const maxShared = Math.min(specA.outlets.length, specB.outlets.length);
         let symOutlet = null;
         for (let r = 1; r <= maxShared; r++) {
@@ -1408,8 +1549,15 @@ function calculateRackPduMetrics(assignedItems, activeEnc, rackIdOverride = null
     }
   }
 
+  const PF = 0.92;
   let pduALoadWatts = 0;
   let pduBLoadWatts = 0;
+  let pduAPeakWatts = 0;
+  let pduBPeakWatts = 0;
+  let dualRedundantOnAWatts = 0;
+  let dualRedundantOnBWatts = 0;
+  let dualRedundantOnAPeakWatts = 0;
+  let dualRedundantOnBPeakWatts = 0;
   let pduAOutletCount = 0;
   let pduBOutletCount = 0;
   let redundantDeviceCount = 0;
@@ -1436,9 +1584,12 @@ function calculateRackPduMetrics(assignedItems, activeEnc, rackIdOverride = null
 
   poweredDevices.forEach(item => {
     const stackUnits = (item.stackedUnits && item.stackedUnits >= 2) ? item.stackedUnits : 1;
-    const baseW = (parseFloat(item.baseWatts) || 0) * stackUnits;
+    const rawBaseW = (parseFloat(item.baseWatts) || 0) * stackUnits;
     const poeW = (parseFloat(item.poeBudget) || 0) * stackUnits;
-    const itemOperatingWatts = Math.round(baseW + (poeW * 0.5));
+    const maxW = (parseFloat(item.maxPowerWatts) || 0) * stackUnits;
+    const baseW = (rawBaseW > 0) ? rawBaseW : (maxW > 0 ? Math.round(maxW * 0.7) : 0);
+    const itemOperatingWatts = Math.round(poeW > 0 ? (baseW + (poeW * 0.5)) : baseW);
+    const itemPeakWatts = Math.round(poeW > 0 ? (baseW + poeW) : Math.max(baseW, maxW));
 
     const specs = getDevicePsuSpecs(item);
     const psuConn = getDevicePowerConnections(item);
@@ -1458,14 +1609,16 @@ function calculateRackPduMetrics(assignedItems, activeEnc, rackIdOverride = null
 
     const activePsus = psuList.filter(p => p.feed === "PDU-A" || p.feed === "PDU-B");
     const feedsUsed = new Set(activePsus.map(p => p.feed));
-    const isDualRedundant = !isSingleFeedMode && specs.psuCount >= 2 && feedsUsed.has("PDU-A") && feedsUsed.has("PDU-B");
-    const isSpof = !isSingleFeedMode && specs.psuCount >= 2 && activePsus.length >= 2 && feedsUsed.size === 1;
+    const hasChassisRedundancy = (specs.psusPerChassis >= 2) || Boolean(item.stackPowerEnabled && item.stackPowerMode === "redundant" && stackUnits >= 2);
+    const isDualRedundant = !isSingleFeedMode && hasChassisRedundancy && feedsUsed.has("PDU-A") && feedsUsed.has("PDU-B");
+    const isSpof = !isSingleFeedMode && hasChassisRedundancy && activePsus.length >= 2 && feedsUsed.size === 1;
 
     if (isDualRedundant) redundantDeviceCount++;
     else if (isSpof) singlePointFailureCount++;
     else singleCordedCount++;
 
     const perPsuWatts = activePsus.length > 0 ? Math.round(itemOperatingWatts / activePsus.length) : 0;
+    const perPsuPeakWatts = activePsus.length > 0 ? Math.round(itemPeakWatts / activePsus.length) : 0;
 
     // Symmetrical A+B outlet assignment when no manual outlet override exists
     if (
@@ -1477,7 +1630,7 @@ function calculateRackPduMetrics(assignedItems, activeEnc, rackIdOverride = null
       !item.powerOutlets.psu1 &&
       !item.powerOutlets.psu2
     ) {
-      const wantsHigh = String(specs.inletType || "").toUpperCase().includes("C20");
+      const wantsHigh = isHighCurrentInlet(specs.inletType);
       const maxShared = Math.min(pduAOutlets.length, pduBOutlets.length);
       for (let r = 1; r <= maxShared; r++) {
         if (!pduAOutlets[r - 1].occupied && !pduBOutlets[r - 1].occupied && Boolean(pduAOutlets[r - 1].isHighCurrentSocket) === wantsHigh) {
@@ -1513,6 +1666,7 @@ function calculateRackPduMetrics(assignedItems, activeEnc, rackIdOverride = null
           deviceShortTag,
           devicePsuTag,
           watts: 0,
+          peakWatts: 0,
           amps: 0
         };
         return;
@@ -1535,7 +1689,7 @@ function calculateRackPduMetrics(assignedItems, activeEnc, rackIdOverride = null
 
       // Resolve exact Catalog Power Cord SKU based on PDU Receptacle Socket + Device PSU Inlet
       const cordInfo = resolveCatalogPowerCord(specs.inletType, slot.socketType, isFeedA, activePduSpec.vendor);
-      const perPsuAmps = parseFloat((perPsuWatts / activePduSpec.outputVoltage).toFixed(2));
+      const perPsuAmps = parseFloat((perPsuWatts / (activePduSpec.outputVoltage * PF)).toFixed(2));
 
       // Orion 2-Line Brady (M21-750-499) Power Cord Labels
       const bradyPsuLine1 = powerCordId;
@@ -1551,6 +1705,7 @@ function calculateRackPduMetrics(assignedItems, activeEnc, rackIdOverride = null
         psuNum: pNum,
         psuKey: pKey,
         psuCount: specs.psuCount,
+        psusPerChassis: specs.psusPerChassis,
         inletType: specs.inletType,
         outletSocketType: slot.socketType,
         outletShortSocket: slot.shortSocket,
@@ -1576,6 +1731,7 @@ function calculateRackPduMetrics(assignedItems, activeEnc, rackIdOverride = null
         deviceShortTag,
         devicePsuTag,
         watts: perPsuWatts,
+        peakWatts: perPsuPeakWatts,
         amps: perPsuAmps,
         isDualRedundant,
         isSpof,
@@ -1595,9 +1751,19 @@ function calculateRackPduMetrics(assignedItems, activeEnc, rackIdOverride = null
 
       if (isFeedA) {
         pduALoadWatts += perPsuWatts;
+        pduAPeakWatts += perPsuPeakWatts;
+        if (isDualRedundant) {
+          dualRedundantOnAWatts += perPsuWatts;
+          dualRedundantOnAPeakWatts += perPsuPeakWatts;
+        }
         pduAOutletCount++;
       } else {
         pduBLoadWatts += perPsuWatts;
+        pduBPeakWatts += perPsuPeakWatts;
+        if (isDualRedundant) {
+          dualRedundantOnBWatts += perPsuWatts;
+          dualRedundantOnBPeakWatts += perPsuPeakWatts;
+        }
         pduBOutletCount++;
       }
     });
@@ -1606,24 +1772,70 @@ function calculateRackPduMetrics(assignedItems, activeEnc, rackIdOverride = null
       instanceId: item.instanceId,
       deviceShortTag,
       psuCount: specs.psuCount,
+      psusPerChassis: specs.psusPerChassis,
       inletType: specs.inletType,
       cordType: specs.cordType,
       operatingWatts: itemOperatingWatts,
+      peakWatts: itemPeakWatts,
       isDualRedundant,
       isSpof,
       psus: deviceAssignments
     };
   });
 
-  const pduAAmps = parseFloat((pduALoadWatts / specA.outputVoltage).toFixed(1));
-  const pduBAmps = parseFloat((pduBLoadWatts / specB.outputVoltage).toFixed(1));
-  const pduAPct = Math.min(100, Math.round((pduAAmps / specA.maxSafeAmps) * 100));
-  const pduBPct = Math.min(100, Math.round((pduBAmps / specB.maxSafeAmps) * 100));
+  const pduAAmps = parseFloat((pduALoadWatts / (specA.outputVoltage * PF)).toFixed(1));
+  const pduBAmps = parseFloat((pduBLoadWatts / (specB.outputVoltage * PF)).toFixed(1));
+  const pduAPeakAmps = parseFloat((pduAPeakWatts / (specA.outputVoltage * PF)).toFixed(1));
+  const pduBPeakAmps = parseFloat((pduBPeakWatts / (specB.outputVoltage * PF)).toFixed(1));
+  const pduAPct = Math.round((pduAAmps / specA.maxSafeAmps) * 100);
+  const pduBPct = Math.round((pduBAmps / specB.maxSafeAmps) * 100);
 
-  const isSyncedInBom = bomPdus.some(b => b.sku === specA.sku);
+  // Single-feed failover loads when all dual-corded (A+B) equipment transfers onto a single surviving feed
+  const failoverWattsA = isSingleFeedMode ? pduALoadWatts : (pduALoadWatts + dualRedundantOnBWatts);
+  const failoverWattsB = isSingleFeedMode ? 0 : (pduBLoadWatts + dualRedundantOnAWatts);
+  const failoverPeakWattsA = isSingleFeedMode ? pduAPeakWatts : (pduAPeakWatts + dualRedundantOnBPeakWatts);
+  const failoverPeakWattsB = isSingleFeedMode ? 0 : (pduBPeakWatts + dualRedundantOnAPeakWatts);
+  const failoverAmpsA = parseFloat((failoverWattsA / (specA.outputVoltage * PF)).toFixed(1));
+  const failoverAmpsB = parseFloat((failoverWattsB / (specB.outputVoltage * PF)).toFixed(1));
+  const failoverPeakAmpsA = parseFloat((failoverPeakWattsA / (specA.outputVoltage * PF)).toFixed(1));
+  const failoverPeakAmpsB = parseFloat((failoverPeakWattsB / (specB.outputVoltage * PF)).toFixed(1));
+
+  const alerts = [];
+  if (pduAAmps > specA.maxSafeAmps) {
+    alerts.push(`${pduAFullId} Steady-State Overload: ${pduAAmps}A (${pduAPct}%) exceeds ${specA.maxSafeAmps}A NEC 80% continuous rating.`);
+  }
+  if (!isSingleFeedMode && pduBAmps > specB.maxSafeAmps) {
+    alerts.push(`${pduBFullId} Steady-State Overload: ${pduBAmps}A (${pduBPct}%) exceeds ${specB.maxSafeAmps}A NEC 80% continuous rating.`);
+  }
+  if (!isSingleFeedMode && redundantDeviceCount > 0) {
+    if (failoverAmpsA > specA.maxSafeAmps) {
+      alerts.push(`Single-Feed Failover Overload (${pduAFullId}): If Feed B fails, surviving Feed A rises to ${failoverAmpsA}A (${Math.round(failoverWattsA)}W), exceeding ${specA.maxSafeAmps}A NEC 80% safe limit!`);
+    }
+    if (failoverAmpsB > specB.maxSafeAmps) {
+      alerts.push(`Single-Feed Failover Overload (${pduBFullId}): If Feed A fails, surviving Feed B rises to ${failoverAmpsB}A (${Math.round(failoverWattsB)}W), exceeding ${specB.maxSafeAmps}A NEC 80% safe limit!`);
+    }
+  }
+  if (mountedUps.length >= 2 && !isSingleFeedMode) {
+    if (failoverWattsA > mountedUps[0].watts) {
+      alerts.push(`UPS Failover Overload (${mountedUps[0].upsTag}): Single-feed failover load (${Math.round(failoverWattsA)}W) exceeds ${mountedUps[0].sku} capacity (${mountedUps[0].watts}W)!`);
+    }
+    if (failoverWattsB > mountedUps[1].watts) {
+      alerts.push(`UPS Failover Overload (${mountedUps[1].upsTag}): Single-feed failover load (${Math.round(failoverWattsB)}W) exceeds ${mountedUps[1].sku} capacity (${mountedUps[1].watts}W)!`);
+    }
+  } else if (mountedUps.length === 1) {
+    const upsCheckLoad = isSingleFeedMode ? pduALoadWatts : failoverWattsB;
+    if (upsCheckLoad > mountedUps[0].watts) {
+      alerts.push(`UPS Failover Overload (${mountedUps[0].upsTag}): Surviving feed load (${Math.round(upsCheckLoad)}W) exceeds single ${mountedUps[0].sku} capacity (${mountedUps[0].watts}W)!`);
+    }
+  }
+
+  const expectedPduCount = isSingleFeedMode ? 1 : (pduConfig === "quad_pdu" ? 4 : 2);
+  const syncedPduCount = bomPdus.reduce((acc, b) => acc + (parseInt(b.qty, 10) || 1), 0);
+  const isSyncedInBom = bomPdus.some(b => b.sku === specA.sku) && syncedPduCount >= expectedPduCount;
 
   const metricsResult = {
     closetPrefix,
+    powerFactor: PF,
     voltage: specA.outputVoltage,
     circuitBreakerAmps: specA.circuitBreakerAmps,
     maxSafeAmps: specA.maxSafeAmps,
@@ -1633,6 +1845,15 @@ function calculateRackPduMetrics(assignedItems, activeEnc, rackIdOverride = null
     mountedUps,
     byDeviceId,
     powerCords,
+    failoverAmpsA,
+    failoverAmpsB,
+    failoverWattsA: Math.round(failoverWattsA),
+    failoverWattsB: Math.round(failoverWattsB),
+    failoverPeakWattsA: Math.round(failoverPeakWattsA),
+    failoverPeakWattsB: Math.round(failoverPeakWattsB),
+    failoverPeakAmpsA,
+    failoverPeakAmpsB,
+    alerts,
     pduA: {
       ...specA,
       id: "PDU-A",
@@ -1644,10 +1865,15 @@ function calculateRackPduMetrics(assignedItems, activeEnc, rackIdOverride = null
       upstreamShort: pduAUpstreamShort,
       cordColor: "Black",
       watts: Math.round(pduALoadWatts),
+      peakWatts: Math.round(pduAPeakWatts),
       amps: pduAAmps,
+      peakAmps: pduAPeakAmps,
+      failoverWatts: Math.round(failoverWattsA),
+      failoverAmps: failoverAmpsA,
       pct: pduAPct,
       outletsUsed: pduAOutletCount,
-      isOverloaded: pduAAmps > specA.maxSafeAmps
+      isOverloaded: pduAAmps > specA.maxSafeAmps,
+      isFailoverOverloaded: !isSingleFeedMode && failoverAmpsA > specA.maxSafeAmps
     },
     pduB: {
       ...specB,
@@ -1660,15 +1886,21 @@ function calculateRackPduMetrics(assignedItems, activeEnc, rackIdOverride = null
       upstreamShort: pduBUpstreamShort,
       cordColor: "Blue",
       watts: Math.round(pduBLoadWatts),
+      peakWatts: Math.round(pduBPeakWatts),
       amps: pduBAmps,
+      peakAmps: pduBPeakAmps,
+      failoverWatts: Math.round(failoverWattsB),
+      failoverAmps: failoverAmpsB,
       pct: pduBPct,
       outletsUsed: pduBOutletCount,
-      isOverloaded: pduBAmps > specB.maxSafeAmps
+      isOverloaded: pduBAmps > specB.maxSafeAmps,
+      isFailoverOverloaded: !isSingleFeedMode && failoverAmpsB > specB.maxSafeAmps
     },
     redundancy: {
       redundantDeviceCount,
       singlePointFailureCount,
-      singleCordedCount
+      singleCordedCount,
+      failoverSafe: !alerts.some(a => a.includes("Failover Overload"))
     }
   };
 
@@ -1962,7 +2194,7 @@ function renderRackPowerMatrixModalContent() {
         </div>
 
         <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
-          <div class="${barColor} h-full rounded-full transition-all" style="width: ${pduObj.pct}%"></div>
+          <div class="${barColor} h-full rounded-full transition-all" style="width: ${Math.min(100, pduObj.pct)}%"></div>
         </div>
 
         <!-- Interactive Numbered Receptacles R01..RN with Exact Catalog Socket Type -->
@@ -2234,6 +2466,16 @@ function renderRackPowerMatrixModalContent() {
         </div>
 
         <!-- 2. Interactive PDU-A & PDU-B Receptacle Faceplates -->
+        ${Array.isArray(metrics.alerts) && metrics.alerts.length > 0 ? `
+          <div class="p-3 rounded-xl bg-rose-950/70 border border-rose-500/70 space-y-1">
+            ${metrics.alerts.map(al => `
+              <div class="text-xs font-mono text-rose-200 flex items-center gap-2">
+                <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-400 shrink-0"></i>
+                <span>${escapeHTML(al)}</span>
+              </div>
+            `).join("")}
+          </div>
+        ` : ''}
         <div class="space-y-3">
           ${renderPduStripCard(metrics.pduA, true)}
           ${!isSingleFeedMode ? renderPduStripCard(metrics.pduB, false) : ''}

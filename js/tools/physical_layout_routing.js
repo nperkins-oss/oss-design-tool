@@ -458,18 +458,21 @@ function recalculateCurrentFloorCables(skipSidebarRebuild = false) {
         const floorsTraversed = Math.abs((fl.levelIndex || 1) - (closet.floorLevel || 1));
         const interFloorRiserFt = floorsTraversed * fSlab;
 
-        const totalRunFt = horizontalFt + fSlack + interFloorRiserFt;
+        const permanentLinkFt = horizontalFt + interFloorRiserFt;
+        const totalRunFt = permanentLinkFt + fSlack;
         const totalRunMeters = Math.round(totalRunFt * 0.3048);
 
         dev.calculatedRun = {
           totalFt: totalRunFt,
           totalMeters: totalRunMeters,
           horizontalFt,
-          slackFt: fSlack,
           riserFt: interFloorRiserFt,
+          slackFt: fSlack,
+          permanentLinkFt,
           closetName: closet.name,
           closetFloorName: closet.floorName,
-          isExceeded: totalRunMeters > 90,
+          isExceeded: totalRunFt > 295,
+          isCriticalChannel: totalRunFt > 328,
           points: pts,
           traversedTrunks
         };
@@ -479,20 +482,53 @@ function recalculateCurrentFloorCables(skipSidebarRebuild = false) {
     });
 
     (fl.fiberBackbones || []).forEach(fb => {
-      const c1 = fl.nodes.find(n => n.id === fb.fromId);
-      const c2 = fl.nodes.find(n => n.id === fb.toId);
+      const c1 = fl.nodes.find(n => n.id === (fb.fromId || fb.fromClosetId));
+      const c2 = fl.nodes.find(n => n.id === (fb.toId || fb.toClosetId));
       if (c1 && c2) {
         fb.fromClosetName = c1.name;
         fb.toClosetName = c2.name;
-        const pxDist = Math.hypot(c2.x - c1.x, c2.y - c1.y);
+        let fbPts = [];
+        if (Array.isArray(fb.waypoints) && fb.waypoints.length > 0) {
+          fbPts = [{ x: c1.x, y: c1.y }];
+          fb.waypoints.forEach(wp => {
+            if (useOrthogonalRouting) {
+              const prev = fbPts[fbPts.length - 1];
+              if (prev.x !== wp.x && prev.y !== wp.y) {
+                fbPts.push({ x: wp.x, y: prev.y });
+              }
+            }
+            fbPts.push({ x: wp.x, y: wp.y });
+          });
+          if (useOrthogonalRouting) {
+            const prev = fbPts[fbPts.length - 1];
+            if (prev.x !== c2.x && prev.y !== c2.y) {
+              fbPts.push({ x: c2.x, y: prev.y });
+            }
+          }
+          fbPts.push({ x: c2.x, y: c2.y });
+        } else if (useOrthogonalRouting) {
+          fbPts = [{ x: c1.x, y: c1.y }];
+          if (c1.x !== c2.x && c1.y !== c2.y) {
+            fbPts.push({ x: c2.x, y: c1.y });
+          }
+          fbPts.push({ x: c2.x, y: c2.y });
+        } else {
+          fbPts = [{ x: c1.x, y: c1.y }, { x: c2.x, y: c2.y }];
+        }
+
+        let pxDist = 0;
+        for (let i = 0; i < fbPts.length - 1; i++) {
+          pxDist += Math.hypot(fbPts[i + 1].x - fbPts[i].x, fbPts[i + 1].y - fbPts[i].y);
+        }
         const slack = (typeof fb.slackFt === "number") ? fb.slackFt : (fSlack * 2);
+        fb.points = fbPts;
         fb.measuredFt = Math.round(pxDist * fPxToFt);
         fb.totalFt = fb.measuredFt + slack;
       }
     });
   });
 
-  const spoolBoxes = Math.ceil(globalFootage / 1000);
+  const spoolBoxes = globalFootage > 0 ? Math.ceil(Math.ceil(globalFootage * 1.15) / 1000) : 0;
   const footageEl = document.getElementById("cableTotalFootage");
   const spoolEl = document.getElementById("cableSpoolCount");
   const countActiveEl = document.getElementById("countActiveDrops");
@@ -1570,7 +1606,8 @@ function renderInspector() {
               <option value="C6A-CMP-1K-BL">Cat6A CMP Plenum (Blue) - 10G Certified</option>
               <option value="C6A-CMR-1K-BL">Cat6A CMR Riser (Blue) - 10G Non-Plenum</option>
               <option value="C6-CMP-1K-BL">Cat6 CMP Plenum (Blue) - 1G/5G Baseline</option>
-              <option value="C6A-OSP-SHLD">Cat6A OSP Outdoor Shielded Gel-Filled (Black)</option>
+              <option value="C6A-OUTDOOR-1K">Cat6A OSP Outdoor Shielded Gel-Filled (Black)</option>
+              <option value="AC-COMP-CMP-500">ACS Composite CMP Plenum (4-Element Banana Cable)</option>
             </select>
             <button onclick="executeBulkChangeCableSpec(document.getElementById('bulkCableSkuSelect').value)" class="w-full py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors border border-slate-700">
               <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-400"></i>
@@ -2195,21 +2232,24 @@ function renderInspector() {
           </div>
           <div class="flex items-center justify-between text-xs font-mono font-bold">
             <span class="text-blue-300 bg-blue-950/60 px-2 py-0.5 rounded border border-blue-800/60">${getDeviceCableId(node)}</span>
-            <span class="text-[10px] text-slate-400 font-normal">Cut: ${(run?.totalFt || 0) + 25} ft</span>
+            <span class="text-[10px] text-slate-400 font-normal">Cut: ${run?.totalFt || 0} ft</span>
           </div>
         </div>
 
-        ${run ? `
+        ${run ? (() => {
+          const permFt = run.permanentLinkFt ?? Math.max(0, (run.totalFt || 0) - (run.slackFt ?? 15));
+          const slackVal = run.slackFt ?? 15;
+          return `
           <div class="bg-slate-900/90 p-2.5 rounded-lg border ${run.totalFt > 328 ? 'border-rose-500 bg-rose-950/20' : (run.totalFt > 295 ? 'border-amber-500 bg-amber-950/20' : 'border-slate-800')} text-[11px] font-mono space-y-1.5">
             <div class="flex justify-between items-center">
-              <span class="text-slate-400 font-medium">Measured Run:</span>
-              <span class="font-bold ${run.totalFt > 328 ? 'text-rose-400 animate-pulse' : (run.totalFt > 295 ? 'text-amber-400' : 'text-emerald-300')}">${run.totalFt} ft (${run.totalMeters}m)</span>
+              <span class="text-slate-400 font-medium">Permanent Link:</span>
+              <span class="font-bold text-slate-200">${permFt} ft</span>
             </div>
             ${run.riserFt > 0 ? `<div class="flex justify-between text-[10px] text-sky-400"><span>Vertical Riser:</span><span>+${run.riserFt} ft</span></div>` : ''}
             ${run.traversedTrunks && run.traversedTrunks.length > 0 ? `<div class="flex justify-between text-[10px] text-amber-300"><span>Pathway Trunk:</span><span>Snapped (${run.traversedTrunks.length})</span></div>` : ''}
             <div class="flex justify-between text-[10px] text-slate-400 border-t border-slate-800/60 pt-1">
-              <span>Service Loops (+25'):</span>
-              <span class="text-slate-300">${run.totalFt + 25} ft Cut Length</span>
+              <span>Service Slack (+${slackVal}'):</span>
+              <span class="font-bold ${run.totalFt > 328 ? 'text-rose-400 animate-pulse' : (run.totalFt > 295 ? 'text-amber-400' : 'text-emerald-300')}">${run.totalFt} ft (${run.totalMeters}m) Cut</span>
             </div>
             ${run.totalFt > 328 ? `
               <div class="text-[9.5px] text-rose-300 bg-rose-950/60 p-1.5 rounded border border-rose-800/80 leading-tight space-y-1">
@@ -2231,7 +2271,8 @@ function renderInspector() {
               </div>
             `)}
           </div>
-        ` : ''}
+          `;
+        })() : ''}
 
         <!-- 4-Way Omnipresent Cross-Navigation Action Buttons -->
         <div class="pt-1 flex items-center gap-1.5 flex-wrap">

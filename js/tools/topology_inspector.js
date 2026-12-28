@@ -247,7 +247,7 @@ function renderTopologyInspector() {
                   const patchData = PortEngine.resolveSwitchPatchMapping(sw);
                   const pInfo = patchData && patchData.byPortNumber ? patchData.byPortNumber[item.assignedSwitchPort] : null;
                   if (pInfo) {
-                    orionBadge = `${pInfo.horizontalCableId} &bull; ${pInfo.panelTag}-${String(pInfo.jackNumber).padStart(2, '0')} &rarr; ${pInfo.switchPortTag}`;
+                    orionBadge = `${pInfo.horizontalCableId} &bull; ${pInfo.panelTag} &rarr; ${pInfo.switchPortTag}`;
                   }
                 }
               }
@@ -1193,7 +1193,7 @@ function renderTopologyInspector() {
                   </div>
                   <div class="flex items-center justify-between">
                     <span class="text-slate-400">Patch Cord:</span>
-                    <span class="text-indigo-300 font-bold">${escapeHTML(orionPatchInfo.patchCordId)} (${escapeHTML(orionPatchInfo.patchCordSpec?.label || '3 ft Cat6')})</span>
+                    <span class="text-indigo-300 font-bold">${escapeHTML(orionPatchInfo.patchCordId)} (${escapeHTML(typeof orionPatchInfo.patchCordSpec === 'string' ? orionPatchInfo.patchCordSpec : (orionPatchInfo.patchCordSpec?.label || '6" Cat6A Slim'))})</span>
                   </div>
                   <div class="flex items-center justify-between">
                     <span class="text-slate-400">Switch Port Tag:</span>
@@ -1753,7 +1753,7 @@ function renderTopologyInspector() {
             const chPortNum = ch.assignedSwitchPort || (switchPorts.find(p => p.connectedDeviceId === ch.instanceId)?.portNumber) || null;
             const chPatch = (swPatchMap && swPatchMap.byPortNumber && chPortNum) ? swPatchMap.byPortNumber[chPortNum] : null;
             const chPathLabel = chPatch
-              ? `${chPatch.horizontalCableId} &bull; ${chPatch.panelTag}-${String(chPatch.jackNumber).padStart(2, '0')} &rarr; ${chPatch.switchPortTag}`
+              ? `${chPatch.horizontalCableId} &bull; ${chPatch.panelTag} &rarr; ${chPatch.switchPortTag}`
               : `Port ${chPortNum || 'Auto'}`;
             return `
               <div 
@@ -1890,7 +1890,7 @@ function renderTopologyInspector() {
                 </div>
                 <div class="flex justify-between">
                   <span class="text-slate-400">Patch Cord:</span>
-                  <span class="text-indigo-300 font-bold">${escapeHTML(pInfo.patchCordId)} (${escapeHTML(pInfo.patchCordSpec?.label || '3 ft Cat6')})</span>
+                  <span class="text-indigo-300 font-bold">${escapeHTML(pInfo.patchCordId)} (${escapeHTML(typeof pInfo.patchCordSpec === 'string' ? pInfo.patchCordSpec : (pInfo.patchCordSpec?.label || '6" Cat6A Slim'))})</span>
                 </div>
                 <div class="flex justify-between">
                   <span class="text-slate-400">Switch Port Tag:</span>
@@ -1907,16 +1907,30 @@ function renderTopologyInspector() {
         </div>
       `;
     } else {
-      const fromLoc = (typeof FacilityStore !== "undefined") ? FacilityStore.normalize(fromNode?.closetName || fromNode?.rackId || "MDF") : (fromNode?.closetName || "MDF");
-      const toLoc = (typeof FacilityStore !== "undefined") ? FacilityStore.normalize(toNode?.closetName || toNode?.rackId || "MDF") : (toNode?.closetName || "MDF");
-      const isSameRack = (fromLoc === toLoc) && !fromLoc.endsWith("• Field") && (typeof FacilityStore === "undefined" || fromLoc !== FacilityStore.UNASSIGNED);
-      const uDiff = calculateUDistance(fromNode, toNode);
-      const calcDacLen = getDacLengthForUDiff(uDiff);
-      const calcPatchCord = getPatchCordLengthForUDiff(uDiff);
+      const resolvedInfo = (typeof resolveTopologyLinkInterconnectInfo === "function" && fromNode && toNode)
+        ? resolveTopologyLinkInterconnectInfo(link, fromNode, toNode)
+        : null;
+      const fromLoc = resolvedInfo ? resolvedInfo.locA : ((typeof FacilityStore !== "undefined") ? FacilityStore.normalize(fromNode?.closetName || fromNode?.rackId || "MDF") : (fromNode?.closetName || "MDF"));
+      const toLoc = resolvedInfo ? resolvedInfo.locB : ((typeof FacilityStore !== "undefined") ? FacilityStore.normalize(toNode?.closetName || toNode?.rackId || "MDF") : (toNode?.closetName || "MDF"));
+      const isSameRack = resolvedInfo ? resolvedInfo.isSameRack : ((fromLoc === toLoc) && !fromLoc.endsWith("• Field") && (typeof FacilityStore === "undefined" || fromLoc !== FacilityStore.UNASSIGNED));
+      const uDiff = resolvedInfo ? resolvedInfo.uDiff : calculateUDistance(fromNode, toNode);
+      const calcDacLen = resolvedInfo ? resolvedInfo.autoDacLength : getDacLengthForUDiff(uDiff, link.rawSpeed || "10G");
+      const calcPatchCord = resolvedInfo ? resolvedInfo.autoPatchCord : getPatchCordLengthForUDiff(uDiff);
       const projectFiber = getProjectFiberType();
       const override = getLinkInterconnectOverride(link.id);
 
-      const activeMedium = (override.medium && override.medium !== "auto") ? override.medium : (isSameRack ? "dac" : projectFiber);
+      const activeMedium = resolvedInfo
+        ? resolvedInfo.chosenMedium
+        : ((override.medium && override.medium !== "auto") ? override.medium : (isSameRack ? "dac" : projectFiber));
+      const autoMediumSummary = resolvedInfo
+        ? (resolvedInfo.autoMedium === "dac"
+            ? `Same Rack: DAC ${calcDacLen}`
+            : (resolvedInfo.autoMedium === "patch"
+                ? `Same Rack: Cat6A ${calcPatchCord.label}`
+                : (resolvedInfo.autoMedium === "cat6a_trunk"
+                    ? "Inter-Rack: Cat6A Copper Trunk"
+                    : `${isSameRack ? "Same Rack" : "Inter-Rack"}: ${String(resolvedInfo.autoMedium).toUpperCase()} SFP`)))
+        : (isSameRack ? "Same Rack: DAC" : `Inter-Rack: ${projectFiber.toUpperCase()} SFP`);
 
       container.innerHTML = `
         <div class="space-y-3">
@@ -1925,8 +1939,8 @@ function renderTopologyInspector() {
               <span class="text-xs font-bold text-white block">${link.speedLabel}</span>
               <span class="text-[10px] font-mono text-slate-400">Logical Transport Interconnect</span>
             </div>
-            <span class="px-2 py-0.5 rounded text-[9px] font-mono font-bold border ${activeMedium === 'dac' ? 'bg-amber-950/80 text-amber-300 border-amber-600/60' : ((activeMedium === 'patch' || activeMedium === 'cat6a') ? 'bg-sky-950/80 text-sky-300 border-sky-600/60' : (activeMedium === 'smf' ? 'bg-yellow-950/80 text-yellow-300 border-yellow-600/60' : 'bg-cyan-950/80 text-cyan-300 border-cyan-600/60'))}">
-              ${activeMedium === 'dac' ? `DAC (${override.dacLength && override.dacLength !== 'auto' ? override.dacLength : calcDacLen})` : ((activeMedium === 'patch' || activeMedium === 'cat6a') ? `Patch (${override.patchLength && override.patchLength !== 'auto' ? override.patchLength + ' ft' : calcPatchCord.label})` : (activeMedium === 'smf' ? 'OS2 SMF' : 'OM4 MMF'))}
+            <span class="px-2 py-0.5 rounded text-[9px] font-mono font-bold border ${activeMedium === 'dac' ? 'bg-amber-950/80 text-amber-300 border-amber-600/60' : ((activeMedium === 'patch' || activeMedium === 'cat6a' || activeMedium === 'cat6a_trunk') ? 'bg-sky-950/80 text-sky-300 border-sky-600/60' : (activeMedium === 'smf' ? 'bg-yellow-950/80 text-yellow-300 border-yellow-600/60' : 'bg-cyan-950/80 text-cyan-300 border-cyan-600/60'))}">
+              ${activeMedium === 'dac' ? `DAC (${override.dacLength && override.dacLength !== 'auto' ? override.dacLength : calcDacLen})` : (activeMedium === 'cat6a_trunk' ? 'Cat6A Trunk' : ((activeMedium === 'patch' || activeMedium === 'cat6a') ? `Patch (${override.patchLength && override.patchLength !== 'auto' ? override.patchLength + ' ft' : calcPatchCord.label})` : (activeMedium === 'smf' ? 'OS2 SMF' : 'OM4 MMF')))}
             </span>
           </div>
 
@@ -1973,7 +1987,7 @@ function renderTopologyInspector() {
                 onchange="updateLinkOverride('${link.id}', 'medium', this.value)"
                 class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-brand-500 font-mono"
               >
-                <option value="auto" class="bg-slate-900 text-white" ${(!override.medium || override.medium === 'auto') ? 'selected' : ''}>Auto-Calculate (${isSameRack ? 'Same Rack: DAC' : `Inter-Rack: ${projectFiber.toUpperCase()} SFP`})</option>
+                <option value="auto" class="bg-slate-900 text-white" ${(!override.medium || override.medium === 'auto') ? 'selected' : ''}>Auto-Calculate (${escapeHTML(autoMediumSummary)})</option>
                 <option value="dac" class="bg-slate-900 text-white" ${override.medium === 'dac' ? 'selected' : ''}>Direct Attach Copper (DAC)</option>
                 <option value="patch" class="bg-slate-900 text-white" ${(override.medium === 'patch' || override.medium === 'cat6a') ? 'selected' : ''}>RJ45 Copper Patch Cord (Cat6A)</option>
                 <option value="mmf" class="bg-slate-900 text-white" ${override.medium === 'mmf' ? 'selected' : ''}>Multi-Mode Fiber (MMF / OM4 SR Optics)</option>

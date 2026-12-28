@@ -65,6 +65,9 @@ function setGenetecLicParam(key, val, skipConfirm = false) {
       : {};
   }
   window.genetecLicensingConfig[key] = val;
+  if (key === "workstationClients") {
+    window.genetecLicensingConfig._explicitWorkstationClients = true;
+  }
   if (typeof buildCalculatorStrip === "function") buildCalculatorStrip();
   if (typeof updateProjectHealthUI === "function") updateProjectHealthUI();
 }
@@ -79,6 +82,8 @@ function toggleGenetecFeature(toggleKey, enabled) {
   const cfg = window.genetecLicensingConfig;
   const isOn = Boolean(enabled);
   cfg[toggleKey] = isOn;
+  cfg._explicitToggles = cfg._explicitToggles || {};
+  cfg._explicitToggles[toggleKey] = isOn;
 
   // When turning a feature toggle ON, seed a sensible default if all sub-counts are currently 0
   if (isOn) {
@@ -301,16 +306,17 @@ function addGenetecLicensesToBom(skipConfirm = false) {
     "genetec-adv-sip-s-1y", "genetec-adv-sip-s-3y", "genetec-adv-sip-s-5y",
     "genetec-adv-sip-a-1y", "genetec-adv-sip-a-3y", "genetec-adv-sip-a-5y",
     "genetec-sipelia-1sip", "genetec-sipelia-1trunk", "genetec-sipelia-1pa",
-    "genetec-intrusion-1ap", "genetec-intrusion-dmp", "genetec-intrusion-dsc",
+    "genetec-gsc-1ap-panel", "genetec-intrusion-1ap", "genetec-intrusion-dmp", "genetec-intrusion-dsc",
     "genetec-intrusion-honeywell", "genetec-intrusion-bosch-map5000", "genetec-intrusion-vanderbilt-spc",
     "genetec-gsc-1sdk", "genetec-sdk-lsp-netlink", "genetec-sdk-amg-ndm", "genetec-sdk-allied-streamconnect",
     "genetec-sdk-hid-is", "genetec-sdk-schlage-wifilock", "genetec-sdk-aa-accentra",
     "genetec-sdk-alcatraz-rock", "genetec-sdk-raptor-connect", "genetec-sdk-omnilert-gundetect",
     "genetec-sdk-senstar-nms", "genetec-sdk-commend-duetto",
     "genetec-sdk-suprema-biostar", "genetec-sdk-controlid-idbridge", "genetec-sdk-princeton-identity",
-    "genetec-sdk-corsight-ai", "genetec-sdk-briefcam", "genetec-sdk-xpressentry", "genetec-sdk-advancis-winguard",
-    "genetec-plugin-card-sync", "genetec-plugin-morpho-biometrics", "genetec-plugin-idscanner",
+    "genetec-sdk-corsight-ai", "genetec-sdk-briefcam", "genetec-sdk-telaeris-xpressentry", "genetec-sdk-xpressentry", "genetec-sdk-advancis-winguard",
+    "genetec-plugin-singlecard", "genetec-plugin-card-sync", "genetec-plugin-morpho-biometrics", "genetec-plugin-idscanner",
     "genetec-plugin-medeco-base", "genetec-plugin-offlinelock-1l",
+    "genetec-clearid-id-1y", "genetec-clearid-id-3y", "genetec-clearid-id-5y",
     "genetec-clearid-id-1y-t1", "genetec-clearid-id-3y-t1", "genetec-clearid-id-5y-t1",
     "genetec-clearid-id-1y-t2", "genetec-clearid-id-3y-t2", "genetec-clearid-id-5y-t2",
     "genetec-clearid-id-1y-t3", "genetec-clearid-id-3y-t3", "genetec-clearid-id-5y-t3",
@@ -319,11 +325,11 @@ function addGenetecLicensesToBom(skipConfirm = false) {
     "genetec-plugin-elevator-dispatch", "genetec-plugin-opc-server", "genetec-plugin-keycabinet-base",
     "genetec-plugin-keycabinet-1cab",
     "genetec-adv-mc-1opp-1y", "genetec-adv-mc-1opp-3y", "genetec-adv-mc-1opp-5y",
-    "genetec-rsa-standard", "genetec-rsa-pro", "genetec-rsa-ent",
+    "genetec-rsa-sta", "genetec-rsa-standard", "genetec-rsa-pro", "genetec-rsa-ent",
     "genetec-rsa-1srs", "genetec-rsa-1rad", "genetec-rsa-1fen",
     "genetec-rsa-1km", "genetec-rsa-10km", "genetec-rsa-100km", "genetec-plugin-swm-rpmii",
-    "genetec-iiot-site", "genetec-iiot-1d",
-    "genetec-cloud-perf-1tb", "genetec-cloud-lt-1tb", "genetec-clearance-1cam-1y",
+    "genetec-gsc-iiot-site", "genetec-gsc-iiot-1d", "genetec-iiot-site", "genetec-iiot-1d",
+    "genetec-cloud-archive-perf-1tb", "genetec-cloud-archive-lt-1tb", "genetec-cloud-perf-1tb", "genetec-cloud-lt-1tb", "genetec-clearance-1cam-1y",
     "genetec-adv-cam-aio-1y", "genetec-adv-cam-aio-3y", "genetec-adv-cam-aio-5y",
     "genetec-adv-cam-s-1y", "genetec-adv-cam-s-3y", "genetec-adv-cam-s-5y",
     "genetec-adv-cam-p-1y", "genetec-advantage-1cam-1yr", "genetec-adv-cam-e-3y", "genetec-adv-cam-e-5y",
@@ -351,21 +357,41 @@ function addGenetecLicensesToBom(skipConfirm = false) {
     }
   }
 
+  let committedCount = 0;
   window._bypassLicScopePromptOnce = true;
   try {
     items.forEach(li => {
-      if (li.catalogId && li.qty > 0) {
-        addToBOM(li.catalogId, li.qty, null, true);
+      if (!li || li.qty <= 0 || li.isIncludedZeroCost || (Number(li.unitMsrp) || 0) <= 0) return;
+      const cid = li.catalogId || li.sku;
+      if (!cid) return;
+      addToBOM(cid, li.qty, null, true);
+      committedCount++;
+      if (Array.isArray(projectBOM)) {
+        const bomEntry = projectBOM.find(b => {
+          const bi = b?.item || b;
+          return bi && !bi.parentInstanceId && (bi.id === cid || bi.sku === li.sku);
+        });
+        if (bomEntry) {
+          const target = bomEntry.item || bomEntry;
+          target.msrp = Math.round((Number(li.unitMsrp) || 0) * 100) / 100;
+          if (li.sku) target.sku = li.sku;
+          if (li.model || li.name || li.description) {
+            target.model = li.model || li.name || li.description;
+          }
+        }
       }
     });
   } finally {
     window._bypassLicScopePromptOnce = false;
   }
 
+  if (typeof FacilityStore !== "undefined" && typeof FacilityStore.notifyWorkspaceChange === "function") {
+    FacilityStore.notifyWorkspaceChange();
+  }
   if (typeof updateBOMView === "function") updateBOMView();
   if (typeof updateProjectHealthUI === "function") updateProjectHealthUI();
   if (typeof showToast === "function") {
-    showToast(`Synchronized ${items.length} Genetec Security Center License and Software Maintenance line item(s) ($${licRes.totalSoftwareMsrp.toLocaleString()} MSRP) to Bill of Materials.`, "success");
+    showToast(`Synchronized ${committedCount} Genetec Security Center License and Software Maintenance line item(s) ($${licRes.totalSoftwareMsrp.toLocaleString()} MSRP) to Bill of Materials.`, "success");
   }
   if (typeof buildCalculatorStrip === "function") buildCalculatorStrip();
 }
@@ -1423,10 +1449,14 @@ function renderApplianceBuildOptionsAndAccessoriesHtml(appliance) {
   if (!hasBuildOpts && accs.length === 0) return "";
 
   const sel = (window.applianceBuildSelections && window.applianceBuildSelections[appliance.id]) || {};
-  const storageList = Array.isArray(bo.storageCapacitiesTb) ? bo.storageCapacitiesTb : [];
+  const rawStorageOpts = (Array.isArray(bo.storageVariants) && bo.storageVariants.length > 0)
+    ? bo.storageVariants
+    : (Array.isArray(bo.storageCapacitiesTb) ? bo.storageCapacitiesTb : []);
   const raidList = Array.isArray(bo.raidOptions) ? bo.raidOptions : [];
   const cpuList = Array.isArray(bo.cpuOptions) ? bo.cpuOptions : [];
-  const ramList = Array.isArray(bo.ramOptionsGb) ? bo.ramOptionsGb : [];
+  const rawRamOpts = (Array.isArray(bo.ramOptions) && bo.ramOptions.length > 0)
+    ? bo.ramOptions
+    : (Array.isArray(bo.ramOptionsGb) ? bo.ramOptionsGb : []);
   const nicList = Array.isArray(bo.nicOptions) ? bo.nicOptions : [];
   const gpuList = Array.isArray(bo.gpuOptions) ? bo.gpuOptions : [];
   const psuList = Array.isArray(bo.powerSupplyOptions) ? bo.powerSupplyOptions : [];
@@ -1443,11 +1473,19 @@ function renderApplianceBuildOptionsAndAccessoriesHtml(appliance) {
       <div class="pt-2 mt-1.5 border-t border-slate-800/80 space-y-2">
         ${hasBuildOpts ? `
           <div class="grid grid-cols-2 gap-1.5">
-            ${storageList.length > 0 ? `
+            ${rawStorageOpts.length > 0 ? `
               <div>
-                <label class="text-[9px] text-slate-400 block mb-0.5">Raw Storage Build (TB):</label>
+                <label class="text-[9px] text-slate-400 block mb-0.5">Storage Build Option:</label>
                 <select onchange="setApplianceBuildSelection('${appliance.id}', 'storageTb', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-[9.5px] font-mono font-bold text-white">
-                  ${storageList.map(tb => `<option value="${tb}" ${(sel.storageTb ? Number(sel.storageTb) === tb : Number(appliance.rawStorageTb) === tb) ? 'selected' : ''}>${tb} TB Raw Capacity</option>`).join('')}
+                  ${rawStorageOpts.map(sv => {
+                    const isObj = sv && typeof sv === 'object';
+                    const val = isObj ? (sv.rawTb ?? sv.usableTb ?? sv.label) : sv;
+                    const text = isObj ? (sv.label || `${val} TB Raw Capacity`) : (typeof sv === 'number' ? `${sv} TB Raw Capacity` : String(sv));
+                    const isSelected = sel.storageTb !== undefined
+                      ? String(sel.storageTb) === String(val)
+                      : Number(appliance.rawStorageTb) === Number(isObj ? (sv.rawTb ?? val) : val);
+                    return `<option value="${String(val).replace(/"/g, '&quot;')}" ${isSelected ? 'selected' : ''}>${text}</option>`;
+                  }).join('')}
                 </select>
               </div>
             ` : ''}
@@ -1455,7 +1493,7 @@ function renderApplianceBuildOptionsAndAccessoriesHtml(appliance) {
               <div>
                 <label class="text-[9px] text-slate-400 block mb-0.5">Factory RAID Level:</label>
                 <select onchange="setApplianceBuildSelection('${appliance.id}', 'raid', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-[9.5px] font-mono font-bold text-emerald-300">
-                  ${raidList.map(r => `<option value="${r}" ${sel.raid === r ? 'selected' : ''}>${r}</option>`).join('')}
+                  ${raidList.map(r => `<option value="${String(r).replace(/"/g, '&quot;')}" ${sel.raid === r ? 'selected' : ''}>${r}</option>`).join('')}
                 </select>
               </div>
             ` : ''}
@@ -1467,11 +1505,18 @@ function renderApplianceBuildOptionsAndAccessoriesHtml(appliance) {
                 </select>
               </div>
             ` : ''}
-            ${ramList.length > 0 ? `
+            ${rawRamOpts.length > 0 ? `
               <div>
                 <label class="text-[9px] text-slate-400 block mb-0.5">System Memory (RAM):</label>
                 <select onchange="setApplianceBuildSelection('${appliance.id}', 'ramGb', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-[9.5px] font-mono font-bold text-white">
-                  ${ramList.map(g => `<option value="${g}" ${(sel.ramGb ? Number(sel.ramGb) === g : Number(appliance.ramGb) === g) ? 'selected' : ''}>${g} GB RAM</option>`).join('')}
+                  ${rawRamOpts.map(rm => {
+                    const isNum = typeof rm === 'number' || /^\d+$/.test(String(rm).trim());
+                    const text = isNum ? `${rm} GB RAM` : String(rm);
+                    const isSelected = sel.ramGb !== undefined
+                      ? String(sel.ramGb) === String(rm)
+                      : (Number(rm) === Number(appliance.ramGb) || String(rm).startsWith(`${appliance.ramGb} GB`));
+                    return `<option value="${String(rm).replace(/"/g, '&quot;')}" ${isSelected ? 'selected' : ''}>${text}</option>`;
+                  }).join('')}
                 </select>
               </div>
             ` : ''}
@@ -1508,7 +1553,7 @@ function renderApplianceBuildOptionsAndAccessoriesHtml(appliance) {
               ${accs.map((acc, idx) => {
                 const isObj = acc && typeof acc === 'object';
                 const sku = isObj ? (acc.sku || `ACC-${idx+1}`) : String(acc).split(':')[0].trim();
-                const label = isObj ? (acc.label || acc.sku) : String(acc);
+                const label = isObj ? (acc.name || acc.label || acc.sku) : String(acc);
                 const msrp = isObj ? (Number(acc.msrp) || 0) : 0;
                 const safeSku = String(sku).replace(/'/g, "\\'");
                 const safeLabel = String(label).replace(/'/g, "\\'");

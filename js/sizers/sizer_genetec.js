@@ -29,7 +29,7 @@ const GenetecLicensingSizer = {
    * Official Intrusion Alarm Panel Manufacturer SKUs from Genetec Licensing.xls
    */
   INTRUSION_PANEL_BRANDS: {
-    bosch: { sku: 'GSC-1AP-Bosch', model: 'Genetec Security Center — 1 Bosch B/G Series Intrusion Alarm Panel Connection', catalogId: 'genetec-intrusion-1ap' },
+    bosch: { sku: 'GSC-1AP-Bosch', model: 'Genetec Security Center — 1 Bosch B/G Series Intrusion Alarm Panel Connection', catalogId: 'genetec-gsc-1ap-panel' },
     dmp: { sku: 'GSC-1AP-DMP', model: 'Genetec Security Center — 1 Digital Monitoring Products (DMP) Intrusion Alarm Panel Connection', catalogId: 'genetec-intrusion-dmp' },
     dsc: { sku: 'GSC-1AP-DSC', model: 'Genetec Security Center — 1 Digital Security Controls (DSC PowerSeries) Intrusion Alarm Panel Connection', catalogId: 'genetec-intrusion-dsc' },
     honeywell: { sku: 'GSC-1AP-CDC3-HW', model: 'Genetec Security Center — 1 Honeywell Vista / Dimension Intrusion Alarm Panel Connection', catalogId: 'genetec-intrusion-honeywell' },
@@ -141,9 +141,10 @@ const GenetecLicensingSizer = {
       : [];
 
     const cams = videoLoad.cameraUnits || 0;
+    const streams = Math.max(cams, videoLoad.totalSensorHeads || 0);
     const reqTb = videoLoad.requiredUsableTb || 0;
     const reqMbps = videoLoad.peakIngressMbps || 0;
-    const raid = videoLoad.raidLevel || 'RAID5';
+    const raid = String(videoLoad.raidLevel || 'RAID5').toUpperCase().replace(/\s+/g, '');
     const formPref = licConfig.applianceFormFactor || 'rack';
 
     // Filter Streamvault Network Video Recorder / Archiver appliances
@@ -153,7 +154,7 @@ const GenetecLicensingSizer = {
     let primaryQty = 1;
     let archiverReason = '';
 
-    if (cams > 0) {
+    if (streams > 0) {
       let candidates = svServers.slice().sort((a, b) => (a.msrp || 0) - (b.msrp || 0));
       const standardCandidates = candidates.filter(s => !String(s.applianceSeries || '').startsWith('SVR-') && s.applianceSeries !== 'SV-7000EX');
 
@@ -167,10 +168,10 @@ const GenetecLicensingSizer = {
         candidates = standardCandidates;
       }
 
-      if (raid === 'RAID6') {
+      if (raid === 'RAID6' || raid === 'RAID60') {
         const raid6Pool = candidates.filter(s => String(s.raidSupport || '').includes('RAID 6'));
         if (raid6Pool.length > 0) candidates = raid6Pool;
-      } else if (raid === 'RAID5') {
+      } else if (raid === 'RAID5' || raid === 'RAID50') {
         const raid5Pool = candidates.filter(s => String(s.raidSupport || '').includes('RAID 5') || String(s.raidSupport || '').includes('RAID 6'));
         if (raid5Pool.length > 0) candidates = raid5Pool;
       }
@@ -183,7 +184,7 @@ const GenetecLicensingSizer = {
         const ringNodes = failoverInfo.ringNodes;
         const perNodeReqTb = failoverInfo.totalUsableTbPerRingServer || Math.ceil((reqTb / ringNodes) * 10) / 10;
         const survivorMbps = failoverInfo.failoverMbpsOnSurvivor || reqMbps;
-        const survivorCams = failoverInfo.failoverCamsOnSurvivor || cams;
+        const survivorCams = failoverInfo.failoverCamsOnSurvivor || streams;
         const ringFit = candidates.find(s =>
           (s.usableStorageTb || 0) >= perNodeReqTb &&
           (s.maxRecordMbps || s.maxThroughputMbps || 300) >= survivorMbps &&
@@ -192,7 +193,7 @@ const GenetecLicensingSizer = {
         if (ringFit) {
           primaryAppliance = ringFit;
           primaryQty = ringNodes;
-          archiverReason = `Ring Failover (${failoverInfo.ringChainText}): ${ringNodes}x ${ringFit.sku} (${perNodeReqTb} TB req / ${ringFit.usableStorageTb} TB cap per node; handles ${survivorCams} cams & ${survivorMbps} Mbps during 2x neighbor failover).`;
+          archiverReason = `Ring Failover (${failoverInfo.ringChainText}): ${ringNodes}x ${ringFit.sku} (${perNodeReqTb} TB req / ${ringFit.usableStorageTb} TB cap per node; handles ${survivorCams} streams & ${survivorMbps} Mbps during 2x neighbor failover).`;
         }
       } else if (isDedicatedFailover) {
         const primaryCount = Math.max(1, failoverInfo.primaryServerCount || 1);
@@ -200,7 +201,7 @@ const GenetecLicensingSizer = {
         const totalCount = primaryCount + dedicatedCount;
         const perNodeReqTb = Math.max(failoverInfo.primaryUsableTbPerServer || 0, failoverInfo.failoverBufferTbPerServer || 0);
         const perNodeReqMbps = Math.max(failoverInfo.normalMbpsPerServer || reqMbps, failoverInfo.failoverMbpsOnSurvivor || 0);
-        const perNodeReqCams = Math.max(failoverInfo.normalCamsPerServer || cams, failoverInfo.failoverCamsOnSurvivor || 0);
+        const perNodeReqCams = Math.max(failoverInfo.normalCamsPerServer || streams, failoverInfo.failoverCamsOnSurvivor || 0);
         const dedFit = candidates.find(s =>
           (s.usableStorageTb || 0) >= perNodeReqTb &&
           (s.maxRecordMbps || s.maxThroughputMbps || 300) >= perNodeReqMbps &&
@@ -215,7 +216,7 @@ const GenetecLicensingSizer = {
         const singleFit = candidates.find(s =>
           (s.usableStorageTb || 0) >= reqTb &&
           (s.maxRecordMbps || s.maxThroughputMbps || 300) >= reqMbps &&
-          (s.maxCameras || 300) >= cams
+          (s.maxCameras || 300) >= streams
         );
 
         if (singleFit) {
@@ -230,7 +231,7 @@ const GenetecLicensingSizer = {
             const qtyByTb = scaleTarget.usableStorageTb > 0 ? Math.ceil(reqTb / scaleTarget.usableStorageTb) : 1;
             const recCapMbps = scaleTarget.maxRecordMbps || scaleTarget.maxThroughputMbps || 600;
             const qtyByMbps = recCapMbps > 0 ? Math.ceil(reqMbps / recCapMbps) : 1;
-            const qtyByCams = scaleTarget.maxCameras > 0 ? Math.ceil(cams / scaleTarget.maxCameras) : 1;
+            const qtyByCams = scaleTarget.maxCameras > 0 ? Math.ceil(streams / scaleTarget.maxCameras) : 1;
             primaryAppliance = scaleTarget;
             primaryQty = Math.max(1, qtyByTb, qtyByMbps, qtyByCams);
             archiverReason = `${primaryQty}x ${scaleTarget.sku} provides ${(primaryQty * scaleTarget.usableStorageTb).toFixed(1)} TB usable storage and ${primaryQty * scaleTarget.maxThroughputMbps} Mbps throughput across ${videoLoad.genetec?.activeArchiverRoles || 1} Archiver role(s).`;
@@ -240,16 +241,16 @@ const GenetecLicensingSizer = {
     }
 
     // Check if Dedicated Directory / Core Failover / Mission Control Expansion Server is needed
-    // (>300 cameras, Core Failover enabled, or Mission Control Incident Manager active which MUST NOT co-host on Directory)
+    // (>300 cameras/streams, Core Failover enabled, or Mission Control Incident Manager active which MUST NOT co-host on Directory)
     let directoryAppliance = null;
     let directoryQty = 0;
     const hasCoreFailover = licConfig.coreFailover === 'directory_only' || licConfig.coreFailover === 'full';
     const mcOps = Number(licConfig.missionControlOperators) || 0;
-    if (cams > 300 || hasCoreFailover || mcOps > 0) {
-      directoryAppliance = (mcOps >= 5 || cams > 300)
+    if (streams > 300 || hasCoreFailover || mcOps > 0) {
+      directoryAppliance = (mcOps >= 5 || streams > 300)
         ? (serversDb.find(s => s.id === 'genetec-sv-7041ex-r6s') || serversDb.find(s => s.id === 'genetec-sv-1041e-rs2'))
         : (serversDb.find(s => s.id === 'genetec-sv-1041e-rs2') || serversDb.find(s => s.id === 'genetec-sv-7041ex-r6s'));
-      directoryQty = ((cams > 300 && hasCoreFailover) || (mcOps > 0 && hasCoreFailover)) ? 2 : 1;
+      directoryQty = ((streams > 300 && hasCoreFailover) || (mcOps > 0 && hasCoreFailover)) ? 2 : 1;
     }
 
     // Recommend Streamvault Workstation (SVW-100E, SVW-300E-SF1, SVW-300E-T3, SVW-500E-R)
@@ -284,11 +285,18 @@ const GenetecLicensingSizer = {
    * and returns recommended Streamvault appliances.
    */
   calculate(bomList = [], customConfig = {}) {
-    const baseConfig = Object.assign(
-      this.getDefaultConfig(),
+    const userConfig = Object.assign(
+      {},
       (typeof window !== 'undefined' && window.genetecLicensingConfig) ? window.genetecLicensingConfig : {},
       customConfig
     );
+    const baseConfig = Object.assign(
+      this.getDefaultConfig(),
+      userConfig
+    );
+    const explicitToggles = (userConfig._explicitToggles && typeof userConfig._explicitToggles === 'object')
+      ? userConfig._explicitToggles
+      : {};
 
     const videoLoad = VideoStorageSizer.calculateFromBOM(bomList);
     const cameraUnits = videoLoad.cameraUnits || 0;
@@ -302,49 +310,64 @@ const GenetecLicensingSizer = {
 
     if (Array.isArray(bomList)) {
       bomList.forEach(entry => {
-        const item = entry.item || {};
-        const qty = Number(entry.qty) || 0;
+        if (!entry || entry.parentInstanceId || entry.isCustomWriteIn) return;
+        const item = entry.item || entry;
+        const qty = Number(entry.qty ?? item.qty ?? 1) || 0;
         if (qty <= 0) return;
         const text = `${item.id || ''} ${item.sku || ''} ${item.model || ''} ${item.subcategory || ''}`.toLowerCase();
-        if (item.category === 'cameras' && (text.includes('lpr') || text.includes('anpr') || text.includes('autovu') || text.includes('sharp'))) {
+        const isCam = item.category === 'camera' || item.category === 'cameras' || item.role === 'Camera';
+        if (isCam && (text.includes('lpr') || text.includes('anpr') || text.includes('autovu') || text.includes('sharp'))) {
           bomLprCameras += qty;
         }
         if (text.includes('intercom') || text.includes('sipelia') || text.includes('door station')) {
           bomIntercoms += qty;
         }
-        if (item.category === 'workstations' || item.role === 'Workstation') {
+        if (item.category === 'workstations' || item.category === 'workstation' || item.role === 'Workstation') {
           bomWorkstations += qty;
         }
-        if (item.id === 'genetec-sv-300e-sff' || String(item.applianceSeries || '') === 'SV-300E') {
+        if (item.id === 'genetec-sv-300e-sff' || item.id === 'genetec-sv-300e-t4' || String(item.sku || '').toUpperCase().startsWith('SV-300E') || String(item.applianceSeries || '') === 'SV-300E') {
           hasSv300AioInBom = true;
         }
       });
     }
 
+    const resolveFeatureToggle = (key, autoExpr) => {
+      if (customConfig && customConfig[key] !== undefined) return Boolean(customConfig[key]);
+      if (explicitToggles[key] !== undefined) return Boolean(explicitToggles[key]);
+      if (userConfig[key] === true) return true;
+      return Boolean(autoExpr);
+    };
+
     // Feature Toggle States (auto-enable if BOM has matching devices or if user already set non-zero values)
-    const enableFederation = baseConfig.enableFederation !== undefined
-      ? Boolean(baseConfig.enableFederation)
-      : ((Number(baseConfig.federationSites) || 0) > 0 || (Number(baseConfig.federationSmallSites) || 0) > 0 || (Number(baseConfig.stratocastFedSites) || 0) > 0);
+    const enableFederation = resolveFeatureToggle(
+      'enableFederation',
+      (Number(baseConfig.federationSites) || 0) > 0 || (Number(baseConfig.federationSmallSites) || 0) > 0 || (Number(baseConfig.stratocastFedSites) || 0) > 0
+    );
 
-    const enableCardholderSync = baseConfig.enableCardholderSync !== undefined
-      ? Boolean(baseConfig.enableCardholderSync)
-      : ((Number(baseConfig.globalCardholderSystems) || 0) > 0 || (Number(baseConfig.cardSyncDataSources) || 0) > 0);
+    const enableCardholderSync = resolveFeatureToggle(
+      'enableCardholderSync',
+      (Number(baseConfig.globalCardholderSystems) || 0) > 0 || (Number(baseConfig.cardSyncDataSources) || 0) > 0
+    );
 
-    const enableEncodersDvr = baseConfig.enableEncodersDvr !== undefined
-      ? Boolean(baseConfig.enableEncodersDvr)
-      : ((Number(baseConfig.analogEncoderChannels) || 0) > 0 || (Number(baseConfig.dvrNvrChannels) || 0) > 0);
+    const enableEncodersDvr = resolveFeatureToggle(
+      'enableEncodersDvr',
+      (Number(baseConfig.analogEncoderChannels) || 0) > 0 || (Number(baseConfig.dvrNvrChannels) || 0) > 0
+    );
 
-    const enableSipelia = baseConfig.enableSipelia !== undefined
-      ? Boolean(baseConfig.enableSipelia)
-      : (bomIntercoms > 0 || (Number(baseConfig.sipIntercomsOverride) || 0) > 0 || (Number(baseConfig.sipTrunks) || 0) > 0 || (Number(baseConfig.sipPublicAddress) || 0) > 0);
+    const enableSipelia = resolveFeatureToggle(
+      'enableSipelia',
+      bomIntercoms > 0 || (Number(baseConfig.sipIntercomsOverride) || 0) > 0 || (Number(baseConfig.sipTrunks) || 0) > 0 || (Number(baseConfig.sipPublicAddress) || 0) > 0
+    );
 
-    const enableLpr = baseConfig.enableLpr !== undefined
-      ? Boolean(baseConfig.enableLpr)
-      : (bomLprCameras > 0 || (Number(baseConfig.lprCamerasOverride) || 0) > 0);
+    const enableLpr = resolveFeatureToggle(
+      'enableLpr',
+      bomLprCameras > 0 || (Number(baseConfig.lprCamerasOverride) || 0) > 0
+    );
 
-    const enableCloudServices = baseConfig.enableCloudServices !== undefined
-      ? Boolean(baseConfig.enableCloudServices)
-      : ((Number(baseConfig.cloudArchiveTb) || 0) > 0 || (Number(baseConfig.clearanceCameras) || 0) > 0);
+    const enableCloudServices = resolveFeatureToggle(
+      'enableCloudServices',
+      (Number(baseConfig.cloudArchiveTb) || 0) > 0 || (Number(baseConfig.clearanceCameras) || 0) > 0
+    );
 
     const hasStorageFailoverActive = Boolean(videoLoad.failover && videoLoad.failover.structure && videoLoad.failover.structure !== 'none');
     const enableVideoFailover = baseConfig.enableVideoFailover !== undefined
@@ -449,7 +472,11 @@ const GenetecLicensingSizer = {
     const synergisExternalReaders = Math.max(0, Number(baseConfig.synergisExternalReaders) || 0);
     const totalSynergisReaders = synergisGenetecReaders + synergisExternalReaders;
 
-    const workstationClients = Math.max(1, Number(baseConfig.workstationClients) || Math.max(5, bomWorkstations));
+    const workstationClients = (customConfig && customConfig.workstationClients !== undefined)
+      ? Math.max(1, Number(customConfig.workstationClients) || 1)
+      : (userConfig._explicitWorkstationClients
+          ? Math.max(1, Number(userConfig.workstationClients) || 1)
+          : Math.max(1, Number(userConfig.workstationClients) || 5, bomWorkstations));
     const mobileClients = Math.max(0, Number(baseConfig.mobileClients) || 0);
     const webClients = Math.max(0, Number(baseConfig.webClients) || 0);
     const advantageYears = [1, 3, 5].includes(Number(baseConfig.advantageYears)) ? Number(baseConfig.advantageYears) : 1;
@@ -792,8 +819,9 @@ const GenetecLicensingSizer = {
     // Operator Workstation, Web & Mobile Application Client Connections
     const freeClientsIncluded = effectiveTier === 'enterprise' ? 999999 : effectiveTier === 'standard' ? 25 : 5;
     const extraClients = Math.max(0, workstationClients - freeClientsIncluded);
+    const isGsc1StuActive = extraClients >= 40;
     if (extraClients > 0) {
-      if (extraClients >= 40) {
+      if (isGsc1StuActive) {
         addLineItem(
           'GSC-1STU',
           'Genetec Security Center — Unlimited Security Desk & Web Client Site Login License',
@@ -816,7 +844,7 @@ const GenetecLicensingSizer = {
       }
     }
 
-    if (webClients > 0 && effectiveTier !== 'enterprise') {
+    if (webClients > 0 && effectiveTier !== 'enterprise' && !isGsc1StuActive) {
       addLineItem(
         'GSC-1WU',
         'Genetec Security Center Web Client — 1 Concurrent User Connection',
@@ -916,7 +944,7 @@ const GenetecLicensingSizer = {
         'Base Package, Federation & Cardholder Sync',
         cardSyncLicenseBlocks,
         4000,
-        'genetec-plugin-card-sync',
+        'genetec-plugin-singlecard',
         `Synchronizes cardholders, credentials, and access rules from ${cardSyncDataSources} external SQL/CSV/Oracle/Active Directory/HR data source(s) (1 license per 2 data sources)`
       );
     }
@@ -1159,9 +1187,9 @@ const GenetecLicensingSizer = {
       if (Number(baseConfig.cloudArchiveTb) > 0) {
         const caTb = Number(baseConfig.cloudArchiveTb);
         if (baseConfig.cloudArchiveTier === 'long_term' || baseConfig.cloudArchiveTier === 'longterm') {
-          addLineItem('SCS-CSA-USA-1TB-1Y', 'Genetec Omnicast Cloud Archive Storage — 1 TB Long-Term Tier (1-Year Subscription)', 'Video, Intercom, LPR & Cloud Archives', caTb, 122, 'genetec-cloud-lt-1tb', 'Long-term cloud video archive storage (minimum 180 days retention)');
+          addLineItem('SCS-CSA-USA-1TB-1Y', 'Genetec Omnicast Cloud Archive Storage — 1 TB Long-Term Tier (1-Year Subscription)', 'Video, Intercom, LPR & Cloud Archives', caTb, 122, 'genetec-cloud-archive-lt-1tb', 'Long-term cloud video archive storage (minimum 180 days retention)');
         } else {
-          addLineItem('SCS-CSP-USA-1TB-1Y', 'Genetec Omnicast Cloud Archive Storage — 1 TB Performance Tier (1-Year Subscription)', 'Video, Intercom, LPR & Cloud Archives', caTb, 257, 'genetec-cloud-perf-1tb', 'Performance tier cloud video archive storage (minimum 30 days retention)');
+          addLineItem('SCS-CSP-USA-1TB-1Y', 'Genetec Omnicast Cloud Archive Storage — 1 TB Performance Tier (1-Year Subscription)', 'Video, Intercom, LPR & Cloud Archives', caTb, 257, 'genetec-cloud-archive-perf-1tb', 'Performance tier cloud video archive storage (minimum 30 days retention)');
         }
       }
       const clearanceQty = Number(baseConfig.clearanceCameras) || (baseConfig.clearanceEnabled ? cameraUnits : 0);
@@ -1295,24 +1323,24 @@ const GenetecLicensingSizer = {
 
       const cidTable = {
         t1: {
-          1: { sku: 'CID-IDENTITY-1Y', msrp: 7, id: 'genetec-clearid-id-1y-t1', range: '1–19,999 Identities' },
-          3: { sku: 'CID-IDENTITY-3Y', msrp: 18.06, id: 'genetec-clearid-id-3y-t1', range: '1–19,999 Identities' },
-          5: { sku: 'CID-IDENTITY-5Y', msrp: 28, id: 'genetec-clearid-id-5y-t1', range: '1–19,999 Identities' }
+          1: { sku: 'CID-IDENTITY-1Y', msrp: 7, id: 'genetec-clearid-id-1y', range: '1–19,999 Identities' },
+          3: { sku: 'CID-IDENTITY-3Y', msrp: 18.06, id: 'genetec-clearid-id-3y', range: '1–19,999 Identities' },
+          5: { sku: 'CID-IDENTITY-5Y', msrp: 28, id: 'genetec-clearid-id-5y', range: '1–19,999 Identities' }
         },
         t2: {
-          1: { sku: 'CID-IDENTITY-1Y', msrp: 5, id: 'genetec-clearid-id-1y-t2', range: '20,000–49,999 Identities' },
-          3: { sku: 'CID-IDENTITY-3Y', msrp: 12.90, id: 'genetec-clearid-id-3y-t2', range: '20,000–49,999 Identities' },
-          5: { sku: 'CID-IDENTITY-5Y', msrp: 20, id: 'genetec-clearid-id-5y-t2', range: '20,000–49,999 Identities' }
+          1: { sku: 'CID-IDENTITY-1Y', msrp: 5, id: 'genetec-clearid-id-1y', range: '20,000–49,999 Identities' },
+          3: { sku: 'CID-IDENTITY-3Y', msrp: 12.90, id: 'genetec-clearid-id-3y', range: '20,000–49,999 Identities' },
+          5: { sku: 'CID-IDENTITY-5Y', msrp: 20, id: 'genetec-clearid-id-5y', range: '20,000–49,999 Identities' }
         },
         t3: {
-          1: { sku: 'CID-IDENTITY-1Y', msrp: 4, id: 'genetec-clearid-id-1y-t3', range: '50,000–99,999 Identities' },
-          3: { sku: 'CID-IDENTITY-3Y', msrp: 10.32, id: 'genetec-clearid-id-3y-t3', range: '50,000–99,999 Identities' },
-          5: { sku: 'CID-IDENTITY-5Y', msrp: 16, id: 'genetec-clearid-id-5y-t3', range: '50,000–99,999 Identities' }
+          1: { sku: 'CID-IDENTITY-1Y', msrp: 4, id: 'genetec-clearid-id-1y', range: '50,000–99,999 Identities' },
+          3: { sku: 'CID-IDENTITY-3Y', msrp: 10.32, id: 'genetec-clearid-id-3y', range: '50,000–99,999 Identities' },
+          5: { sku: 'CID-IDENTITY-5Y', msrp: 16, id: 'genetec-clearid-id-5y', range: '50,000–99,999 Identities' }
         },
         t4: {
-          1: { sku: 'CID-IDENTITY-1Y', msrp: 2.50, id: 'genetec-clearid-id-1y-t4', range: '100,000+ Identities' },
-          3: { sku: 'CID-IDENTITY-3Y', msrp: 6.45, id: 'genetec-clearid-id-3y-t4', range: '100,000+ Identities' },
-          5: { sku: 'CID-IDENTITY-5Y', msrp: 10, id: 'genetec-clearid-id-5y-t4', range: '100,000+ Identities' }
+          1: { sku: 'CID-IDENTITY-1Y', msrp: 2.50, id: 'genetec-clearid-id-1y', range: '100,000+ Identities' },
+          3: { sku: 'CID-IDENTITY-3Y', msrp: 6.45, id: 'genetec-clearid-id-3y', range: '100,000+ Identities' },
+          5: { sku: 'CID-IDENTITY-5Y', msrp: 10, id: 'genetec-clearid-id-5y', range: '100,000+ Identities' }
         }
       }[cidTier][advantageYears];
 
@@ -1363,7 +1391,7 @@ const GenetecLicensingSizer = {
         'Synergis Access Control, Biometrics & Identity',
         xpressEntryServers,
         250,
-        'genetec-sdk-xpressentry',
+        'genetec-sdk-telaeris-xpressentry',
         '1 SDK connection per XpressEntry Server synchronizing cardholders, credentials, areas, and live occupancy for handheld XPID200 badge readers'
       );
     }
@@ -1523,9 +1551,9 @@ const GenetecLicensingSizer = {
 
     if (enableIiot) {
       if (baseConfig.iiotMode === 'site') {
-        addLineItem('GSC-IIOT', 'Genetec Industrial Internet of Things (IIoT) Plugin — Unlimited Site License', 'Partner SDKs, Video Analytics, PSIM & IIoT', 1, 6000, 'genetec-iiot-site', 'Unlimited BACnet, Modbus, OPC, SNMP, MQTT, and HTTP device and data-point connections');
+        addLineItem('GSC-IIOT', 'Genetec Industrial Internet of Things (IIoT) Plugin — Unlimited Site License', 'Partner SDKs, Video Analytics, PSIM & IIoT', 1, 6000, 'genetec-gsc-iiot-site', 'Unlimited BACnet, Modbus, OPC, SNMP, MQTT, and HTTP device and data-point connections');
       } else if (baseConfig.iiotMode === 'devices' && Number(baseConfig.iiotDevices) > 0) {
-        addLineItem('GSC-IIOT-1D', 'Genetec Industrial Internet of Things (IIoT) Plugin — 1 Device Connection', 'Partner SDKs, Video Analytics, PSIM & IIoT', Number(baseConfig.iiotDevices), 149, 'genetec-iiot-1d', 'Individual BACnet, Modbus, SNMP, or MQTT device connection');
+        addLineItem('GSC-IIOT-1D', 'Genetec Industrial Internet of Things (IIoT) Plugin — 1 Device Connection', 'Partner SDKs, Video Analytics, PSIM & IIoT', Number(baseConfig.iiotDevices), 149, 'genetec-gsc-iiot-1d', 'Individual BACnet, Modbus, SNMP, or MQTT device connection');
       }
     }
 
@@ -1805,18 +1833,19 @@ const GenetecLicensingSizer = {
     let requiredServerRamGb = 16; // Baseline Security Center Recommended Profile (Page 9)
     let requiredServerCores = 4;  // Baseline Intel Xeon E-2434 (4C/8T)
 
-    if (totalVideoConnections > 100 || totalSynergisReaders > 200) {
+    const effectiveVideoStreamCount = Math.max(totalVideoConnections, (videoLoad.totalSensorHeads || 0) + analogEncoderChannels + dvrNvrChannels);
+    if (effectiveVideoStreamCount > 100 || totalSynergisReaders > 200) {
       requiredServerRamGb = 32;
       requiredServerCores = 8;
     }
-    if (totalVideoConnections > 300 || totalSynergisReaders > 1000) {
+    if (effectiveVideoStreamCount > 300 || totalSynergisReaders > 1000) {
       requiredServerRamGb = 64;
       requiredServerCores = 16;
     }
 
     const roleSharingRules = [];
-    const exceedsUnifiedServerCap = totalVideoConnections > 100 || (videoLoad.peakIngressMbps || 0) > 200 || totalSynergisReaders > 200;
-    const requiresDedicatedDirectory = totalVideoConnections > 300 || totalSynergisReaders > 1000 || coreFailover !== 'none' || missionControlOperators > 0;
+    const exceedsUnifiedServerCap = effectiveVideoStreamCount > 100 || (videoLoad.peakIngressMbps || 0) > 200 || totalSynergisReaders > 200;
+    const requiresDedicatedDirectory = effectiveVideoStreamCount > 300 || totalSynergisReaders > 1000 || coreFailover !== 'none' || missionControlOperators > 0;
 
     if (exceedsUnifiedServerCap) {
       roleSharingRules.push('Exceeds Unified Single-Server Cap (100 cameras / 200 Mbps / 200 readers per SystemRequirements.pdf Page 9): Separate Archiver and Directory/Plugin roles or scale out to High-Performance 32–64 GB server.');
@@ -2058,7 +2087,7 @@ const GenetecLicensingSizer = {
     // Attach SVA-1000E Analytics Appliance recommendation when BriefCam or Corsight AI is enabled
     if (needsDedicatedGpuAnalyticsServer) {
       const serversDb = (typeof window !== 'undefined' && Array.isArray(window.SERVERS_DATABASE)) ? window.SERVERS_DATABASE : [];
-      const svaAppliance = serversDb.find(s => s.id === 'genetec-sva-1000e-r2') || serversDb.find(s => String(s.applianceSeries || '').startsWith('SVA-'));
+      const svaAppliance = serversDb.find(s => s.id === 'genetec-sva-1000e-analytics') || serversDb.find(s => String(s.applianceSeries || '') === 'SVA-1000E') || serversDb.find(s => String(s.applianceSeries || '').startsWith('SVA-'));
       if (svaAppliance) {
         streamvaultPlan.analyticsAppliance = svaAppliance;
         streamvaultPlan.analyticsQty = Math.max(1, Math.ceil(corsightAiBridges / 2));

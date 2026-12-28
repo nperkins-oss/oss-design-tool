@@ -120,22 +120,50 @@ function auditProjectHealth() {
   // =========================================================================
   // RULE 2: POE POWER BUDGETS & 802.3bt CLASS COMPATIBILITY
   // =========================================================================
+  const isDrcSwitch = (item) => {
+    if (!item || item.parentInstanceId) return false;
+    const cat = String(item.category || "").toLowerCase();
+    const role = String(item.role || "").trim();
+    const roleLower = role.toLowerCase();
+    if (cat === "cabling" || cat === "infrastructure" || roleLower === "structured cabling" || roleLower === "patch cord" || item.isPassive) return false;
+    if (typeof isNetworkSwitchItem === "function") return isNetworkSwitchItem(item);
+    return (
+      role === "Access" ||
+      role === "Aggregation" ||
+      role === "Core" ||
+      role === "Core & Agg" ||
+      role === "Core / Spine" ||
+      role === "Industrial DIN-Rail Switch" ||
+      cat === "switches" ||
+      cat === "networking" ||
+      /\bswitch\b/i.test(item.model || "")
+    );
+  };
+
+  const getSwitchEffectiveUnits = (sw) => {
+    if (!sw) return 1;
+    const q = Math.max(1, parseInt(sw.qty, 10) || 1);
+    return (sw.stackedUnits && sw.stackedUnits >= 2) ? Math.max(sw.stackedUnits, q) : q;
+  };
+
   let totalPoEAvailable = 0;
   let activeConnectedPoE = 0;
   let activeConnectedPorts = 0;
 
   projectBOM.forEach(item => {
     if (item.parentInstanceId) return;
-    const isSw = (item.role === "Access" || item.role === "Aggregation" || item.role === "Industrial DIN-Rail Switch" || item.role === "Core / Spine" || (item.model || '').includes("Switch"));
-    if (isSw) {
-      const units = (item.stackedUnits && item.stackedUnits >= 2) ? item.stackedUnits : (item.qty || 1);
-      totalPoEAvailable += (item.poeBudget || 0) * units;
-    } else if (item.role !== "Structured Cabling" && item.role !== "Optics & DAC" && !item.role?.includes("License")) {
+    if (isDrcSwitch(item) && !(item.powerSource === "poe_switch" || item.isPoEPowered)) {
+      const units = getSwitchEffectiveUnits(item);
+      totalPoEAvailable += (Number(item.poeBudget) || 0) * units;
+    } else if (item.role !== "Structured Cabling" && item.role !== "Optics & DAC" && !String(item.role || "").includes("License")) {
       const pwr = (typeof PortEngine !== "undefined") ? PortEngine.getDevicePowerSource(item) : (item.powerSource || "poe_switch");
       if (pwr === "poe_switch") {
-        const draw = item.poeWattsDrawn || item.powerConsumptionWatts || item.baseWatts || 15;
-        activeConnectedPoE += draw * (item.qty || 1);
-        activeConnectedPorts += (item.ports || 1) * (item.qty || 1);
+        const draw = Number(item.poeWattsDrawn ?? item.powerConsumptionWatts ?? item.baseWatts ?? 15) || 15;
+        activeConnectedPoE += draw * (parseInt(item.qty, 10) || 1);
+        activeConnectedPorts += (parseInt(item.ports, 10) || 1) * (parseInt(item.qty, 10) || 1);
+        if (isDrcSwitch(item) && Number(item.poeBudget) > 0) {
+          totalPoEAvailable += (Number(item.poeBudget) || 0) * getSwitchEffectiveUnits(item);
+        }
       }
     }
   });
@@ -143,42 +171,47 @@ function auditProjectHealth() {
   stats.poeSupplyWatts = totalPoEAvailable;
   stats.poeDemandWatts = activeConnectedPoE;
 
+  const drcHeadroomPercent = (typeof extraHeadroomPercent === "number" && extraHeadroomPercent >= 0) ? extraHeadroomPercent : 20;
+  const poeHeadroomThreshold = 1 / (1 + (drcHeadroomPercent / 100)); // ~0.8333 for 20% reserve buffer
+
   // Global PoE capacity deficit (only audited when Active Network Switching is in Orion Scope)
   if (drcSwitchesInScope && activeConnectedPoE > totalPoEAvailable) {
-    const deficitWatts = activeConnectedPoE - totalPoEAvailable;
+    const deficitWatts = Math.round((activeConnectedPoE - totalPoEAvailable) * 10) / 10;
     const poeRec = getContextAwarePoERecommendation();
     const closetShort = poeRec.targetCloset.split(' • ')[0];
+    const unitPoeCap = Number(poeRec.switchItem.poeBudget) || 370;
+    const reqSwCount = Math.max(1, Math.ceil(deficitWatts / unitPoeCap));
     issues.push({
       id: "poe_deficit",
       category: "poe",
       severity: "critical",
       title: "PoE Power Budget Deficit",
-      summary: `Total PoE Demand (${activeConnectedPoE}W) exceeds Total Switch Supply (${totalPoEAvailable}W) by ${deficitWatts}W`,
-      details: `Active edge devices require ${activeConnectedPoE}W of PoE power, but total quoted switch PoE capacity is only ${totalPoEAvailable}W (${deficitWatts}W shortfall). Connected field hardware will suffer brownouts during high demand or IR activation.`,
-      actionLabel: `+ Add ${poeRec.switchItem.vendor} ${poeRec.switchItem.sku} (${poeRec.switchItem.poeBudget}W) to ${closetShort}`,
+      summary: `Total PoE Demand (${Math.round(activeConnectedPoE)}W) exceeds Total Switch Supply (${Math.round(totalPoEAvailable)}W) by ${deficitWatts}W`,
+      details: `Active edge devices require ${Math.round(activeConnectedPoE)}W of PoE power, but total quoted switch PoE capacity is only ${Math.round(totalPoEAvailable)}W (${deficitWatts}W shortfall). Connected field hardware will suffer brownouts during high demand or IR activation.`,
+      actionLabel: `+ Add ${reqSwCount > 1 ? `${reqSwCount}x ` : ''}${poeRec.switchItem.vendor} ${poeRec.switchItem.sku} (${poeRec.switchItem.poeBudget * reqSwCount}W) to ${closetShort}`,
       actionFn: "autoAddPoeSupplyOrSwitch()",
       badgeText: `-${deficitWatts}W SHORTFALL`
     });
-  } else if (drcSwitchesInScope && totalPoEAvailable > 0 && activeConnectedPoE > (totalPoEAvailable * 0.9)) {
-    const freeWatts = totalPoEAvailable - activeConnectedPoE;
+  } else if (drcSwitchesInScope && totalPoEAvailable > 0 && activeConnectedPoE > (totalPoEAvailable * poeHeadroomThreshold)) {
+    const freeWatts = Math.round((totalPoEAvailable - activeConnectedPoE) * 10) / 10;
     issues.push({
       id: "poe_headroom_warning",
       category: "poe",
       severity: "warning",
-      title: "PoE Headroom Below 10% Safety Buffer",
-      summary: `PoE utilization is at ${Math.round((activeConnectedPoE / totalPoEAvailable) * 100)}% (${activeConnectedPoE}W of ${totalPoEAvailable}W), leaving only ${freeWatts}W spare`,
-      details: `Industry best practice recommends maintaining at least 15-20% PoE budget buffer for temperature derating, cable resistance loss, and camera cold-start in-rush currents.`,
+      title: `PoE Headroom Below ${drcHeadroomPercent}% Reserve Buffer`,
+      summary: `PoE utilization is at ${Math.round((activeConnectedPoE / totalPoEAvailable) * 100)}% (${Math.round(activeConnectedPoE)}W of ${Math.round(totalPoEAvailable)}W), leaving only ${freeWatts}W spare`,
+      details: `Industry best practice and Network Sizer standards recommend maintaining a ${drcHeadroomPercent}% PoE reserve buffer for temperature derating, cable resistance loss, and camera cold-start in-rush currents.`,
       actionLabel: `Review PoE Headroom in Port Matrix`,
       actionFn: "openPortMatrixFromHealth()",
       badgeText: `${freeWatts}W HEADROOM`
     });
   }
 
-  // Per-Switch Port 802.3bt Class Mismatch and Switch Overcommit
-  projectBOM.filter(item => !item.parentInstanceId && (item.role === "Access" || item.role === "Aggregation" || (item.model || '').includes("Switch"))).forEach(sw => {
+  // Per-Switch Port 802.3bt Class Mismatch, Non-PoE Port Violation, and Switch Stack Overcommit
+  projectBOM.filter(isDrcSwitch).forEach(sw => {
     const ports = (typeof PortEngine !== "undefined" && typeof PortEngine.initSwitchPorts === "function")
       ? PortEngine.initSwitchPorts(sw)
-      : (sw.portsList || []);
+      : (sw.physicalPorts || sw.portsList || []);
 
     let swActiveDraw = 0;
     ports.forEach(p => {
@@ -189,20 +222,39 @@ function auditProjectHealth() {
       const devPwr = (typeof PortEngine !== "undefined") ? PortEngine.getDevicePowerSource(targetDev) : "poe_switch";
       if (devPwr !== "poe_switch") return;
 
-      const devWatts = targetDev.poeWattsDrawn || targetDev.powerConsumptionWatts || targetDev.baseWatts || 15;
+      const devWatts = Number(targetDev.poeWattsDrawn ?? targetDev.powerConsumptionWatts ?? targetDev.baseWatts ?? 15) || 15;
+      const devPeakWatts = Number(targetDev.maxPowerWatts || devWatts) || devWatts;
       swActiveDraw += devWatts;
 
-      const isBtReq = devWatts > 30 || targetDev.poeStandard === "bt" || (targetDev.model || '').toLowerCase().includes("bt-90w") || (targetDev.model || '').toLowerCase().includes("ptz");
-      const portMaxWatts = p.maxPoeWatts || (p.poeType === "bt90" ? 90 : (p.poeType === "bt60" ? 60 : 30));
+      const portMaxWatts = (p.poeStandard === null && !p.poeType)
+        ? 0
+        : ((p.maxPoeWatts !== undefined && p.maxPoeWatts !== null)
+            ? Number(p.maxPoeWatts)
+            : (p.poeType === "bt90" ? 90 : (p.poeType === "bt60" ? 60 : (p.poeType === "af" ? 15.4 : 30))));
 
-      if (isBtReq && portMaxWatts <= 30) {
+      const poeStdText = `${targetDev.poeStandard || ""} ${targetDev.poeStandardRequired || ""} ${targetDev.poeClass || ""}`;
+      const isBtReq = /bt|upoe|60w|90w|class\s*[5678]/i.test(poeStdText) || devPeakWatts > 30;
+
+      if (portMaxWatts <= 0 && devPeakWatts > 0) {
+        issues.push({
+          id: `poe_class_mismatch_${sw.instanceId}_${p.portNumber}`,
+          category: "poe",
+          severity: "critical",
+          title: `PoE Device on Non-PoE Port ${p.portNumber}`,
+          summary: `${targetDev.friendlyName || targetDev.model} requires PoE (${devWatts}W / ${devPeakWatts}W max) but Port ${p.portNumber} on ${sw.friendlyName || sw.model} supplies 0W (Data-Only)`,
+          details: `PoE-powered field device (${targetDev.model}) is patched into a data-only (0W non-PoE) port on ${sw.friendlyName || sw.model} and will not power on. Move to a PoE-capable switch port or add a dedicated midspan PoE injector.`,
+          actionLabel: `Open Port Matrix (${sw.model})`,
+          actionFn: `openPortMatrixFromHealth('${safeJsArg(sw.instanceId)}')`,
+          badgeText: `PORT ${p.portNumber} NO POE`
+        });
+      } else if ((isBtReq && portMaxWatts <= 30) || (devPeakWatts > portMaxWatts)) {
         issues.push({
           id: `poe_class_mismatch_${sw.instanceId}_${p.portNumber}`,
           category: "poe",
           severity: "critical",
           title: `PoE Class Mismatch on Port ${p.portNumber}`,
-          summary: `${targetDev.friendlyName || targetDev.model} requires 802.3bt (${devWatts}W) but Port ${p.portNumber} on ${sw.friendlyName || sw.model} delivers max ${portMaxWatts}W (802.3at)`,
-          details: `High-power field hardware (${targetDev.model}) connected to Port ${p.portNumber} on ${sw.friendlyName || sw.model} will fail to boot or power cycle during PTZ motor or IR heater operation. Connect to an 802.3bt (60W/90W) multi-gig port or insert a dedicated midspan injector.`,
+          summary: `${targetDev.friendlyName || targetDev.model} requires ${isBtReq ? '802.3bt ' : ''}(${devPeakWatts}W max) but Port ${p.portNumber} on ${sw.friendlyName || sw.model} delivers max ${portMaxWatts}W`,
+          details: `High-power field hardware (${targetDev.model}) connected to Port ${p.portNumber} on ${sw.friendlyName || sw.model} exceeds the port's ${portMaxWatts}W IEEE PoE limit and will fail to boot or power cycle under peak load. Connect to a higher-wattage port or insert a dedicated midspan injector.`,
           actionLabel: `Open Port Matrix (${sw.model})`,
           actionFn: `openPortMatrixFromHealth('${safeJsArg(sw.instanceId)}')`,
           badgeText: `PORT ${p.portNumber} MISMATCH`
@@ -210,17 +262,19 @@ function auditProjectHealth() {
       }
     });
 
-    if (sw.poeBudget > 0 && swActiveDraw > sw.poeBudget) {
+    const swStackBudget = (Number(sw.poeBudget) || 0) * getSwitchEffectiveUnits(sw);
+    if (swStackBudget > 0 && swActiveDraw > swStackBudget) {
+      const overWatts = Math.round((swActiveDraw - swStackBudget) * 10) / 10;
       issues.push({
         id: `switch_poe_overcommit_${sw.instanceId}`,
         category: "poe",
         severity: "critical",
         title: `Switch PoE Budget Overcommitted: ${sw.friendlyName || sw.model}`,
-        summary: `Connected ports draw ${swActiveDraw}W, exceeding switch hardware capacity of ${sw.poeBudget}W (${swActiveDraw - sw.poeBudget}W over)`,
-        details: `Switch at ${(sw.closetName || sw.rackId || 'Closet')} is exceeding its internal PoE power supply budget. Field ports will shut down due to hardware power policing under full load.`,
+        summary: `Connected ports draw ${Math.round(swActiveDraw)}W, exceeding switch/stack capacity of ${Math.round(swStackBudget)}W (${overWatts}W over)`,
+        details: `Switch at ${(sw.closetName || sw.rackId || 'Closet')} is exceeding its PoE power supply budget (${Math.round(swStackBudget)}W across ${getSwitchEffectiveUnits(sw)} chassis). Field ports will shut down due to hardware power policing under full load.`,
         actionLabel: `Inspect in Port Matrix`,
         actionFn: `openPortMatrixFromHealth('${safeJsArg(sw.instanceId)}')`,
-        badgeText: `-${swActiveDraw - sw.poeBudget}W OVER`
+        badgeText: `-${overWatts}W OVER`
       });
     }
   });
@@ -238,58 +292,82 @@ function auditProjectHealth() {
       if (typeof facilityFloors !== "undefined" && Array.isArray(facilityFloors)) {
         facilityFloors.forEach(fl => {
           if (!fl.nodes) return;
-          const closetNode = fl.nodes.find(n => n.type === "closet" && FacilityStore.normalize(n.name) === normLoc);
+          const flClosets = fl.nodes.filter(n => n.type === "closet");
+          const closetNode = flClosets.find(n => FacilityStore.normalize(n.name) === normLoc);
           if (closetNode) {
-            dropsInCloset += fl.nodes.filter(n => n.type === "device" && (n.assignedClosetId === closetNode.id || !n.assignedClosetId)).length;
+            const isFirstClosetOnFloor = flClosets[0] && flClosets[0].id === closetNode.id;
+            dropsInCloset += fl.nodes.filter(n =>
+              n.type === "device" &&
+              (n.assignedClosetId === closetNode.id || (!n.assignedClosetId && isFirstClosetOnFloor))
+            ).length;
           }
         });
       }
 
-      const bomDrops = projectBOM.filter(i =>
-        !i.parentInstanceId &&
-        (i.role === "Camera" || i.role === "Access Control" || i.role === "Intercom" || i.category === "cameras" || i.category === "access_control") &&
-        FacilityStore.normalize(i.closetName || i.rackId) === normLoc
-      );
-      const totalDrops = Math.max(dropsInCloset, bomDrops.length);
+      const bomDropsCount = projectBOM.filter(i => {
+        if (!i || i.parentInstanceId) return false;
+        const cat = String(i.category || "").toLowerCase();
+        const role = String(i.role || "").toLowerCase();
+        if (cat === "vms_software" || cat === "licensing" || cat === "license" || cat === "software" || /license|subscription|maintenance/i.test(role)) return false;
+        const isEdgeDrop = (
+          i.role === "Camera" ||
+          i.role === "Access Control" ||
+          i.role === "Intercom" ||
+          i.role === "Wireless Bridge" ||
+          i.role === "Access Point" ||
+          role.includes("wireless") ||
+          cat === "cameras" ||
+          cat === "camera" ||
+          cat === "access_control" ||
+          cat === "wireless"
+        );
+        return isEdgeDrop && FacilityStore.normalize(i.closetName || i.rackId) === normLoc;
+      }).reduce((sum, i) => sum + (parseInt(i.qty, 10) || 1), 0);
+
+      const totalDrops = Math.max(dropsInCloset, bomDropsCount);
       stats.totalQuotedDrops += totalDrops;
 
       if (totalDrops > 0) {
-        // Count switch RJ-45 copper ports in this closet
+        // Count switch RJ-45 copper ports in this closet (0 for pure optical aggregation switches)
         const closetSwitches = projectBOM.filter(i =>
-          (typeof isNetworkSwitchItem === "function" ? isNetworkSwitchItem(i) : (i.role === "Access" || (i.model || '').includes("Switch"))) &&
+          isDrcSwitch(i) &&
           FacilityStore.normalize(i.closetName || i.rackId) === normLoc
         );
         let totalSwitchPorts = 0;
         closetSwitches.forEach(sw => {
-          const qty = sw.qty || 1;
-          const stacked = (sw.stackedUnits && sw.stackedUnits >= 2) ? sw.stackedUnits : qty;
-          totalSwitchPorts += (parseInt(sw.ports, 10) || 24) * stacked;
+          const units = getSwitchEffectiveUnits(sw);
+          const copperPerUnit = (typeof getSwitchCopperPortCount === "function")
+            ? getSwitchCopperPortCount(sw)
+            : (parseInt(sw.ports, 10) || 24);
+          totalSwitchPorts += copperPerUnit * units;
         });
         stats.totalSwitchCopperPorts += totalSwitchPorts;
 
-        // Count patch panel ports in this closet
+        // Count patch panel ports in this closet (both standalone & switch pod/stack patch panels)
         const panels = projectBOM.filter(i =>
-          (i.role === "Structured Cabling" || i.category === "cabling") &&
-          (i.model || '').includes("Patch Panel") &&
+          (i.role === "Structured Cabling" || i.category === "cabling" || i.source === "switch_standard_pod" || i.source === "stack_patch_panel") &&
+          /patch panel/i.test(i.model || '') &&
           FacilityStore.normalize(i.closetName || i.rackId) === normLoc
         );
         let totalPanelPorts = 0;
         panels.forEach(p => {
-          const pPorts = parseInt(p.ports, 10) || (p.model.includes("48") ? 48 : 24);
-          totalPanelPorts += pPorts * (p.qty || 1);
+          const pPorts = parseInt(p.ports, 10) || ((p.model || '').includes("48") ? 48 : 24);
+          totalPanelPorts += pPorts * (parseInt(p.qty, 10) || 1);
         });
         stats.totalPatchPanelPorts += totalPanelPorts;
 
         if (drcSwitchesInScope && totalSwitchPorts < totalDrops) {
           const deficit = totalDrops - totalSwitchPorts;
+          const swCountNeeded = Math.max(1, Math.ceil(deficit / 24));
           issues.push({
             id: `closet_switch_deficit_${normLoc.replace(/[^a-zA-Z0-9]/g, '_')}`,
             category: "capacity",
             severity: "critical",
+            closetName: loc,
             title: `Switch Port Deficit in ${loc}`,
-            summary: `${totalDrops} field drops homered to ${loc}, but only ${totalSwitchPorts} switch ports quoted (${deficit} unpatched drops)`,
-            details: `The quoted network switches in ${loc} do not have enough physical RJ-45 ports to terminate all homered edge devices. Field devices will be left unpatched without an additional switch or stack unit.`,
-            actionLabel: `+ Add 24-Port Switch to ${loc}`,
+            summary: `${totalDrops} field drops homered to ${loc}, but only ${totalSwitchPorts} copper switch ports quoted (${deficit} unpatched drops)`,
+            details: `The quoted network switches in ${loc} do not have enough physical RJ-45 copper ports to terminate all homered edge devices. Field devices will be left unpatched without ${swCountNeeded > 1 ? `${swCountNeeded} additional switches` : 'an additional switch'} or stack unit.`,
+            actionLabel: `+ Add ${swCountNeeded > 1 ? `${swCountNeeded}x ` : ''}24-Port Switch${swCountNeeded > 1 ? 'es' : ''} to ${loc}`,
             actionFn: `quickAddSwitchToCloset('${safeJsArg(loc)}')`,
             badgeText: `${deficit} PORTS SHORT`
           });
@@ -297,14 +375,16 @@ function auditProjectHealth() {
 
         if (drcPanelsInScope && totalPanelPorts < totalDrops) {
           const panelDeficit = totalDrops - totalPanelPorts;
+          const panelsNeeded = Math.max(1, Math.ceil(panelDeficit / 24));
           issues.push({
             id: `closet_panel_deficit_${normLoc.replace(/[^a-zA-Z0-9]/g, '_')}`,
             category: "capacity",
             severity: "warning",
+            closetName: loc,
             title: `Patch Panel Deficit in ${loc}`,
             summary: `${totalDrops} horizontal cable runs homered to ${loc}, but only ${totalPanelPorts} panel ports quoted (${panelDeficit} missing)`,
-            details: `Building code and structured cabling standards require bulk cable runs to terminate on a modular patch panel before patching to switches. Quote additional patch panels to support all field runs.`,
-            actionLabel: `+ Add 24-Port Patch Panel to ${loc}`,
+            details: `Building code and structured cabling standards require bulk cable runs to terminate on a modular patch panel before patching to switches. Quote ${panelsNeeded}x 24-port patch panel${panelsNeeded > 1 ? 's' : ''} to support all field runs.`,
+            actionLabel: `+ Add ${panelsNeeded > 1 ? `${panelsNeeded}x ` : ''}24-Port Patch Panel${panelsNeeded > 1 ? 's' : ''} to ${loc}`,
             actionFn: `quickAddPatchPanelToCloset('${safeJsArg(loc)}')`,
             badgeText: `${panelDeficit} PORTS SHORT`
           });
@@ -391,12 +471,111 @@ function auditProjectHealth() {
   }
 
   // =========================================================================
-  // RULE 6: SYSTEM SCOPE & LICENSING AUDIT (VMS & ACS)
+  // RULE 6: SYSTEM SCOPE & LICENSING AUDIT (MERAKI CLOUD, VMS & ACS)
   // =========================================================================
-  const cameraItems = projectBOM.filter(i =>
-    !i.parentInstanceId &&
-    (i.category === "cameras" || i.category === "camera" || i.role === "Camera" || i.deviceType === "camera" || (i.model || '').toLowerCase().includes("camera"))
-  );
+  if (typeof checkMerakiCompliance === "function") {
+    const merakiAudit = checkMerakiCompliance();
+    if (merakiAudit && !merakiAudit.compliant && merakiAudit.missingCount > 0) {
+      issues.push({
+        id: "meraki_cloud_license_missing",
+        category: "scope",
+        severity: "critical",
+        priority: 2,
+        title: `Missing Cloud Management Subscriptions (${merakiAudit.missingCount} Device${merakiAudit.missingCount === 1 ? '' : 's'})`,
+        summary: `${merakiAudit.missingCount} Meraki / Cloud-Managed Cisco device${merakiAudit.missingCount === 1 ? '' : 's'} lack required Enterprise cloud license SKUs (BOM CSV export blocked)`,
+        details: `Meraki cloud-managed switches, firewalls, and access points require a 1YR, 3YR, or 5YR Enterprise cloud subscription SKU to pass BOM compliance and operate in Meraki Dashboard.`,
+        actionLabel: `+ Attach ${(typeof globalSelectedTerm !== "undefined" && globalSelectedTerm) ? globalSelectedTerm : '1YR'} Cloud Licenses`,
+        actionFn: "if(typeof autoFixMerakiLicenses==='function'){autoFixMerakiLicenses(); updateProjectHealthUI(); renderProjectHealthModal();}",
+        badgeText: `${merakiAudit.missingCount} UNLICENSED`
+      });
+    }
+  }
+
+  // Rack RU Capacity Overflow & Physical Depth Collision Checks
+  if (typeof FacilityStore !== "undefined" && typeof FacilityStore.getEnclosures === "function") {
+    const allEnclosures = FacilityStore.getEnclosures() || [];
+    const allSpaces = typeof FacilityStore.getSpaces === "function" ? (FacilityStore.getSpaces() || []) : [];
+
+    allEnclosures.forEach(enc => {
+      if (!enc || (enc.hostType && enc.hostType !== "equipment_rack")) return;
+      const sp = allSpaces.find(s => s.id === enc.spaceId);
+      const encFullLoc = FacilityStore.normalize(enc.location || (sp ? `${sp.name} • ${enc.name}` : enc.name));
+      const encSlug = encFullLoc.replace(/[^a-zA-Z0-9]/g, "_");
+      const encCapU = Number(enc.heightU || enc.rackUnits) || 0;
+      const encMaxDepth = Number(enc.maxDepthInches || enc.depthInches) || 0;
+
+      const rackItems = projectBOM.filter(m => {
+        if (!m || m.parentInstanceId || m.isEnclosureFrame) return false;
+        const cat = String(m.category || "").toLowerCase();
+        const role = String(m.role || "").toLowerCase();
+        if (cat === "vms_software" || cat === "licensing" || cat === "license" || cat === "software" || /license|subscription|maintenance/i.test(role)) return false;
+        if (cat === "camera" || cat === "cameras" || role === "camera" || role === "surveillance") return false;
+        if (role === "reader" || /reader|strike|maglock|door_lock/i.test(role)) return false;
+        const mLoc = FacilityStore.normalize(m.closetName || m.rackId || "");
+        if (mLoc !== encFullLoc && m.rackId !== enc.id) return false;
+        return Boolean(m.rackSlot) || (Number(m.rackUnits) > 0 && !m.isDinMounted);
+      });
+
+      let occupiedU = 0;
+      let highestSlotU = 0;
+      rackItems.forEach(m => {
+        const singleH = typeof getRackItemHeight === "function" ? getRackItemHeight(m) : (parseInt(m.rackUnits, 10) || 0);
+        const itemTotalU = (m.stackedUnits && m.stackedUnits >= 2)
+          ? (singleH + Math.max(0, (parseInt(m.qty, 10) || 1) - m.stackedUnits) * (parseInt(m.rackUnits, 10) || 0))
+          : (singleH * (parseInt(m.qty, 10) || 1));
+        occupiedU += itemTotalU;
+        if (m.rackSlot && singleH > 0) {
+          const topU = Number(m.rackSlot) + singleH - 1;
+          if (topU > highestSlotU) highestSlotU = topU;
+        }
+
+        const devDepth = Number(m.depthInches) || 0;
+        if (drcRacksInScope && encMaxDepth > 0 && devDepth > encMaxDepth) {
+          issues.push({
+            id: `rack_depth_collision_${encSlug}_${m.instanceId}`,
+            category: "hardware",
+            severity: "critical",
+            priority: 2,
+            title: `Physical Depth Collision in ${encFullLoc} (${m.friendlyName || m.model})`,
+            summary: `${m.friendlyName || m.model} (${devDepth}" chassis depth) exceeds ${encFullLoc} maximum depth (${encMaxDepth}") by ${(devDepth - encMaxDepth).toFixed(1)}"`,
+            details: `Hardware mounted in ${encFullLoc} physically protrudes past the rear enclosure rails/wall (${devDepth}" device vs ${encMaxDepth}" max usable depth), preventing cabinet doors from closing or bending rear power/SFP cords. Upgrade to a deeper rack enclosure or swap to a shallow-depth switch/appliance.`,
+            actionLabel: `Inspect ${encFullLoc} in Rack Studio`,
+            actionFn: `openRackFromHealth('${safeJsArg(encFullLoc)}')`,
+            badgeText: `${devDepth}" > ${encMaxDepth}" DEPTH`
+          });
+        }
+      });
+
+      if (drcRacksInScope && encCapU > 0 && (occupiedU > encCapU || highestSlotU > encCapU)) {
+        const overflowU = occupiedU > encCapU ? (occupiedU - encCapU) : (highestSlotU - encCapU);
+        issues.push({
+          id: `rack_ru_overflow_${encSlug}`,
+          category: "capacity",
+          severity: "critical",
+          priority: 2,
+          title: `Rack Elevation RU Overflow in ${encFullLoc}`,
+          summary: occupiedU > encCapU
+            ? `${occupiedU}U of rack equipment assigned to ${encFullLoc}, exceeding ${encCapU}U capacity by ${overflowU}U`
+            : `Equipment slotted up to U${highestSlotU} exceeds ${encCapU}U rail height in ${encFullLoc}`,
+          details: `Assigned rack-mount hardware in ${encFullLoc} exceeds the physical vertical RU rail capacity (${encCapU}U). Upsize the rack enclosure (e.g. 42U/45U/48U) or add a secondary adjacent equipment rack.`,
+          actionLabel: `Inspect ${encFullLoc} in Rack Studio`,
+          actionFn: `openRackFromHealth('${safeJsArg(encFullLoc)}')`,
+          badgeText: `+${overflowU}U OVERFLOW`
+        });
+      }
+    });
+  }
+
+  const cameraItems = projectBOM.filter(i => {
+    if (!i || i.parentInstanceId) return false;
+    const cat = String(i.category || "").toLowerCase();
+    const role = String(i.role || "").toLowerCase();
+    const model = String(i.model || "").toLowerCase();
+    if (cat === "vms_software" || cat === "licensing" || cat === "license" || cat === "software" || /license|subscription|maintenance|advantage|care\b/i.test(`${role} ${model}`)) {
+      return false;
+    }
+    return cat === "cameras" || cat === "camera" || i.role === "Camera" || i.deviceType === "camera" || model.includes("camera");
+  });
   const totalCameras = cameraItems.reduce((acc, i) => acc + (i.qty || 1), 0);
   stats.totalCameras = totalCameras;
 
@@ -541,18 +720,67 @@ function auditProjectHealth() {
                             locLower.includes("weatherproof") ||
                             locLower.includes("din");
 
+    const lookupUpsOrPduCatalog = (dev) => {
+      if (!dev) return null;
+      return (typeof CatalogRegistry !== "undefined" && typeof CatalogRegistry.get === "function" ? CatalogRegistry.get(dev.id || dev.sku) : null) ||
+        (typeof UPS_PDU_DATABASE !== "undefined" && Array.isArray(UPS_PDU_DATABASE) ? UPS_PDU_DATABASE.find(x => x.id === dev.id || x.sku === dev.sku) : null) ||
+        null;
+    };
+
+    const resolvePowerNominalVoltage = (dev) => {
+      const catDev = lookupUpsOrPduCatalog(dev);
+      const explicitV = Number(
+        dev?.outputVoltage ||
+        dev?.inputVoltage ||
+        (typeof dev?.voltage === "string" ? parseInt(dev.voltage, 10) : dev?.voltage) ||
+        catDev?.outputVoltage ||
+        catDev?.inputVoltage ||
+        0
+      );
+      if (explicitV >= 200) return 208;
+      if (explicitV > 0 && explicitV <= 130) return 120;
+      const str = `${dev?.sku || ""} ${dev?.model || ""} ${dev?.description || ""}`;
+      if (/208\s*v|230\s*v|240\s*v|l6-(?:20|30)|c13\s*&\s*\(?\d+\)?\s*c19|\bhv\b|srt\d+[a-z]*208|rmxl[a-z]*208/i.test(str) || /\b208\b/.test(str)) {
+        return 208;
+      }
+      return 120;
+    };
+
     const closetItems = projectBOM.filter(i => !i.parentInstanceId && FacilityStore.normalize(i.closetName || i.rackId) === normLoc);
     const activeElectronics = closetItems.filter(i => {
       const r = (i.role || "").toLowerCase();
       const c = (i.category || "").toLowerCase();
-      return r === "access" || r === "aggregation" || r === "core" || r === "server" || r === "firewall" ||
-             c.includes("switch") || c.includes("server") || c.includes("firewall") || (i.model || '').toLowerCase().includes("switch");
+      if (r === "ups" || c === "ups" || c === "pdu" || c === "pdus" || i.isPdu || i.isEbp || r === "structured cabling" || c === "cabling") return false;
+      return isDrcSwitch(i) || r === "server" || r === "firewall" || r === "workstation" ||
+             c.includes("server") || c.includes("firewall");
     });
 
     if (activeElectronics.length > 0) {
-      const activeWatts = activeElectronics.reduce((acc, it) => acc + ((it.baseWatts || 40) * (it.qty || 1)), 0);
-      const hasUps = closetItems.some(i => i.role === "UPS" || i.category === "ups" || i.type === "ups");
-      const upsItem = closetItems.find(i => i.role === "UPS" || i.category === "ups" || i.type === "ups");
+      const baseHeadendWatts = activeElectronics.reduce((acc, it) => {
+        const units = isDrcSwitch(it) ? getSwitchEffectiveUnits(it) : (parseInt(it.qty, 10) || 1);
+        const unitW = Number(it.baseWatts ?? it.powerConsumptionWatts ?? 40) || 40;
+        return acc + (unitW * units);
+      }, 0);
+
+      // Include PoE load drawn from switches in this closet
+      const closetSwitchIds = new Set(activeElectronics.filter(isDrcSwitch).map(s => s.instanceId));
+      let closetPoeLoadWatts = 0;
+      projectBOM.forEach(dev => {
+        if (!dev || dev.parentInstanceId || isDrcSwitch(dev)) return;
+        const pwr = (typeof PortEngine !== "undefined") ? PortEngine.getDevicePowerSource(dev) : (dev.powerSource || "poe_switch");
+        if (pwr !== "poe_switch") return;
+        const devLoc = FacilityStore.normalize(dev.closetName || dev.rackId || "");
+        if (closetSwitchIds.has(dev.uplinkTargetId) || devLoc === normLoc) {
+          const w = Number(dev.poeWattsDrawn ?? dev.powerConsumptionWatts ?? dev.baseWatts ?? 15) || 15;
+          closetPoeLoadWatts += w * (parseInt(dev.qty, 10) || 1);
+        }
+      });
+
+      const activeWatts = Math.round(baseHeadendWatts + (closetPoeLoadWatts > 0 ? (closetPoeLoadWatts / 0.90) : 0));
+      const activeVa = Math.round(activeWatts / 0.92);
+      const closetUpsUnits = closetItems.filter(i => (i.role === "UPS" || i.category === "ups" || i.type === "ups") && !i.isEbp && !i.isPdu);
+      const hasUps = closetUpsUnits.length > 0;
+      const upsItem = closetUpsUnits[0] || null;
 
       if (isNemaEnclosure) {
         // NEMA / INDUSTRIAL ENCLOSURE POWER RULES
@@ -573,7 +801,6 @@ function auditProjectHealth() {
             });
           }
         } else if (drcPowerInScope) {
-          // Unbacked outdoor NEMA box: Provide non-blocking engineering advisory
           issues.push({
             id: `nema_unbacked_advisory_${normLoc.replace(/[^a-zA-Z0-9]/g, '_')}`,
             category: "power",
@@ -601,11 +828,70 @@ function auditProjectHealth() {
             badgeText: "NO UPS BACKUP"
           });
         } else {
-          // If access control is present in this location, evaluate 4-hour standby compliance
+          // 7A. UPS Watt / VA Capacity Overload Audit
+          let totalUpsCapWatts = 0;
+          let totalUpsCapVa = 0;
+          let totalUpsUnitsCount = 0;
+          closetUpsUnits.forEach(u => {
+            const catU = lookupUpsOrPduCatalog(u);
+            const uQty = parseInt(u.qty, 10) || 1;
+            const unitW = Number(u.maxCapacityWatts || u.powerWatts || catU?.maxCapacityWatts || catU?.powerWatts || 1000);
+            const unitVa = Number(u.va || catU?.va || Math.round(unitW / 0.9));
+            totalUpsCapWatts += unitW * uQty;
+            totalUpsCapVa += unitVa * uQty;
+            totalUpsUnitsCount += uQty;
+          });
+
+          if (activeWatts > totalUpsCapWatts || activeVa > totalUpsCapVa) {
+            issues.push({
+              id: `ups_capacity_overload_${normLoc.replace(/[^a-zA-Z0-9]/g, '_')}`,
+              category: "power",
+              severity: "critical",
+              priority: 1,
+              title: `UPS Capacity Overload in ${normLoc}`,
+              summary: `Closet load (${activeWatts}W / ${activeVa}VA) exceeds quoted UPS capacity (${Math.round(totalUpsCapWatts)}W / ${Math.round(totalUpsCapVa)}VA)`,
+              details: `Total operating AC load in ${normLoc} exceeds the maximum inverter watt/VA rating of the quoted UPS (${upsItem.model}). The UPS will trip into immediate overload bypass or fault shutdown during a utility outage. Add an additional UPS or upgrade to a higher-kVA unit.`,
+              actionLabel: `+ Add Additional 2200VA UPS to ${normLoc}`,
+              actionFn: `quickAddUpsToCloset('${safeJsArg(normLoc)}')`,
+              badgeText: `${activeWatts - Math.round(totalUpsCapWatts)}W OVER UPS`
+            });
+          }
+
+          // 7B. UL 294 4-Hour (240 min) Standby Compliance Evaluation
           const hasAcs = closetItems.some(i => (i.role || '').toLowerCase().includes("access") || (i.category || '').toLowerCase().includes("access"));
           if (hasAcs) {
-            const hasEbp = closetItems.some(i => i.role === "Battery Pack" || i.type === "ebp" || i.isEbp);
-            if (!hasEbp) {
+            const quotedEbpQty = closetItems
+              .filter(i => i.role === "Battery Pack" || i.type === "ebp" || i.isEbp)
+              .reduce((sum, e) => sum + (parseInt(e.qty, 10) || 1), 0);
+
+            if (typeof NetworkSizer !== "undefined" && typeof NetworkSizer.calculateUPSPlan === "function" && upsItem) {
+              const upsPlan = NetworkSizer.calculateUPSPlan(Math.max(1, activeWatts), {
+                selectedModelSku: upsItem.sku || upsItem.id,
+                connectedWatts: Math.max(1, activeWatts),
+                loadMode: "connected",
+                targetRuntimeMinutes: 240
+              });
+              const ebpPerUps = quotedEbpQty / Math.max(1, totalUpsUnitsCount);
+              const actualRuntimeMin = Math.round((upsPlan.internalRuntime + (upsPlan.hasEbpSupport ? (ebpPerUps * upsPlan.addedTimePerEbp) : 0)) * 10) / 10;
+
+              if (actualRuntimeMin < 240) {
+                const reqTotalEbp = (upsPlan.hasEbpSupport && upsPlan.addedTimePerEbp > 0)
+                  ? Math.ceil(((240 - upsPlan.internalRuntime) / upsPlan.addedTimePerEbp) * Math.max(1, totalUpsUnitsCount))
+                  : (quotedEbpQty + 1);
+                const missingEbp = Math.max(1, reqTotalEbp - quotedEbpQty);
+                issues.push({
+                  id: `ups_standby_deficit_${normLoc.replace(/[^a-zA-Z0-9]/g, '_')}`,
+                  category: "power",
+                  severity: "warning",
+                  title: `UL 294 4-Hour Standby Deficit in ${normLoc} (${actualRuntimeMin} min Est.)`,
+                  summary: `Access control equipment in ${normLoc} achieves ${actualRuntimeMin} min standby @ ${activeWatts}W (UL 294 requires 240 min / 4.0 hrs)`,
+                  details: `Electronic life-safety and card access hardware in ${normLoc} requires 4.0 hours (240 minutes) of reserve battery standby under utility power loss per UL 294 / NFPA 731. Current UPS + ${quotedEbpQty}x EBP configuration provides ~${actualRuntimeMin} minutes.`,
+                  actionLabel: `+ Add ${missingEbp}x External Battery Pack${missingEbp > 1 ? 's' : ''} to ${normLoc}`,
+                  actionFn: `quickAddEbpToCloset('${safeJsArg(normLoc)}', ${missingEbp})`,
+                  badgeText: `${actualRuntimeMin}M < 240M UL294`
+                });
+              }
+            } else if (quotedEbpQty === 0) {
               issues.push({
                 id: `ups_standby_deficit_${normLoc.replace(/[^a-zA-Z0-9]/g, '_')}`,
                 category: "power",
@@ -626,14 +912,16 @@ function auditProjectHealth() {
     // =========================================================================
     // RULE 8: 3-WAY POWER / UPS / PDU PLUG & VOLTAGE COMPATIBILITY AUDIT
     // =========================================================================
-    const upsList = closetItems.filter(i => i.role === "UPS" || i.category === "ups" || i.type === "ups");
-    const pduList = closetItems.filter(i => (i.role || '').toLowerCase().includes("pdu") || (i.category || '').toLowerCase().includes("pdu") || (i.model || '').toLowerCase().includes("pdu"));
+    const upsList = closetItems.filter(i => (i.role === "UPS" || i.category === "ups" || i.type === "ups") && !i.isEbp && !i.isPdu);
+    const pduList = closetItems.filter(i => (i.role || '').toLowerCase().includes("pdu") || (i.category || '').toLowerCase().includes("pdu") || (i.model || '').toLowerCase().includes("pdu") || i.isPdu);
 
     // 8A. UPS Input Plug vs Facility Branch Circuit
     upsList.forEach(ups => {
+      const catUps = lookupUpsOrPduCatalog(ups);
       const modelStr = (ups.model || '').toLowerCase();
-      const is30AUps = modelStr.includes("3000") || modelStr.includes("3k") || modelStr.includes("5000") || modelStr.includes("5k");
-      const is208VUps = modelStr.includes("208v") || modelStr.includes("230v") || modelStr.includes("srt");
+      const circuitAmps = Number(ups.inputCircuitAmps || catUps?.inputCircuitAmps || 0);
+      const is30AUps = circuitAmps >= 30 || modelStr.includes("3000") || modelStr.includes("3k") || modelStr.includes("5000") || modelStr.includes("5k");
+      const is208VUps = resolvePowerNominalVoltage(ups) >= 200;
 
       if (is30AUps) {
         const expectedPlug = is208VUps ? "NEMA L6-30P (208V 30A)" : "NEMA L5-30P (120V 30A)";
@@ -655,11 +943,13 @@ function auditProjectHealth() {
     if (upsList.length > 0 && pduList.length > 0) {
       upsList.forEach(ups => {
         pduList.forEach(pdu => {
-          const upsModelLower = (ups.model || '').toLowerCase();
-          const pduModelLower = (pdu.model || '').toLowerCase();
+          const catUps = lookupUpsOrPduCatalog(ups);
+          const catPdu = lookupUpsOrPduCatalog(pdu);
+          const upsModelLower = `${ups.sku || ''} ${ups.model || ''}`.toLowerCase();
+          const pduModelLower = `${pdu.sku || ''} ${pdu.model || ''}`.toLowerCase();
 
-          const isUps208V = upsModelLower.includes("208v") || upsModelLower.includes("240v") || upsModelLower.includes("srt");
-          const isPdu208V = pduModelLower.includes("208v") || pduModelLower.includes("240v") || pduModelLower.includes("c13 & (4) c19") || pduModelLower.includes("l6-30");
+          const isUps208V = resolvePowerNominalVoltage(ups) >= 200;
+          const isPdu208V = resolvePowerNominalVoltage(pdu) >= 200;
 
           // Voltage Mismatch
           if (isUps208V !== isPdu208V) {
@@ -677,8 +967,10 @@ function auditProjectHealth() {
           }
 
           // Plug Mismatch: 30A PDU on 15A/20A UPS
-          const isPdu30A = pduModelLower.includes("30a") || pduModelLower.includes("l5-30") || pduModelLower.includes("l6-30");
-          const isUps30A = upsModelLower.includes("3000") || upsModelLower.includes("3k") || upsModelLower.includes("5000") || upsModelLower.includes("5k");
+          const pduAmps = Number(pdu.inputCircuitAmps || catPdu?.inputCircuitAmps || 0);
+          const upsAmps = Number(ups.inputCircuitAmps || catUps?.inputCircuitAmps || 0);
+          const isPdu30A = pduAmps >= 30 || pduModelLower.includes("30a") || pduModelLower.includes("l5-30") || pduModelLower.includes("l6-30") || pduModelLower.includes("mbp3000");
+          const isUps30A = upsAmps >= 30 || upsModelLower.includes("3000") || upsModelLower.includes("3k") || upsModelLower.includes("5000") || upsModelLower.includes("5k");
 
           if (isPdu30A && !isUps30A) {
             issues.push({
@@ -701,19 +993,33 @@ function auditProjectHealth() {
     if (pduList.length > 0) {
       let totalOutletsAvailable = 0;
       pduList.forEach(pdu => {
-        const desc = (pdu.model || '') + ' ' + (pdu.description || '');
-        const match = desc.match(/\((\d+)\)\s*c13/i) || desc.match(/(\d+)\s*outlets/i) || desc.match(/(\d+)x/i);
-        const outlets = match ? parseInt(match[1], 10) : 8;
-        totalOutletsAvailable += outlets * (pdu.qty || 1);
+        const catPdu = lookupUpsOrPduCatalog(pdu);
+        let outlets = Number(pdu.outletsCount || pdu.portCount || catPdu?.outletsCount || catPdu?.portCount || 0);
+        if (!outlets) {
+          const desc = `${pdu.model || ''} ${pdu.description || ''} ${pdu.receptacles || ''} ${catPdu?.receptacles || ''}`;
+          const match = desc.match(/\((\d+)\)\s*c13/i) || desc.match(/(\d+)\s*outlets/i) || desc.match(/(\d+)x\s*(?:nema|5-|c13|c19|iec)/i) || desc.match(/(\d+)x/i);
+          outlets = match ? parseInt(match[1], 10) : 8;
+        }
+        totalOutletsAvailable += outlets * (parseInt(pdu.qty, 10) || 1);
       });
 
-      // Count required power cords (dual-PSU switches and servers require 2 outlets each)
+      // Count required AC power cords across AC-powered closet equipment (skipping passive items & PoE edge devices)
       let requiredPowerCords = 0;
       closetItems.forEach(item => {
-        if (item.role === "UPS" || item.role === "Battery Pack" || (item.role || '').toLowerCase().includes("pdu")) return;
-        const qty = item.qty || 1;
-        const isDualPsu = item.dualPowerSupply || item.dualPsu || (item.model || '').toLowerCase().includes("redundant");
-        requiredPowerCords += (isDualPsu ? 2 : 1) * qty;
+        if (item.isEnclosureFrame || item.role === "UPS" || item.role === "Battery Pack" || item.isEbp || item.isPdu || (item.role || '').toLowerCase().includes("pdu")) return;
+        const cat = String(item.category || "").toLowerCase();
+        const role = String(item.role || "").toLowerCase();
+        if (cat === "cabling" || cat === "vms_software" || cat === "licensing" || role === "structured cabling" || role === "optics & dac" || /license|subscription|maintenance/i.test(role)) return;
+        const pwrSrc = (typeof PortEngine !== "undefined" && typeof PortEngine.getDevicePowerSource === "function")
+          ? PortEngine.getDevicePowerSource(item)
+          : (item.powerSource || "internal_psu");
+        if (pwrSrc === "passive" || pwrSrc === "poe_switch" || pwrSrc === "dedicated_dc" || pwrSrc === "solar_battery") return;
+
+        const units = isDrcSwitch(item) ? getSwitchEffectiveUnits(item) : (parseInt(item.qty, 10) || 1);
+        const cordsPerUnit = (item.tertiaryPsuSku && item.tertiaryPsuSku !== "none")
+          ? 3
+          : ((item.dualPowerSupply || item.dualPsu || item.hasRedundantPsu || (item.secondaryPsuSku && item.secondaryPsuSku !== "none") || (item.model || '').toLowerCase().includes("redundant")) ? 2 : 1);
+        requiredPowerCords += cordsPerUnit * units;
       });
 
       if (requiredPowerCords > totalOutletsAvailable && totalOutletsAvailable > 0) {
@@ -917,6 +1223,9 @@ function auditProjectHealth() {
   // Outdoor high-power cameras (>30W, 802.3bt) require 802.3bt-certified surge protection
   // =========================================================================
   const outdoorBtCameras = [];
+  let outdoorBtCount = 0;
+  const seenOutdoorBtInstanceIds = new Set();
+
   if (typeof facilityFloors !== "undefined" && Array.isArray(facilityFloors)) {
     facilityFloors.forEach(fl => {
       if (!fl.nodes || !Array.isArray(fl.nodes)) return;
@@ -929,42 +1238,54 @@ function auditProjectHealth() {
         const locLower = ((dev.spaceName || '') + ' ' + (dev.label || '') + ' ' + (target.model || '')).toLowerCase();
         const isOutdoor = isOutdoorFloor || target.outdoor || target.isOutdoor || locLower.includes("outdoor") || locLower.includes("pole") || locLower.includes("exterior");
 
-        const watts = target.poeWattsDrawn || target.powerConsumptionWatts || target.baseWatts || 15;
-        const isBt = watts > 30 || target.poeStandard === "bt" || (target.model || '').toLowerCase().includes("ptz") || (target.model || '').toLowerCase().includes("multi-sensor") || (target.model || '').toLowerCase().includes("bt-90w");
+        const watts = Number(target.poeWattsDrawn ?? target.powerConsumptionWatts ?? target.baseWatts ?? 15) || 15;
+        const peakWatts = Number(target.maxPowerWatts || watts) || watts;
+        const poeStdStr = `${target.poeStandard || ""} ${target.poeStandardRequired || ""} ${target.poeClass || ""}`;
+        const isBt = peakWatts > 30 || /bt|upoe|60w|90w|class\s*[5678]/i.test(poeStdStr) || (target.model || '').toLowerCase().includes("bt-90w");
 
         if (isOutdoor && isBt) {
-          outdoorBtCameras.push({ dev, bomItem, watts });
+          if (bomItem && bomItem.instanceId) seenOutdoorBtInstanceIds.add(bomItem.instanceId);
+          outdoorBtCameras.push({ dev, bomItem, watts: peakWatts });
+          outdoorBtCount += 1;
         }
       });
     });
   }
 
-  // Also check BOM items for outdoor bt cameras
+  // Also check BOM items for outdoor bt cameras not already counted via floorplan nodes
   projectBOM.forEach(item => {
     if (item.parentInstanceId) return;
+    if (seenOutdoorBtInstanceIds.has(item.instanceId)) return;
+    const catLower = String(item.category || '').toLowerCase();
+    const roleLower = String(item.role || '').toLowerCase();
     const modelLower = (item.model || '').toLowerCase();
-    const isCam = item.category === "cameras" || item.role === "Camera" || modelLower.includes("camera") || modelLower.includes("ptz");
-    const isOutdoor = item.outdoor === true || (item.closetName || '').toLowerCase().includes("pole") || (item.closetName || '').toLowerCase().includes("outdoor") || modelLower.includes("outdoor") || modelLower.includes("ptz");
-    const watts = item.poeWattsDrawn || item.powerConsumptionWatts || item.baseWatts || 15;
-    const isBt = watts > 30 || item.poeStandard === "bt" || modelLower.includes("ptz") || modelLower.includes("multi-sensor");
+    if (catLower === "vms_software" || catLower === "licensing" || /license|subscription|maintenance/i.test(roleLower)) return;
+
+    const isCam = catLower === "cameras" || catLower === "camera" || item.role === "Camera" || modelLower.includes("camera") || modelLower.includes("ptz");
+    const isOutdoor = item.outdoor === true || item.isOutdoor === true || (item.closetName || '').toLowerCase().includes("pole") || (item.closetName || '').toLowerCase().includes("outdoor") || modelLower.includes("outdoor");
+    const watts = Number(item.poeWattsDrawn ?? item.powerConsumptionWatts ?? item.baseWatts ?? 15) || 15;
+    const peakWatts = Number(item.maxPowerWatts || watts) || watts;
+    const poeStdStr = `${item.poeStandard || ""} ${item.poeStandardRequired || ""} ${item.poeClass || ""}`;
+    const isBt = peakWatts > 30 || /bt|upoe|60w|90w|class\s*[5678]/i.test(poeStdStr) || modelLower.includes("bt-90w");
 
     if (isCam && isOutdoor && isBt) {
-      if (!outdoorBtCameras.some(c => c.bomItem && c.bomItem.instanceId === item.instanceId)) {
-        outdoorBtCameras.push({ dev: null, bomItem: item, watts });
-      }
+      seenOutdoorBtInstanceIds.add(item.instanceId);
+      outdoorBtCameras.push({ dev: null, bomItem: item, watts: peakWatts });
+      outdoorBtCount += (parseInt(item.qty, 10) || 1);
     }
   });
 
-  if (outdoorBtCameras.length > 0) {
-    const hasBtSurge = projectBOM.some(i =>
+  if (outdoorBtCount > 0) {
+    const quotedSurgeQty = projectBOM.filter(i =>
       (i.sku || '').includes("SURGE-POE-BT") ||
-      (i.role === "Surge Protection" && (i.poeStandard === "bt" || i.poeWattsMax >= 60)) ||
+      (i.role === "Surge Protection" && (/bt/i.test(i.poeStandard || '') || Number(i.poeWattsMax) >= 60)) ||
       ((i.model || '').toLowerCase().includes("surge") && ((i.model || '').toLowerCase().includes("bt") || (i.model || '').toLowerCase().includes("90w")))
-    );
+    ).reduce((sum, i) => sum + (parseInt(i.qty, 10) || 1), 0);
 
-    if (!hasBtSurge) {
+    if (quotedSurgeQty < outdoorBtCount) {
+      const missingSurge = outdoorBtCount - quotedSurgeQty;
       const topDev = outdoorBtCameras[0];
-      const devName = topDev.bomItem ? (topDev.bomItem.friendlyName || topDev.bomItem.model) : (topDev.dev ? (topDev.dev.label || topDev.dev.name) : "Outdoor PTZ Camera");
+      const devName = topDev.bomItem ? (topDev.bomItem.friendlyName || topDev.bomItem.model) : (topDev.dev ? (topDev.dev.label || topDev.dev.name) : "Outdoor High-PoE Camera");
       issues.push({
         id: `outdoor_surge_bt_mismatch_${topDev.dev ? topDev.dev.id : (topDev.bomItem ? topDev.bomItem.instanceId : 'bt')}`,
         category: "poe",
@@ -975,12 +1296,12 @@ function auditProjectHealth() {
         conflictBadge: "EQUIPMENT COMPATIBILITY CONFLICT",
         standardsReference: "TOW Camera Standards p. 7 / TOW Cabling p. 5",
         title: `Surge Compatibility Conflict: 802.3bt High-Power Outdoor Camera (${devName})`,
-        summary: `${outdoorBtCameras.length} outdoor 802.3bt device(s) drawing >30W require certified 802.3bt (up to 90W) surge suppressors`,
+        summary: `${outdoorBtCount} outdoor 802.3bt device(s) drawing >30W require certified 802.3bt (up to 90W) surge suppressors (${quotedSurgeQty} quoted, ${missingSurge} missing)`,
         details: `Per TOW Camera Installation Standards (p. 7) and TOW Structured Cabling Standards (p. 5), all external copper communication cables entering or leaving a building must pass through surge protection bonded to #10 AWG copper ground. For high-power PTZ and multi-sensor cameras drawing 60W-90W (802.3bt 4-pair), surge suppressors must be certified for 802.3bt power delivery. Standard 15W/30W suppressors falsely clamp voltages under 4-pair 54V-57V load, burning out suppressor diodes and causing cameras to power-cycle during PTZ motor or IR heater activation.`,
-        conflictDetails: `Industry Norm Shortcut: Installers routinely deploy standard 30W PoE surge protectors on all outdoor drops. On 802.3bt high-power cameras, standard protectors clamp prematurely, causing intermittent reboot cycles or thermal burnout. Deploy an 802.3bt-certified surge suppressor (DITEK SURGE-POE-BT90).`,
-        actionLabel: `+ Add 802.3bt 90W Outdoor Surge Protector`,
+        conflictDetails: `Industry Norm Shortcut: Installers routinely deploy standard 30W PoE surge protectors on all outdoor drops. On 802.3bt high-power cameras, standard protectors clamp prematurely, causing intermittent reboot cycles or thermal burnout. Deploy ${missingSurge}x 802.3bt-certified surge suppressor(s) (DITEK SURGE-POE-BT90).`,
+        actionLabel: `+ Add ${missingSurge}x 802.3bt 90W Outdoor Surge Protector${missingSurge > 1 ? 's' : ''}`,
         actionFn: `quickAdd8023btSurgeProtector('${safeJsArg(topDev.dev ? topDev.dev.id : (topDev.bomItem ? topDev.bomItem.instanceId : ''))}')`,
-        badgeText: "802.3bt SURGE REQ"
+        badgeText: `${missingSurge} SURGE SHORT`
       });
     }
   }
@@ -2053,12 +2374,121 @@ function autoAssignFloorDropToNearestCloset(floorId, devId) {
   }
 }
 
+function attachDrcMerakiLicenseIfRequired(parentSwitchItem) {
+  if (!parentSwitchItem || parentSwitchItem.vendor !== "Meraki") return;
+  parentSwitchItem.selectedMgmtProfile = "cloud";
+  const term = (typeof globalSelectedTerm !== "undefined" && globalSelectedTerm) ? globalSelectedTerm : "1YR";
+  if (typeof applyManagementSubscription === "function") {
+    applyManagementSubscription(parentSwitchItem.instanceId, "cloud", term);
+  }
+  const hasLic = projectBOM.some(ch => ch.parentInstanceId === parentSwitchItem.instanceId && (ch.role === "Mgmt License" || ch.role === "Security License"));
+  if (!hasLic) {
+    const msrpByTerm = { "1YR": 180, "3YR": 360, "5YR": 540, "7YR": 756, "10YR": 1080 };
+    projectBOM.push({
+      instanceId: `mgmt-${parentSwitchItem.instanceId}`,
+      parentInstanceId: parentSwitchItem.instanceId,
+      id: `LIC-MS-${term}`,
+      model: `Meraki Dashboard Enterprise License (Mandatory) (${term})`,
+      sku: `LIC-MS-${term}`,
+      role: "Mgmt License",
+      vendor: "Meraki",
+      msrp: msrpByTerm[term] || 180,
+      poeBudget: 0,
+      baseWatts: 0,
+      closetName: parentSwitchItem.closetName,
+      rackId: parentSwitchItem.rackId,
+      qty: parseInt(parentSwitchItem.qty, 10) || 1
+    });
+  }
+}
+
+function computeDrcClosetDropAndPortTotals(targetLoc) {
+  const normLoc = (typeof FacilityStore !== "undefined" && typeof FacilityStore.normalize === "function")
+    ? FacilityStore.normalize(targetLoc)
+    : String(targetLoc || "").trim();
+
+  let dropsInCloset = 0;
+  if (typeof facilityFloors !== "undefined" && Array.isArray(facilityFloors)) {
+    facilityFloors.forEach(fl => {
+      if (!fl.nodes) return;
+      const flClosets = fl.nodes.filter(n => n.type === "closet");
+      const closetNode = flClosets.find(n => (typeof FacilityStore !== "undefined" ? FacilityStore.normalize(n.name) : n.name) === normLoc);
+      if (closetNode) {
+        const isFirstClosetOnFloor = flClosets[0] && flClosets[0].id === closetNode.id;
+        dropsInCloset += fl.nodes.filter(n =>
+          n.type === "device" &&
+          (n.assignedClosetId === closetNode.id || (!n.assignedClosetId && isFirstClosetOnFloor))
+        ).length;
+      }
+    });
+  }
+
+  const bomDropsCount = projectBOM.filter(i => {
+    if (!i || i.parentInstanceId) return false;
+    const cat = String(i.category || "").toLowerCase();
+    const role = String(i.role || "").toLowerCase();
+    if (cat === "vms_software" || cat === "licensing" || cat === "license" || cat === "software" || /license|subscription|maintenance/i.test(role)) return false;
+    const isEdgeDrop = (
+      i.role === "Camera" ||
+      i.role === "Access Control" ||
+      i.role === "Intercom" ||
+      i.role === "Wireless Bridge" ||
+      i.role === "Access Point" ||
+      role.includes("wireless") ||
+      cat === "cameras" ||
+      cat === "camera" ||
+      cat === "access_control" ||
+      cat === "wireless"
+    );
+    const iLoc = (typeof FacilityStore !== "undefined" && typeof FacilityStore.normalize === "function")
+      ? FacilityStore.normalize(i.closetName || i.rackId)
+      : String(i.closetName || i.rackId || "").trim();
+    return isEdgeDrop && iLoc === normLoc;
+  }).reduce((sum, i) => sum + (parseInt(i.qty, 10) || 1), 0);
+
+  const totalDrops = Math.max(dropsInCloset, bomDropsCount);
+
+  let totalSwitchPorts = 0;
+  let totalPanelPorts = 0;
+  projectBOM.forEach(i => {
+    if (!i) return;
+    const iLoc = (typeof FacilityStore !== "undefined" && typeof FacilityStore.normalize === "function")
+      ? FacilityStore.normalize(i.closetName || i.rackId)
+      : String(i.closetName || i.rackId || "").trim();
+    if (iLoc !== normLoc) return;
+
+    const cat = String(i.category || "").toLowerCase();
+    const role = String(i.role || "").trim();
+    const isSw = !i.parentInstanceId && cat !== "cabling" && cat !== "infrastructure" && role !== "Structured Cabling" &&
+      (typeof isNetworkSwitchItem === "function"
+        ? isNetworkSwitchItem(i)
+        : (role === "Access" || role === "Aggregation" || role === "Core" || role === "Core & Agg" || /\bswitch\b/i.test(i.model || "")));
+    if (isSw) {
+      const q = Math.max(1, parseInt(i.qty, 10) || 1);
+      const units = (i.stackedUnits && i.stackedUnits >= 2) ? Math.max(i.stackedUnits, q) : q;
+      const copper = (typeof getSwitchCopperPortCount === "function") ? getSwitchCopperPortCount(i) : (parseInt(i.ports, 10) || 24);
+      totalSwitchPorts += copper * units;
+    }
+
+    if ((i.role === "Structured Cabling" || cat === "cabling" || i.source === "switch_standard_pod" || i.source === "stack_patch_panel") && /patch panel/i.test(i.model || "")) {
+      const pPorts = parseInt(i.ports, 10) || ((i.model || "").includes("48") ? 48 : 24);
+      totalPanelPorts += pPorts * (parseInt(i.qty, 10) || 1);
+    }
+  });
+
+  return { normLoc, totalDrops, totalSwitchPorts, totalPanelPorts };
+}
+
 function quickAddSwitchToCloset(targetLoc) {
   if (typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return;
   const rec = getContextAwarePoERecommendation();
   const sw = rec.switchItem;
+  const { normLoc, totalDrops, totalSwitchPorts } = computeDrcClosetDropAndPortTotals(targetLoc);
+  const deficit = Math.max(0, totalDrops - totalSwitchPorts);
+  const unitCapacity = (typeof getSwitchCopperPortCount === "function" ? getSwitchCopperPortCount(sw) : (parseInt(sw.ports, 10) || 24)) || 24;
+  const countNeeded = Math.max(1, Math.ceil((deficit || unitCapacity) / unitCapacity));
 
-  projectBOM.push({
+  const newSw = {
     instanceId: `sw-cap-${Date.now()}`,
     id: sw.sku,
     model: sw.model,
@@ -2072,11 +2502,17 @@ function quickAddSwitchToCloset(targetLoc) {
     rackUnits: 1,
     depthInches: 13.8,
     uplinkMode: "single",
-    qty: 1,
-    closetName: targetLoc,
-    rackId: targetLoc,
+    selectedMgmtProfile: sw.vendor === "Meraki" ? "cloud" : "standalone",
+    qty: countNeeded,
+    closetName: normLoc || targetLoc,
+    rackId: normLoc || targetLoc,
     rackSlot: null
-  });
+  };
+  projectBOM.push(newSw);
+  if (typeof PortEngine !== "undefined" && typeof PortEngine.initSwitchPorts === "function") {
+    PortEngine.initSwitchPorts(newSw);
+  }
+  attachDrcMerakiLicenseIfRequired(newSw);
 
   if (typeof FacilityStore !== "undefined" && typeof FacilityStore.notifyWorkspaceChange === "function") {
     FacilityStore.notifyWorkspaceChange();
@@ -2084,12 +2520,15 @@ function quickAddSwitchToCloset(targetLoc) {
   updateBOMView();
   updateProjectHealthUI();
   if (typeof showToast === "function") {
-    showToast(`Added ${sw.vendor} 24-Port Switch to ${targetLoc}`);
+    showToast(`Added ${countNeeded}x ${sw.vendor} 24-Port Switch to ${targetLoc}`);
   }
 }
 
 function quickAddPatchPanelToCloset(targetLoc) {
   if (typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return;
+  const { normLoc, totalDrops, totalPanelPorts } = computeDrcClosetDropAndPortTotals(targetLoc);
+  const deficit = Math.max(0, totalDrops - totalPanelPorts);
+  const panelsNeeded = Math.max(1, Math.ceil((deficit || 24) / 24));
 
   projectBOM.push({
     instanceId: `panel-${Date.now()}`,
@@ -2102,9 +2541,9 @@ function quickAddPatchPanelToCloset(targetLoc) {
     msrp: 68,
     ports: 24,
     rackUnits: 1,
-    qty: 1,
-    closetName: targetLoc,
-    rackId: targetLoc,
+    qty: panelsNeeded,
+    closetName: normLoc || targetLoc,
+    rackId: normLoc || targetLoc,
     rackSlot: null
   });
 
@@ -2114,7 +2553,7 @@ function quickAddPatchPanelToCloset(targetLoc) {
   updateBOMView();
   updateProjectHealthUI();
   if (typeof showToast === "function") {
-    showToast(`Added 24-Port Modular Keystone Patch Panel to ${targetLoc}`);
+    showToast(`Added ${panelsNeeded}x 24-Port Modular Keystone Patch Panel to ${targetLoc}`);
   }
 }
 
@@ -2272,6 +2711,7 @@ function autoFixUnassignedGear() {
   const targetLoc = locations.find(l => l.includes("MDF") || l.includes("Rack-1")) || locations[0] || "MDF • Rack-1";
 
   let fixedCount = 0;
+  const reassignedParentIds = new Set();
   projectBOM.forEach(item => {
     if (item.parentInstanceId) return;
     if (item.role === "Structured Cabling" || item.role === "Optics & DAC" || item.role?.includes("License")) return;
@@ -2280,9 +2720,19 @@ function autoFixUnassignedGear() {
       item.closetName = targetLoc;
       item.rackId = targetLoc;
       item.rackSlot = null;
+      reassignedParentIds.add(item.instanceId);
       fixedCount++;
     }
   });
+
+  if (reassignedParentIds.size > 0) {
+    projectBOM.forEach(ch => {
+      if (ch && ch.parentInstanceId && reassignedParentIds.has(ch.parentInstanceId)) {
+        ch.closetName = targetLoc;
+        ch.rackId = targetLoc;
+      }
+    });
+  }
 
   if (typeof FacilityStore !== "undefined" && typeof FacilityStore.notifyWorkspaceChange === "function") {
     FacilityStore.notifyWorkspaceChange();
@@ -2405,14 +2855,21 @@ function getContextAwarePoERecommendation() {
     const loc = FacilityStore.normalize(item.closetName || item.rackId);
     if (!closetBudgets[loc]) closetBudgets[loc] = { supply: 0, demand: 0 };
 
-    if (item.role === "Access" || item.role === "Aggregation" || (item.model || '').includes("Switch")) {
-      const units = (item.stackedUnits && item.stackedUnits >= 2) ? item.stackedUnits : (item.qty || 1);
-      closetBudgets[loc].supply += (item.poeBudget || 0) * units;
+    const cat = String(item.category || "").toLowerCase();
+    const isSw = cat !== "cabling" && cat !== "infrastructure" && item.role !== "Structured Cabling" &&
+      (typeof isNetworkSwitchItem === "function"
+        ? isNetworkSwitchItem(item)
+        : (item.role === "Access" || item.role === "Aggregation" || item.role === "Core" || item.role === "Core & Agg" || /\bswitch\b/i.test(item.model || "")));
+
+    if (isSw && !(item.powerSource === "poe_switch" || item.isPoEPowered)) {
+      const q = Math.max(1, parseInt(item.qty, 10) || 1);
+      const units = (item.stackedUnits && item.stackedUnits >= 2) ? Math.max(item.stackedUnits, q) : q;
+      closetBudgets[loc].supply += (Number(item.poeBudget) || 0) * units;
     } else if (item.role !== "Structured Cabling" && item.role !== "Optics & DAC" && !item.role?.includes("License")) {
       const pwr = (typeof PortEngine !== "undefined") ? PortEngine.getDevicePowerSource(item) : (item.powerSource || "poe_switch");
       if (pwr === "poe_switch") {
-        const draw = item.poeWattsDrawn || item.powerConsumptionWatts || item.baseWatts || 15;
-        closetBudgets[loc].demand += draw * (item.qty || 1);
+        const draw = Number(item.poeWattsDrawn ?? item.powerConsumptionWatts ?? item.baseWatts ?? 15) || 15;
+        closetBudgets[loc].demand += draw * (parseInt(item.qty, 10) || 1);
       }
     }
   });
@@ -2519,7 +2976,33 @@ function autoAddPoeSupplyOrSwitch() {
   const sw = rec.switchItem;
   const targetLoc = rec.targetCloset;
 
-  projectBOM.push({
+  let totalPoEAvailable = 0;
+  let activeConnectedPoE = 0;
+  projectBOM.forEach(item => {
+    if (!item || item.parentInstanceId) return;
+    const cat = String(item.category || "").toLowerCase();
+    const isSw = cat !== "cabling" && cat !== "infrastructure" && item.role !== "Structured Cabling" &&
+      (typeof isNetworkSwitchItem === "function"
+        ? isNetworkSwitchItem(item)
+        : (item.role === "Access" || item.role === "Aggregation" || item.role === "Core" || item.role === "Core & Agg" || /\bswitch\b/i.test(item.model || "")));
+    if (isSw && !(item.powerSource === "poe_switch" || item.isPoEPowered)) {
+      const q = Math.max(1, parseInt(item.qty, 10) || 1);
+      const units = (item.stackedUnits && item.stackedUnits >= 2) ? Math.max(item.stackedUnits, q) : q;
+      totalPoEAvailable += (Number(item.poeBudget) || 0) * units;
+    } else if (item.role !== "Structured Cabling" && item.role !== "Optics & DAC" && !String(item.role || "").includes("License")) {
+      const pwr = (typeof PortEngine !== "undefined") ? PortEngine.getDevicePowerSource(item) : (item.powerSource || "poe_switch");
+      if (pwr === "poe_switch") {
+        const draw = Number(item.poeWattsDrawn ?? item.powerConsumptionWatts ?? item.baseWatts ?? 15) || 15;
+        activeConnectedPoE += draw * (parseInt(item.qty, 10) || 1);
+      }
+    }
+  });
+
+  const deficit = Math.max(0, activeConnectedPoE - totalPoEAvailable);
+  const unitCapacity = Number(sw.poeBudget) || 370;
+  const countNeeded = Math.max(1, Math.ceil((deficit || unitCapacity) / unitCapacity));
+
+  const newSw = {
     instanceId: `sw-poe-high-${Date.now()}`,
     id: sw.sku,
     model: sw.model,
@@ -2528,16 +3011,22 @@ function autoAddPoeSupplyOrSwitch() {
     vendor: sw.vendor,
     msrp: sw.msrp,
     ports: sw.ports || 24,
-    poeBudget: sw.poeBudget || 370,
+    poeBudget: unitCapacity,
     baseWatts: sw.baseWatts || 45,
     rackUnits: 1,
     depthInches: 13.8,
     uplinkMode: "single",
-    qty: 1,
+    selectedMgmtProfile: sw.vendor === "Meraki" ? "cloud" : "standalone",
+    qty: countNeeded,
     closetName: targetLoc,
     rackId: targetLoc,
     rackSlot: null
-  });
+  };
+  projectBOM.push(newSw);
+  if (typeof PortEngine !== "undefined" && typeof PortEngine.initSwitchPorts === "function") {
+    PortEngine.initSwitchPorts(newSw);
+  }
+  attachDrcMerakiLicenseIfRequired(newSw);
 
   if (typeof FacilityStore !== "undefined" && typeof FacilityStore.notifyWorkspaceChange === "function") {
     FacilityStore.notifyWorkspaceChange();
@@ -2545,7 +3034,7 @@ function autoAddPoeSupplyOrSwitch() {
   updateBOMView();
   updateProjectHealthUI();
   if (typeof showToast === "function") {
-    showToast(`Added ${sw.vendor} ${sw.sku} (${sw.poeBudget}W PoE) to ${targetLoc} to resolve power deficit.`);
+    showToast(`Added ${countNeeded}x ${sw.vendor} ${sw.sku} (${unitCapacity * countNeeded}W PoE) to ${targetLoc} to resolve power deficit.`);
   }
 }
 
@@ -2554,6 +3043,7 @@ function autoFixAllProjectMisses() {
   if (audit.isHealthy) return;
 
   const hasUnassigned = audit.issues.some(i => i.id === "unassigned_equipment");
+  const hasMerakiLic = audit.issues.some(i => i.id === "meraki_cloud_license_missing");
   const hasLicenses = audit.issues.some(i => i.id === "missing_licenses");
   const hasDAC = audit.issues.some(i => i.id === "missing_stack_dac");
   const hasPoE = audit.issues.some(i => i.id === "poe_deficit");
@@ -2564,9 +3054,12 @@ function autoFixAllProjectMisses() {
   const hasBet = audit.issues.some(i => i.id.startsWith("osp_50ft_building_entry_limit"));
 
   if (hasUnassigned) autoFixUnassignedGear();
+  if (hasMerakiLic && typeof autoFixMerakiLicenses === "function") autoFixMerakiLicenses();
   if (hasLicenses) autoAddMissingLicenses();
   if (hasDAC) autoAddMissingDACCables();
   if (hasPoE) autoAddPoeSupplyOrSwitch();
+  audit.issues.filter(i => i.id.startsWith("closet_switch_deficit_") && i.closetName).forEach(ci => quickAddSwitchToCloset(ci.closetName));
+  audit.issues.filter(i => i.id.startsWith("closet_panel_deficit_") && i.closetName).forEach(ci => quickAddPatchPanelToCloset(ci.closetName));
   if (hasOutdoorCmp) quickConvertToOutdoorCable('all_outdoor');
   if (hasMaglock) {
     const magIssues = audit.issues.filter(i => i.id.startsWith("level3_maglock_violation_"));
@@ -2696,7 +3189,7 @@ function quickSwitchToFailSecureLock(targetId) {
 
   if (typeof facilityFloors !== "undefined" && Array.isArray(facilityFloors)) {
     facilityFloors.forEach(floor => {
-      (floor.nodes || []).filter(n => n.type === "device" && (n.id === targetId || n.instanceId === targetId)).forEach(dev => {
+      (floor.nodes || []).filter(n => n.type === "device" && targetId && (n.id === targetId || n.instanceId === targetId)).forEach(dev => {
         dev.lockType = "fail_secure_mortise";
         dev.lockModel = "HES 9600 Heavy-Duty Fail-Secure Surface Windstorm Strike";
       });
@@ -2704,9 +3197,10 @@ function quickSwitchToFailSecureLock(targetId) {
   }
 
   projectBOM.forEach(item => {
-    if (item.instanceId === targetId || (item.model || '').toLowerCase().includes("maglock")) {
+    if (targetId && item.instanceId === targetId) {
       item.model = "HES 9600 Series Heavy-Duty Fail-Secure Electric Strike (Windstorm & Fire-Rated)";
       item.sku = "HES-9600-630";
+      item.msrp = 525;
       item.failSecure = true;
       item.securityLevel = 3;
     }
@@ -2718,32 +3212,89 @@ function quickSwitchToFailSecureLock(targetId) {
   updateBOMView();
   updateProjectHealthUI();
   if (typeof showToast === "function") {
-    showToast(`Replaced Maglock with Fail-Secure Strike (TOW Egress & NFPA 101 Level 3 Compliant).`);
+    showToast(`Replaced Level 3 Maglock with HES 9600 Fail-Secure Strike ($525 MSRP).`);
   }
 }
 
 function quickAdd8023btSurgeProtector(targetId) {
-  if (typeof projectBOM === "undefined") return;
+  if (typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return;
 
-  const instId = `inst-surge-bt-${Date.now()}`;
-  projectBOM.push({
-    instanceId: instId,
-    id: "SURGE-POE-BT90",
-    sku: "SURGE-POE-BT90",
-    model: "DITEK 802.3bt 90W Industrial Gas Discharge PoE Surge Protector (DIN/Wall, #10 AWG Ground)",
-    name: "DITEK 802.3bt 90W Industrial Gas Discharge PoE Surge Protector",
-    vendor: "DITEK",
-    category: "accessories",
-    role: "Surge Protection",
-    poeStandard: "802.3bt",
-    poeWattsMax: 90,
-    groundWire: "#10 AWG Stranded Green",
-    msrp: 95,
-    qty: 1,
-    closetName: "MDF • Rack-1",
-    rackId: "MDF • Rack-1",
-    rackSlot: null
+  let outdoorBtCount = 0;
+  const seenInstanceIds = new Set();
+  const bomById = new Map();
+  projectBOM.forEach(it => { if (it && it.instanceId) bomById.set(it.instanceId, it); });
+
+  if (typeof facilityFloors !== "undefined" && Array.isArray(facilityFloors)) {
+    facilityFloors.forEach(fl => {
+      if (!fl.nodes || !Array.isArray(fl.nodes)) return;
+      const flLower = (fl.name || '').toLowerCase();
+      const isOutdoorFloor = flLower.includes("outdoor") || flLower.includes("exterior") || flLower.includes("perimeter") || flLower.includes("roof") || flLower.includes("pole");
+      fl.nodes.filter(n => n.type === "device").forEach(dev => {
+        const bomItem = dev.instanceId ? bomById.get(dev.instanceId) : null;
+        const target = bomItem || dev || {};
+        const locLower = ((dev.spaceName || '') + ' ' + (dev.label || '') + ' ' + (target.model || '')).toLowerCase();
+        const isOutdoor = isOutdoorFloor || target.outdoor || target.isOutdoor || locLower.includes("outdoor") || locLower.includes("pole") || locLower.includes("exterior");
+        const watts = Number(target.poeWattsDrawn ?? target.powerConsumptionWatts ?? target.baseWatts ?? 15) || 15;
+        const peakWatts = Number(target.maxPowerWatts || watts) || watts;
+        const poeStdStr = `${target.poeStandard || ""} ${target.poeStandardRequired || ""} ${target.poeClass || ""}`;
+        const isBt = peakWatts > 30 || /bt|upoe|60w|90w|class\s*[5678]/i.test(poeStdStr) || (target.model || '').toLowerCase().includes("bt-90w");
+        if (isOutdoor && isBt) {
+          if (bomItem && bomItem.instanceId) seenInstanceIds.add(bomItem.instanceId);
+          outdoorBtCount += 1;
+        }
+      });
+    });
+  }
+
+  projectBOM.forEach(item => {
+    if (!item || item.parentInstanceId || seenInstanceIds.has(item.instanceId)) return;
+    const catLower = String(item.category || '').toLowerCase();
+    const roleLower = String(item.role || '').toLowerCase();
+    const modelLower = (item.model || '').toLowerCase();
+    if (catLower === "vms_software" || catLower === "licensing" || /license|subscription|maintenance/i.test(roleLower)) return;
+    const isCam = catLower === "cameras" || catLower === "camera" || item.role === "Camera" || modelLower.includes("camera") || modelLower.includes("ptz");
+    const isOutdoor = item.outdoor === true || item.isOutdoor === true || (item.closetName || '').toLowerCase().includes("pole") || (item.closetName || '').toLowerCase().includes("outdoor") || modelLower.includes("outdoor");
+    const watts = Number(item.poeWattsDrawn ?? item.powerConsumptionWatts ?? item.baseWatts ?? 15) || 15;
+    const peakWatts = Number(item.maxPowerWatts || watts) || watts;
+    const poeStdStr = `${item.poeStandard || ""} ${item.poeStandardRequired || ""} ${item.poeClass || ""}`;
+    const isBt = peakWatts > 30 || /bt|upoe|60w|90w|class\s*[5678]/i.test(poeStdStr) || modelLower.includes("bt-90w");
+    if (isCam && isOutdoor && isBt) {
+      seenInstanceIds.add(item.instanceId);
+      outdoorBtCount += (parseInt(item.qty, 10) || 1);
+    }
   });
+
+  const quotedSurgeQty = projectBOM.filter(i =>
+    (i.sku || '').includes("SURGE-POE-BT") ||
+    (i.role === "Surge Protection" && (/bt/i.test(i.poeStandard || '') || Number(i.poeWattsMax) >= 60)) ||
+    ((i.model || '').toLowerCase().includes("surge") && ((i.model || '').toLowerCase().includes("bt") || (i.model || '').toLowerCase().includes("90w")))
+  ).reduce((sum, i) => sum + (parseInt(i.qty, 10) || 1), 0);
+
+  const qtyToAdd = Math.max(1, outdoorBtCount - quotedSurgeQty);
+  const existingSurge = projectBOM.find(i => !i.parentInstanceId && i.sku === "SURGE-POE-BT90");
+  if (existingSurge) {
+    existingSurge.qty = (parseInt(existingSurge.qty, 10) || 1) + qtyToAdd;
+  } else {
+    const instId = `inst-surge-bt-${Date.now()}`;
+    projectBOM.push({
+      instanceId: instId,
+      id: "SURGE-POE-BT90",
+      sku: "SURGE-POE-BT90",
+      model: "DITEK 802.3bt 90W Industrial Gas Discharge PoE Surge Protector (DIN/Wall, #10 AWG Ground)",
+      name: "DITEK 802.3bt 90W Industrial Gas Discharge PoE Surge Protector",
+      vendor: "DITEK",
+      category: "accessories",
+      role: "Surge Protection",
+      poeStandard: "802.3bt",
+      poeWattsMax: 90,
+      groundWire: "#10 AWG Stranded Green",
+      msrp: 95,
+      qty: qtyToAdd,
+      closetName: "MDF • Rack-1",
+      rackId: "MDF • Rack-1",
+      rackSlot: null
+    });
+  }
 
   if (typeof FacilityStore !== "undefined" && typeof FacilityStore.notifyWorkspaceChange === "function") {
     FacilityStore.notifyWorkspaceChange();
@@ -2751,21 +3302,85 @@ function quickAdd8023btSurgeProtector(targetId) {
   updateBOMView();
   updateProjectHealthUI();
   if (typeof showToast === "function") {
-    showToast(`Added DITEK 802.3bt 90W High-PoE Surge Protector (TOW Camera Standards Compliant).`);
+    showToast(`Added ${qtyToAdd}x DITEK 802.3bt 90W High-PoE Surge Protector(s) (TOW Camera Standards Compliant).`);
   }
 }
 
 function quickUpgradeToCat6A(targetId) {
-  if (typeof projectBOM === "undefined") return;
+  if (typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return;
+
+  let upgradedCablingRows = 0;
+  let targetLocation = "MDF • Rack-1";
 
   projectBOM.forEach(item => {
-    if (item.instanceId === targetId || (item.role === "Structured Cabling" && item.standard === "Cat6")) {
-      item.sku = "C6A-CMP-1K-BL";
-      item.model = "Cat6A F/UTP Plenum (CMP) Solid Bulk Cable (1,000 ft Spool Box, Blue)";
+    if (!item) return;
+    const isCablingRow = item.role === "Structured Cabling" || String(item.category || "").toLowerCase() === "cabling";
+    if (isCablingRow) {
+      const isCat6Or5 = item.instanceId === targetId || item.standard === "Cat6" || item.standard === "Cat5e" ||
+        String(item.sku || "").startsWith("C6-") || /Cat6 U\/UTP|Cat5e/i.test(item.model || "");
+      if (isCat6Or5) {
+        item.sku = "C6A-CMP-1K-BL";
+        item.id = "C6A-CMP-1K-BL";
+        item.model = "Cat6A F/UTP Plenum (CMP) Solid Bulk Cable (1,000 ft Spool Box, Blue)";
+        item.name = item.model;
+        item.standard = "Cat6A";
+        item.msrp = 410;
+        upgradedCablingRows++;
+      }
+    } else if (targetId && item.instanceId === targetId) {
+      // Never overwrite switch/server/device SKU or MSRP to a cable spool! Only upgrade its cabling standard metadata.
       item.standard = "Cat6A";
-      item.msrp = 410;
+      if (item.cableSku && (item.cableSku.startsWith("C6-") || /cat5e/i.test(item.cableSku))) {
+        item.cableSku = "C6A-CMP-1K-BL";
+      }
+      if (item.runCategory && /cat6\b|cat5e/i.test(item.runCategory)) {
+        item.runCategory = "Cat6A Plenum (CMP)";
+      }
+      if (item.closetName || item.rackId) {
+        targetLocation = item.closetName || item.rackId;
+      }
     }
   });
+
+  if (typeof facilityFloors !== "undefined" && Array.isArray(facilityFloors)) {
+    facilityFloors.forEach(fl => {
+      (fl.nodes || []).filter(n => n.type === "device" && (!targetId || n.id === targetId || n.instanceId === targetId)).forEach(dev => {
+        if (!targetId || dev.id === targetId || dev.instanceId === targetId || /cat6\b|cat5e/i.test(dev.runCategory || dev.cableSku || "")) {
+          dev.cableSku = "C6A-CMP-1K-BL";
+          dev.runCategory = "Cat6A Plenum (CMP)";
+        }
+      });
+    });
+  }
+
+  if (typeof updateSingleProjectDefault === "function") {
+    updateSingleProjectDefault(d => {
+      if (!d.cabling) d.cabling = {};
+      if (d.cabling.horizontalCategory === "Cat6" || d.cabling.horizontalCategory === "Cat5e") d.cabling.horizontalCategory = "Cat6A";
+      if (d.cabling.defaultStandard === "Cat6" || d.cabling.defaultStandard === "Cat5e") d.cabling.defaultStandard = "Cat6A";
+    }, true);
+  }
+
+  const hasCat6ASpool = projectBOM.some(i => i.sku === "C6A-CMP-1K-BL" || (i.role === "Structured Cabling" && i.standard === "Cat6A"));
+  if (upgradedCablingRows === 0 && !hasCat6ASpool) {
+    projectBOM.push({
+      instanceId: `spool-c6a-${Date.now()}`,
+      id: "C6A-CMP-1K-BL",
+      sku: "C6A-CMP-1K-BL",
+      model: "Cat6A F/UTP Plenum (CMP) Solid Bulk Cable (1,000 ft Spool Box, Blue)",
+      name: "Cat6A F/UTP Plenum (CMP) Solid Bulk Cable (1,000 ft Spool Box, Blue)",
+      role: "Structured Cabling",
+      category: "cabling",
+      vendor: "Panduit / Superior Essex",
+      standard: "Cat6A",
+      rating: "CMP",
+      msrp: 410,
+      qty: 1,
+      closetName: targetLocation,
+      rackId: targetLocation,
+      rackSlot: null
+    });
+  }
 
   if (typeof FacilityStore !== "undefined" && typeof FacilityStore.notifyWorkspaceChange === "function") {
     FacilityStore.notifyWorkspaceChange();
@@ -2773,7 +3388,7 @@ function quickUpgradeToCat6A(targetId) {
   updateBOMView();
   updateProjectHealthUI();
   if (typeof showToast === "function") {
-    showToast(`Upgraded link to Cat6A 10G-Certified (TOW Switch & Cabling Standards Compliant).`);
+    showToast(`Upgraded project cabling to Cat6A 10G-Certified (TOW Switch & Cabling Standards Compliant).`);
   }
 }
 

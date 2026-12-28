@@ -193,6 +193,7 @@ function deriveDemandFromBOM(silent = false) {
 
   projectBOM.forEach(item => {
     if (!item || item.isCustomWriteIn) return;
+    if (item.parentInstanceId) return;
     // Filter out switches, servers, PDUs, UPS, structured cabling, licenses, and optics
     const role = (item.role || "").toLowerCase();
     const cat = (item.category || "").toLowerCase();
@@ -203,6 +204,11 @@ function deriveDemandFromBOM(silent = false) {
                       role === "structured cabling" || role === "optics & dac" || role.includes("license") ||
                       item.source === "cabling_sync" || item.source === "topology_auto_sync";
     if (isNonEdge) return;
+
+    const powerSource = (typeof PortEngine !== "undefined" && typeof PortEngine.getDevicePowerSource === "function")
+      ? PortEngine.getDevicePowerSource(item)
+      : (item.powerSourceOverride || item.powerSource || "poe_switch");
+    if (powerSource !== "poe_switch") return;
 
     // Check if device is powered via PoE
     const isCamera = role === "camera" || cat.includes("camera") || item.deviceType === "camera" || model.includes("camera");
@@ -342,7 +348,7 @@ function renderPoeCalculatorStudioHtml() {
 
   const shortLabels = {
     "gen-cam-2mp-1080p": "Single 2MP (1080p)",
-    "gen-cam-4mp": "Single 4MP (2K)",
+    "gen-cam-4mp-2k": "Single 4MP (2K)",
     "gen-cam-5mp": "Single 5MP",
     "gen-cam-8mp-4k": "Single 8MP (4K)",
     "gen-cam-6mp-360": "6MP 360° Fisheye",
@@ -1216,7 +1222,7 @@ function buildCalculatorStrip() {
                   </span>
                 ` : `
                   <span class="px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-700/50 text-emerald-300 font-mono text-[10px] font-bold">
-                    Genetec ${String(licRes.effectiveTier || 'Enterprise').toUpperCase()} &bull; ${licRes.cameraUnits} Camera Licenses &bull; ${licRes.readerConnections} Doors
+                    Genetec ${String(licRes.effectiveTier || 'Enterprise').toUpperCase()} &bull; ${licRes.cameraUnits} Camera Licenses &bull; ${licRes.totalSynergisReaders ?? licRes.readerConnections ?? 0} Doors/Readers
                   </span>
                   <span class="px-2 py-0.5 rounded bg-indigo-950/80 border border-indigo-700/50 text-indigo-300 font-mono text-[10px] font-bold">
                     Total Software MSRP: $${(licRes.totalSoftwareMsrp || 0).toLocaleString()} (${licRes.advantageYears}Y Advantage)
@@ -2255,7 +2261,7 @@ function renderStorageCalculatorStudioHtml(isFullStudio = true) {
           const prim = svPlan.primaryAppliance;
           const tierLabels = {
             aio: "Streamvault AIO (≤32 Cameras)",
-            standard: "Omnicast Standard (≤50 Cameras)",
+            standard: "Omnicast Standard (≤100 Cameras)",
             pro: "Omnicast Pro (≤100 Cameras)",
             enterprise: "Omnicast Enterprise"
           };

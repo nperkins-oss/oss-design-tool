@@ -7,6 +7,68 @@
 // BOM View HTML Renderers
 // -----------------------------------------------------------
 // -----------------------------------------------------------
+// BOM Item Operating Power Helper (Excludes UPS/PDU/PSU Rated Output Capacity)
+// -----------------------------------------------------------
+function isBomUpsOrPduOrPsu(it) {
+  if (!it) return false;
+  const cat = String(it.category || "").toLowerCase();
+  const role = String(it.role || "").toLowerCase();
+  const type = String(it.type || "").toLowerCase();
+  return Boolean(
+    it.isPdu ||
+    it.isEbp ||
+    type === "ups" ||
+    type === "pdu" ||
+    type === "ebp" ||
+    cat === "ups" ||
+    cat === "pdu" ||
+    cat === "pdus" ||
+    role === "ups" ||
+    role === "pdu" ||
+    role === "power supply" ||
+    role === "battery pack" ||
+    /\b(ups|pdu|bypass pdu|power supply|battery pack)\b/i.test(role)
+  );
+}
+
+function getBomItemOperatingWatts(it) {
+  if (!it) return 0;
+  const isUpsOrPduOrPsu = isBomUpsOrPduOrPsu(it);
+  const bw = (it.baseWatts !== undefined && it.baseWatts !== null && !(Number(it.baseWatts) === 0 && (Number(it.powerConsumptionWatts) > 0 || Number(it.poeWattsDrawn) > 0)))
+    ? it.baseWatts
+    : undefined;
+  const raw = Number(
+    bw ??
+    it.powerConsumptionWatts ??
+    it.poeWattsDrawn ??
+    (isUpsOrPduOrPsu ? 0 : it.powerWatts) ??
+    0
+  );
+  return Number.isFinite(raw) && raw > 0 ? raw : 0;
+}
+if (typeof window !== "undefined") {
+  window.getBomItemOperatingWatts = getBomItemOperatingWatts;
+}
+
+function getVisibleBomChildrenForParent(parentItem) {
+  if (!parentItem || parentItem.parentInstanceId) return [];
+  const allChildren = (window._cachedBomChildrenMap && window._cachedBomChildrenMap.get(parentItem.instanceId)) ||
+    projectBOM.filter(ch => ch.parentInstanceId === parentItem.instanceId);
+  if (bomSelectedCategory !== "all") {
+    return allChildren.filter(ch => {
+      if (getBomItemCategoryKey(ch) !== bomSelectedCategory) return false;
+      if (bomSelectedLocation !== "all") {
+        const rawLoc = ch.closetName || ch.rackId || parentItem.closetName || parentItem.rackId || (typeof FacilityStore !== "undefined" ? FacilityStore.UNASSIGNED : "Unassigned");
+        const chLoc = typeof FacilityStore !== "undefined" ? FacilityStore.normalize(rawLoc) : rawLoc;
+        if (chLoc !== bomSelectedLocation) return false;
+      }
+      return true;
+    });
+  }
+  return allChildren;
+}
+
+// -----------------------------------------------------------
 // BOM View HTML Renderers & Studio Engine
 // -----------------------------------------------------------
 function updateBOMView() {
@@ -36,13 +98,26 @@ function updateBOMView() {
     }
   }
 
-  let totalUnits = 0, totalPoE = 0, totalMSRP = 0;
+  let totalUnits = 0, totalPoeSupply = 0, totalPoeLoad = 0, totalMSRP = 0;
   projectBOM.forEach(item => {
+    const qty = Number(item.qty) || 1;
     if (!item.parentInstanceId) {
-      totalUnits += item.qty;
+      totalUnits += qty;
     }
-    totalPoE += ((item.poeBudget || 0) * item.qty);
-    totalMSRP += (item.msrp * item.qty);
+    totalPoeSupply += ((Number(item.poeBudget) || 0) * qty);
+    totalMSRP += ((Number(item.msrp) || 0) * qty);
+
+    if (!item.parentInstanceId) {
+      const isNonPoePoweredSwitch = (typeof isNetworkSwitchItem === "function" && isNetworkSwitchItem(item) && item.powerSource !== "poe_switch" && !item.isPoEPowered) ||
+        (Number(item.poeBudget) > 0 && item.powerSource !== "poe_switch" && !item.isPoEPowered);
+      const pwrSrc = (typeof PortEngine !== "undefined" && typeof PortEngine.getDevicePowerSource === "function")
+        ? PortEngine.getDevicePowerSource(item)
+        : (item.powerSource || (!isNonPoePoweredSwitch && (item.poeStandard || item.poeWattsDrawn || item.category === "camera" || item.category === "cameras" || item.role === "Camera") ? "poe_switch" : "internal_psu"));
+      if (!isNonPoePoweredSwitch && pwrSrc === "poe_switch") {
+        const edgePoEDrawWatts = Number(item.poeWattsDrawn ?? item.powerConsumptionWatts ?? item.baseWatts ?? 0) || 0;
+        totalPoeLoad += (edgePoEDrawWatts * qty);
+      }
+    }
   });
 
   // Live Project Health & Deficit Telemetry
@@ -54,7 +129,7 @@ function updateBOMView() {
   const headerUnitsEl = document.getElementById("bomHeaderUnits");
   if (headerUnitsEl) headerUnitsEl.innerText = totalUnits;
   const headerPoEEl = document.getElementById("bomHeaderPoE");
-  if (headerPoEEl) headerPoEEl.innerText = `${totalPoE.toLocaleString()} W`;
+  if (headerPoEEl) headerPoEEl.innerText = `${Math.round(totalPoeLoad).toLocaleString()} W`;
   const headerMSRPEl = document.getElementById("bomHeaderMSRP");
   if (headerMSRPEl) headerMSRPEl.innerText = `$${Math.round(totalMSRP).toLocaleString()}`;
 
@@ -62,7 +137,7 @@ function updateBOMView() {
   const totalUnitsEl = document.getElementById("bomTotalUnits");
   if (totalUnitsEl) totalUnitsEl.innerText = totalUnits;
   const totalPoEEl = document.getElementById("bomTotalPoE");
-  if (totalPoEEl) totalPoEEl.innerText = `${totalPoE.toLocaleString()} W`;
+  if (totalPoEEl) totalPoEEl.innerText = `${Math.round(totalPoeSupply).toLocaleString()} W`;
   const totalMSRPEl = document.getElementById("bomTotalMSRP");
   if (totalMSRPEl) totalMSRPEl.innerText = `$${Math.round(totalMSRP).toLocaleString()}`;
 
@@ -179,8 +254,7 @@ function updateBOMView() {
       const rawSku = String(item.sku || item.id || item.model || 'GENERIC-SKU').trim();
       const qty = parseInt(item.qty, 10) || 1;
       const msrp = parseFloat(item.msrp) || 0;
-      const baseWatts = parseFloat(item.baseWatts) || 0;
-      const poeWatts = parseFloat(item.poeBudget) || 0;
+      const opWatts = getBomItemOperatingWatts(item);
       const rawLoc = item.closetName || item.rackId || (typeof FacilityStore !== "undefined" ? FacilityStore.UNASSIGNED : "Unassigned");
       const locKey = typeof FacilityStore !== "undefined" ? FacilityStore.normalize(rawLoc) : rawLoc;
 
@@ -203,7 +277,7 @@ function updateBOMView() {
       const entry = skuMap.get(rawSku);
       entry.rawQty += qty;
       entry.totalCost += (msrp * qty);
-      entry.totalWatts += ((baseWatts + poeWatts) * qty);
+      entry.totalWatts += (opWatts * qty);
       entry.locations[locKey] = (entry.locations[locKey] || 0) + qty;
       entry.instances.push(item);
     });
@@ -218,62 +292,98 @@ function updateBOMView() {
     listContainer.innerHTML = renderBomFlatTable(skuList, totalUniqueSkus, totalRawCount, totalOrderCost);
   } 
   // -------------------------------------------------------------
-  // Mode B: Category Breakdown
-  // -------------------------------------------------------------
-  else if (bomViewMode === "category") {
-    const catGroups = {};
-    Object.keys(BOM_CATEGORIES).forEach(k => { catGroups[k] = []; });
-
-    filteredItems.forEach(item => {
-      if (item.parentInstanceId) return; // Child parts render inside parent rows
-      const catKey = getBomItemCategoryKey(item);
-      if (!catGroups[catKey]) catGroups[catKey] = [];
-      catGroups[catKey].push(item);
-    });
-
-    let catHtml = '<div class="space-y-4">';
-    let renderedAny = false;
-
-    Object.entries(catGroups).forEach(([catKey, items]) => {
-      if (!items || items.length === 0) return;
-      renderedAny = true;
-      const catMeta = BOM_CATEGORIES[catKey] || { label: catKey, icon: "box" };
-      catHtml += renderBomCategoryAccordion(catKey, catMeta, items);
-    });
-
-    catHtml += '</div>';
-    listContainer.innerHTML = renderedAny ? catHtml : '<div class="py-8 text-center text-slate-500 text-xs">No items in selected categories.</div>';
-  }
-  // -------------------------------------------------------------
-  // Mode C: By Location / Rack (Default)
+  // Mode B & Mode C: Hierarchical Resolution (Include Parent on Child Search + Orphan Child Rows on Cross-Category Filter)
   // -------------------------------------------------------------
   else {
-    const locGroups = {};
+    const parentById = new Map();
+    projectBOM.forEach(p => {
+      if (p && !p.parentInstanceId) parentById.set(p.instanceId, p);
+    });
 
+    const hierarchicalRows = [];
+    const includedParentIds = new Set();
+
+    // 1. Add all directly matched parent items
     filteredItems.forEach(item => {
-      if (item.parentInstanceId) return; // Child parts render inside parent rows
-      const rawLoc = item.closetName || item.rackId || (typeof FacilityStore !== "undefined" ? FacilityStore.UNASSIGNED : "Unassigned");
-      const key = typeof FacilityStore !== "undefined" ? FacilityStore.normalize(rawLoc) : rawLoc;
-      if (!locGroups[key]) locGroups[key] = [];
-      locGroups[key].push(item);
+      if (!item.parentInstanceId) {
+        includedParentIds.add(item.instanceId);
+        hierarchicalRows.push(item);
+      }
     });
 
-    // Sort locations: Assigned spaces/racks first, Unassigned staging last
-    const sortedKeys = Object.keys(locGroups).sort((a, b) => {
-      const isUnA = typeof FacilityStore !== "undefined" && a === FacilityStore.UNASSIGNED;
-      const isUnB = typeof FacilityStore !== "undefined" && b === FacilityStore.UNASSIGNED;
-      if (isUnA && !isUnB) return 1;
-      if (!isUnA && isUnB) return -1;
-      return a.localeCompare(b);
+    // 2. Process matched child items: pull in parent if search matched child and parent fits active category/location,
+    //    otherwise render as an orphan-matched child row so cross-category children (e.g. Meraki licenses, pod patch panels) never vanish!
+    filteredItems.forEach(item => {
+      if (!item.parentInstanceId) return;
+      if (includedParentIds.has(item.parentInstanceId)) return;
+
+      const parent = parentById.get(item.parentInstanceId);
+      if (parent) {
+        const rawPLoc = parent.closetName || parent.rackId || (typeof FacilityStore !== "undefined" ? FacilityStore.UNASSIGNED : "Unassigned");
+        const pLoc = typeof FacilityStore !== "undefined" ? FacilityStore.normalize(rawPLoc) : rawPLoc;
+        const pMatchesLoc = (bomSelectedLocation === "all" || pLoc === bomSelectedLocation);
+        const pMatchesCat = (bomSelectedCategory === "all" || getBomItemCategoryKey(parent) === bomSelectedCategory);
+
+        if (pMatchesLoc && pMatchesCat) {
+          includedParentIds.add(parent.instanceId);
+          hierarchicalRows.push(parent);
+          return;
+        }
+      }
+
+      // Cross-category or detached child match -> include directly as an orphan-matched child row
+      hierarchicalRows.push(item);
     });
 
-    let groupedHtml = '<div class="space-y-4">';
-    sortedKeys.forEach(locKey => {
-      groupedHtml += renderBomLocationAccordion(locKey, locGroups[locKey]);
-    });
-    groupedHtml += '</div>';
+    if (bomViewMode === "category") {
+      const catGroups = {};
+      Object.keys(BOM_CATEGORIES).forEach(k => { catGroups[k] = []; });
 
-    listContainer.innerHTML = groupedHtml;
+      hierarchicalRows.forEach(item => {
+        const catKey = getBomItemCategoryKey(item);
+        if (!catGroups[catKey]) catGroups[catKey] = [];
+        catGroups[catKey].push(item);
+      });
+
+      let catHtml = '<div class="space-y-4">';
+      let renderedAny = false;
+
+      Object.entries(catGroups).forEach(([catKey, items]) => {
+        if (!items || items.length === 0) return;
+        renderedAny = true;
+        const catMeta = BOM_CATEGORIES[catKey] || { label: catKey, icon: "box" };
+        catHtml += renderBomCategoryAccordion(catKey, catMeta, items);
+      });
+
+      catHtml += '</div>';
+      listContainer.innerHTML = renderedAny ? catHtml : '<div class="py-8 text-center text-slate-500 text-xs">No items in selected categories.</div>';
+    } else {
+      const locGroups = {};
+
+      hierarchicalRows.forEach(item => {
+        const rawLoc = item.closetName || item.rackId || (typeof FacilityStore !== "undefined" ? FacilityStore.UNASSIGNED : "Unassigned");
+        const key = typeof FacilityStore !== "undefined" ? FacilityStore.normalize(rawLoc) : rawLoc;
+        if (!locGroups[key]) locGroups[key] = [];
+        locGroups[key].push(item);
+      });
+
+      // Sort locations: Assigned spaces/racks first, Unassigned staging last
+      const sortedKeys = Object.keys(locGroups).sort((a, b) => {
+        const isUnA = typeof FacilityStore !== "undefined" && a === FacilityStore.UNASSIGNED;
+        const isUnB = typeof FacilityStore !== "undefined" && b === FacilityStore.UNASSIGNED;
+        if (isUnA && !isUnB) return 1;
+        if (!isUnA && isUnB) return -1;
+        return a.localeCompare(b);
+      });
+
+      let groupedHtml = '<div class="space-y-4">';
+      sortedKeys.forEach(locKey => {
+        groupedHtml += renderBomLocationAccordion(locKey, locGroups[locKey]);
+      });
+      groupedHtml += '</div>';
+
+      listContainer.innerHTML = groupedHtml;
+    }
   }
 
   if (typeof safeCreateIcons === "function") {
@@ -291,9 +401,59 @@ function renderBomTableRow(item) {
   const currentLocationKey = typeof FacilityStore !== "undefined" ? FacilityStore.normalize(rawLoc) : rawLoc;
   const isUnassigned = typeof FacilityStore !== "undefined" && currentLocationKey === FacilityStore.UNASSIGNED;
 
+  if (item.parentInstanceId) {
+    const parent = projectBOM.find(p => p.instanceId === item.parentInstanceId) || null;
+    const parentLabel = parent ? `${parent.deviceNumber ? parent.deviceNumber + ' • ' : ''}${parent.friendlyName || parent.model}` : "Parent Hardware";
+    const chWatts = getBomItemOperatingWatts(item);
+    const chTotalCost = (Number(item.msrp) || 0) * (Number(item.qty) || 1);
+    return `
+      <tr id="bom-item-${item.instanceId}" data-bom-instance="${item.instanceId}" class="group border-b border-slate-800/80 bg-slate-950/40 hover:bg-slate-900/50 transition-colors">
+        <td class="py-3 px-4 align-top">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <i data-lucide="corner-down-right" class="w-3.5 h-3.5 text-brand-400 shrink-0"></i>
+              <span class="text-xs font-bold text-white tracking-tight">${escapeHTML(item.model)}</span>
+              ${item.vendor ? `<span class="px-1.5 py-0.2 rounded bg-slate-900 border border-slate-700/80 text-[10px] font-mono text-slate-300">${escapeHTML(item.vendor)}</span>` : ''}
+            </div>
+            <div class="flex items-center gap-2 text-[11px] text-slate-400 font-mono flex-wrap">
+              <span>SKU: <strong class="text-slate-300 font-semibold">${escapeHTML(item.sku)}</strong></span>
+              <span>&bull;</span>
+              <span class="px-1.5 py-0.2 rounded bg-slate-900/80 text-slate-400 text-[10px] border border-slate-800">${escapeHTML(item.role || 'Accessory')}</span>
+              <span class="px-1.5 py-0.2 rounded bg-indigo-950/60 text-indigo-300 text-[10px] border border-indigo-800/60">Attached to: ${escapeHTML(parentLabel)}</span>
+            </div>
+          </div>
+        </td>
+        <td class="py-3 px-4 align-top font-mono text-xs text-slate-300">
+          <span>${escapeHTML(isUnassigned ? 'Unassigned (Staging)' : currentLocationKey)}</span>
+        </td>
+        <td class="py-3 px-4 align-top font-mono text-xs text-slate-400">
+          ${chWatts > 0 ? `<span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300 text-[10px]">${chWatts}W Base</span>` : '<span class="text-slate-500">Passive / Software</span>'}
+        </td>
+        <td class="py-3 px-4 align-top">
+          <div>
+            <div class="text-sm font-mono font-bold text-emerald-400 tracking-tight">$${Math.round(chTotalCost).toLocaleString()}</div>
+            <div class="text-[10px] text-slate-400 font-mono">($${(Number(item.msrp) || 0).toLocaleString()} ea &bull; ${item.qty || 1}x)</div>
+          </div>
+        </td>
+        <td class="py-3 px-4 align-top text-right">
+          <div class="flex items-center justify-end gap-1">
+            ${parent ? `
+              <button type="button" onclick="openBomItemAccessoriesModal('${parent.instanceId}')" class="px-2 py-1.5 rounded-lg bg-slate-900 hover:bg-cyan-950/80 border border-slate-800 hover:border-cyan-700/70 text-cyan-300 text-[10px] font-mono font-bold cursor-pointer" title="Configure on Parent Hardware">
+                Parent Options
+              </button>
+            ` : ''}
+            <button type="button" onclick="if(typeof removeBomChildAccessory==='function') removeBomChildAccessory('${item.instanceId}'); else removeBomItem('${item.instanceId}');" class="p-1.5 rounded-lg bg-slate-900 hover:bg-rose-950/80 border border-slate-800 hover:border-rose-800/60 text-slate-400 hover:text-rose-400 cursor-pointer" title="Remove Sub-Item">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }
+
   const pwr = (typeof PortEngine !== "undefined") ? PortEngine.getDevicePowerSource(item) : (item.powerSource || "internal_psu");
   const pwrBadge = (pwr !== "passive" && typeof PortEngine !== "undefined" && PortEngine.POWER_MODES && PortEngine.POWER_MODES[pwr]) ? PortEngine.POWER_MODES[pwr] : null;
-  const childItems = (window._cachedBomChildrenMap && window._cachedBomChildrenMap.get(item.instanceId)) || projectBOM.filter(ch => ch.parentInstanceId === item.instanceId);
+  const childItems = getVisibleBomChildrenForParent(item);
 
   const catSw = (item.modularUplink ? item : null) || 
     (typeof CatalogRegistry !== "undefined" && typeof CatalogRegistry.getSwitch === "function" ? CatalogRegistry.getSwitch(item.id || item.sku) : null) ||
@@ -710,17 +870,20 @@ function renderBomTableRow(item) {
 function renderBomLocationAccordion(locKey, items) {
   let locWatts = 0, locCost = 0, locUnits = 0;
   items.forEach(it => {
-    locUnits += (it.qty || 1);
-    locWatts += ((it.poeBudget || 0) + (it.baseWatts || 0)) * (it.qty || 1);
-    locCost += (it.msrp || 0) * (it.qty || 1);
-    ((window._cachedBomChildrenMap && window._cachedBomChildrenMap.get(it.instanceId)) || projectBOM.filter(ch => ch.parentInstanceId === it.instanceId)).forEach(ch => {
-      locCost += (ch.msrp || 0) * (ch.qty || 1);
-      locWatts += (ch.baseWatts || 0) * (ch.qty || 1);
+    const qty = it.qty || 1;
+    locUnits += qty;
+    locWatts += getBomItemOperatingWatts(it) * qty;
+    locCost += (it.msrp || 0) * qty;
+    getVisibleBomChildrenForParent(it).forEach(ch => {
+      const chQty = ch.qty || 1;
+      locCost += (ch.msrp || 0) * chQty;
+      locWatts += getBomItemOperatingWatts(ch) * chQty;
     });
   });
 
   const isUnassigned = typeof FacilityStore !== "undefined" && locKey === FacilityStore.UNASSIGNED;
   const isCollapsed = bomCollapsedLocations.has(locKey);
+  locWatts = Math.round(locWatts * 10) / 10;
 
   return `
     <div class="bg-slate-950/90 rounded-2xl border ${isUnassigned ? 'border-amber-900/40 bg-amber-950/10' : 'border-slate-800'} overflow-hidden shadow-sm transition-all">
@@ -796,16 +959,19 @@ function renderBomLocationAccordion(locKey, items) {
 function renderBomCategoryAccordion(catKey, catMeta, items) {
   let catWatts = 0, catCost = 0, catUnits = 0;
   items.forEach(it => {
-    catUnits += (it.qty || 1);
-    catWatts += ((it.poeBudget || 0) + (it.baseWatts || 0)) * (it.qty || 1);
-    catCost += (it.msrp || 0) * (it.qty || 1);
-    ((window._cachedBomChildrenMap && window._cachedBomChildrenMap.get(it.instanceId)) || projectBOM.filter(ch => ch.parentInstanceId === it.instanceId)).forEach(ch => {
-      catCost += (ch.msrp || 0) * (ch.qty || 1);
-      catWatts += (ch.baseWatts || 0) * (ch.qty || 1);
+    const qty = it.qty || 1;
+    catUnits += qty;
+    catWatts += getBomItemOperatingWatts(it) * qty;
+    catCost += (it.msrp || 0) * qty;
+    getVisibleBomChildrenForParent(it).forEach(ch => {
+      const chQty = ch.qty || 1;
+      catCost += (ch.msrp || 0) * chQty;
+      catWatts += getBomItemOperatingWatts(ch) * chQty;
     });
   });
 
   const isCollapsed = bomCollapsedLocations.has(catKey);
+  catWatts = Math.round(catWatts * 10) / 10;
 
   return `
     <div class="bg-slate-950/90 rounded-2xl border border-slate-800 overflow-hidden shadow-sm transition-all">
@@ -1379,7 +1545,7 @@ function exportBomCSV() {
     const rawLoc = i.closetName || i.rackId || FacilityStore.UNASSIGNED;
     const normalizedLoc = typeof FacilityStore !== "undefined" ? FacilityStore.normalize(rawLoc) : rawLoc;
     const parsed = typeof FacilityStore !== "undefined" ? FacilityStore.parse(normalizedLoc) : { space: "General", enclosure: "General" };
-    const totalW = ((i.poeBudget || 0) + (i.baseWatts || 0)) * i.qty;
+    const totalW = Math.round(getBomItemOperatingWatts(i) * (i.qty || 1) * 10) / 10;
     const devNum = i.deviceNumber || "";
     const friendly = (typeof DeviceTaxonomy !== "undefined" ? DeviceTaxonomy.getFriendlyName(i) : (i.friendlyName || i.model)) || "";
     csv += `${escCell(devNum)},${escCell(friendly)},${escCell(parsed.space)},${escCell(parsed.enclosure)},${escCell(i.role || 'Accessory')},${escCell(i.vendor)},${escCell(i.model)},${escCell(i.sku)},${i.qty},${escCell(i.uplinkMode || 'single')},${i.msrp},${i.msrp * i.qty},${i.poeBudget || 0},${totalW}\n`;
@@ -1437,7 +1603,7 @@ function compileProjectEngineeringData() {
     totalMSRP += (item.msrp || 0) * qty;
     const poe = (item.poeBudget || 0) * qty;
     totalPoEBudgetWatts += poe;
-    const power = ((item.baseWatts || item.powerWatts || item.powerConsumptionWatts || 0) + (item.poeBudget || 0)) * qty;
+    const power = getBomItemOperatingWatts(item) * qty;
     totalPowerConsumptionWatts += power;
 
     const role = (item.role || "").toLowerCase();
@@ -1446,12 +1612,19 @@ function compileProjectEngineeringData() {
     const desc = (item.description || "").toLowerCase();
     const all = `${role} ${cat} ${model} ${desc}`;
 
-    if (item.source === "cabling_auto_sync" || role.includes("passive") || cat.includes("cabling") || /patch panel|keystone|cable spool|cat6/i.test(all)) {
+    if (
+      cat === "vms_software" ||
+      cat === "licensing" ||
+      cat === "license" ||
+      cat === "software" ||
+      role === "license" ||
+      /license|subscription|maintenance|advantage|care plus|care premium|cloud management/i.test(all)
+    ) {
+      categorized.licenses.push(item);
+    } else if (item.source === "cabling_auto_sync" || role.includes("passive") || cat.includes("cabling") || /patch panel|keystone|cable spool|cat6/i.test(all)) {
       categorized.cabling.push(item);
     } else if (item.source === "topology_auto_sync" || role === "optics" || cat === "optics" || /transceiver|dac|sfp|fiber patch/i.test(all)) {
       categorized.optics.push(item);
-    } else if (role === "license" || cat === "license" || /license|cloud management/i.test(all)) {
-      categorized.licenses.push(item);
     } else if (role === "camera" || role === "surveillance" || /camera|bullet|dome|ptz|multisensor/i.test(all)) {
       categorized.cameras.push(item);
     } else if (role === "access control" || /door|controller|mercury|reader|cloudlink|trove/i.test(all)) {
@@ -1467,6 +1640,7 @@ function compileProjectEngineeringData() {
     }
   });
 
+  totalPowerConsumptionWatts = Math.round(totalPowerConsumptionWatts * 10) / 10;
   const totalHeatBTU = Math.round(totalPowerConsumptionWatts * 3.412142);
   const totalCoolingTons = (totalHeatBTU / 12000).toFixed(2);
 
@@ -1491,24 +1665,55 @@ function compileProjectEngineeringData() {
     ? FacilityStore.getEnclosures()
     : [];
 
+  const isRackMountedHardwareItem = (m) => {
+    if (!m || m.parentInstanceId || m.isEnclosureFrame) return false;
+    const cat = String(m.category || "").toLowerCase();
+    const role = String(m.role || "").toLowerCase();
+    if (cat === "vms_software" || cat === "licensing" || cat === "license" || cat === "software" || /license|subscription|maintenance/i.test(role)) return false;
+    if (cat === "camera" || cat === "cameras" || role === "camera" || role === "surveillance") return false;
+    if (role === "reader" || /reader|strike|maglock|door_lock/i.test(role)) return false;
+    const hasRackFootprint = Boolean(m.rackSlot) || (Number(m.rackUnits) > 0 && !m.isEnclosureFrame);
+    if (!hasRackFootprint) return false;
+    if ((cat === "cabling" || role === "structured cabling" || role === "optics & dac" || role === "optics / interconnect") && !m.rackSlot && !(Number(m.rackUnits) > 0)) {
+      return false;
+    }
+    return true;
+  };
+
+  const computeMountedItemRU = (m) => {
+    const baseHeight = typeof getRackItemHeight === "function" ? getRackItemHeight(m) : (Number(m.rackUnits) || 0);
+    if (m.stackedUnits && m.stackedUnits >= 2) {
+      const extraUnstacked = Math.max(0, (parseInt(m.qty, 10) || 1) - m.stackedUnits);
+      return baseHeight + (extraUnstacked * (Number(m.rackUnits) || 0));
+    }
+    return baseHeight * (parseInt(m.qty, 10) || 1);
+  };
+
   spaces.forEach(sp => {
     const spEnclosures = enclosures.filter(e => e.spaceId === sp.id || e.spaceName === sp.name);
     if (spEnclosures.length > 0) {
       spEnclosures.forEach(enc => {
-        const mounted = projectBOM.filter(i => {
-          const loc = i.closetName || i.rackId || "";
-          return loc.includes(enc.name) || i.rackId === enc.id || (i.spaceId === sp.id && (!i.rackId || i.rackId === enc.name));
+        const targetNormLoc = (typeof FacilityStore !== "undefined" && typeof FacilityStore.normalize === "function")
+          ? FacilityStore.normalize(enc.location || `${sp.name} • ${enc.name}`)
+          : `${sp.name} • ${enc.name}`;
+        const mounted = projectBOM.filter(m => {
+          if (!isRackMountedHardwareItem(m)) return false;
+          const loc = m.closetName || m.rackId || "";
+          const normItemLoc = (typeof FacilityStore !== "undefined" && typeof FacilityStore.normalize === "function")
+            ? FacilityStore.normalize(loc)
+            : String(loc).trim();
+          return normItemLoc === targetNormLoc || m.rackId === enc.id;
         });
         let occupiedU = 0;
         let encWatts = 0;
         mounted.forEach(m => {
-          const mRU = (m.rackUnits !== undefined && m.rackUnits !== null) ? (parseInt(m.rackUnits, 10) || 0) : 1;
-          occupiedU += mRU * (m.qty || 1);
-          encWatts += ((m.baseWatts || m.powerWatts || 0) + (m.poeBudget || 0)) * (m.qty || 1);
+          occupiedU += computeMountedItemRU(m);
+          encWatts += getBomItemOperatingWatts(m) * (m.qty || 1);
         });
-        const totalU = enc.rackUnits || 42;
+        encWatts = Math.round(encWatts * 10) / 10;
+        const totalU = Number(enc.heightU || enc.rackUnits) || 42;
         const availableU = Math.max(0, totalU - occupiedU);
-        const utilPct = Math.min(100, Math.round((occupiedU / totalU) * 100));
+        const utilPct = totalU > 0 ? Math.round((occupiedU / totalU) * 100) : 0;
         const encBTU = Math.round(encWatts * 3.412142);
 
         rackSchedule.push({
@@ -1526,19 +1731,24 @@ function compileProjectEngineeringData() {
         });
       });
     } else {
-      const mounted = projectBOM.filter(i => {
-        const loc = i.closetName || i.rackId || "";
-        return loc.includes(sp.name) || i.spaceId === sp.id;
+      const targetNormSpace = (typeof FacilityStore !== "undefined" && typeof FacilityStore.normalize === "function")
+        ? FacilityStore.normalize(sp.name)
+        : String(sp.name || "").trim();
+      const mounted = projectBOM.filter(m => {
+        if (!isRackMountedHardwareItem(m)) return false;
+        const loc = m.closetName || m.rackId || "";
+        const normItemLoc = (typeof FacilityStore !== "undefined" && typeof FacilityStore.normalize === "function")
+          ? FacilityStore.normalize(loc)
+          : String(loc).trim();
+        return normItemLoc === targetNormSpace || normItemLoc.startsWith(`${sp.name} • `) || m.spaceId === sp.id;
       });
       let encWatts = 0;
       mounted.forEach(m => {
-        encWatts += ((m.baseWatts || m.powerWatts || 0) + (m.poeBudget || 0)) * (m.qty || 1);
+        encWatts += getBomItemOperatingWatts(m) * (m.qty || 1);
       });
+      encWatts = Math.round(encWatts * 10) / 10;
       const encBTU = Math.round(encWatts * 3.412142);
-      const occupiedU = mounted.reduce((acc, m) => {
-        const mRU = (m.rackUnits !== undefined && m.rackUnits !== null) ? (parseInt(m.rackUnits, 10) || 0) : 1;
-        return acc + (mRU * (m.qty || 1));
-      }, 0);
+      const occupiedU = mounted.reduce((acc, m) => acc + computeMountedItemRU(m), 0);
       rackSchedule.push({
         space: sp.name,
         enclosure: "Standard Floor Enclosure",
@@ -1546,7 +1756,7 @@ function compileProjectEngineeringData() {
         totalU: 42,
         occupiedU,
         availableU: Math.max(0, 42 - occupiedU),
-        utilPct: Math.min(100, Math.round((occupiedU / 42) * 100)),
+        utilPct: Math.round((occupiedU / 42) * 100),
         itemsCount: mounted.length,
         watts: encWatts,
         btu: encBTU,
@@ -1731,7 +1941,7 @@ function exportComprehensiveProjectCSV() {
     const devNum = i.deviceNumber || `DEV-${idx + 1}`;
     const friendly = (typeof DeviceTaxonomy !== "undefined" ? DeviceTaxonomy.getFriendlyName(i) : (i.friendlyName || i.model)) || "";
     const devType = typeof DeviceTaxonomy !== "undefined" ? DeviceTaxonomy.getDeviceType(i).label : (i.role || "Device");
-    const totalW = ((i.poeBudget || 0) + (i.baseWatts || i.powerWatts || 0)) * (i.qty || 1);
+    const totalW = Math.round((getBomItemOperatingWatts(i) * (i.qty || 1)) * 10) / 10;
     const btu = Math.round(totalW * 3.412142);
 
     csv += `${idx + 1},${esc(devNum)},${esc(devType)},${esc(friendly)},${esc(parsed.space)},${esc(parsed.enclosure)},${esc(i.role || "Device")},${esc(i.vendor)},${esc(i.model)},${esc(i.sku)},${i.qty || 1},${esc(i.uplinkMode || "single")},${i.msrp || 0},${(i.msrp || 0) * (i.qty || 1)},${i.poeBudget || 0},${totalW},${btu}\n`;

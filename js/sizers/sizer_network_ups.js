@@ -169,20 +169,20 @@ const NetworkSizer = {
     const reasons = [];
 
     // 1. Available Downlink PoE Ports Check
+    let downlinks = parseInt(sw.ports, 10) || 0;
+    if (sw.portCategory === "48") downlinks = 48;
+    else if (sw.portCategory === "24") downlinks = 24;
+    else if (sw.portCategory === "16") downlinks = 16;
+    else if (sw.portCategory === "compact" && downlinks > 0) downlinks = Math.min(downlinks, 10);
+
     let totalPoEPorts = 0;
     if (typeof sw.poePorts === "number" && sw.poePorts > 0) {
-      totalPoEPorts = sw.poePorts;
+      totalPoEPorts = downlinks > 0 ? Math.min(downlinks, sw.poePorts) : sw.poePorts;
     } else {
       const explicitSum = (sw.poeAfPorts || 0) + (sw.poeAtPorts || 0) + (sw.poeBt60Ports || 0) + (sw.poeBt90Ports || 0);
       if (explicitSum > 0) {
-        totalPoEPorts = explicitSum;
+        totalPoEPorts = downlinks > 0 ? Math.min(downlinks, explicitSum) : explicitSum;
       } else {
-        // Fallback to switch copper downlink ports
-        let downlinks = parseInt(sw.ports, 10) || 0;
-        if (sw.portCategory === "48") downlinks = 48;
-        else if (sw.portCategory === "24") downlinks = 24;
-        else if (sw.portCategory === "16") downlinks = 16;
-        else if (sw.portCategory === "compact") downlinks = Math.min(downlinks, 10);
         totalPoEPorts = downlinks;
       }
     }
@@ -237,20 +237,59 @@ const NetworkSizer = {
     let connectedPoEWatts = 0;
     let directAcNameplateWatts = 0;
 
+    const passedIds = new Set(rackItems.filter(Boolean).map(x => x.instanceId).filter(Boolean));
+
     rackItems.forEach(item => {
       if (!item) return;
-      const qty = parseInt(item.qty, 10) || 1;
-      const isStacked = item.stackedUnits && item.stackedUnits >= 2;
-      const effectiveUnits = isStacked ? Math.max(item.stackedUnits, qty) : qty;
+      if (item.parentInstanceId) {
+        const chBase = parseFloat(item.baseWatts) || 0;
+        if (chBase > 0) {
+          const chQty = Math.max(1, parseInt(item.qty, 10) || 1);
+          chassisBaseWatts += (chBase * chQty);
+          directAcNameplateWatts += (chBase * chQty);
+        }
+        return;
+      }
+      if (item.isEnclosureFrame || (item.category === "racks" && item.type === "equipment_rack")) return;
 
-      // Track occupied RU
+      const qty = parseInt(item.qty, 10) || 1;
+      const effectiveUnits = Math.max(item.stackedUnits || 1, qty);
+
+      // Track occupied RU for slotted physical rack gear
       if (item.rackSlot) {
-        occupiedU += ((parseInt(item.rackUnits, 10) || 1) * effectiveUnits);
+        occupiedU += ((parseInt(item.rackUnits, 10) || 1) * (item.stackedUnits && item.stackedUnits >= 2 ? item.stackedUnits : 1));
+      }
+
+      // Exclude non-load infrastructure (UPS, EBP, PDU, power cords) and field endpoints from IT power load
+      const cat = (item.category || "").toLowerCase();
+      const role = item.role || "";
+      if (
+        item.isPdu || item.isEbp ||
+        item.type === "ups" || item.type === "pdu" || item.type === "ebp" || item.type === "power_cord" ||
+        role === "UPS" || role === "PDU" || role === "Battery Pack" || role === "Power Cord" ||
+        cat === "ups" || cat === "pdus" || cat === "power_cords" ||
+        role === "Camera" || cat === "camera" || cat === "cameras" || cat === "access_control" ||
+        (item.isCustomWriteIn && !item.rackSlot && !(parseInt(item.rackUnits, 10) > 0))
+      ) {
+        return;
       }
 
       // Base internal chassis power draw (without PoE load)
       const base = parseFloat(item.baseWatts) || 0;
       chassisBaseWatts += (base * effectiveUnits);
+
+      // Include any attached child sled/PSU baseWatts not already passed in rackItems
+      if (item.instanceId && typeof projectBOM !== "undefined" && Array.isArray(projectBOM)) {
+        projectBOM.forEach(ch => {
+          if (ch && ch.parentInstanceId === item.instanceId && !passedIds.has(ch.instanceId)) {
+            const chW = (parseFloat(ch.baseWatts) || 0) * (Math.max(1, parseInt(ch.qty, 10) || 1));
+            if (chW > 0) {
+              chassisBaseWatts += chW;
+              directAcNameplateWatts += chW;
+            }
+          }
+        });
+      }
 
       // Maximum rated PoE power supply budget
       const poeBudget = parseFloat(item.poeBudget) || 0;
@@ -262,7 +301,7 @@ const NetworkSizer = {
 
       // Check if manufacturer specified an explicit maximum wall power draw (AC)
       if (item.maxPowerWatts && parseFloat(item.maxPowerWatts) > 0) {
-        directAcNameplateWatts += (parseFloat(item.maxPowerWatts) * effectiveUnits);
+        directAcNameplateWatts += (Math.max(base, parseFloat(item.maxPowerWatts)) * effectiveUnits);
       } else {
         // Calculate AC draw incorporating internal PSU AC-to-DC conversion loss
         const calculatedAc = base + (poeBudget / psuEfficiency);
@@ -272,6 +311,7 @@ const NetworkSizer = {
 
     // 1. Worst-Case Nameplate Load (All switches operating at 100% full PoE budget capacity)
     const worstCaseAcWatts = Math.round(directAcNameplateWatts);
+    const worstCaseVA = worstCaseAcWatts / powerFactor;
 
     // 2. Projected Design Operating Load (Base chassis power + actual connected PoE devices with PSU conversion loss)
     const operatingAcWatts = Math.round(chassisBaseWatts + (connectedPoEWatts > 0 ? (connectedPoEWatts / psuEfficiency) : 0));
@@ -287,22 +327,28 @@ const NetworkSizer = {
     const worstCaseAmps208V = Math.round((worstCaseAcWatts / (208 * powerFactor)) * 10) / 10;
     const operatingAmps208V = Math.round((operatingAcWatts / (208 * powerFactor)) * 10) / 10;
 
-    // Circuit Recommendation (NEC 80% continuous rule: Breaker Amps * 0.80)
+    // Circuit Recommendation against apparent VA using exact NEC 80% continuous thresholds
     let recommendedCircuit = "120V 15A Dedicated Circuit (NEMA 5-15R)";
     let circuitUtilization = 0;
 
-    if (worstCaseAcWatts > 3300) {
-      recommendedCircuit = "208V 30A Dedicated Circuit (NEMA L6-30R)";
-      circuitUtilization = Math.round((worstCaseAcWatts / (208 * 30 * ELECTRICAL_CONSTANTS.NEC_CONTINUOUS_DERATING)) * 100);
-    } else if (worstCaseAcWatts > 1920) {
-      recommendedCircuit = "120V 30A Dedicated Circuit (NEMA L5-30R) or 208V 20A";
-      circuitUtilization = Math.round((worstCaseAcWatts / (120 * 30 * ELECTRICAL_CONSTANTS.NEC_CONTINUOUS_DERATING)) * 100);
-    } else if (worstCaseAcWatts > 1440) {
-      recommendedCircuit = "120V 20A Dedicated Circuit (NEMA 5-20R)";
-      circuitUtilization = Math.round((worstCaseAcWatts / (120 * 20 * ELECTRICAL_CONSTANTS.NEC_CONTINUOUS_DERATING)) * 100);
-    } else {
+    if (worstCaseVA <= 1440) {
       recommendedCircuit = "120V 15A Dedicated Circuit (NEMA 5-15R)";
-      circuitUtilization = Math.round((worstCaseAcWatts / (120 * 15 * ELECTRICAL_CONSTANTS.NEC_CONTINUOUS_DERATING)) * 100);
+      circuitUtilization = Math.round((worstCaseVA / (120 * 15 * ELECTRICAL_CONSTANTS.NEC_CONTINUOUS_DERATING)) * 100);
+    } else if (worstCaseVA <= 1920) {
+      recommendedCircuit = "120V 20A Dedicated Circuit (NEMA 5-20R)";
+      circuitUtilization = Math.round((worstCaseVA / (120 * 20 * ELECTRICAL_CONSTANTS.NEC_CONTINUOUS_DERATING)) * 100);
+    } else if (worstCaseVA <= 2880) {
+      recommendedCircuit = "120V 30A Dedicated Circuit (NEMA L5-30R)";
+      circuitUtilization = Math.round((worstCaseVA / (120 * 30 * ELECTRICAL_CONSTANTS.NEC_CONTINUOUS_DERATING)) * 100);
+    } else if (worstCaseVA <= 3328) {
+      recommendedCircuit = "208V 20A Dedicated Circuit (NEMA L6-20R)";
+      circuitUtilization = Math.round((worstCaseVA / (208 * 20 * ELECTRICAL_CONSTANTS.NEC_CONTINUOUS_DERATING)) * 100);
+    } else if (worstCaseVA <= 4992) {
+      recommendedCircuit = "208V 30A Dedicated Circuit (NEMA L6-30R)";
+      circuitUtilization = Math.round((worstCaseVA / (208 * 30 * ELECTRICAL_CONSTANTS.NEC_CONTINUOUS_DERATING)) * 100);
+    } else {
+      recommendedCircuit = "Dual 208V 30A Dedicated Circuits (2x NEMA L6-30R / Multi-Circuit)";
+      circuitUtilization = Math.round((worstCaseVA / (2 * 208 * 30 * ELECTRICAL_CONSTANTS.NEC_CONTINUOUS_DERATING)) * 100);
     }
 
     // 5. UPS Sizing Engine (calibrated with calculateUPSPlan)
@@ -382,23 +428,25 @@ const NetworkSizer = {
       }
 
       // Check for attached child power supplies (2nd redundant PSU or external brick)
-      let secondaryPsuInstalled = false;
+      // Note: applyBomItemPsuConfig (bom.js) already writes the combined multi-PSU PoE budget onto sw.poeBudget.
+      let secondaryPsuInstalled = Boolean(sw.hasRedundantPsu || (sw.secondaryPsuSku && sw.secondaryPsuSku !== "none"));
       let externalPsuInstalled = false;
       let expandedPoEBudget = switchPoE;
+      const isLegacyUnconfiguredPsu = !sw.primaryPsuSku && !sw.secondaryPsuSku && !sw.hasRedundantPsu;
 
-      projectBOM.filter(ch => ch.parentInstanceId === sw.instanceId && ch.role === "Power Supply").forEach(psu => {
+      projectBOM.filter(ch => ch && ch.parentInstanceId === sw.instanceId && ch.role === "Power Supply").forEach(psu => {
         if (psu.instanceId && psu.instanceId.startsWith("psu2-")) {
           secondaryPsuInstalled = true;
-          // In modular combined/sharing mode, secondary PSU adds PoE headroom
-          if (typeof POWER_SUPPLY_CATALOG !== "undefined" && POWER_SUPPLY_CATALOG[psu.sku]) {
+          // Only add poeBudgetContribution for legacy items where sw.poeBudget wasn't already recalculated; never clamp to 1440W
+          if (isLegacyUnconfiguredPsu && typeof POWER_SUPPLY_CATALOG !== "undefined" && POWER_SUPPLY_CATALOG[psu.sku]) {
             const psuDef = POWER_SUPPLY_CATALOG[psu.sku];
             if (psuDef.poeBudgetContribution) {
-              expandedPoEBudget = Math.min(1440, switchPoE + psuDef.poeBudgetContribution);
+              expandedPoEBudget = switchPoE + psuDef.poeBudgetContribution;
             }
           }
         } else if (psu.instanceId && psu.instanceId.startsWith("psu-ext-")) {
           externalPsuInstalled = true;
-          if (typeof POWER_SUPPLY_CATALOG !== "undefined" && POWER_SUPPLY_CATALOG[psu.sku]) {
+          if (isLegacyUnconfiguredPsu && typeof POWER_SUPPLY_CATALOG !== "undefined" && POWER_SUPPLY_CATALOG[psu.sku]) {
             const psuDef = POWER_SUPPLY_CATALOG[psu.sku];
             if (psuDef.poeBudgetContribution) {
               expandedPoEBudget = psuDef.poeBudgetContribution;
@@ -464,7 +512,11 @@ const NetworkSizer = {
         // Edge client device (camera, AP, access controller, intercom)
         host.usedDownlinkPorts += qty;
 
-        if (item.powerSource === "poe_switch" || (!item.powerSource && (item.poeStandard || item.poeWattsDrawn || item.powerConsumptionWatts))) {
+        const pwrSrc = (typeof PortEngine !== "undefined" && typeof PortEngine.getDevicePowerSource === "function")
+          ? PortEngine.getDevicePowerSource(item)
+          : (item.powerSourceOverride || item.powerSource);
+
+        if (pwrSrc === "poe_switch" || (!pwrSrc && (item.poeStandard || item.poeWattsDrawn || item.powerConsumptionWatts))) {
           // Determine device rated maximum operating wattage
           let deviceWattage = 15.0; // default 802.3af baseline
           if (item.powerConsumptionWatts && parseFloat(item.powerConsumptionWatts) > 0) {
@@ -481,10 +533,6 @@ const NetworkSizer = {
 
           const rawTotalItemWatts = deviceWattage * qty;
           host.rawDeviceWatts += rawTotalItemWatts;
-
-          // Apply engineering headroom buffer
-          const itemWattsWithHeadroom = Math.ceil(rawTotalItemWatts * headroomFactor);
-          host.consumedPoEWatts += itemWattsWithHeadroom;
 
           // Standard compliance audit
           const reqStandard = item.poeStandardRequired || item.poeStandard || (deviceWattage > 30 ? (deviceWattage > 60 ? "802.3bt-Type4" : "802.3bt-Type3") : (deviceWattage > 15.4 ? "802.3at" : "802.3af"));
@@ -519,8 +567,11 @@ const NetworkSizer = {
       }
     });
 
-    // 3. Evaluate Overload Warnings
+    // 3. Finalize Per-Switch PoE Headroom Rounding & Evaluate Overload Warnings
     Object.values(switchAudits).forEach(audit => {
+      audit.rawDeviceWatts = Math.round(audit.rawDeviceWatts * 100) / 100;
+      audit.consumedPoEWatts = audit.rawDeviceWatts > 0 ? Math.ceil(audit.rawDeviceWatts * headroomFactor) : 0;
+
       if (audit.totalPorts > 0 && audit.usedDownlinkPorts > audit.totalPorts) {
         audit.alerts.push(`Port Exhaustion: ${audit.usedDownlinkPorts}/${audit.totalPorts} ports assigned!`);
       }
@@ -552,21 +603,71 @@ const NetworkSizer = {
       worstCaseWatts = rackItemsOrWatts;
       operatingWatts = Math.round(rackItemsOrWatts * 0.85);
     } else if (Array.isArray(rackItemsOrWatts)) {
+      const passedIds = new Set(rackItemsOrWatts.filter(Boolean).map(x => x.instanceId).filter(Boolean));
+      let worstCaseWattsAcc = 0;
+
       rackItemsOrWatts.forEach(it => {
         if (!it) return;
-        const units = (it.stackedUnits && it.stackedUnits >= 2) ? it.stackedUnits : (parseInt(it.qty, 10) || 1);
-        const base = parseFloat(it.baseWatts || 0);
-        const poe = parseFloat(it.poeBudget || it.consumedPoEWatts || 0);
-        totalBaseWatts += (base * units);
-        totalPoEWatts += (poe * units);
+        if (it.parentInstanceId) {
+          const chBase = parseFloat(it.baseWatts) || 0;
+          if (chBase > 0) {
+            const chQty = Math.max(1, parseInt(it.qty, 10) || 1);
+            totalBaseWatts += (chBase * chQty);
+            worstCaseWattsAcc += (chBase * chQty);
+          }
+          return;
+        }
+
+        const cat = (it.category || "").toLowerCase();
+        const role = it.role || "";
+        const type = (it.type || "").toLowerCase();
+
+        if (
+          it.isEnclosureFrame ||
+          (cat === "racks" && type === "equipment_rack") ||
+          it.isPdu ||
+          it.isEbp ||
+          it.isPassive ||
+          (typeof isPassiveInfrastructure === "function" && isPassiveInfrastructure(it)) ||
+          type === "ups" || type === "pdu" || type === "ebp" || type === "power_cord" ||
+          role === "UPS" || role === "PDU" || role === "Battery Pack" || role === "Power Cord" || role === "Structured Cabling" ||
+          cat === "ups" || cat === "pdus" || cat === "power_cords" || cat === "cabling" || cat === "bulk_cable" ||
+          role === "Camera" || cat === "camera" || cat === "cameras" ||
+          cat === "access_control" || role === "Access Control" ||
+          it.isFieldDevice === true ||
+          (it.isCustomWriteIn && !it.rackSlot && !(parseInt(it.rackUnits, 10) > 0))
+        ) {
+          return;
+        }
+
+        const units = Math.max(it.stackedUnits || 1, parseInt(it.qty, 10) || 1);
+        const baseW = parseFloat(it.baseWatts || 0);
+        const poeW = parseFloat(it.poeBudget || it.consumedPoEWatts || 0);
+        const unitPeakW = (poeW > 0) ? (baseW + poeW) : Math.max(baseW, Number(it.maxPowerWatts) || baseW);
+
+        totalBaseWatts += (baseW * units);
+        totalPoEWatts += (poeW * units);
+        worstCaseWattsAcc += (unitPeakW * units);
+
+        if (it.instanceId && typeof projectBOM !== "undefined" && Array.isArray(projectBOM)) {
+          projectBOM.forEach(ch => {
+            if (ch && ch.parentInstanceId === it.instanceId && !passedIds.has(ch.instanceId)) {
+              const chW = (parseFloat(ch.baseWatts) || 0) * (Math.max(1, parseInt(ch.qty, 10) || 1));
+              if (chW > 0) {
+                totalBaseWatts += chW;
+                worstCaseWattsAcc += chW;
+              }
+            }
+          });
+        }
 
         // Detect equipment plug
-        const plug = (it.equipmentPlug || it.plugType || (it.powerSupplyVoltages?.includes("240") ? "C14" : (base + poe > 1400 ? "5-20P" : "5-15P")));
+        const plug = (it.equipmentPlug || it.plugType || (it.powerSupplyVoltages?.includes("240") ? "C14" : (unitPeakW > 1400 ? "5-20P" : "5-15P")));
         for (let u = 0; u < units; u++) {
           equipmentPlugs.push({ model: it.model || it.name, plug });
         }
       });
-      worstCaseWatts = Math.round(totalBaseWatts + totalPoEWatts);
+      worstCaseWatts = Math.round(worstCaseWattsAcc);
       operatingWatts = Math.round(totalBaseWatts + (totalPoEWatts * 0.5));
     }
 
@@ -575,6 +676,8 @@ const NetworkSizer = {
 
     const targetRuntime = options.targetRuntimeMinutes || 15;
     const safetyMargin = options.safetyMargin || 0.75;
+    const powerFactor = options.powerFactor || ELECTRICAL_CONSTANTS.DEFAULT_POWER_FACTOR;
+    const worstCaseVA = worstCaseWatts / powerFactor;
     const preferredVoltage = options.preferredVoltage || 120;
     const selectedModelSku = options.selectedModelSku || "auto";
     const loadMode = options.loadMode || "connected"; // "connected" | "nameplate"
@@ -607,8 +710,12 @@ const NetworkSizer = {
       });
       const pool = voltageCandidates.length > 0 ? voltageCandidates : upsCatalog;
 
-      // Find smallest capacity unit that satisfies: capacity * safetyMargin >= worstCaseWatts
-      const fitUnits = pool.filter(u => ((u.powerWatts || u.maxCapacityWatts || 1000) * safetyMargin) >= worstCaseWatts);
+      // Find smallest capacity unit that satisfies BOTH real Watts and apparent VA with safetyMargin
+      const fitUnits = pool.filter(u => {
+        const uWatts = u.powerWatts || u.maxCapacityWatts || 1000;
+        const uVa = u.va || uWatts;
+        return (uWatts * safetyMargin) >= worstCaseWatts && (uVa * safetyMargin) >= worstCaseVA;
+      });
       if (fitUnits.length > 0) {
         fitUnits.sort((a, b) => (a.powerWatts || a.maxCapacityWatts || 1000) - (b.powerWatts || b.maxCapacityWatts || 1000));
         selectedUnit = fitUnits[0];
@@ -620,26 +727,26 @@ const NetworkSizer = {
     }
 
     if (!selectedUnit) {
-      // Absolute fallback if database somehow unavailable
+      // Absolute fallback aligned with data_ups_pdu.js
       selectedUnit = {
         id: "tripplite-smart2200rmxl2u",
         sku: "SMART2200RMXL2U",
-        model: "Tripp Lite SMART2200RMXL2U (2200VA/1950W 2U)",
-        name: "Tripp Lite SMART2200RMXL2U (2200VA/1950W 2U)",
+        model: "Tripp Lite SMART2200RMXL2U (2200VA/1920W Rack (2U))",
+        name: "Tripp Lite SMART2200RMXL2U (2200VA/1920W Rack (2U))",
         vendor: "Tripp Lite",
         rackUnits: 2,
         msrp: 1199,
         va: 2200,
-        powerWatts: 1950,
-        maxCapacityWatts: 1950,
+        powerWatts: 1920,
+        maxCapacityWatts: 1920,
         inputVoltage: 120,
         outputVoltage: 120,
         inputCircuitAmps: 20,
-        inputConnector: "L5-20P",
-        receptacles: "4x 5-15R, 4x 5-20R",
+        inputConnector: "5-20P",
+        receptacles: "4x NEMA 5-15R, 4x NEMA 5-20R",
         internalRuntimeFullLoad: 4.5,
         internalRuntimeHalfLoad: 12.0,
-        ebpModel: "BP72VRM2U",
+        ebpModel: "BP48V24-2U",
         ebpRackHeight: 2,
         ebpRuntimeFullLoad: 35.0,
         ebpRuntimeHalfLoad: 78.0,
@@ -648,8 +755,14 @@ const NetworkSizer = {
     }
 
     const unitCapacity = selectedUnit.powerWatts || selectedUnit.maxCapacityWatts || 1000;
+    const unitVaCapacity = selectedUnit.va || unitCapacity;
     const effectiveCapPerUnit = unitCapacity * safetyMargin;
-    const upsQty = Math.max(1, Math.ceil(worstCaseWatts / effectiveCapPerUnit));
+    const effectiveVaPerUnit = unitVaCapacity * safetyMargin;
+    const upsQty = Math.max(
+      1,
+      Math.ceil(worstCaseWatts / effectiveCapPerUnit),
+      Math.ceil(worstCaseVA / effectiveVaPerUnit)
+    );
 
     // Electrical load fraction for breaker and capacity
     const loadPerUnit = Math.round(worstCaseWatts / upsQty);
@@ -674,8 +787,9 @@ const NetworkSizer = {
     }
     const internalRuntime = Math.round(baseInternalRuntime * agingFactor * 10) / 10;
 
-    // Extended Battery Pack (EBP) Calculation
-    const hasEbpSupport = selectedUnit.ebpModel && selectedUnit.ebpModel !== "None" && selectedUnit.ebpModel !== "N/A";
+    // Extended Battery Pack (EBP) Calculation (capped at manufacturer daisy-chain max)
+    const hasEbpSupport = Boolean(selectedUnit.ebpModel && selectedUnit.ebpModel !== "None" && selectedUnit.ebpModel !== "N/A");
+    const maxEbpPerUps = hasEbpSupport ? (parseInt(selectedUnit.maxEbpCount, 10) || 4) : 0;
     let ebpQtyPerUps = 0;
     let addedPerEbp = 0;
     let achievedRuntime = internalRuntime;
@@ -696,15 +810,14 @@ const NetworkSizer = {
       addedPerEbp = Math.max(1, Math.round(baseAddedEbp * agingFactor * 10) / 10);
 
       if (targetRuntime > internalRuntime) {
-        ebpQtyPerUps = Math.ceil((targetRuntime - internalRuntime) / addedPerEbp);
+        ebpQtyPerUps = Math.min(maxEbpPerUps, Math.ceil((targetRuntime - internalRuntime) / addedPerEbp));
       }
       achievedRuntime = Math.round((internalRuntime + (ebpQtyPerUps * addedPerEbp)) * 10) / 10;
     }
 
-    // Generate Scalable Multi-EBP Runtime Curve (0, 1, 2, 3, 4 EBPs)
+    // Generate Scalable Multi-EBP Runtime Curve (0..maxEbpPerUps EBPs)
     const runtimeCurve = [];
-    const maxCurvePacks = hasEbpSupport ? 4 : 0;
-    for (let p = 0; p <= maxCurvePacks; p++) {
+    for (let p = 0; p <= maxEbpPerUps; p++) {
       const packRuntimeMin = Math.round((internalRuntime + (p * addedPerEbp)) * 10) / 10;
       const packRuntimeHours = Math.round((packRuntimeMin / 60) * 10) / 10;
       runtimeCurve.push({
@@ -720,11 +833,13 @@ const NetworkSizer = {
 
     // UL 294 / NFPA 731 Standby Compliance Evaluation (4-Hour = 240 minutes)
     const ul294TargetMin = 240;
-    const isUL294Compliant = achievedRuntime >= ul294TargetMin;
-    const ul294DeficitMin = Math.max(0, Math.round(ul294TargetMin - achievedRuntime));
+    const ul294Runtime = achievedRuntime;
+    const isUL294Compliant = ul294Runtime >= ul294TargetMin;
+    const ul294DeficitMin = Math.max(0, Math.round(ul294TargetMin - ul294Runtime));
+    const maxAchievableRuntime = Math.round((internalRuntime + (maxEbpPerUps * addedPerEbp)) * 10) / 10;
     let ul294RequiredEbp = 0;
     if (hasEbpSupport && !isUL294Compliant && addedPerEbp > 0) {
-      ul294RequiredEbp = Math.ceil((ul294TargetMin - internalRuntime) / addedPerEbp);
+      ul294RequiredEbp = Math.min(maxEbpPerUps, Math.ceil((ul294TargetMin - internalRuntime) / addedPerEbp));
     }
 
     const totalEbpQty = upsQty * ebpQtyPerUps;
@@ -732,14 +847,17 @@ const NetworkSizer = {
     const ebpTotalRU = totalEbpQty * (selectedUnit.ebpRackHeight || 2);
     const totalPowerRU = upsTotalRU + ebpTotalRU;
 
-    // Feeder Branch Circuit Loading (with 92% inverter efficiency derating)
+    // Feeder Branch Circuit Loading (computed PER UPS branch circuit with 92% inverter efficiency & 0.95 input PF)
     const inverterEfficiency = 0.92;
+    const inputPowerFactor = 0.95;
     const inputWattsTotal = Math.round(worstCaseWatts / inverterEfficiency);
+    const inputWattsPerCircuit = Math.round(loadPerUnit / inverterEfficiency);
     const inVolt = selectedUnit.inputVoltage || 120;
     const breakerAmps = selectedUnit.inputCircuitAmps || 20;
-    const actualInputAmps = Math.round((inputWattsTotal / inVolt) * 10) / 10;
+    const actualInputAmps = Math.round(((loadPerUnit / inverterEfficiency) / (inVolt * inputPowerFactor)) * 10) / 10;
+    const totalInputAmps = Math.round(((worstCaseWatts / inverterEfficiency) / (inVolt * inputPowerFactor)) * 10) / 10;
     const circuitCapacityWatts = Math.round(inVolt * breakerAmps);
-    const circuitLoadingPct = Math.round((inputWattsTotal / circuitCapacityWatts) * 100);
+    const circuitLoadingPct = Math.round((actualInputAmps / breakerAmps) * 100);
     const circuitStatus = circuitLoadingPct <= 80 ? "SAFE" : (circuitLoadingPct <= 100 ? "WARNING" : "OVERLOADED");
 
     // Equipment Plug vs UPS/PDU Receptacle Audit
@@ -778,10 +896,13 @@ const NetworkSizer = {
       runtimeCurve,
       ul294: {
         targetMin: ul294TargetMin,
-        achievedHours: Math.round((achievedRuntime / 60) * 10) / 10,
+        achievedHours: Math.round((ul294Runtime / 60) * 10) / 10,
         compliant: isUL294Compliant,
+        achievable: maxAchievableRuntime >= ul294TargetMin,
+        maxRuntimeMin: maxAchievableRuntime,
         deficitMin: ul294DeficitMin,
-        requiredEbpQty: ul294RequiredEbp
+        requiredEbpPerUps: ul294RequiredEbp,
+        requiredEbpQty: ul294RequiredEbp * upsQty
       },
       rackSpace: {
         upsRU: upsTotalRU,
@@ -789,14 +910,17 @@ const NetworkSizer = {
         totalRU: totalPowerRU
       },
       feederCircuit: {
+        circuitsRequired: upsQty,
         inputWattsTotal,
+        inputWattsPerCircuit,
         inVolt,
         breakerAmps,
         actualInputAmps,
+        totalInputAmps,
         circuitCapacityWatts,
         circuitLoadingPct,
         circuitStatus,
-        spec: `${inVolt}V ${breakerAmps}A Dedicated Branch Circuit (${selectedUnit.inputConnector || 'NEMA'})`
+        spec: `${upsQty > 1 ? upsQty + 'x ' : ''}${inVolt}V ${breakerAmps}A Dedicated Branch Circuit (${selectedUnit.inputConnector || 'NEMA'})`
       },
       outletAudit: {
         plugCount: equipmentPlugs.length,

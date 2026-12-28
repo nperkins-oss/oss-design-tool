@@ -98,7 +98,8 @@ const ClientWorkstationSizer = {
    */
   getModifierFactors(config = {}) {
     const vmsPlatform = String(config.vmsPlatform || this.state.vmsPlatform || "genetec").toLowerCase();
-    const adaptiveStreaming = config.adaptiveStreaming !== undefined ? Boolean(config.adaptiveStreaming) : Boolean(this.state.adaptiveStreaming);
+    const rawAdaptiveStreaming = config.adaptiveStreaming !== undefined ? Boolean(config.adaptiveStreaming) : Boolean(this.state.adaptiveStreaming);
+    const adaptiveStreaming = (vmsPlatform === "milestone") && rawAdaptiveStreaming;
     const scenarioMode = config.usageMode || config.scenarioMode || this.state.usageMode || this.state.scenarioMode || "active_operator";
     const hwAccel = config.hwAccelDecode !== undefined
       ? Boolean(config.hwAccelDecode)
@@ -128,7 +129,7 @@ const ClientWorkstationSizer = {
       monitorFactor = Math.max(0.75, 1.0 - (extraMonitors * 0.025));
     }
 
-    const adaptiveFactor = adaptiveStreaming ? 1.35 : 1.0;
+    const adaptiveFactor = (vmsPlatform === "milestone" && adaptiveStreaming) ? 1.35 : 1.0;
     const combinedCapacityFactor = Math.round(scenarioFactor * watermarkHwFactor * monitorFactor * adaptiveFactor * 1000) / 1000;
 
     return {
@@ -253,7 +254,9 @@ const ClientWorkstationSizer = {
       const loadPct = Math.round(perStationLoadFraction * 1000) / 10;
       const utilizationPct = Math.min(999, Math.round(perStationLoadFraction * safeCapPct * 10) / 10);
 
-      const isMonitorCompliant = monitorsPerWorkstation <= profDef.maxMonitors && !(!isMilestone && profKey === "minimum" && displayResolution === "4k");
+      const monitorsExceedMax = monitorsPerWorkstation > profDef.maxMonitors;
+      const resolutionUnsupported = !isMilestone && profKey === "minimum" && displayResolution === "4k";
+      const isMonitorCompliant = !monitorsExceedMax && !resolutionUnsupported;
       const hasUnsupportedStream = evaluatedGroups.some(g => g.viewedStreams > 0 && g.profileLoads[profKey]?.base30FpsMaxStreams <= 0);
       const isDecodeCompliant = !hasUnsupportedStream && perStationLoadFraction <= 1.0;
       const isCompliant = isMonitorCompliant && isDecodeCompliant;
@@ -286,6 +289,8 @@ const ClientWorkstationSizer = {
         loadPct,
         utilizationPct,
         safeCapPct,
+        monitorsExceedMax,
+        resolutionUnsupported,
         isDecodeCompliant,
         isMonitorCompliant,
         isCompliant,
@@ -312,7 +317,7 @@ const ClientWorkstationSizer = {
     } else {
       recommendedProfileKey = "high_performance";
       exceedsSingleHighPerfWorkstation = true;
-      const wsForDecode = Math.ceil(profileEvaluationsMap.high_performance.rawTotalLoadFraction);
+      const wsForDecode = Math.ceil(profileEvaluationsMap.high_performance.perStationLoadFraction);
       const wsForMonitors = Math.ceil(monitorsPerWorkstation / profiles.high_performance.maxMonitors);
       workstationsNeededPerOperator = Math.max(1, wsForDecode, wsForMonitors);
     }
@@ -327,32 +332,38 @@ const ClientWorkstationSizer = {
       ? window.WORKSTATIONS_DATABASE
       : [];
 
-    const matchedCatalogWorkstations = workstationsDb
+    const perStationDecodedMpPerSec = Math.round((totalDecodedMpPerSec / stationLoadDivisor) * 10) / 10;
+    const evaluateCatalogWs = (w) => {
+      const wMaxMon = w.maxMonitors || 2;
+      const wMaxStreams = w.maxDecodedStreams1080p || w.decodeStreams1080p || 16;
+      const wMaxMpPerSec = wMaxStreams * 60; // 1080p (2MP) @ 30fps = 60 MP/s per stream
+      const meetsSpec = wMaxMon >= monitorsPerWorkstation && wMaxMpPerSec >= perStationDecodedMpPerSec;
+      return Object.assign({}, w, { meetsSpec, maxDecodedMpPerSec: wMaxMpPerSec });
+    };
+    const sortCatalogWs = (a, b) => {
+      // Prioritize vendor match (Milestone Husky IVO VS when Milestone is active, Streamvault when Genetec is active)
+      const aVendorMatch = isMilestone ? Boolean(a.isMilestoneHusky) : Boolean(a.isStreamvault);
+      const bVendorMatch = isMilestone ? Boolean(b.isMilestoneHusky) : Boolean(b.isStreamvault);
+      if (aVendorMatch !== bVendorMatch) return aVendorMatch ? -1 : 1;
+      return (a.msrp || 0) - (b.msrp || 0);
+    };
+
+    const allEvaluatedWorkstations = workstationsDb.map(evaluateCatalogWs).sort(sortCatalogWs);
+    const matchedCatalogWorkstations = allEvaluatedWorkstations
       .filter(w => {
         if (preferredFormFactor === "rack") return (w.rackUnits || 0) >= 1 || String(w.formFactor || "").toLowerCase().includes("rack");
         if (preferredFormFactor === "tower") return (w.rackUnits || 0) === 0 && !String(w.formFactor || "").toLowerCase().includes("rack");
         return true;
-      })
-      .map(w => {
-        const wMaxMon = w.maxMonitors || 2;
-        const wMaxStreams = w.maxDecodedStreams1080p || 16;
-        const meetsSpec = wMaxMon >= monitorsPerWorkstation && wMaxStreams >= Math.min(64, totalViewedStreams);
-        return Object.assign({}, w, { meetsSpec });
-      })
-      .sort((a, b) => {
-        // Prioritize vendor match (Milestone Husky IVO VS when Milestone is active, Streamvault when Genetec is active)
-        const aVendorMatch = isMilestone ? Boolean(a.isMilestoneHusky) : Boolean(a.isStreamvault);
-        const bVendorMatch = isMilestone ? Boolean(b.isMilestoneHusky) : Boolean(b.isStreamvault);
-        if (aVendorMatch !== bVendorMatch) return aVendorMatch ? -1 : 1;
-        return (a.msrp || 0) - (b.msrp || 0);
       });
 
     const primaryCatalogWorkstation =
-      matchedCatalogWorkstations.find(w => w.id === recommendedProfile.recommendedStreamvaultId) ||
-      workstationsDb.find(w => w.id === recommendedProfile.recommendedStreamvaultId) ||
+      matchedCatalogWorkstations.find(w => w.id === recommendedProfile.recommendedStreamvaultId && w.meetsSpec) ||
+      matchedCatalogWorkstations.find(w => w.id === recommendedProfile.alternateCatalogId && w.meetsSpec) ||
       matchedCatalogWorkstations.find(w => w.meetsSpec) ||
+      allEvaluatedWorkstations.find(w => w.id === recommendedProfile.recommendedStreamvaultId && w.meetsSpec) ||
+      allEvaluatedWorkstations.find(w => w.meetsSpec) ||
       matchedCatalogWorkstations[0] ||
-      workstationsDb[0] ||
+      allEvaluatedWorkstations[0] ||
       null;
 
     // Build Engineering Findings & Advisory Notes

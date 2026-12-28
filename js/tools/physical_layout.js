@@ -245,86 +245,105 @@ function ensureCameraFovDefaults(dev, bomItem = null) {
 function computeCameraDoriTelemetry(dev, bomItem = null, floor = null) {
   ensureCameraFovDefaults(dev, bomItem);
   const text = `${bomItem?.resolution || ""} ${bomItem?.model || ""} ${bomItem?.description || ""} ${bomItem?.formFactor || ""} ${dev.name || ""}`.toLowerCase();
-  const isMultiSensor = /multisensor|multi-sensor|quad|4x|pnm-|q37/i.test(text);
 
-  let horizPixels = 2560; // Default 4MP (2560x1440)
-  let mpLabel = "4MP";
-  const overrideMp = Number(dev.resolutionMP || bomItem?.sensorMegapixels);
-  if (overrideMp >= 20) {
-    horizPixels = 7680;
-    mpLabel = `${overrideMp}MP Multi`;
-  } else if (overrideMp >= 15) {
-    horizPixels = 5120;
-    mpLabel = `${overrideMp}MP Multi`;
-  } else if (overrideMp === 12) {
-    horizPixels = 4000;
-    mpLabel = "12MP";
-  } else if (overrideMp === 8) {
-    horizPixels = 3840;
-    mpLabel = "4K (8MP)";
-  } else if (overrideMp === 6) {
-    horizPixels = 3200;
-    mpLabel = "6MP";
-  } else if (overrideMp === 5) {
-    horizPixels = 2592;
-    mpLabel = "5MP";
-  } else if (overrideMp === 2) {
-    horizPixels = 1920;
-    mpLabel = "2MP (1080p)";
-  } else if (overrideMp === 4) {
-    horizPixels = 2560;
-    mpLabel = "4MP";
-  } else if (/20\s*mp|4\s*x\s*5\s*mp/i.test(text)) {
-    horizPixels = 7680;
-    mpLabel = "20MP (4x5MP)";
-  } else if (/15\s*mp|3\s*x\s*5\s*mp/i.test(text)) {
-    horizPixels = 5120;
-    mpLabel = "15MP";
-  } else if (/12\s*mp|4000\s*x/i.test(text)) {
-    horizPixels = 4000;
-    mpLabel = "12MP";
-  } else if (/4k|8\s*mp|3840\s*x|uhd/i.test(text)) {
-    horizPixels = 3840;
-    mpLabel = "4K (8MP)";
-  } else if (/6\s*mp|3200\s*x/i.test(text)) {
-    horizPixels = 3200;
-    mpLabel = "6MP";
-  } else if (/5\s*mp|2592\s*x/i.test(text)) {
-    horizPixels = 2592;
-    mpLabel = "5MP";
-  } else if (/2\s*mp|1080p|1920\s*x|fhd/i.test(text)) {
-    horizPixels = 1920;
-    mpLabel = "2MP (1080p)";
+  // 1. Determine multi-sensor panoramic head count (for 5-sensor+PTZ combo heads === 5, use 4 panoramic heads)
+  const rawHeads = Number(dev.heads || bomItem?.heads) || (() => {
+    const m = text.match(/\b([2345])\s*x\s*(\d+(?:\.\d+)?)\s*mp\b/i);
+    if (m) return parseInt(m[1], 10);
+    if (/5-?sensor/i.test(text)) return 5;
+    if (/quad|4-?sensor/i.test(text)) return 4;
+    if (/triple|3-?sensor/i.test(text)) return 3;
+    if (/dual-?sensor|dual\s+1080/i.test(text)) return 2;
+    return 1;
+  })();
+  const panoramicHeads = rawHeads === 5 ? 4 : Math.max(1, rawHeads);
+  const isMultiSensor = panoramicHeads > 1 || /multisensor|multi-sensor|quad|pnm-|q37/i.test(text);
+  const isFisheye = !isMultiSensor && (/fisheye|hemispheric|360°?\s*panoramic|xnf-/i.test(text) || Number(bomItem?.fieldOfViewDeg) === 360);
+
+  // 2. Resolve per-head megapixels & horizontal pixel stitch
+  let mpPerHead;
+  if (dev.resolutionMP && Number(dev.resolutionMP) > 0) {
+    const devMp = Number(dev.resolutionMP);
+    mpPerHead = (panoramicHeads > 1 && devMp >= panoramicHeads * 2) ? (devMp / panoramicHeads) : devMp;
+  } else if (bomItem?.mpPerHead && Number(bomItem.mpPerHead) > 0) {
+    mpPerHead = Number(bomItem.mpPerHead);
+  } else if (bomItem?.sensorMegapixels && Number(bomItem.sensorMegapixels) > 0) {
+    const sm = Number(bomItem.sensorMegapixels);
+    mpPerHead = (panoramicHeads > 1 && sm >= panoramicHeads * 2) ? (sm / panoramicHeads) : sm;
+  } else {
+    const multiMpMatch = text.match(/\b[2345]\s*x\s*(\d+(?:\.\d+)?)\s*mp\b/i);
+    if (multiMpMatch) mpPerHead = parseFloat(multiMpMatch[1]);
+    else if (/\b12\s*mp|4000\s*x/i.test(text)) mpPerHead = 12;
+    else if (/\b4k\b|\b8\s*mp|3840\s*x|uhd/i.test(text)) mpPerHead = 8;
+    else if (/\b6\s*mp|3072\s*x|3200\s*x/i.test(text)) mpPerHead = 6;
+    else if (/\b5\s*mp|2592\s*x/i.test(text)) mpPerHead = 5;
+    else if (/\b2\s*mp|1080p|1920\s*x|fhd/i.test(text)) mpPerHead = 2;
+    else mpPerHead = 4;
   }
 
+  const perHeadPixelsMap = {
+    2: 1920,
+    4: 2560,
+    5: 2592,
+    6: 3072,
+    8: 3840,
+    12: 4000
+  };
+  const roundedMpKey = Math.abs(mpPerHead - Math.round(mpPerHead)) < 0.05 ? Math.round(mpPerHead) : null;
+  const pixelsPerHead = (roundedMpKey && perHeadPixelsMap[roundedMpKey])
+    ? perHeadPixelsMap[roundedMpKey]
+    : Math.round(Math.sqrt(mpPerHead * 1e6 * (16 / 9)));
+  const horizPixels = pixelsPerHead * panoramicHeads;
+  const fmtMp = (val) => Math.round(val * 10) / 10;
+  const mpLabel = panoramicHeads > 1
+    ? `${fmtMp(mpPerHead * panoramicHeads)}MP (${panoramicHeads}x${fmtMp(mpPerHead)}MP)`
+    : (roundedMpKey === 8 ? "4K (8MP)" : (roundedMpKey === 2 ? "2MP (1080p)" : `${fmtMp(mpPerHead)}MP`));
+
+  // 3. Target horizontal & 3D slant distance (camera mountHeightFt above 5.5 ft IEC target plane)
   const distFt = Math.max(5, Number(dev.fovDistanceFt) || 45);
+  const mountHeightFt = (dev.mountHeightFt !== undefined && dev.mountHeightFt !== null)
+    ? Math.max(0, Number(dev.mountHeightFt))
+    : 9;
+  const verticalDropFt = mountHeightFt === 0 ? 0 : Math.max(0, mountHeightFt - 5.5);
+  const slantDistFt = Math.hypot(distFt, verticalDropFt);
+
   const spanDeg = Math.max(10, Math.min(360, Number(dev.fovApertureDeg || dev.fovSpanDeg) || 95));
   const activeFl = floor || (typeof getActiveFloor === "function" ? getActiveFloor() : null);
   const scaleFt = (activeFl && Number(activeFl.scaleFt) > 0) ? Number(activeFl.scaleFt) : 25;
   const radiusPx = Math.max(28, Math.round((distFt / scaleFt) * 100));
 
-  // Scene horizontal width factor per foot of distance
+  // 4. Strictly monotonic scene horizontal width factor per foot (eliminates 150°->160° tangent cliff)
   let widthFactorPerFt;
   if (spanDeg >= 360) {
     widthFactorPerFt = 2 * Math.PI;
-  } else if (spanDeg >= 160) {
+  } else if (isMultiSensor || isFisheye || spanDeg >= 140) {
     widthFactorPerFt = (spanDeg * Math.PI) / 180;
-  } else {
-    const halfRad = (Math.min(150, spanDeg) / 2) * (Math.PI / 180);
+  } else if (spanDeg <= 100) {
+    const halfRad = (spanDeg / 2) * (Math.PI / 180);
     widthFactorPerFt = Math.max(0.15, 2 * Math.tan(halfRad));
+  } else {
+    // Smooth monotonic transition from rectilinear planar tangent at 100° (2.3835) to cylindrical arc at 140° (2.4435)
+    const w100 = 2 * Math.tan((50 * Math.PI) / 180);
+    const w140 = (140 * Math.PI) / 180;
+    const t = (spanDeg - 100) / 40;
+    widthFactorPerFt = w100 + t * (w140 - w100);
   }
 
-  const sceneWidthFt = Math.max(2, distFt * widthFactorPerFt);
+  const sceneWidthFt = Math.max(1, slantDistFt * widthFactorPerFt);
   const ppf = Math.max(1, Math.round(horizPixels / sceneWidthFt));
 
-  // Compute exact max distance (ft & px) for each DORI band (IEC 62676-4):
-  // Identification >= 76 PPF, Recognition >= 38 PPF, Observation >= 19 PPF, Detection >= 8 PPF
-  const identMaxFt = Math.max(4, Math.round(horizPixels / (76 * widthFactorPerFt)));
-  const recogMaxFt = Math.max(identMaxFt + 2, Math.round(horizPixels / (38 * widthFactorPerFt)));
-  const obsvMaxFt = Math.max(recogMaxFt + 4, Math.round(horizPixels / (19 * widthFactorPerFt)));
-  const detMaxFt = Math.max(obsvMaxFt + 8, Math.round(horizPixels / (8 * widthFactorPerFt)));
+  // 5. True IEC 62676-4 DORI distances (Identification >= 76 PPF, Recognition >= 38 PPF, Observation >= 19 PPF, Detection >= 8 PPF)
+  const maxHorizFtForPpf = (targetPpf) => {
+    const maxSlant = horizPixels / (targetPpf * widthFactorPerFt);
+    if (maxSlant <= verticalDropFt) return 0;
+    return Math.round(Math.sqrt((maxSlant * maxSlant) - (verticalDropFt * verticalDropFt)));
+  };
+  const identMaxFt = maxHorizFtForPpf(76);
+  const recogMaxFt = maxHorizFtForPpf(38);
+  const obsvMaxFt = maxHorizFtForPpf(19);
+  const detMaxFt = maxHorizFtForPpf(8);
 
-  const ftToPx = (ft) => Math.max(12, Math.round((ft / scaleFt) * 100));
+  const ftToPx = (ft) => ft <= 0 ? 0 : Math.max(4, Math.round((ft / scaleFt) * 100));
 
   let doriClass = "Detection";
   let doriShort = "DET";
@@ -349,9 +368,14 @@ function computeCameraDoriTelemetry(dev, bomItem = null, floor = null) {
 
   return {
     horizPixels,
+    panoramicHeads,
+    mpPerHead,
     mpLabel,
     isMultiSensor,
+    isFisheye,
     distFt,
+    slantDistFt: Math.round(slantDistFt * 10) / 10,
+    mountHeightFt,
     spanDeg,
     angleDeg: Number(dev.fovAngleDeg) || 0,
     sceneWidthFt: Math.round(sceneWidthFt * 10) / 10,
@@ -393,6 +417,9 @@ function updateNodeFovSetting(nodeId, field, rawVal) {
     node.fovDistanceFt = Math.max(5, Math.min(400, parseFloat(rawVal) || 45));
   } else if (field === "resolutionMP") {
     node.resolutionMP = parseFloat(rawVal) || 4;
+  } else if (field === "mountHeightFt") {
+    const parsedH = parseFloat(rawVal);
+    node.mountHeightFt = isNaN(parsedH) ? 9 : Math.max(0, Math.min(100, parsedH));
   }
   renderCableCanvas();
   renderInspector();

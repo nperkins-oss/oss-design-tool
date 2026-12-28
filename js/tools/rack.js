@@ -421,6 +421,15 @@ function checkDeviceHostCompatibility(item, hostType) {
   const model = item.model || "";
   const modelLower = model.toLowerCase();
 
+  if (item.isEnclosureFrame || (cat === "racks" && item.type === "equipment_rack")) {
+    return {
+      compatible: false,
+      reason: "Host Enclosure Frame",
+      matchBadge: "Host Enclosure Frame",
+      advisory: "Host enclosure frame cannot self-mount inside an elevation slot"
+    };
+  }
+
   const isDinOnly = (item.isDinMounted || (item.mounting && /din/i.test(item.mounting))) && 
                     (!item.mounting || !item.mounting.includes("19\""));
   const isZeroU = (item.rackUnits !== undefined && parseInt(item.rackUnits, 10) === 0) || isDinOnly;
@@ -1308,7 +1317,18 @@ function renderRackVisualizer() {
   if (typeof projectBOM !== "undefined" && Array.isArray(projectBOM)) {
     projectBOM.forEach(item => {
       if (item.parentInstanceId) return;
+      if (item.isEnclosureFrame || (item.category === "racks" && item.type === "equipment_rack")) return;
       if (item.role === "Optics & DAC" || item.role === "Mgmt License" || item.role === "Security License") return;
+
+      const itemCat = (item.category || "").toLowerCase();
+      if (
+        item.role === "Camera" ||
+        itemCat === "camera" ||
+        itemCat === "cameras" ||
+        (itemCat === "access_control" && hostType === "equipment_rack" && !item.rackUnits)
+      ) {
+        if (hostType !== "structural_mount") return;
+      }
 
       const rawLoc = item.closetName || item.rackId;
       const itemLoc = FacilityStore.normalize(rawLoc);

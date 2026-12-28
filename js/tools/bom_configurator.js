@@ -1321,6 +1321,9 @@ function replaceBomHardwareItem(instanceId, newCatalogKey, options = {}) {
   const oldSku = item.sku;
   const oldVendor = item.vendor;
   const oldStacked = parseInt(item.stackedUnits, 10) || 0;
+  const oldCopperPorts = domain === "switch" ? getSwitchCopperPortCount(item) : (Number(item.ports) || 0);
+  const oldMgmtProfile = item.selectedMgmtProfile;
+  const oldTerm = item.individualTerm || (typeof globalSelectedTerm !== "undefined" && globalSelectedTerm ? globalSelectedTerm : "1YR");
   const hadCustomFriendly = Boolean(item.customFriendlyName || (item.friendlyName && item.friendlyName !== oldModel && !item.friendlyName.startsWith(`${item.deviceNumber || ''} `)));
 
   // Capture existing child accessory intent before migrating
@@ -1497,6 +1500,17 @@ function replaceBomHardwareItem(instanceId, newCatalogKey, options = {}) {
     }
 
     // 5. Migrate StackPower, Stacking Cables, and 48P/24P Standard Pod / In-Between Patch Panels
+    const newCopperPorts = getSwitchCopperPortCount(item);
+    if ((oldCopperPorts > 24) !== (newCopperPorts > 24) || (oldCopperPorts > 0) !== (newCopperPorts > 0)) {
+      delete item.podAdjacentRole;
+      if (item.patchPanelSku === "SANDWICH-48" && newCopperPorts <= 24) {
+        item.patchPanelSku = null;
+      }
+    }
+    if (newCopperPorts <= 24 && item.patchPanelSku === "SANDWICH-48") {
+      item.patchPanelSku = null;
+    }
+
     if (!supportsCiscoStackPower(item)) {
       item.stackPowerEnabled = false;
     } else if (item.stackedUnits >= 2 && item.stackPowerEnabled === undefined) {
@@ -1508,11 +1522,18 @@ function replaceBomHardwareItem(instanceId, newCatalogKey, options = {}) {
     }
 
     // 6. Migrate Management Subscription
-    if (item.vendor === "Cisco" || item.vendor === "Meraki") {
-      const term = (typeof globalSelectedTerm !== "undefined" && globalSelectedTerm) ? globalSelectedTerm : "1YR";
-      applyManagementSubscription(instanceId, "cloud", term);
+    if (item.vendor === "Meraki") {
+      item.selectedMgmtProfile = "cloud";
+      applyManagementSubscription(instanceId, "cloud", oldTerm);
+    } else if (item.vendor === "Cisco") {
+      const targetProfile = oldMgmtProfile || "cloud";
+      item.selectedMgmtProfile = targetProfile;
+      applyManagementSubscription(instanceId, targetProfile, oldTerm);
+    } else if (oldMgmtProfile && typeof MGMT_SUBSCRIPTION_CATALOG !== "undefined" && MGMT_SUBSCRIPTION_CATALOG[item.vendor]?.[oldMgmtProfile]) {
+      item.selectedMgmtProfile = oldMgmtProfile;
+      applyManagementSubscription(instanceId, oldMgmtProfile, oldTerm);
     } else {
-      item.selectedMgmtProfile = "standalone";
+      delete item.selectedMgmtProfile;
     }
 
     // 7. Re-initialize Physical Ports & Restore Connected Edge Devices
@@ -1549,11 +1570,44 @@ function replaceBomHardwareItem(instanceId, newCatalogKey, options = {}) {
       recalculateAutoUplinks();
     }
   } else {
-    // Non-switch domain (Firewall, Wireless AP, Access Control, Server, UPS/PDU): clean old vendor licenses and re-apply if Cisco/Meraki
-    projectBOM = projectBOM.filter(ch => !(ch.parentInstanceId === instanceId && (ch.role === "Mgmt License" || ch.role === "Security License" || ch.role === "Feature License")));
-    if (item.vendor === "Cisco" || item.vendor === "Meraki") {
-      const term = (typeof globalSelectedTerm !== "undefined" && globalSelectedTerm) ? globalSelectedTerm : "1YR";
-      applyManagementSubscription(instanceId, "cloud", term);
+    // Non-switch domain (Firewall, Wireless AP, Access Control, Server, UPS/PDU): clean old model-specific build options, mounts, antennas, and vendor licenses
+    if (item.selectedBuildOptions) {
+      item.selectedBuildOptions = {};
+    }
+    projectBOM = projectBOM.filter(ch => {
+      if (ch.parentInstanceId !== instanceId) return true;
+      if (
+        ch.buildOptionCategory ||
+        ch.isServerBuildOption ||
+        ch.role === "Mgmt License" ||
+        ch.role === "Security License" ||
+        ch.role === "Feature License" ||
+        ch.role === "Mounting Hardware" ||
+        ch.role === "Mounting Bracket" ||
+        ch.role === "Antenna Assembly" ||
+        ch.role === "Surge Protection" ||
+        ch.role === "Power Supply" ||
+        ch.role === "Cooling & Fans"
+      ) {
+        return false;
+      }
+      if (ch.source === "manual_bom_accessory" && (ch.vendor === item.vendor || ch.vendor === "Panduit" || ch.vendor === "Generic")) {
+        return true;
+      }
+      return false;
+    });
+    if (item.vendor === "Meraki") {
+      item.selectedMgmtProfile = "cloud";
+      applyManagementSubscription(instanceId, "cloud", oldTerm);
+    } else if (item.vendor === "Cisco") {
+      const targetProfile = oldMgmtProfile || "cloud";
+      item.selectedMgmtProfile = targetProfile;
+      applyManagementSubscription(instanceId, targetProfile, oldTerm);
+    } else if (oldMgmtProfile && typeof MGMT_SUBSCRIPTION_CATALOG !== "undefined" && MGMT_SUBSCRIPTION_CATALOG[item.vendor]?.[oldMgmtProfile]) {
+      item.selectedMgmtProfile = oldMgmtProfile;
+      applyManagementSubscription(instanceId, oldMgmtProfile, oldTerm);
+    } else {
+      delete item.selectedMgmtProfile;
     }
     if (typeof PortEngine !== "undefined" && typeof PortEngine.initDeviceInterfaces === "function") {
       PortEngine.initDeviceInterfaces(item);

@@ -510,26 +510,57 @@ function lookupCatalogRecordForBomItem(item) {
 
 function getSwitchCopperPortCount(item) {
   if (!item) return 24;
-  if (item.portsBreakdown && Array.isArray(item.portsBreakdown.access) && item.portsBreakdown.access.length > 0) {
-    const rjCount = item.portsBreakdown.access.reduce((acc, g) => {
+  const catSw = (typeof lookupCatalogRecordForBomItem === "function") ? lookupCatalogRecordForBomItem(item) : null;
+  const pb = item.portsBreakdown || catSw?.portsBreakdown;
+
+  if (pb && Array.isArray(pb.access) && pb.access.length > 0) {
+    const rjCount = pb.access.reduce((acc, g) => {
       const t = String(g.type || g.connector || "RJ-45");
-      if (/rj|copper|base-t/i.test(t) || !/sfp|qsfp|fiber/i.test(t)) {
+      if (/rj|copper|base-t|mgig/i.test(t) && !/sfp|qsfp|fiber|mgmt|console/i.test(t)) {
         return acc + (parseInt(g.count, 10) || 0);
       }
       return acc;
     }, 0);
-    if (rjCount > 0) return rjCount;
+    return rjCount;
   }
-  if (Array.isArray(item.interfaces) && item.interfaces.length > 0) {
-    const rjCount = item.interfaces.filter(i => !i.isUplink && i.role !== "uplink" && /rj/i.test(i.connector || "RJ-45")).length;
-    if (rjCount > 0) return rjCount;
+
+  if (pb && typeof pb === "object" && !Array.isArray(pb)) {
+    const keys = Object.keys(pb);
+    if (keys.length > 0) {
+      let copperSum = 0;
+      keys.forEach(k => {
+        if (/^(?:rj45|copper|mgig)|(?:rj45|copper|mgig)/i.test(k) && !/mgmt|console|sfp|qsfp|fiber/i.test(k)) {
+          copperSum += (parseInt(pb[k], 10) || 0);
+        }
+      });
+      return copperSum;
+    }
   }
-  const raw = parseInt(item.ports, 10) || 24;
-  if (raw === 52 || raw === 54 || raw === 56) return 48;
-  if (raw === 26 || raw === 28 || raw === 30) return 24;
-  if (raw === 18 || raw === 20) return 16;
-  if (raw === 10 || raw === 12) return 8;
-  return raw > 48 ? 48 : raw;
+
+  const ifaces = Array.isArray(item.interfaces) && item.interfaces.length > 0
+    ? item.interfaces
+    : (Array.isArray(catSw?.interfaces) ? catSw.interfaces : null);
+  if (ifaces && ifaces.length > 0) {
+    const rjCount = ifaces.filter(i => !i.isUplink && i.role !== "uplink" && /rj|copper|base-t/i.test(i.connector || "RJ-45") && !/mgmt|console/i.test(i.role || "")).length;
+    const hasExplicitOptical = ifaces.some(i => /sfp|qsfp|fiber/i.test(i.connector || i.type || ""));
+    if (rjCount > 0 || hasExplicitOptical) return rjCount;
+  }
+
+  const formSummary = `${item.portFormFactorSummary || ""} ${catSw?.portFormFactorSummary || ""}`;
+  if (formSummary.trim() && /sfp|qsfp/i.test(formSummary) && !/rj-?45|copper|base-t|mgig|poe/i.test(formSummary)) {
+    return 0;
+  }
+
+  const raw = parseInt(item.ports ?? catSw?.ports, 10);
+  if (Number.isFinite(raw) && raw >= 0) {
+    if (raw === 0) return 0;
+    if (raw === 52 || raw === 54 || raw === 56) return 48;
+    if (raw === 26 || raw === 28 || raw === 30) return 24;
+    if (raw === 18 || raw === 20) return 16;
+    if (raw === 10 || raw === 12) return 8;
+    return raw > 48 ? 48 : raw;
+  }
+  return 24;
 }
 
 /**
@@ -974,57 +1005,63 @@ function calculateSwitchPoeBudgetForPsus(item, primarySku, secondarySku, tertiar
 
   if (totalPsuWatts <= 0) return baseCatPoe;
 
+  const installedPsuWatts = [w1, w2, w3].filter(w => w > 0);
+  const isRedundantPsuMode = item.psuRedundancyMode === "redundant" ||
+    (Boolean(item.stackPowerEnabled) && item.stackPowerMode === "redundant" && (!item.stackedUnits || item.stackedUnits < 2));
+  const effectivePsuWatts = (isRedundantPsuMode && installedPsuWatts.length >= 2)
+    ? Math.max(0, totalPsuWatts - Math.max(w1, w2, w3))
+    : totalPsuWatts;
+
   const defWatts = getPsuWattageBySku(defSku) || w1;
   const copperPorts = getSwitchCopperPortCount(cat);
 
   // Official Cisco Catalyst 9300 & Meraki MS390 Datasheet PoE Matrices
   if (/^(C9300|MS390)-48P/i.test(skuUpper)) {
     // 715W=437W, 715+350=787W, 715+715=1152W, 1100W=822W, 1100+350=1172W, >=1815W (or 1900W)=1440W
-    return Math.min(1440, Math.max(0, totalPsuWatts - 278));
+    return Math.min(1440, Math.max(0, effectivePsuWatts - 278));
   }
   if (/^(C9300|MS390)-24P/i.test(skuUpper)) {
     // 715W=445W, >=1065W (1100W -O or +350W/715W)=720W
-    return Math.min(720, Math.max(0, totalPsuWatts - 270));
+    return Math.min(720, Math.max(0, effectivePsuWatts - 270));
   }
   if (/^C9300-48UXM|^MS390-48UX/i.test(skuUpper)) {
     // 1100W=490W, +350=840W, +715=1205W, +1100=1590W, +1900=1800W
-    const extra = totalPsuWatts > 1100 ? (totalPsuWatts >= 2200 ? 490 + (totalPsuWatts - 1100) : 490 + (totalPsuWatts - 1100)) : 490;
-    return Math.min(1800, Math.max(0, totalPsuWatts === 1100 ? 490 : (totalPsuWatts === 1450 ? 840 : (totalPsuWatts === 1815 ? 1205 : (totalPsuWatts === 2200 ? 1590 : (totalPsuWatts === 1900 ? 1290 : 1800))))));
+    return Math.min(1800, Math.max(0, effectivePsuWatts === 1100 ? 490 : (effectivePsuWatts === 1450 ? 840 : (effectivePsuWatts === 1815 ? 1205 : (effectivePsuWatts === 2200 ? 1590 : (effectivePsuWatts === 1900 ? 1290 : (effectivePsuWatts > 1100 ? 490 + (effectivePsuWatts - 1100) : Math.max(0, effectivePsuWatts - 610))))))));
   }
   if (/^C9300-48UN/i.test(skuUpper)) {
     // 1100W=645W, +350=995W, +715=1360W, +1100=1745W, >=2600W=1800W
-    return Math.min(1800, totalPsuWatts === 1100 ? 645 : (totalPsuWatts === 1450 ? 995 : (totalPsuWatts === 1815 ? 1360 : (totalPsuWatts === 2200 ? 1745 : Math.max(0, totalPsuWatts - 455)))));
+    return Math.min(1800, effectivePsuWatts === 1100 ? 645 : (effectivePsuWatts === 1450 ? 995 : (effectivePsuWatts === 1815 ? 1360 : (effectivePsuWatts === 2200 ? 1745 : Math.max(0, effectivePsuWatts - 455)))));
   }
   if (/^(C9300|MS390)-48U/i.test(skuUpper)) {
     // C9300-48U / MS390-48U: 1100W=822W, +350=1172W, +715=1537W, >=1900W/2200W=1800W
-    if (totalPsuWatts >= 1900) return 1800;
-    return Math.min(1800, Math.max(0, totalPsuWatts - 278));
+    if (effectivePsuWatts >= 1900) return 1800;
+    return Math.min(1800, Math.max(0, effectivePsuWatts - 278));
   }
   if (/^(C9300|MS390)-(24U|24H|48H)/i.test(skuUpper)) {
     const is90W = /24H|48H/i.test(skuUpper);
-    const maxCap = is90W ? Math.min(copperPorts * 90, 1800) : 1440;
+    const maxCap = Number(cat?.maxPoeBudget) || (is90W ? Math.min(copperPorts * 90, 1800) : 1440);
     const overhead = Math.max(250, defWatts - baseCatPoe);
-    return Math.min(maxCap, Math.max(0, totalPsuWatts - overhead));
+    return Math.min(maxCap, Math.max(0, effectivePsuWatts - overhead));
   }
   if (/^C9300X-/i.test(skuUpper)) {
-    const maxCap = copperPorts <= 24 ? 2160 : 2880;
+    const maxCap = Number(cat?.maxPoeBudget) || (copperPorts <= 24 ? 2160 : 2880);
     const overhead = Math.max(270, defWatts - baseCatPoe);
-    return Math.min(maxCap, Math.max(0, totalPsuWatts - overhead));
+    return Math.min(maxCap, Math.max(0, effectivePsuWatts - overhead));
   }
   if (/^C9350-/i.test(skuUpper)) {
     const isBt = /24U|48U|24H|48H|HX/i.test(skuUpper);
-    const maxCap = isBt ? Math.min(copperPorts * 90, 3820) : (copperPorts * 30);
+    const maxCap = Number(cat?.maxPoeBudget) || (isBt ? (copperPorts * 90) : (copperPorts * 30));
     const overhead = Math.max(280, defWatts - baseCatPoe);
-    return Math.min(maxCap, Math.max(0, totalPsuWatts - overhead));
+    return Math.min(maxCap, Math.max(0, effectivePsuWatts - overhead));
   }
 
   // General formula for C9300L, C9200L, MS355, MS350, MS250, Juniper EX, Aruba, Ruckus, Extreme
   const is90 = /bt|90w|upoe+/i.test(cat.poeStandard || "");
   const is60 = !is90 && (/60w|upoe|ux/i.test(cat.poeStandard || "") || /UX/i.test(skuUpper));
   const perPortMax = is90 ? 90 : (is60 ? 60 : 30);
-  const maxHardwareCap = Math.max(baseCatPoe, copperPorts * perPortMax);
+  const maxHardwareCap = Number(cat?.maxPoeBudget) || Math.max(baseCatPoe, copperPorts * perPortMax);
   const chassisOverhead = defWatts > baseCatPoe ? (defWatts - baseCatPoe) : 150;
-  return Math.min(maxHardwareCap, Math.max(0, totalPsuWatts - chassisOverhead));
+  return Math.min(maxHardwareCap, Math.max(0, effectivePsuWatts - chassisOverhead));
 }
 
 function applyBomItemPsuConfig(instanceId, opts = {}) {
@@ -1040,6 +1077,9 @@ function applyBomItemPsuConfig(instanceId, opts = {}) {
   const tertiarySku = (opts.tertiaryPsuSku !== undefined) ? opts.tertiaryPsuSku : (item.tertiaryPsuSku || "none");
   if (opts.includeHighAmpCords !== undefined) {
     item.includeHighAmpCords = Boolean(opts.includeHighAmpCords);
+  }
+  if (opts.psuRedundancyMode !== undefined) {
+    item.psuRedundancyMode = opts.psuRedundancyMode;
   }
 
   item.defaultPsuSku = defSku;
@@ -1784,6 +1824,12 @@ function updateStackedCount(instanceId, count) {
   } else {
     if (oldStacked >= 2 && item.qty === oldStacked) item.qty = 1;
     item.stackedUnits = 0;
+    item.patchPanelBetween = false;
+    item.cableManagerBetween = false;
+    if (oldStacked >= 2 && item.uplinkMode === "lag_dual") {
+      item.uplinkMode = "single";
+      item.customLinkMultiplier = 1;
+    }
   }
   syncPerChassisChildQuantities(item);
 
@@ -1995,15 +2041,25 @@ function applyStandardPodCabling(item) {
     : false;
 
   const stackMultiplier = (item.stackedUnits && item.stackedUnits >= 2) ? item.stackedUnits : 1;
+  const unitMultiplier = (item.stackedUnits && item.stackedUnits >= 2)
+    ? Math.max(item.stackedUnits, parseInt(item.qty, 10) || 1)
+    : (parseInt(item.qty, 10) || 1);
+  const effMultiplier = item.podAdjacentRole ? stackMultiplier : unitMultiplier;
+  const extraStandaloneUnits = item.podAdjacentRole ? 0 : Math.max(0, unitMultiplier - stackMultiplier);
+
   const ppCfg = resolveSwitchPatchPanelConfig(item);
-  const totalCopperPorts = ppCfg.copperPorts * stackMultiplier;
+  if (!ppCfg.copperPorts || ppCfg.copperPorts <= 0) return;
+
+  const totalCopperPorts = ppCfg.copperPorts * effMultiplier;
   const keystonePackQty = Math.max(1, Math.ceil(totalCopperPorts / 24));
 
   if (infraScope.rackPatchPanels !== false && !isDirectRj45) {
     if (ppCfg.isSandwich48) {
       // 1A. 48-Port Switch Sandwich Pod: 24-Port Panels Above & Below + 48-Port Panels In-Between
-      if (ppCfg.outer24Count > 0) {
-        const capDesc = stackMultiplier >= 2 || ppCfg.inner48Count > 0
+      const outer24Qty = ppCfg.outer24Count + (2 * extraStandaloneUnits);
+      const inner48Qty = ppCfg.inner48Count;
+      if (outer24Qty > 0) {
+        const capDesc = stackMultiplier >= 2 || inner48Qty > 0
           ? "Standard Pod: Outer Top & Bottom 24P Cap Panels"
           : "Standard Pod: 24P Above & Below Switch";
         projectBOM.push({
@@ -2025,10 +2081,10 @@ function applyStandardPodCabling(item) {
           baseWatts: 0,
           closetName: item.closetName,
           rackId: item.rackId,
-          qty: ppCfg.outer24Count
+          qty: outer24Qty
         });
       }
-      if (ppCfg.inner48Count > 0) {
+      if (inner48Qty > 0) {
         projectBOM.push({
           instanceId: `pod-pp48-btwn-${item.instanceId}`,
           parentInstanceId: item.instanceId,
@@ -2048,12 +2104,12 @@ function applyStandardPodCabling(item) {
           baseWatts: 0,
           closetName: item.closetName,
           rackId: item.rackId,
-          qty: ppCfg.inner48Count
+          qty: inner48Qty
         });
       }
     } else {
       // 1B. 24-Port Pod (Standard 1U 24P, Half-Populated 1U 48P Offset Frame, or Explicit Override)
-      const panelQty = ppCfg.panelsPerSwitch * stackMultiplier;
+      const panelQty = ppCfg.panelsPerSwitch * effMultiplier;
       const podDesc = ppCfg.isOffset48Frame
         ? `Half-Populated 2×12 ${ppCfg.populatedSide === 'right' ? 'Right' : 'Left'}-Offset Frame`
         : (ppCfg.isDual24 ? 'Standard Pod: Above & Below' : 'Standard Switch Pod');
@@ -2127,6 +2183,7 @@ function applyStandardPodCabling(item) {
   const perUnitCopper = Math.max(1, ppCfg.copperPorts || 24);
 
   if (copperPorts.length > 0) {
+    const perPortCordMultiplier = (stackMultiplier === 1 && !item.podAdjacentRole) ? unitMultiplier : 1;
     copperPorts.forEach((p, idx) => {
       const dev = (p.connectedDeviceId && Array.isArray(projectBOM))
         ? projectBOM.find(b => b && b.instanceId === p.connectedDeviceId)
@@ -2137,16 +2194,28 @@ function applyStandardPodCabling(item) {
       const col = patchStd?.color || "Yellow";
       const localCopperIdx = p.unitPortNumber ? ((p.unitPortNumber - 1) % perUnitCopper) : (idx % perUnitCopper);
       const lenFt = ppCfg.offset24?.is24Class ? resolve24PortCordLengthFt(ppCfg.offset24, localCopperIdx) : 0.5;
-      addCordBucket(lenFt, col, 1);
+      addCordBucket(lenFt, col, perPortCordMultiplier);
     });
+    if (stackMultiplier >= 2 && extraStandaloneUnits > 0) {
+      const defStd = (typeof getProjectCablingStandard === "function")
+        ? getProjectCablingStandard(null, "patch")
+        : { color: "Yellow" };
+      const col = defStd?.color || "Yellow";
+      if (ppCfg.offset24?.is24Class) {
+        addCordBucket(0.5, col, ppCfg.offset24.alignedPortsPerUnit * extraStandaloneUnits);
+        addCordBucket(1, col, ppCfg.offset24.offsetPortsPerUnit * extraStandaloneUnits);
+      } else {
+        addCordBucket(0.5, col, ppCfg.copperPorts * extraStandaloneUnits);
+      }
+    }
   } else {
     const defStd = (typeof getProjectCablingStandard === "function")
       ? getProjectCablingStandard(null, "patch")
       : { color: "Yellow" };
     const col = defStd?.color || "Yellow";
     if (ppCfg.offset24?.is24Class) {
-      addCordBucket(0.5, col, ppCfg.offset24.alignedPortsPerUnit * stackMultiplier);
-      addCordBucket(1, col, ppCfg.offset24.offsetPortsPerUnit * stackMultiplier);
+      addCordBucket(0.5, col, ppCfg.offset24.alignedPortsPerUnit * effMultiplier);
+      addCordBucket(1, col, ppCfg.offset24.offsetPortsPerUnit * effMultiplier);
     } else {
       addCordBucket(0.5, col, totalCopperPorts);
     }
@@ -2352,9 +2421,15 @@ function addFirewallToBOM(sku, targetLocation = null, batchCount = 1, skipConfir
   showToast(`Added ${fw.model} Gateway to ${defaultLoc}`);
 }
 
-function addOpticsToBOM(sku, name, msrp, qty, vendor) {
+function addOpticsToBOM(sku, name, msrp, qty, vendor, targetLocation = null) {
   if (typeof guardWriteAccess === "function" && !guardWriteAccess("Add optics to BOM")) return;
   const instanceId = `opt-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
+  let assignedLoc = (typeof FacilityStore !== "undefined") ? FacilityStore.UNASSIGNED : "Unassigned";
+  if (targetLocation && targetLocation !== "new_location") {
+    assignedLoc = (typeof FacilityStore !== "undefined" && typeof FacilityStore.normalize === "function")
+      ? FacilityStore.normalize(targetLocation)
+      : targetLocation;
+  }
   projectBOM.push({
     instanceId: instanceId,
     id: sku,
@@ -2365,6 +2440,8 @@ function addOpticsToBOM(sku, name, msrp, qty, vendor) {
     msrp: msrp,
     poeBudget: 0,
     baseWatts: 1,
+    closetName: assignedLoc,
+    rackId: assignedLoc,
     qty: qty
   });
 

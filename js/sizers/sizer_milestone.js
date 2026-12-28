@@ -23,9 +23,9 @@ const MilestoneLicensingSizer = {
       carePlusAnnualMsrp: 19.80,
       carePremSku: "MCPR-XPEXPLUSDL",
       carePremCatalogId: "milestone-mcpr-xpexplus-1y",
-      carePremMonthlyMsrp: 0.65,
-      carePremAnnualMsrp: 7.80,
-      maxCameras: 100,
+      carePremMonthlyMsrp: 0.81,
+      carePremAnnualMsrp: 9.72,
+      maxCameras: 48,
       maxRecordingServers: 1,
       mandatoryCarePlus: false,
       includesSmartWall: false,
@@ -34,7 +34,7 @@ const MilestoneLicensingSizer = {
       supportsFederation: false,
       supportsInterconnectCentral: false,
       datasheet: "Datasheets/Milestone/Milestone_XProtect_Express_Plus_Datasheet.pdf",
-      summary: "Single-server BMS/alarm-capable VMS for up to 100 cameras (1 Recording Server max)."
+      summary: "Single-server BMS/alarm-capable VMS for up to 48 cameras (1 Recording Server max)."
     },
     professional_plus: {
       key: "professional_plus",
@@ -52,8 +52,8 @@ const MilestoneLicensingSizer = {
       carePlusAnnualMsrp: 35.64,
       carePremSku: "MCPR-XPPPLUSDL",
       carePremCatalogId: "milestone-mcpr-xppplus-1y",
-      carePremMonthlyMsrp: 1.14,
-      carePremAnnualMsrp: 13.68,
+      carePremMonthlyMsrp: 1.44,
+      carePremAnnualMsrp: 17.28,
       maxCameras: 999999,
       maxRecordingServers: 9999,
       mandatoryCarePlus: false,
@@ -81,8 +81,8 @@ const MilestoneLicensingSizer = {
       carePlusAnnualMsrp: 55.08,
       carePremSku: "MCPR-XPETDL",
       carePremCatalogId: "milestone-mcpr-xpet-1y",
-      carePremMonthlyMsrp: 1.79,
-      carePremAnnualMsrp: 21.48,
+      carePremMonthlyMsrp: 2.34,
+      carePremAnnualMsrp: 28.08,
       maxCameras: 999999,
       maxRecordingServers: 9999,
       mandatoryCarePlus: true,
@@ -110,8 +110,8 @@ const MilestoneLicensingSizer = {
       carePlusAnnualMsrp: 68.04,
       carePremSku: "MCPR-XPCODL",
       carePremCatalogId: "milestone-mcpr-xpco-1y",
-      carePremMonthlyMsrp: 2.22,
-      carePremAnnualMsrp: 26.64,
+      carePremMonthlyMsrp: 2.88,
+      carePremAnnualMsrp: 34.56,
       maxCameras: 999999,
       maxRecordingServers: 9999,
       mandatoryCarePlus: true,
@@ -300,9 +300,10 @@ const MilestoneLicensingSizer = {
     // Auto-detect LPR cameras & Access Control doors/readers from BOM & Door Builder
     let bomLprCameras = 0;
     let bomAccessReaders = 0;
-    (Array.isArray(bomList) ? bomList : []).forEach(item => {
-      if (!item || item.parentInstanceId) return;
-      const qty = parseInt(item.qty ?? item.quantity, 10) || 1;
+    (Array.isArray(bomList) ? bomList : []).forEach(entry => {
+      if (!entry || entry.parentInstanceId || entry.isCustomWriteIn) return;
+      const item = entry.item || entry;
+      const qty = parseInt(entry.qty ?? item.qty ?? item.quantity, 10) || 1;
       const modelAndSub = `${item.model || ""} ${item.subcategory || ""} ${item.description || ""}`.toLowerCase();
       if (modelAndSub.includes("lpr") || modelAndSub.includes("anpr") || modelAndSub.includes("license plate")) {
         bomLprCameras += qty;
@@ -341,7 +342,12 @@ const MilestoneLicensingSizer = {
     const interconnectCameras = enableInterconnect ? Math.max(1, parseInt(baseConfig.interconnectCameras, 10) || 1) : 0;
 
     const enableFederated = Boolean(baseConfig.enableFederated);
-    const failoverRecordingMode = baseConfig.failoverRecordingMode || (videoLoad.failover?.structure === "dedicated" ? "cold_group" : "none");
+    const effectiveFailoverMode = (baseConfig.failoverRecordingMode && baseConfig.failoverRecordingMode !== "none")
+      ? baseConfig.failoverRecordingMode
+      : (videoLoad.failover?.structure === "dedicated"
+          ? "cold_group"
+          : (videoLoad.failover?.structure === "ring" ? "hot_standby" : "none"));
+    const failoverRecordingMode = effectiveFailoverMode;
     const managementServerFailover = Boolean(baseConfig.managementServerFailover);
 
     const enableRapidReview = Boolean(baseConfig.enableRapidReview);
@@ -354,14 +360,31 @@ const MilestoneLicensingSizer = {
     let effectiveTierKey = baseConfig.tierMode === "auto" ? "professional_plus" : baseConfig.tierMode;
     const tierPromotionReasons = [];
 
+    const computeEditionComparisonCost = (tKey) => {
+      const t = this.TIERS[tKey];
+      const cPlusUnit = Math.round(t.carePlusAnnualMsrp * careYears * careDiscountFactor * 100) / 100;
+      const cPremUnit = baseConfig.carePremium
+        ? Math.round(t.carePremAnnualMsrp * careYears * careDiscountFactor * 100) / 100
+        : 0;
+      const swCost = (enableSmartWall && !t.includesSmartWall) ? 15799 : 0;
+      const imCost = (enableIncidentManager && !t.includesIncidentManager) ? 9975 : 0;
+      return t.baseMsrp + (cameraUnits * (t.deviceMsrp + cPlusUnit + cPremUnit)) + swCost + imCost;
+    };
+
     if (baseConfig.tierMode === "auto") {
       if (enableInterconnect || enableFederated) {
         effectiveTierKey = "corporate";
         tierPromotionReasons.push("Milestone Federated Architecture / Central Interconnect requires XProtect Corporate.");
-      } else if (enableSmartWall || (enableSmartWall && enableIncidentManager)) {
-        // Smart Wall add-on on Expert costs $15,799 (`XPSWBL`), whereas Corporate includes Smart Wall AND Incident Manager ($9,975) for free!
-        effectiveTierKey = "corporate";
-        tierPromotionReasons.push("XProtect Smart Wall ($15,799 add-on on Expert) is included free in XProtect Corporate — auto-selected Corporate for lower total cost.");
+      } else if (enableSmartWall) {
+        const expertTotalCost = computeEditionComparisonCost("expert");
+        const corporateTotalCost = computeEditionComparisonCost("corporate");
+        if (corporateTotalCost <= expertTotalCost) {
+          effectiveTierKey = "corporate";
+          tierPromotionReasons.push(`XProtect Smart Wall ($15,799 add-on on Expert) is included free in XProtect Corporate — auto-selected Corporate ($${Math.round(corporateTotalCost).toLocaleString()} vs $${Math.round(expertTotalCost).toLocaleString()} on Expert).`);
+        } else {
+          effectiveTierKey = "expert";
+          tierPromotionReasons.push(`XProtect Smart Wall requires Expert or Corporate — selected XProtect Expert + XPSWBL ($15,799) as lower total cost ($${Math.round(expertTotalCost).toLocaleString()} vs $${Math.round(corporateTotalCost).toLocaleString()} on Corporate at ${cameraUnits} cameras).`);
+        }
       } else if (failoverRecordingMode !== "none" || managementServerFailover || enableHospitalAssist || cameraUnits > 250) {
         effectiveTierKey = "expert";
         tierPromotionReasons.push("Hot/Cold Failover Recording Servers, Management Failover, and Hospital Assist require XProtect Expert or Corporate.");
@@ -376,8 +399,8 @@ const MilestoneLicensingSizer = {
 
     const compatibilityWarnings = [];
     if (effectiveTierKey === "express_plus") {
-      if (cameraUnits > 100) {
-        compatibilityWarnings.push(`XProtect Express+ supports a maximum of 100 cameras (${cameraUnits} configured). Upgrade to Professional+, Expert, or Corporate.`);
+      if (cameraUnits > 48) {
+        compatibilityWarnings.push(`XProtect Express+ supports a maximum of 48 cameras (${cameraUnits} configured). Upgrade to Professional+, Expert, or Corporate.`);
       }
       if ((videoLoad.milestone?.primaryServersCount || 1) > 1) {
         compatibilityWarnings.push(`XProtect Express+ is restricted to 1 Recording Server (${videoLoad.milestone?.primaryServersCount} required). Upgrade to Professional+, Expert, or Corporate.`);
@@ -400,18 +423,20 @@ const MilestoneLicensingSizer = {
     const deviceLicenseCount = Math.max(0, cameraUnits);
 
     const lineItems = [];
-    const addLineItem = (sku, model, category, qty, unitMsrp, catalogId, notes) => {
+    const addLineItem = (sku, model, category, qty, unitMsrp, catalogId, notes, isIncludedZeroCost = false) => {
       if (qty <= 0) return;
-      const ext = Math.round(qty * unitMsrp * 100) / 100;
+      const cleanUnit = Math.round(unitMsrp * 100) / 100;
+      const ext = Math.round(qty * cleanUnit * 100) / 100;
       lineItems.push({
         sku,
         model,
         category,
         qty,
-        unitMsrp: Math.round(unitMsrp * 100) / 100,
+        unitMsrp: cleanUnit,
         extendedMsrp: ext,
         catalogId,
-        notes
+        notes,
+        isIncludedZeroCost: Boolean(isIncludedZeroCost || cleanUnit === 0)
       });
     };
 
@@ -440,8 +465,9 @@ const MilestoneLicensingSizer = {
 
       // 3. Milestone Care Plus Maintenance (with Multi-Year Pre-Paid Discount: 1Y=0%, 2Y=10%, 3Y=15%, 4Y=20%, 5Y=25%)
       const discountedCarePlusUnit = tierDef.carePlusAnnualMsrp * careYears * careDiscountFactor;
+      const carePlusTermSku = `${tierDef.carePlusSku}-${careYears}Y`;
       addLineItem(
-        tierDef.carePlusSku,
+        carePlusTermSku,
         `Milestone Care Plus for ${tierDef.label} — ${careYears}-Year Term${careDiscountPct > 0 ? ` (${careDiscountPct}% Multi-Year Discount Applied)` : ""}`,
         "Milestone Care Plus & Care Premium",
         deviceLicenseCount,
@@ -452,14 +478,15 @@ const MilestoneLicensingSizer = {
 
       if (baseConfig.carePremium) {
         const discountedCarePremUnit = tierDef.carePremAnnualMsrp * careYears * careDiscountFactor;
+        const carePremTermSku = `${tierDef.carePremSku}-${careYears}Y`;
         addLineItem(
-          tierDef.carePremSku,
+          carePremTermSku,
           `Milestone Care Premium 24/7 Support for ${tierDef.label} — ${careYears}-Year Term${careDiscountPct > 0 ? ` (${careDiscountPct}% Discount)` : ""}`,
           "Milestone Care Plus & Care Premium",
           deviceLicenseCount,
           discountedCarePremUnit,
           tierDef.carePremCatalogId,
-          `24/7/365 direct Milestone technical support Engineers ($${tierDef.carePremMonthlyMsrp.toFixed(2)}/mo list).`
+          `24/7/365 direct Milestone technical support Engineers ($${tierDef.carePremMonthlyMsrp.toFixed(2)}/mo • $${tierDef.carePremAnnualMsrp.toFixed(2)}/yr list).`
         );
       }
     }

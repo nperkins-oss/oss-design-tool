@@ -2943,6 +2943,7 @@ const WORKSTATIONS_DATABASE = [
     gpu: "NVIDIA T1000 8GB GDDR6 (4x Mini-DP 1.4)",
     maxMonitors: 4,
     decodeStreams1080p: 48,
+    maxDecodedStreams1080p: 48,
     storageBays: "512GB M.2 PCIe NVMe SSD",
     ports: 2,
     portSpeed: "1G",
@@ -2975,6 +2976,7 @@ const WORKSTATIONS_DATABASE = [
     gpu: "2x NVIDIA RTX A4000 16GB (8x DisplayPort 1.4a)",
     maxMonitors: 8,
     decodeStreams1080p: 128,
+    maxDecodedStreams1080p: 128,
     storageBays: "2x 1TB NVMe M.2 RAID-1 OS Array",
     ports: 2,
     portSpeed: "10G",
@@ -3447,6 +3449,23 @@ const SOFTWARE_DATABASE = {
       keyFeatures: [
         "Unlimited concurrent Security Desk and Web Client operator sessions across the enterprise",
         "Requires Security Center Enterprise tier"
+      ],
+      datasheetPath: "Datasheets/Genetec/ProductCompatability.pdf"
+    },
+    {
+      id: "genetec-gsc-1wu",
+      vendor: "Genetec",
+      model: "Genetec Security Center — 1 Web Client Connection",
+      sku: "GSC-1WU",
+      role: "Software License",
+      category: "vms_software",
+      type: "license",
+      licenseType: "Client License",
+      msrp: 200,
+      description: "Single concurrent browser-based Security Center Web Client connection (included free at $0.00 in Enterprise GSC-BASE-E or when GSC-1STU Unlimited Client Site License is active).",
+      keyFeatures: [
+        "Licenses 1 concurrent HTML5 Web Client connection for browser-based live video, playback, and alarm monitoring",
+        "Included at $0.00 in Security Center Enterprise Base Package (GSC-BASE-E) and GSC-1STU Site License"
       ],
       datasheetPath: "Datasheets/Genetec/ProductCompatability.pdf"
     },
@@ -5411,19 +5430,19 @@ const SOFTWARE_DATABASE = {
     {
       id: "milestone-xpexplus-bl",
       vendor: "Milestone Systems",
-      model: "Milestone XProtect Express+ — Base Server License (Up to 100 Cameras, 1 Recording Server)",
+      model: "Milestone XProtect Express+ — Base Server License (Up to 48 Cameras, 1 Recording Server)",
       sku: "XPEXPLUSBL",
       role: "Software License",
       category: "vms_software",
       type: "license",
       licenseType: "Base Server License",
       tier: "Express+",
-      maxCameras: 100,
+      maxCameras: 48,
       maxArchivers: 1,
       msrp: 29,
-      description: "Milestone XProtect Express+ Base License (per system). Supports up to 100 IP cameras on a single Recording Server with unrestricted Smart/Web/Mobile clients and hardware-accelerated VMD (Intel Quick Sync).",
+      description: "Milestone XProtect Express+ Base License (per system). Supports up to 48 IP cameras on a single Recording Server with unrestricted Smart/Web/Mobile clients and hardware-accelerated VMD (Intel Quick Sync).",
       keyFeatures: [
-        "Supports up to 100 IP devices on 1 Recording Server with unrestricted Smart Client, Web Client, and Mobile users",
+        "Supports up to 48 IP devices on 1 Recording Server with unrestricted Smart Client, Web Client, and Mobile users",
         "Supports H.264, H.265, AV1, Intel Quick Sync VMD, and Milestone Interconnect (as remote site)",
         "Pairs with XPEXPLUSDL ($109/device) and MCPL-XPEXPLUSDL Care Plus ($19.80/yr per device)"
       ],
@@ -5691,7 +5710,7 @@ const SOFTWARE_DATABASE = {
       type: "license",
       licenseType: "Access Add-On",
       msrp: 0,
-      description: "Base license ($0.00) for native AXIS A1610 / A1210 / A1001 network door controller management inside Milestone XProtect (requires XPABL).",
+      description: "Dedicated base license ($0.00) for native AXIS A1610 / A1210 / A1001 network door controller management inside Milestone XProtect (no separate XPABL required).",
       keyFeatures: [
         "Native cardholder, access rule, and door schedule management for Axis Network Door Controllers directly inside XProtect Management Client"
       ],
@@ -5707,7 +5726,7 @@ const SOFTWARE_DATABASE = {
       type: "license",
       licenseType: "Access Reader License",
       msrp: 89,
-      description: "Single door license for AXIS Secure Entry inside Milestone XProtect (requires XPABL + XPSEABL).",
+      description: "Single door license for AXIS Secure Entry inside Milestone XProtect (requires XPSEABL $0 Base License).",
       keyFeatures: [
         "Licenses 1 Axis Network Door Controller door in XProtect ($89.00 MSRP)"
       ],
@@ -5716,16 +5735,16 @@ const SOFTWARE_DATABASE = {
     {
       id: "milestone-xplprbl",
       vendor: "Milestone Systems",
-      model: "Milestone XProtect LPR — Base Server License",
+      model: "Milestone XProtect LPR — Base Server License (Includes 1 Country/State Library)",
       sku: "XPLPRBL",
       role: "Software License",
       category: "vms_software",
       type: "license",
       licenseType: "LPR License",
       msrp: 300,
-      description: "Base license for Milestone XProtect LPR automatic license plate recognition engine.",
+      description: "Base license for Milestone XProtect LPR automatic license plate recognition engine (includes 1 country/state plate library).",
       keyFeatures: [
-        "Includes 5 generic country/state plate recognition modules; pairs with XPLPRCL ($1,295 per LPR camera)"
+        "Includes 1 country/state plate recognition module; pairs with XPLPRCL ($1,295 per LPR camera) and XPLPRLL ($645 per additional country/region library)"
       ],
       datasheetPath: "Datasheets/Milestone/Milestone XProtect Comparison Chart 2026 R1.pdf"
     },
@@ -5757,7 +5776,7 @@ const SOFTWARE_DATABASE = {
       msrp: 645,
       description: "Additional country/region license plate library module for Milestone XProtect LPR.",
       keyFeatures: [
-        "Adds 1 country/region LPR plate recognition grammar beyond the 5 included in XPLPRBL"
+        "Adds 1 country/region LPR plate recognition grammar beyond the 1 included in XPLPRBL"
       ],
       datasheetPath: "Datasheets/Milestone/Milestone XProtect Comparison Chart 2026 R1.pdf"
     },

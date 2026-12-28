@@ -250,10 +250,20 @@ function generateCableScheduleData() {
         ? getProjectCablingStandard(targetDev, "patch")
         : { color: "Yellow", lengthFt: 1, hex: "#eab308" };
 
-      // Measured Length & Cut Length (Footage + Service Loops: 10ft at device, 15ft in closet per TOW standard p. 8)
-      const measuredFt = dev && dev.calculatedRun ? Math.round(dev.calculatedRun.totalFt || 0) : 125;
-      const serviceLoopFt = 25; // 10ft at drop + 15ft at telecom rack dressing
-      const cutLengthFt = measuredFt > 0 ? measuredFt + serviceLoopFt : 150;
+      // Measured Permanent Link, Service Slack & Total Cut Length (single unified slack — no double-counted +25 ft)
+      let measuredFt = 125;
+      let serviceLoopFt = 15;
+      let cutLengthFt = 140;
+      if (dev && dev.calculatedRun) {
+        const calcSlack = Math.round(Number(dev.calculatedRun.slackFt ?? 15));
+        const calcTotal = Math.round(Number(dev.calculatedRun.totalFt ?? 0));
+        const calcPerm = (dev.calculatedRun.permanentLinkFt !== undefined && dev.calculatedRun.permanentLinkFt !== null)
+          ? Math.round(Number(dev.calculatedRun.permanentLinkFt))
+          : Math.max(0, calcTotal - calcSlack);
+        measuredFt = calcPerm;
+        serviceLoopFt = calcSlack;
+        cutLengthFt = calcTotal;
+      }
 
       // Switch Port / ACS Panel Termination & Patch Panel Keystone Mapping
       let switchName = isAcsCompositeDrop ? "ACS Intelligent Panel (LP1502)" : "Unpatched";
@@ -375,7 +385,7 @@ function generateCableScheduleData() {
         fieldLabelLine2,
         labelTapePart,
         isOutdoorDrop,
-        isOverLimit: !isAcsCompositeDrop && measuredFt > 295,
+        isOverLimit: !isAcsCompositeDrop && cutLengthFt > 295,
         instanceId: bom ? bom.instanceId : (dev ? dev.instanceId : null),
         nodeId: dev ? dev.id : null
       });
@@ -389,18 +399,21 @@ function generateCableScheduleData() {
       if (!Array.isArray(floor.fiberBackbones) || floor.fiberBackbones.length === 0) return;
       const closets = (floor.nodes || []).filter(n => n.type === "closet");
       floor.fiberBackbones.forEach(fb => {
-        const fromCloset = closets.find(c => c.id === fb.fromClosetId);
-        const toCloset = closets.find(c => c.id === fb.toClosetId);
+        const fromCloset = closets.find(c => c.id === (fb.fromId || fb.fromClosetId));
+        const toCloset = closets.find(c => c.id === (fb.toId || fb.toClosetId));
         const fromName = fromCloset ? fromCloset.name : (fb.fromClosetName || "MDF");
         const toName = toCloset ? toCloset.name : (fb.toClosetName || "IDF");
         const fromCode = fromName.split(" • ")[0].replace(/[^a-zA-Z0-9]/g, "").toUpperCase() || "MDF";
         const toCode = toName.split(" • ")[0].replace(/[^a-zA-Z0-9]/g, "").toUpperCase() || "IDF";
         const fiberId = `FBR-${fromCode}-${toCode}-${String(fiberSeq).padStart(2, "0")}`;
-        const fiberType = fb.fiberType || "OM4 Multimode";
-        const strands = fb.strands || 12;
-        const isSingleMode = String(fiberType).toUpperCase().includes("OS2") || String(fiberType).toUpperCase().includes("SINGLE");
-        const measuredFt = Math.round(Number(fb.lengthFt || 250));
-        const serviceLoopFt = 50; // 25ft service coil at each LIU enclosure
+        const rawFiberType = fb.fiberType || "OM4 Multimode";
+        const strands = parseInt(fb.strandCount || fb.strands, 10) || 12;
+        const isSingleMode = /^(smf|os2)/i.test(String(rawFiberType).trim()) || /os2|single/i.test(String(rawFiberType));
+        const fiberType = /^(smf|mmf)$/i.test(String(rawFiberType).trim())
+          ? (isSingleMode ? "OS2 Single-Mode" : "OM4 Multimode")
+          : rawFiberType;
+        const measuredFt = Math.round(Number(fb.measuredFt ?? fb.lengthFt ?? 250));
+        const serviceLoopFt = Math.round(Number(fb.slackFt ?? 50));
         const cutLengthFt = measuredFt + serviceLoopFt;
 
         schedule.push({
@@ -647,10 +660,13 @@ function renderCablePullScheduleContent() {
     );
   }
 
-  // Calculate telemetry
+  // Calculate telemetry (exclude fiber optic backbone trunks from 1,000-ft copper spool box count & apply +15% pull/waste buffer)
   const totalRuns = filtered.length;
   const totalLinearFt = filtered.reduce((acc, r) => acc + r.cutLengthFt, 0);
-  const spools1K = Math.ceil(totalLinearFt / 1000);
+  const copperLinearFt = filtered
+    .filter(r => r.subsystemKey !== "backbone")
+    .reduce((acc, r) => acc + r.cutLengthFt, 0);
+  const spools1K = copperLinearFt > 0 ? Math.ceil(Math.ceil(copperLinearFt * 1.15) / 1000) : 0;
 
   if (totalBadge) totalBadge.textContent = `${totalRuns} Cable Runs`;
 
@@ -748,7 +764,7 @@ function renderCablePullScheduleContent() {
                 <div class="font-bold ${r.isOverLimit ? 'text-rose-400' : 'text-slate-200'}">
                   ${r.cutLengthFt} ft
                 </div>
-                <div class="text-[10px] text-slate-500">${r.measuredFt}ft + 25ft loop</div>
+                <div class="text-[10px] text-slate-500">${r.measuredFt}ft + ${r.serviceLoopFt}ft slack</div>
               </td>
 
               <!-- Switch & Port -->

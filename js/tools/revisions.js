@@ -35,6 +35,63 @@ const RevisionEngine = {
     }
   },
 
+  computeBomSnapshotMetrics(bomList) {
+    let totalMSRP = 0;
+    let itemCount = 0;
+    let cameraCount = 0;
+    let readerCount = 0;
+    let switchPortCount = 0;
+
+    (Array.isArray(bomList) ? bomList : []).forEach(item => {
+      if (!item) return;
+      const qty = Number(item.qty ?? item.quantity ?? 1) || 1;
+      const price = Number(item.unitMSRP ?? item.msrp ?? item.unitPrice ?? 0) || 0;
+      totalMSRP += (qty * price);
+      itemCount += qty;
+
+      const sub = String(item.subsystem || item.category || "").toLowerCase();
+      const role = String(item.role || "").toLowerCase();
+      const model = String(item.model || "").toLowerCase();
+
+      const isSoftwareLicense = sub === "vms_software" || sub === "licensing" || sub === "license" || sub === "software" ||
+        /license|subscription|maintenance|advantage|care\b|care plus|care premium/i.test(`${role} ${model}`);
+      if (isSoftwareLicense || item.parentInstanceId) return;
+
+      const isTrueSwitch = (
+        item.role === "Access" ||
+        item.role === "Core" ||
+        item.role === "Aggregation" ||
+        item.role === "Core & Agg" ||
+        sub === "switches" ||
+        (typeof isNetworkSwitchItem === "function" && isNetworkSwitchItem(item))
+      ) && !/cabling|patch/i.test(sub) && role !== "structured cabling" && role !== "patch cord";
+
+      if (isTrueSwitch) {
+        const units = (item.stackedUnits && item.stackedUnits >= 2) ? Math.max(item.stackedUnits, qty) : qty;
+        const copperPorts = (typeof getSwitchCopperPortCount === "function")
+          ? getSwitchCopperPortCount(item)
+          : (Number(item.rj45Ports ?? item.ports) || 0);
+        switchPortCount += (copperPorts * units);
+      } else if ( !/cabling|patch/i.test(sub) && role !== "structured cabling" && (
+        sub === "camera" || sub === "cameras" || sub.includes("video") || item.role === "Camera" ||
+        /\bcamera\b|dome|bullet|multisensor|ptz/i.test(model)
+      )) {
+        cameraCount += qty;
+      } else if (sub.includes("access") || sub.includes("reader") || model.includes("card") || model.includes("reader") || model.includes("door")) {
+        readerCount += qty;
+      }
+    });
+
+    return {
+      totalMSRP: Math.round(totalMSRP),
+      rawTotalMSRP: totalMSRP,
+      itemCount,
+      cameraCount,
+      readerCount,
+      switchPortCount
+    };
+  },
+
   buildSnapshotFromBundle(bundle, code, name, notes, author = "Lead Designer") {
     const safeBundle = bundle || {};
     const projName = safeBundle.projectDefaults?.projectName || "Project";
@@ -54,26 +111,7 @@ const RevisionEngine = {
       ? JSON.parse(JSON.stringify(safeBundle.topologyLinks))
       : [];
 
-    let totalMSRP = 0;
-    let cameraCount = 0;
-    let readerCount = 0;
-    let switchPortCount = 0;
-
-    bomCopy.forEach(item => {
-      const qty = Number(item.qty ?? item.quantity ?? 1);
-      const price = Number(item.unitMSRP || item.msrp || item.unitPrice || 0);
-      totalMSRP += qty * price;
-
-      const sub = (item.subsystem || item.category || "").toLowerCase();
-      const model = (item.model || "").toLowerCase();
-      if (sub.includes("video") || sub.includes("camera") || model.includes("cam") || model.includes("dome") || model.includes("bullet")) {
-        cameraCount += qty;
-      } else if (sub.includes("access") || sub.includes("reader") || model.includes("card") || model.includes("reader") || model.includes("door")) {
-        readerCount += qty;
-      } else if (sub.includes("network") || model.includes("switch")) {
-        switchPortCount += (Number(item.rj45Ports || item.ports || 24) * qty);
-      }
-    });
+    const bomMetrics = this.computeBomSnapshotMetrics(bomCopy);
 
     let totalFootage = 0;
     floorsCopy.forEach(fl => {
@@ -93,11 +131,11 @@ const RevisionEngine = {
       timestamp: Date.now(),
       dateFormatted: new Date().toLocaleString(),
       metrics: {
-        totalMSRP: Math.round(totalMSRP),
-        itemCount: bomCopy.reduce((sum, i) => sum + (Number(i.qty ?? i.quantity) || 1), 0),
-        cameraCount,
-        readerCount,
-        switchPortCount,
+        totalMSRP: bomMetrics.totalMSRP,
+        itemCount: bomMetrics.itemCount,
+        cameraCount: bomMetrics.cameraCount,
+        readerCount: bomMetrics.readerCount,
+        switchPortCount: bomMetrics.switchPortCount,
         totalFootage: Math.round(totalFootage)
       },
       data: {
@@ -189,12 +227,7 @@ const RevisionEngine = {
     const bomCopy = (typeof projectBOM !== "undefined" && Array.isArray(projectBOM)) ? projectBOM : [];
     const floorsCopy = (typeof facilityFloors !== "undefined" && Array.isArray(facilityFloors)) ? facilityFloors : [];
 
-    let totalMSRP = 0;
-    bomCopy.forEach(item => {
-      const qty = Number(item.qty ?? item.quantity ?? 1);
-      const price = Number(item.unitMSRP || item.msrp || item.unitPrice || 0);
-      totalMSRP += qty * price;
-    });
+    const bomMetrics = this.computeBomSnapshotMetrics(bomCopy);
 
     let totalFootage = 0;
     floorsCopy.forEach(fl => {
@@ -212,8 +245,11 @@ const RevisionEngine = {
       timestamp: Date.now(),
       dateFormatted: "Current Working State",
       metrics: {
-        totalMSRP: Math.round(totalMSRP),
-        itemCount: bomCopy.reduce((sum, i) => sum + (Number(i.qty ?? i.quantity) || 1), 0),
+        totalMSRP: bomMetrics.totalMSRP,
+        itemCount: bomMetrics.itemCount,
+        cameraCount: bomMetrics.cameraCount,
+        readerCount: bomMetrics.readerCount,
+        switchPortCount: bomMetrics.switchPortCount,
         totalFootage: Math.round(totalFootage)
       },
       data: {
@@ -232,23 +268,42 @@ const RevisionEngine = {
     const baseBOM = (baseRev && baseRev.data && Array.isArray(baseRev.data.projectBOM)) ? baseRev.data.projectBOM : [];
     const compBOM = (compareRev && compareRev.data && Array.isArray(compareRev.data.projectBOM)) ? compareRev.data.projectBOM : [];
 
-    // Group both BOMs by unified Key: SKU + Closet
+    const normalizeCloset = (item) => {
+      const rawLoc = item?.closetName || item?.rackId || "Unassigned";
+      return (typeof FacilityStore !== "undefined" && typeof FacilityStore.normalize === "function")
+        ? FacilityStore.normalize(rawLoc)
+        : String(rawLoc).trim();
+    };
+
+    // Group both BOMs by unified Key: SKU + Normalized Closet, accumulating quantity AND totalCost
     const mapBase = new Map();
     baseBOM.forEach(item => {
-      const key = `${item.sku || item.model}::${item.closetName || item.rackId || 'General'}`;
+      if (!item) return;
+      const normLoc = normalizeCloset(item);
+      const key = `${item.sku || item.id || item.model}::${normLoc}`;
+      const qty = Number(item.qty ?? item.quantity) || 1;
+      const price = Number(item.unitMSRP ?? item.msrp ?? item.unitPrice ?? 0) || 0;
       if (!mapBase.has(key)) {
-        mapBase.set(key, { ...item, quantity: 0 });
+        mapBase.set(key, { ...item, closetName: normLoc, quantity: 0, totalCost: 0 });
       }
-      mapBase.get(key).quantity += (Number(item.qty ?? item.quantity) || 1);
+      const entry = mapBase.get(key);
+      entry.quantity += qty;
+      entry.totalCost += (price * qty);
     });
 
     const mapComp = new Map();
     compBOM.forEach(item => {
-      const key = `${item.sku || item.model}::${item.closetName || item.rackId || 'General'}`;
+      if (!item) return;
+      const normLoc = normalizeCloset(item);
+      const key = `${item.sku || item.id || item.model}::${normLoc}`;
+      const qty = Number(item.qty ?? item.quantity) || 1;
+      const price = Number(item.unitMSRP ?? item.msrp ?? item.unitPrice ?? 0) || 0;
       if (!mapComp.has(key)) {
-        mapComp.set(key, { ...item, quantity: 0 });
+        mapComp.set(key, { ...item, closetName: normLoc, quantity: 0, totalCost: 0 });
       }
-      mapComp.get(key).quantity += (Number(item.qty ?? item.quantity) || 1);
+      const entry = mapComp.get(key);
+      entry.quantity += qty;
+      entry.totalCost += (price * qty);
     });
 
     const added = [];
@@ -257,42 +312,59 @@ const RevisionEngine = {
     const unchanged = [];
 
     // Check all in Compare against Base
-    mapComp.forEach((compItem, key) => {
-      const baseItem = mapBase.get(key);
-      const unitPrice = Number(compItem.unitMSRP || compItem.msrp || compItem.unitPrice || 0);
+    mapComp.forEach((compEntry, key) => {
+      const baseEntry = mapBase.get(key);
+      const unitPrice = compEntry.quantity > 0 ? (compEntry.totalCost / compEntry.quantity) : Number(compEntry.unitMSRP ?? compEntry.msrp ?? compEntry.unitPrice ?? 0);
 
-      if (!baseItem) {
-        // Completely New Item Added
+      if (!baseEntry) {
         added.push({
           key,
-          item: compItem,
-          qtyDelta: compItem.quantity,
+          item: compEntry,
+          qtyDelta: compEntry.quantity,
           baseQty: 0,
-          compQty: compItem.quantity,
+          compQty: compEntry.quantity,
+          baseUnitPrice: 0,
           unitPrice,
-          costDelta: compItem.quantity * unitPrice,
+          costDelta: compEntry.totalCost,
           type: "added"
         });
       } else {
-        const qtyDelta = compItem.quantity - baseItem.quantity;
+        const qtyDelta = compEntry.quantity - baseEntry.quantity;
+        const costDelta = compEntry.totalCost - baseEntry.totalCost;
+        const baseUnitPrice = baseEntry.quantity > 0 ? (baseEntry.totalCost / baseEntry.quantity) : 0;
+
         if (qtyDelta !== 0) {
           modified.push({
             key,
-            item: compItem,
+            item: compEntry,
             qtyDelta,
-            baseQty: baseItem.quantity,
-            compQty: compItem.quantity,
+            baseQty: baseEntry.quantity,
+            compQty: compEntry.quantity,
+            baseUnitPrice,
             unitPrice,
-            costDelta: qtyDelta * unitPrice,
+            costDelta,
             type: qtyDelta > 0 ? "qty_increase" : "qty_decrease"
+          });
+        } else if (Math.abs(costDelta) >= 0.01) {
+          modified.push({
+            key,
+            item: compEntry,
+            qtyDelta: 0,
+            baseQty: baseEntry.quantity,
+            compQty: compEntry.quantity,
+            baseUnitPrice,
+            unitPrice,
+            costDelta,
+            type: "price_change"
           });
         } else {
           unchanged.push({
             key,
-            item: compItem,
+            item: compEntry,
             qtyDelta: 0,
-            baseQty: baseItem.quantity,
-            compQty: compItem.quantity,
+            baseQty: baseEntry.quantity,
+            compQty: compEntry.quantity,
+            baseUnitPrice,
             unitPrice,
             costDelta: 0,
             type: "unchanged"
@@ -302,30 +374,32 @@ const RevisionEngine = {
     });
 
     // Check for Items Deleted from Base
-    mapBase.forEach((baseItem, key) => {
+    mapBase.forEach((baseEntry, key) => {
       if (!mapComp.has(key)) {
-        const unitPrice = Number(baseItem.unitMSRP || baseItem.msrp || baseItem.unitPrice || 0);
+        const unitPrice = baseEntry.quantity > 0 ? (baseEntry.totalCost / baseEntry.quantity) : Number(baseEntry.unitMSRP ?? baseEntry.msrp ?? baseEntry.unitPrice ?? 0);
         removed.push({
           key,
-          item: baseItem,
-          qtyDelta: -baseItem.quantity,
-          baseQty: baseItem.quantity,
+          item: baseEntry,
+          qtyDelta: -baseEntry.quantity,
+          baseQty: baseEntry.quantity,
           compQty: 0,
+          baseUnitPrice: unitPrice,
           unitPrice,
-          costDelta: -(baseItem.quantity * unitPrice),
+          costDelta: -baseEntry.totalCost,
           type: "removed"
         });
       }
     });
 
-    // Summary calculations
-    const addedCost = added.reduce((sum, i) => sum + i.costDelta, 0);
-    const modifiedCost = modified.reduce((sum, i) => sum + i.costDelta, 0);
-    const removedCost = removed.reduce((sum, i) => sum + i.costDelta, 0);
-    const netMSRPDelta = addedCost + modifiedCost + removedCost;
+    // Exact summary calculations guaranteeing baseTotalMSRP + netMSRPDelta === compTotalMSRP
+    let baseTotalRaw = 0;
+    mapBase.forEach(e => { baseTotalRaw += e.totalCost; });
+    let compTotalRaw = 0;
+    mapComp.forEach(e => { compTotalRaw += e.totalCost; });
 
-    const baseTotalMSRP = baseRev?.metrics?.totalMSRP || baseBOM.reduce((sum, i) => sum + ((Number(i.qty ?? i.quantity) || 1) * Number(i.unitMSRP || i.msrp || 0)), 0);
-    const compTotalMSRP = compareRev?.metrics?.totalMSRP || compBOM.reduce((sum, i) => sum + ((Number(i.qty ?? i.quantity) || 1) * Number(i.unitMSRP || i.msrp || 0)), 0);
+    const baseTotalMSRP = Math.round(baseTotalRaw);
+    const compTotalMSRP = Math.round(compTotalRaw);
+    const netMSRPDelta = compTotalMSRP - baseTotalMSRP;
 
     const baseFt = baseRev?.metrics?.totalFootage || 0;
     const compFt = compareRev?.metrics?.totalFootage || 0;
@@ -342,9 +416,9 @@ const RevisionEngine = {
         addedCount: added.reduce((s, i) => s + i.qtyDelta, 0),
         removedCount: Math.abs(removed.reduce((s, i) => s + i.qtyDelta, 0)),
         modifiedCount: modified.length,
-        baseTotalMSRP: Math.round(baseTotalMSRP),
-        compTotalMSRP: Math.round(compTotalMSRP),
-        netMSRPDelta: Math.round(netMSRPDelta),
+        baseTotalMSRP,
+        compTotalMSRP,
+        netMSRPDelta,
         footageDelta: Math.round(footageDelta)
       }
     };
@@ -805,10 +879,17 @@ function runRevisionDiff() {
     } else if (row.type === "qty_decrease") {
       statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">▼ QTY -</span>`;
       rowBg = "bg-amber-950/15";
+    } else if (row.type === "price_change") {
+      statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">$ PRICE Δ</span>`;
+      rowBg = "bg-purple-950/15";
     }
 
     const deltaSign = row.qtyDelta > 0 ? `+${row.qtyDelta}` : `${row.qtyDelta}`;
-    const costSign = row.costDelta > 0 ? `+$${row.costDelta.toLocaleString()}` : (row.costDelta < 0 ? `-$${Math.abs(row.costDelta).toLocaleString()}` : '$0');
+    const roundedCostDelta = Math.round(row.costDelta * 100) / 100;
+    const costSign = roundedCostDelta > 0 ? `+$${roundedCostDelta.toLocaleString()}` : (roundedCostDelta < 0 ? `-$${Math.abs(roundedCostDelta).toLocaleString()}` : '$0');
+    const unitPriceDisplay = (row.type === "price_change" && row.baseUnitPrice !== undefined)
+      ? `$${Math.round(row.baseUnitPrice * 100) / 100} → $${Math.round((row.unitPrice || 0) * 100) / 100}`
+      : `$${(Math.round((row.unitPrice || 0) * 100) / 100).toLocaleString()}`;
 
     return `
       <tr class="${rowBg} hover:bg-slate-800/40 transition-colors">
@@ -822,8 +903,8 @@ function runRevisionDiff() {
         </td>
         <td class="py-2.5 px-3 text-center text-slate-400">${row.baseQty}</td>
         <td class="py-2.5 px-3 text-center text-white font-bold">${row.compQty}</td>
-        <td class="py-2.5 px-3 text-center font-bold ${row.qtyDelta > 0 ? 'text-emerald-400' : 'text-rose-400'}">${deltaSign}</td>
-        <td class="py-2.5 px-3 text-right text-slate-300">$${(row.unitPrice || 0).toLocaleString()}</td>
+        <td class="py-2.5 px-3 text-center font-bold ${row.qtyDelta > 0 ? 'text-emerald-400' : (row.qtyDelta < 0 ? 'text-rose-400' : 'text-slate-400')}">${deltaSign}</td>
+        <td class="py-2.5 px-3 text-right text-slate-300">${escapeHTML(unitPriceDisplay)}</td>
         <td class="py-2.5 px-3 text-right font-bold ${row.costDelta > 0 ? 'text-emerald-400' : (row.costDelta < 0 ? 'text-rose-400' : 'text-slate-400')}">
           ${costSign}
         </td>

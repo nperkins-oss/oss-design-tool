@@ -439,22 +439,81 @@ function getPatchCordLengthForUDiff(uDiff) {
 }
 
 function findDacItem(speed, preferredVendor, dacLength) {
-  const targetMeters = parseFloat(dacLength);
-  if (typeof OPTICS_LIST !== "undefined" && Array.isArray(OPTICS_LIST)) {
-    // 1. Exact match on speed, vendor, and reach/lengthMeters
-    let item = OPTICS_LIST.find(o => o.medium === "dac" && o.speed === speed && o.vendor === preferredVendor && (o.reach === dacLength || o.lengthMeters === targetMeters));
-    if (item) return item;
-    // 2. Match on speed and reach/lengthMeters (any vendor)
-    item = OPTICS_LIST.find(o => o.medium === "dac" && o.speed === speed && (o.reach === dacLength || o.lengthMeters === targetMeters));
-    if (item) return item;
-    // 3. Fallback to vendor + speed
-    item = OPTICS_LIST.find(o => o.medium === "dac" && o.speed === speed && o.vendor === preferredVendor);
-    if (item) return item;
-    // 4. Fallback to speed
-    item = OPTICS_LIST.find(o => o.medium === "dac" && o.speed === speed);
-    if (item) return item;
+  const targetMeters = parseFloat(dacLength) || 1;
+  const matchesLen = (o) => {
+    if (!o) return false;
+    if (o.reach && String(o.reach).toLowerCase() === String(dacLength).toLowerCase()) return true;
+    if (typeof o.lengthMeters === "number" && Math.abs(o.lengthMeters - targetMeters) < 0.05) return true;
+    return false;
+  };
+  const parseItemMeters = (o) => {
+    if (!o) return 1;
+    if (typeof o.lengthMeters === "number" && o.lengthMeters > 0) return o.lengthMeters;
+    if (o.reach) {
+      const rm = String(o.reach).toLowerCase();
+      if (rm.endsWith("cm")) return (parseFloat(rm) || 50) / 100;
+      const p = parseFloat(rm);
+      if (!isNaN(p) && p > 0) return p;
+    }
+    const nm = `${o.sku || ""} ${o.name || ""}`;
+    if (/50cm|0\.5m|pc005|0051/i.test(nm)) return 0.5;
+    const m = nm.match(/(?:cu|tw|-|\()(\d+(?:\.\d+)?)\s*m\b/i) || nm.match(/pc0([1235])\b/i);
+    if (m) return parseFloat(m[1]);
+    return 1;
+  };
+
+  const list = (typeof OPTICS_LIST !== "undefined" && Array.isArray(OPTICS_LIST)) ? OPTICS_LIST : [];
+  const catEntry = (preferredVendor && typeof OPTICS_CATALOG !== "undefined" && OPTICS_CATALOG[preferredVendor]?.[speed]?.dac)
+    ? OPTICS_CATALOG[preferredVendor][speed].dac
+    : null;
+
+  if (preferredVendor) {
+    // 1. Exact match on speed, preferredVendor, and reach/lengthMeters
+    const exact = list.find(o => o.medium === "dac" && o.speed === speed && o.vendor === preferredVendor && matchesLen(o));
+    if (exact) return exact;
+
+    if (catEntry) {
+      const catMeters = parseItemMeters(catEntry);
+      if (Math.abs(catMeters - targetMeters) < 0.05) {
+        return { ...catEntry, vendor: preferredVendor, speed, medium: "dac", lengthMeters: catMeters, reach: `${catMeters}m` };
+      }
+    }
+
+    // 2. Gather all preferredVendor DACs of that speed and search next longer reach first (e.g. 1m for 0.5m, 3m for 2m)
+    const vendorCandidates = list
+      .filter(o => o.medium === "dac" && o.speed === speed && o.vendor === preferredVendor && (!o.lengthMeters || o.lengthMeters <= 7))
+      .map(o => ({ item: o, len: parseItemMeters(o) }));
+    if (catEntry && !vendorCandidates.some(c => c.item.sku === catEntry.sku)) {
+      const catMeters = parseItemMeters(catEntry);
+      vendorCandidates.push({
+        item: { ...catEntry, vendor: preferredVendor, speed, medium: "dac", lengthMeters: catMeters, reach: `${catMeters}m` },
+        len: catMeters
+      });
+    }
+
+    const nextLonger = vendorCandidates
+      .filter(c => c.len >= targetMeters)
+      .sort((a, b) => a.len - b.len)[0];
+    if (nextLonger) return nextLonger.item;
+
+    // 3. Any preferredVendor DAC of that speed (closest reach) BEFORE falling back to another vendor
+    if (vendorCandidates.length > 0) {
+      vendorCandidates.sort((a, b) => Math.abs(a.len - targetMeters) - Math.abs(b.len - targetMeters));
+      return vendorCandidates[0].item;
+    }
   }
-  return null;
+
+  // 4. Fallback when preferredVendor has no DACs at this speed: match speed + exact/next-longer length
+  const exactAny = list.find(o => o.medium === "dac" && o.speed === speed && matchesLen(o));
+  if (exactAny) return exactAny;
+
+  const sameSpeedAny = list
+    .filter(o => o.medium === "dac" && o.speed === speed && (!o.lengthMeters || o.lengthMeters <= 7))
+    .map(o => ({ item: o, len: parseItemMeters(o) }));
+  const nextLongerAny = sameSpeedAny.filter(c => c.len >= targetMeters).sort((a, b) => a.len - b.len)[0];
+  if (nextLongerAny) return nextLongerAny.item;
+
+  return sameSpeedAny[0]?.item || null;
 }
 
 function findPatchCordItem(targetFt, preferredVendor, isEtherlighting, preferredColorOrDevice) {
@@ -526,45 +585,72 @@ function findPatchCordItem(targetFt, preferredVendor, isEtherlighting, preferred
 }
 
 function formatDacItem(baseSku, baseName, baseMsrp, lengthStr, speed, vendor) {
+  const targetMeters = parseFloat(lengthStr) || 1;
   const upperLen = lengthStr.toUpperCase();
+  const list = (typeof OPTICS_LIST !== "undefined" && Array.isArray(OPTICS_LIST)) ? OPTICS_LIST : [];
+
+  // If baseSku already matches an exact catalog entry at targetMeters, return it untouched
+  const existingExact = list.find(o =>
+    o && o.sku === baseSku &&
+    ((o.reach && String(o.reach).toLowerCase() === String(lengthStr).toLowerCase()) ||
+     (typeof o.lengthMeters === "number" && Math.abs(o.lengthMeters - targetMeters) < 0.05))
+  );
+  if (existingExact) {
+    return { sku: existingExact.sku, name: existingExact.name, msrp: existingExact.msrp };
+  }
+
+  const detectBaseMeters = (s, n) => {
+    const txt = `${s || ""} ${n || ""}`;
+    if (/50cm|0\.5m|pc005|0051/i.test(txt)) return 0.5;
+    const cuMatch = txt.match(/(?:cu|-|\()([1235])\s*m\b/i) || txt.match(/pc0([1235])\b/i) || txt.match(/tw([135])\b/i) || txt.match(/0([1235])01\b/);
+    if (cuMatch) return parseFloat(cuMatch[1]);
+    return 1;
+  };
+  const baseMeters = detectBaseMeters(baseSku, baseName);
+
   let sku = baseSku;
-  const is50cmBase = /50CM/i.test(baseSku);
-  if (is50cmBase) {
+  const is50cmBase = /50CM/i.test(baseSku) && !/CU50CM/i.test(baseSku);
+  if (/CU(?:50CM|0\.5M|1M|2M|3M|5M)\b/i.test(sku)) {
+    const cuSuffix = upperLen === "0.5M" ? "CU50CM" : `CU${upperLen}`;
+    sku = sku.replace(/CU(?:50CM|0\.5M|1M|2M|3M|5M)\b/i, cuSuffix);
+  } else if (/PC0(?:05|1|2|3|5)\b/i.test(sku)) {
+    const pcMap = { "0.5M": "PC005", "1M": "PC01", "2M": "PC02", "3M": "PC03", "5M": "PC05" };
+    sku = sku.replace(/PC0(?:05|1|2|3|5)\b/i, pcMap[upperLen] || `PC0${parseInt(upperLen, 10) || 1}`);
+  } else if (/TW[1235]\b/i.test(sku)) {
+    const twMap = { "0.5M": "TW1", "1M": "TW1", "2M": "TW3", "3M": "TW3", "5M": "TW5" };
+    sku = sku.replace(/TW[1235]\b/i, twMap[upperLen] || `TW${parseInt(upperLen, 10) || 1}`);
+  } else if (/0(?:051|101|201|301|501)\b/.test(sku)) {
+    const ruckusMap = { "0.5M": "0051", "1M": "0101", "2M": "0201", "3M": "0301", "5M": "0501" };
+    sku = sku.replace(/0(?:051|101|201|301|501)\b/, ruckusMap[upperLen] || upperLen);
+  } else if (is50cmBase) {
     const cmMap = { "0.5M": "50CM", "1M": "1M", "2M": "3M", "3M": "3M", "5M": "3M" };
     sku = sku.replace(/50CM/i, cmMap[upperLen] || upperLen);
-  } else if (/1M/i.test(sku)) {
-    sku = sku.replace(/1M/i, upperLen);
-  } else if (/0101/.test(sku)) {
-    const ruckusMap = { "0.5M": "0051", "1M": "0101", "2M": "0201", "3M": "0301", "5M": "0501" };
-    sku = sku.replace("0101", ruckusMap[upperLen] || upperLen);
+  } else if (/-(?:0\.5M|50CM|1M|2M|3M|5M)\b/i.test(sku)) {
+    sku = sku.replace(/-(?:0\.5M|50CM|1M|2M|3M|5M)\b/i, `-${upperLen}`);
+  } else if (/\b[135]CU\b/i.test(sku)) {
+    sku = sku.replace(/\b[135]CU\b/i, `${Math.max(1, Math.round(targetMeters))}CU`);
   } else {
     sku = `${sku}-${upperLen}`;
   }
 
-  if (typeof OPTICS_LIST !== "undefined" && Array.isArray(OPTICS_LIST)) {
-    const exactMatch = OPTICS_LIST.find(o => o && o.sku === sku);
-    if (exactMatch) {
-      return { sku: exactMatch.sku, name: exactMatch.name, msrp: exactMatch.msrp };
-    }
+  const exactMatch = list.find(o => o && o.sku.toUpperCase() === sku.toUpperCase());
+  if (exactMatch) {
+    return { sku: exactMatch.sku, name: exactMatch.name, msrp: exactMatch.msrp };
   }
 
   const displayLen = (is50cmBase && (lengthStr === "2m" || lengthStr === "5m")) ? "3m" : lengthStr;
   let name = baseName;
-  if (/\((?:0\.5m|50cm|1m)\)/i.test(name)) {
-    name = name.replace(/\((?:0\.5m|50cm|1m)\)/i, `(${displayLen})`);
-  } else if (!name.includes(displayLen)) {
+  if (/\((?:0\.5m|50cm|1m|2m|3m|5m)([^)]*)\)/i.test(name)) {
+    name = name.replace(/\((?:0\.5m|50cm|1m|2m|3m|5m)([^)]*)\)/i, `(${displayLen}$1)`);
+  } else if (!name.toLowerCase().includes(displayLen.toLowerCase())) {
     name = `${name} (${displayLen})`;
   }
 
   let msrp = baseMsrp;
-  if (is50cmBase) {
-    if (displayLen === "1m") msrp = baseMsrp + 40;
-    else if (displayLen === "3m") msrp = baseMsrp + 120;
-  } else {
-    if (lengthStr === "0.5m") msrp = Math.max(15, Math.round(baseMsrp * 0.9));
-    else if (lengthStr === "2m") msrp = baseMsrp + 10;
-    else if (lengthStr === "3m") msrp = baseMsrp + 20;
-    else if (lengthStr === "5m") msrp = baseMsrp + 35;
+  const effTargetMeters = parseFloat(displayLen) || targetMeters;
+  if (Math.abs(effTargetMeters - baseMeters) >= 0.05) {
+    const priceStep = ( m ) => (m <= 0.5 ? -5 : (m <= 1 ? 0 : (m <= 2 ? 10 : (m <= 3 ? 20 : 35))));
+    msrp = Math.max(15, Math.round(baseMsrp + (priceStep(effTargetMeters) - priceStep(baseMeters))));
   }
 
   return { sku, name, msrp };
@@ -1165,15 +1251,16 @@ function autoResolveDeviceUplinks() {
 
   if (invalidLinkedIds.size > 0 && typeof PortEngine !== "undefined") {
     switches.forEach(sw => {
-      if (Array.isArray(sw.switchPorts)) {
+      if (Array.isArray(sw.physicalPorts)) {
         let modified = false;
-        sw.switchPorts.forEach(p => {
+        sw.physicalPorts.forEach(p => {
           if (p.connectedDeviceId && invalidLinkedIds.has(p.connectedDeviceId)) {
             p.connectedDeviceId = null;
             p.connectedDeviceModel = null;
             p.connectedDeviceRole = null;
             p.connectedLocation = null;
             p.poeOutputWatts = 0;
+            p.poeDemandWatts = 0;
             p.linkStatus = "down";
             modified = true;
           }
@@ -2296,7 +2383,7 @@ function generateTopologyLinks(nodes, edgeDeviceMap = {}) {
           }
         }
         const orionRunTag = patchInfo
-          ? `${patchInfo.horizontalCableId} • ${patchInfo.panelTag}-${String(patchInfo.jackNumber).padStart(2, '0')} ➔ ${patchInfo.switchPortTag}`
+          ? `${patchInfo.horizontalCableId} • ${patchInfo.panelTag} ➔ ${patchInfo.switchPortTag}`
           : (dev.assignedSwitchPort ? `Port ${dev.assignedSwitchPort}` : "");
         const dropLabel = orionRunTag
           ? (isPoE ? `${orionRunTag} (${watts}W)` : orionRunTag)
@@ -2387,6 +2474,44 @@ function resolveNegotiatedSpeed(nodeA, nodeB) {
   return "1G";
 }
 
+function isServerInterconnectEnd(item) {
+  if (!item) return false;
+  const role = String(item.role || "").toLowerCase();
+  const cat = String(item.category || "").toLowerCase();
+  if (role === "server" || role === "vms server" || role === "compute & storage" || role === "storage" ||
+      cat.includes("server") || cat.includes("storage")) {
+    return true;
+  }
+  const txt = `${item.vendor || ""} ${item.model || ""} ${item.sku || ""}`.toLowerCase();
+  return /\b(dell|poweredge|streamvault|genetec|husky|milestone|bcdvideo|bcd|supermicro|proliant)\b/i.test(txt);
+}
+
+function detectInterconnectVendor(item) {
+  if (!item) return "Cisco";
+  const v = String(item.vendor || "").toLowerCase();
+  const m = String(item.model || "").toLowerCase();
+  const s = String(item.sku || "").toLowerCase();
+  const ms = `${m} ${s}`;
+  if (v.includes("unifi") || v.includes("ubiquiti") || /\b(usw-|udm-|efg|uxg-)/i.test(ms)) return "UniFi";
+  if (v.includes("meraki") || /\b(ms\d|mx\d|mg\d|cw9)/i.test(ms)) return "Meraki";
+  if (v.includes("fortinet") || v.includes("fortigate") || /\bfg-\d/i.test(ms)) return "Fortinet";
+  if (v.includes("palo") || /\bpa-\d/i.test(ms)) return "Palo Alto";
+  if (v.includes("ruckus") || /\bicx/i.test(ms)) return "Ruckus";
+  if (v.includes("juniper") || /\b(ex\d|qfx\d|srx\d)/i.test(ms)) return "Juniper";
+  if (v.includes("allied") || /\bat-/i.test(ms)) return "Allied Telesis";
+  if (v.includes("amg") || /\bamg/i.test(ms)) return "AMG";
+  if (v.includes("cisco") || /\b(c9\d|ws-c|cbs|c1[23]00)/i.test(ms)) return "Cisco";
+  if (isServerInterconnectEnd(item)) {
+    if (v.includes("dell") || m.includes("poweredge")) return "Dell";
+    if (v.includes("genetec") || m.includes("streamvault")) return "Genetec";
+    if (v.includes("milestone") || m.includes("husky")) return "Milestone";
+    if (v.includes("bcd")) return "BCDVideo";
+    if (v.includes("supermicro")) return "Supermicro";
+    return "Server MSA";
+  }
+  return "Cisco";
+}
+
 /**
  * Checks whether a device physically possesses optical transceiver cages (SFP/QSFP)
  */
@@ -2403,7 +2528,127 @@ function deviceHasOpticalCages(node) {
       !text.includes("all copper") && !text.includes("only rj45")) {
     return true;
   }
+  if (isServerInterconnectEnd(node) && (node.portSpeed === "10G" || node.portSpeed === "25G") && !/rj-?45|base-t|all copper/i.test(text)) {
+    return true;
+  }
   return false;
+}
+
+function deviceIsAllOptical(node) {
+  if (!node) return false;
+  if (Array.isArray(node.physicalPorts) && node.physicalPorts.length > 0) {
+    const hasOpt = node.physicalPorts.some(p => p.connector && p.connector !== "RJ-45");
+    const hasCop = node.physicalPorts.some(p => !p.connector || p.connector === "RJ-45");
+    return hasOpt && !hasCop;
+  }
+  const pb = node.portsBreakdown;
+  if (pb && typeof pb === "object") {
+    const cop = (parseInt(pb.rj45_100m, 10) || 0) + (parseInt(pb.rj45_1g, 10) || 0) + (parseInt(pb.rj45_2_5g || pb["rj45_2.5g"], 10) || 0) + (parseInt(pb.rj45_5g, 10) || 0) + (parseInt(pb.rj45_10g, 10) || 0);
+    const opt = (parseInt(pb.sfp_1g, 10) || 0) + (parseInt(pb.sfp_2_5g || pb["sfp_2.5g"], 10) || 0) + (parseInt(pb.sfp_plus_10g, 10) || 0) + (parseInt(pb.sfp28_25g, 10) || 0) + (parseInt(pb.sfp56_50g, 10) || 0) + (parseInt(pb.qsfp_plus_40g, 10) || 0) + (parseInt(pb.qsfp28_100g, 10) || 0);
+    if (opt > 0 && cop === 0) return true;
+  }
+  return false;
+}
+
+/**
+ * Canonical shared interconnect medium & cable length resolver used identically across
+ * autoSynthesizeInterconnects, renderTopologyLinks, and renderTopologyInspector.
+ */
+function resolveTopologyLinkInterconnectInfo(link, nodeA, nodeB) {
+  const locA = (typeof FacilityStore !== "undefined") ? FacilityStore.normalize(nodeA?.closetName || nodeA?.rackId || "MDF") : (nodeA?.closetName || "MDF");
+  const locB = (typeof FacilityStore !== "undefined") ? FacilityStore.normalize(nodeB?.closetName || nodeB?.rackId || "MDF") : (nodeB?.closetName || "MDF");
+  const speed = link?.rawSpeed || "10G";
+  const isSameRack = (locA === locB) && !locA.endsWith("• Field") && (typeof FacilityStore === "undefined" || locA !== FacilityStore.UNASSIGNED);
+  const uDiff = calculateUDistance(nodeA, nodeB);
+
+  const override = link?.id ? getLinkInterconnectOverride(link.id) : {};
+  const rawVendorA = detectInterconnectVendor(nodeA);
+  const rawVendorB = detectInterconnectVendor(nodeB);
+  const isServerA = isServerInterconnectEnd(nodeA);
+  const isServerB = isServerInterconnectEnd(nodeB);
+
+  // Server NICs accept passive twinax DACs coded for the attached switch vendor (or MSA)
+  const effVendorA = isServerA ? (isServerB ? "Cisco" : rawVendorB) : rawVendorA;
+  const effVendorB = isServerB ? (isServerA ? "Cisco" : rawVendorA) : rawVendorB;
+  const preferredSwitchVendor = (isServerA && !isServerB) ? effVendorB : effVendorA;
+  const isCrossVendor = effVendorA !== effVendorB;
+
+  const opticsVendorMode = (typeof getProjectOpticsVendorMode === "function") ? getProjectOpticsVendorMode() : "oem";
+  const thirdPartyVendorName = opticsVendorMode === "ironlink" ? "IronLink" : (opticsVendorMode === "fs" ? "FS.com" : null);
+  const canUseDacByVendor = !isCrossVendor || Boolean(thirdPartyVendorName);
+  const exceedsPassiveDacReach = (speed === "25G" || speed === "40G" || speed === "100G") && uDiff > 28;
+  const catalogSupportsDacSpeed = (speed === "10G" || speed === "25G" || speed === "40G" || speed === "50G" || speed === "100G");
+
+  const hasOpticsA = deviceHasOpticalCages(nodeA);
+  const hasOpticsB = deviceHasOpticalCages(nodeB);
+  const canUseOpticalOrDac = hasOpticsA && hasOpticsB;
+  const bothHaveCopperPorts = !deviceIsAllOptical(nodeA) && !deviceIsAllOptical(nodeB);
+  const projectFiber = getProjectFiberType();
+
+  // Compute automatic baseline medium
+  let autoMedium;
+  if (!canUseOpticalOrDac) {
+    autoMedium = isSameRack ? "patch" : "cat6a_trunk";
+  } else if (isSameRack && canUseDacByVendor && !exceedsPassiveDacReach && catalogSupportsDacSpeed) {
+    autoMedium = "dac";
+  } else if (isSameRack && !catalogSupportsDacSpeed) {
+    // No 1G / 2.5G / 5G SFP DACs exist in catalog -> fall back to intra-rack Cat6A patch cord (if copper ports exist) or 1G fiber
+    autoMedium = bothHaveCopperPorts ? "patch" : projectFiber;
+  } else {
+    autoMedium = projectFiber;
+  }
+
+  let chosenMedium = (override.medium && override.medium !== "auto") ? override.medium : autoMedium;
+  if (chosenMedium === "dac") {
+    if (!canUseOpticalOrDac) {
+      chosenMedium = isSameRack ? "patch" : "cat6a_trunk";
+    } else if (!catalogSupportsDacSpeed) {
+      // Fall back from 1G "dac" to 1G fiber (inter-rack or all-optical) or intra-rack Cat6A patch cord
+      chosenMedium = (!isSameRack || !bothHaveCopperPorts) ? projectFiber : "patch";
+    }
+  } else if ((chosenMedium === "patch" || chosenMedium === "cat6a") && !isSameRack && (!override.medium || override.medium === "auto")) {
+    chosenMedium = "cat6a_trunk";
+  }
+
+  const autoDacLength = getDacLengthForUDiff(uDiff, speed);
+  const dacLength = (override.dacLength && override.dacLength !== "auto") ? override.dacLength : autoDacLength;
+
+  const autoPatchCord = isSameRack
+    ? getPatchCordLengthForUDiff(uDiff)
+    : { lengthFt: 7, lengthMeters: 2.1, label: "7 ft (2.1m)" };
+  const patchCordSpec = (override.patchLength && override.patchLength !== "auto")
+    ? { lengthFt: parseFloat(override.patchLength), lengthMeters: parseFloat(override.patchLength) * 0.3048, label: `${override.patchLength} ft` }
+    : autoPatchCord;
+
+  return {
+    locA,
+    locB,
+    speed,
+    isSameRack,
+    uDiff,
+    override,
+    rawVendorA,
+    rawVendorB,
+    effVendorA,
+    effVendorB,
+    isServerA,
+    isServerB,
+    preferredVendor: preferredSwitchVendor,
+    isCrossVendor,
+    opticsVendorMode,
+    thirdPartyVendorName,
+    canUseOpticalOrDac,
+    catalogSupportsDacSpeed,
+    autoMedium,
+    chosenMedium,
+    autoDacLength,
+    dacLength,
+    autoPatchCord,
+    patchCordSpec
+  };
+}
+if (typeof window !== "undefined") {
+  window.resolveTopologyLinkInterconnectInfo = resolveTopologyLinkInterconnectInfo;
 }
 
 let isSynthesizingInterconnects = false;
@@ -2449,66 +2694,85 @@ function autoSynthesizeInterconnects(silent = false) {
     let synthesizedFiberLIUs = 0;
     const interRackFiberPortsByLoc = {};
     const newInterconnectItems = [];
+    const pendingMultiPackOptics = new Map(); // sku -> { sku, name, msrp, packQty, vendor, vendorOverride, totalModules, locations: Set, models: Set, firstLoc, firstLinkId, medium, fiberType, skipByScope }
 
-    // Helper to normalize vendor
-    const detectVendor = (item) => {
-      const v = (item.vendor || "").toLowerCase();
-      const m = (item.model || "").toLowerCase();
-      if (v.includes("unifi") || m.includes("usw-") || m.includes("udm-") || m.includes("efg") || m.includes("uxg-")) return "UniFi";
-      if (v.includes("meraki") || m.includes("ms") || m.includes("mx") || m.includes("mg")) return "Meraki";
-      if (v.includes("fortinet") || m.includes("fortigate") || m.includes("fg-")) return "Fortinet";
-      if (v.includes("palo") || m.includes("pa-")) return "Palo Alto";
-      if (v.includes("ruckus") || m.includes("icx")) return "Ruckus";
-      if (v.includes("juniper") || m.includes("ex")) return "Juniper";
-      if (v.includes("allied") || m.includes("at-")) return "Allied Telesis";
-      if (v.includes("amg")) return "AMG";
-      return "Cisco";
+    const resolveCatalogOpticPackQty = (opticObj, rawSku) => {
+      if (opticObj && Number(opticObj.packQty) > 1) return Number(opticObj.packQty);
+      if (rawSku && typeof OPTICS_LIST !== "undefined" && Array.isArray(OPTICS_LIST)) {
+        const hit = OPTICS_LIST.find(o => o && o.sku === rawSku);
+        if (hit && Number(hit.packQty) > 1) return Number(hit.packQty);
+        if (hit && /\(2-pack\)/i.test(hit.name || "")) return 2;
+      }
+      if (opticObj && /\(2-pack\)/i.test(opticObj.name || "")) return 2;
+      return 1;
     };
+
+    const queueTransceiverModules = (entry) => {
+      if (entry.packQty > 1) {
+        if (!pendingMultiPackOptics.has(entry.sku)) {
+          pendingMultiPackOptics.set(entry.sku, {
+            ...entry,
+            totalModules: 0,
+            locations: new Set(),
+            models: new Set(),
+            firstLoc: entry.loc,
+            firstLinkId: entry.linkId
+          });
+        }
+        const bucket = pendingMultiPackOptics.get(entry.sku);
+        bucket.totalModules += entry.moduleCount;
+        bucket.locations.add(entry.loc);
+        bucket.models.add(entry.nodeModel);
+      } else {
+        newInterconnectItems.push({
+          instanceId: `${entry.tagPrefix}-${entry.linkId}-${entry.idx}-${Date.now()}`,
+          _skipByScope: entry.skipByScope,
+          vendorOverride: entry.vendorOverride,
+          id: entry.sku,
+          model: `${entry.name} (for ${entry.nodeModel} at ${entry.loc})`,
+          sku: entry.sku,
+          role: "Optics & DAC",
+          vendor: entry.vendor,
+          msrp: entry.msrp,
+          poeBudget: 0,
+          baseWatts: 0,
+          qty: entry.moduleCount,
+          closetName: entry.loc,
+          rackId: entry.loc,
+          rackSlot: null,
+          source: "topology_auto_sync",
+          linkId: entry.linkId,
+          medium: entry.medium,
+          fiberType: entry.fiberType
+        });
+        if (!entry.skipByScope) synthesizedTransceivers += entry.moduleCount;
+      }
+    };
+
+    const infraScope = (typeof getProjectInfrastructureScope === "function")
+      ? getProjectInfrastructureScope()
+      : { horizontalCabling: true, rackPatchPanels: true, patchCords: true, fiberBackbone: true, sfpAndDac: true };
 
     (Array.isArray(topologyLinks) ? topologyLinks : []).forEach((link, idx) => {
       if (link.isWireless) return; // Skip wireless PtP links
       if (link.category === "wireless_handoff" && link.isPoEDelivery) return; // Skip copper PoE drops to radios
+      if (link.isFieldDrop || link.category === "field_drop" || link.category === "vms_stream" || link.category === "access_link") return;
 
       const nodeA = nodes.find(n => n.instanceId === link.fromId);
       const nodeB = nodes.find(n => n.instanceId === link.toId);
       if (!nodeA || !nodeB) return;
 
-      const locA = (typeof FacilityStore !== "undefined") ? FacilityStore.normalize(nodeA.closetName || nodeA.rackId || "MDF") : (nodeA.closetName || "MDF");
-      const locB = (typeof FacilityStore !== "undefined") ? FacilityStore.normalize(nodeB.closetName || nodeB.rackId || "MDF") : (nodeB.closetName || "MDF");
-      const speed = link.rawSpeed || "10G";
       const multiplier = Math.max(1, parseInt(link.multiplier, 10) || 1);
+      const info = resolveTopologyLinkInterconnectInfo(link, nodeA, nodeB);
+      const {
+        locA, locB, speed, isSameRack, uDiff, override,
+        rawVendorA, rawVendorB, effVendorA, effVendorB, isServerA, isServerB,
+        preferredVendor, isCrossVendor, thirdPartyVendorName, chosenMedium, dacLength, patchCordSpec
+      } = info;
 
-      // Exact same-rack determination: same rack enclosure and not loose field hardware
-      const isSameRack = (locA === locB) && !locA.endsWith("• Field") && (typeof FacilityStore === "undefined" || locA !== FacilityStore.UNASSIGNED);
-      const uDiff = calculateUDistance(nodeA, nodeB);
-
-      const override = getLinkInterconnectOverride(link.id);
-      const vendorA = detectVendor(nodeA);
-      const vendorB = detectVendor(nodeB);
-      const isCrossVendor = vendorA !== vendorB;
-      const exceedsPassiveDacReach = (speed === "25G" || speed === "40G" || speed === "100G") && uDiff > 28;
-      const infraScope = (typeof getProjectInfrastructureScope === "function")
-        ? getProjectInfrastructureScope()
-        : { horizontalCabling: true, rackPatchPanels: true, patchCords: true, fiberBackbone: true, sfpAndDac: true };
-      const opticsVendorMode = (typeof getProjectOpticsVendorMode === "function") ? getProjectOpticsVendorMode() : "oem";
-      const thirdPartyVendorName = opticsVendorMode === "ironlink" ? "IronLink" : (opticsVendorMode === "fs" ? "FS.com" : null);
-      const preferredVendor = vendorA;
-
-      const hasOpticsA = deviceHasOpticalCages(nodeA);
-      const hasOpticsB = deviceHasOpticalCages(nodeB);
-      const canUseOpticalOrDac = hasOpticsA && hasOpticsB;
-
-      // Determine target medium:
-      // 1. Explicit override on link (dac | patch | mmf | smf)
-      // 2. If either endpoint lacks optical cages -> Cat6A RJ45 patch cord!
-      // 3. Otherwise: if same rack -> dac, if between racks -> project fiber type default
-      let chosenMedium = "dac";
-      if (override.medium && override.medium !== "auto") {
-        chosenMedium = override.medium; // "dac", "patch", "mmf", or "smf"
-      } else if (!canUseOpticalOrDac) {
-        chosenMedium = "patch";
-      } else {
-        chosenMedium = (isSameRack && !isCrossVendor && !exceedsPassiveDacReach) ? "dac" : getProjectFiberType(); // "dac", "mmf", or "smf"
+      if (chosenMedium === "cat6a_trunk") {
+        // Cross-closet copper trunk (!isSameRack without optical cages): routed via structured horizontal cabling, NEVER a 0.5 ft intra-rack jumper
+        return;
       }
 
       if (chosenMedium === "dac") {
@@ -2516,29 +2780,47 @@ function autoSynthesizeInterconnects(silent = false) {
         // CASE 1: Intra-Rack Link or Override -> Direct Attach Copper (DAC)
         // Length dynamically calculated from U separation (or explicit override)
         // ----------------------------------------------------
-        const dacLength = (override.dacLength && override.dacLength !== "auto")
-          ? override.dacLength
-          : getDacLengthForUDiff(uDiff, speed);
-
         const dacVendor = thirdPartyVendorName || preferredVendor;
         let dacItem = findDacItem(speed, dacVendor, dacLength);
-        if (!dacItem && typeof OPTICS_CATALOG !== "undefined" && OPTICS_CATALOG[dacVendor]?.[speed]?.dac) {
-          dacItem = OPTICS_CATALOG[dacVendor][speed].dac;
-        }
-        if (!dacItem && typeof OPTICS_CATALOG !== "undefined" && OPTICS_CATALOG[preferredVendor]?.[speed]?.dac) {
-          dacItem = OPTICS_CATALOG[preferredVendor][speed].dac;
+        if (!dacItem && dacVendor !== preferredVendor) {
+          dacItem = findDacItem(speed, preferredVendor, dacLength);
         }
 
-        const baseSku = dacItem?.sku || `${speed}-SFP-DAC-1M`;
-        const baseName = dacItem?.name || `${preferredVendor} ${speed} SFP+ Direct Attach Copper Cable (1m)`;
-        const baseMsrp = dacItem?.msrp || (speed === "25G" ? 55 : (speed === "100G" ? 120 : 35));
+        const targetMeters = parseFloat(dacLength) || 1;
+        const itemMeters = dacItem
+          ? (typeof dacItem.lengthMeters === "number" ? dacItem.lengthMeters : (parseFloat(dacItem.reach) || 0))
+          : 0;
+        const isExactOrNextLongerCatalogMatch = Boolean(
+          dacItem && (
+            (dacItem.reach && String(dacItem.reach).toLowerCase() === String(dacLength).toLowerCase()) ||
+            (itemMeters > 0 && (Math.abs(itemMeters - targetMeters) < 0.05 || itemMeters > targetMeters))
+          )
+        );
 
-        const formattedDac = formatDacItem(baseSku, baseName, baseMsrp, dacLength, speed, dacVendor);
+        let formattedDac;
+        if (isExactOrNextLongerCatalogMatch) {
+          formattedDac = { sku: dacItem.sku, name: dacItem.name, msrp: dacItem.msrp };
+        } else {
+          const baseSku = dacItem?.sku || `${speed}-SFP-DAC-1M`;
+          const baseName = dacItem?.name || `${preferredVendor} ${speed} SFP+ Direct Attach Copper Cable (1m)`;
+          const baseMsrp = dacItem?.msrp || (speed === "25G" ? 55 : (speed === "100G" ? 120 : 35));
+          formattedDac = formatDacItem(baseSku, baseName, baseMsrp, dacLength, speed, dacVendor);
+        }
+
         if (thirdPartyVendorName) {
-          const codeA = (typeof getVendorEepromCode === "function") ? getVendorEepromCode(vendorA) : "MSA";
-          const codeB = (typeof getVendorEepromCode === "function") ? getVendorEepromCode(vendorB) : "MSA";
-          formattedDac.sku = isCrossVendor ? `${formattedDac.sku}-${codeA}-${codeB}` : `${formattedDac.sku}-${codeA}`;
-          formattedDac.name = `${formattedDac.name} [${isCrossVendor ? `${vendorA}<->${vendorB} Dual-Coded` : `${preferredVendor} Coded`}]`;
+          const codeA = isServerA ? "MSA" : ((typeof getVendorEepromCode === "function") ? getVendorEepromCode(effVendorA) : "MSA");
+          const codeB = isServerB ? "MSA" : ((typeof getVendorEepromCode === "function") ? getVendorEepromCode(effVendorB) : "MSA");
+          const dualDiff = codeA !== codeB;
+          const eepromSuffix = dualDiff ? `-${codeA}-${codeB}` : `-${codeA}`;
+          if (!formattedDac.sku.toUpperCase().endsWith(eepromSuffix.toUpperCase())) {
+            formattedDac.sku = `${formattedDac.sku}${eepromSuffix}`;
+          }
+          const codeDesc = dualDiff
+            ? `${isServerA ? 'Server MSA' : effVendorA}<->${isServerB ? 'Server MSA' : effVendorB} Dual-Coded`
+            : `${preferredVendor} Coded`;
+          if (!formattedDac.name.includes("Coded]")) {
+            formattedDac.name = `${formattedDac.name} [${codeDesc}]`;
+          }
         }
 
         newInterconnectItems.push({
@@ -2546,7 +2828,7 @@ function autoSynthesizeInterconnects(silent = false) {
           _skipByScope: (infraScope.sfpAndDac === false),
           vendorOverride: dacVendor,
           id: formattedDac.sku,
-          model: `${formattedDac.name}${isCrossVendor ? ` [Multi-Vendor MSA: ${vendorA} <-> ${vendorB}]` : ''} (${nodeA.model} <-> ${nodeB.model}${isSameRack ? ` • ${uDiff}U Separation` : ''})`,
+          model: `${formattedDac.name}${isCrossVendor ? ` [Multi-Vendor MSA: ${effVendorA} <-> ${effVendorB}]` : ''} (${nodeA.model} <-> ${nodeB.model}${isSameRack ? ` • ${uDiff}U Separation` : ''})`,
           sku: formattedDac.sku,
           role: "Optics & DAC",
           vendor: preferredVendor,
@@ -2567,12 +2849,9 @@ function autoSynthesizeInterconnects(silent = false) {
 
       } else if (chosenMedium === "patch" || chosenMedium === "cat6a") {
         // ----------------------------------------------------
-        // CASE 2: Intra-Rack RJ45 Copper Patch Cord (Cat6A)
-        // Length dynamically calculated from U separation (or explicit override)
+        // CASE 2: Intra-Rack (or Explicit Override) RJ45 Copper Patch Cord (Cat6A)
         // ----------------------------------------------------
-        const cordSpec = (override.patchLength && override.patchLength !== "auto")
-          ? { lengthFt: parseFloat(override.patchLength), lengthMeters: parseFloat(override.patchLength) * 0.3048, label: `${override.patchLength} ft` }
-          : getPatchCordLengthForUDiff(uDiff);
+        const cordSpec = patchCordSpec;
 
         const matchedCord = findPatchCordItem(cordSpec.lengthFt, preferredVendor, false, nodeB || nodeA);
         const cordSku = matchedCord.sku;
@@ -2613,80 +2892,61 @@ function autoSynthesizeInterconnects(silent = false) {
           ? override.fiberType
           : chosenMedium; // "mmf" or "smf"
         const isSMF = (fiberType === "smf");
+        const medKey = isSMF ? "smf" : "mmf";
 
-        // Transceiver for End A
-        const transAVendor = thirdPartyVendorName || vendorA;
-        const eepromCodeA = (typeof getVendorEepromCode === "function") ? getVendorEepromCode(vendorA) : "MSA";
-        let transA = (typeof OPTICS_CATALOG !== "undefined" && OPTICS_CATALOG[transAVendor]?.[speed]?.[isSMF ? 'smf' : 'mmf']) || null;
-        if (!transA && typeof OPTICS_LIST !== "undefined") {
-          transA = OPTICS_LIST.find(o => o.medium === (isSMF ? 'smf' : 'mmf') && o.speed === speed && o.vendor === vendorA) ||
-                   OPTICS_LIST.find(o => o.medium === (isSMF ? 'smf' : 'mmf') && o.speed === speed);
-        }
-        const rawTransASku = transA?.sku || `${transAVendor}-${speed}-${isSMF ? 'SMF-LR' : 'MMF-SR'}`;
-        const transASku = thirdPartyVendorName ? `${rawTransASku}-${eepromCodeA}` : rawTransASku;
-        const rawTransAName = transA?.name || `${transAVendor} ${speed} ${isSMF ? 'Single-Mode SFP+ Transceiver (LR, 10km)' : 'Multi-Mode SFP+ Transceiver (SR, 300m)'}`;
-        const transAName = thirdPartyVendorName ? `${rawTransAName} [${vendorA} Coded]` : rawTransAName;
-        const transAMsrp = transA?.msrp || (speed === "25G" ? (isSMF ? 450 : 220) : (speed === "100G" ? (isSMF ? 850 : 450) : (isSMF ? 180 : 95)));
+        const resolveEndpointOptic = (isServerEnd, rawVendor) => {
+          const lookupVendor = thirdPartyVendorName || (isServerEnd ? "IronLink" : rawVendor);
+          const eepromCode = isServerEnd ? "MSA" : ((typeof getVendorEepromCode === "function") ? getVendorEepromCode(rawVendor) : "MSA");
+          let optic = (typeof OPTICS_CATALOG !== "undefined" && OPTICS_CATALOG[lookupVendor]?.[speed]?.[medKey]) || null;
+          if (!optic && typeof OPTICS_LIST !== "undefined") {
+            optic = OPTICS_LIST.find(o => o.medium === medKey && o.speed === speed && o.vendor === lookupVendor && !o.bidi) ||
+                    OPTICS_LIST.find(o => o.medium === medKey && o.speed === speed && !o.bidi);
+          }
+          const rawSku = optic?.sku || `${lookupVendor}-${speed}-${isSMF ? 'SMF-LR' : 'MMF-SR'}`;
+          const finalSku = (thirdPartyVendorName && !rawSku.toUpperCase().endsWith(`-${eepromCode}`))
+            ? `${rawSku}-${eepromCode}`
+            : rawSku;
+          const rawName = optic?.name || `${lookupVendor} ${speed} ${isSMF ? 'Single-Mode SFP+ Transceiver (LR, 10km)' : 'Multi-Mode SFP+ Transceiver (SR, 300m)'}`;
+          const finalName = thirdPartyVendorName ? `${rawName} [${isServerEnd ? 'Server MSA' : rawVendor} Coded]` : rawName;
+          const msrp = optic?.msrp || (speed === "25G" ? (isSMF ? 450 : 220) : (speed === "100G" ? (isSMF ? 850 : 450) : (isSMF ? 180 : 95)));
+          const packQty = thirdPartyVendorName ? 1 : resolveCatalogOpticPackQty(optic, rawSku);
+          return {
+            sku: finalSku,
+            name: finalName,
+            msrp,
+            packQty,
+            vendor: isServerEnd ? (thirdPartyVendorName || "IronLink") : rawVendor,
+            vendorOverride: lookupVendor
+          };
+        };
 
-        newInterconnectItems.push({
-          instanceId: `transA-${link.id}-${idx}-${Date.now()}`,
-          _skipByScope: (infraScope.sfpAndDac === false),
-          vendorOverride: transAVendor,
-          id: transASku,
-          model: `${transAName} (for ${nodeA.model} at ${locA})`,
-          sku: transASku,
-          role: "Optics & DAC",
-          vendor: vendorA,
-          msrp: transAMsrp,
-          poeBudget: 0,
-          baseWatts: 0,
-          qty: multiplier,
-          closetName: locA,
-          rackId: locA,
-          rackSlot: null,
-          source: "topology_auto_sync",
+        const optA = resolveEndpointOptic(isServerA, rawVendorA);
+        queueTransceiverModules({
+          ...optA,
+          tagPrefix: "transA",
+          moduleCount: multiplier,
+          loc: locA,
+          nodeModel: nodeA.model,
           linkId: link.id,
-          medium: isSMF ? "smf" : "mmf",
-          fiberType
+          idx,
+          medium: medKey,
+          fiberType,
+          skipByScope: (infraScope.sfpAndDac === false)
         });
-        if (infraScope.sfpAndDac !== false) synthesizedTransceivers += multiplier;
 
-        // Transceiver for End B
-        const transBVendor = thirdPartyVendorName || vendorB;
-        const eepromCodeB = (typeof getVendorEepromCode === "function") ? getVendorEepromCode(vendorB) : "MSA";
-        let transB = (typeof OPTICS_CATALOG !== "undefined" && OPTICS_CATALOG[transBVendor]?.[speed]?.[isSMF ? 'smf' : 'mmf']) || null;
-        if (!transB && typeof OPTICS_LIST !== "undefined") {
-          transB = OPTICS_LIST.find(o => o.medium === (isSMF ? 'smf' : 'mmf') && o.speed === speed && o.vendor === vendorB) ||
-                   OPTICS_LIST.find(o => o.medium === (isSMF ? 'smf' : 'mmf') && o.speed === speed);
-        }
-        const rawTransBSku = transB?.sku || `${transBVendor}-${speed}-${isSMF ? 'SMF-LR' : 'MMF-SR'}`;
-        const transBSku = thirdPartyVendorName ? `${rawTransBSku}-${eepromCodeB}` : rawTransBSku;
-        const rawTransBName = transB?.name || `${transBVendor} ${speed} ${isSMF ? 'Single-Mode SFP+ Transceiver (LR, 10km)' : 'Multi-Mode SFP+ Transceiver (SR, 300m)'}`;
-        const transBName = thirdPartyVendorName ? `${rawTransBName} [${vendorB} Coded]` : rawTransBName;
-        const transBMsrp = transB?.msrp || (speed === "25G" ? (isSMF ? 450 : 220) : (speed === "100G" ? (isSMF ? 850 : 450) : (isSMF ? 180 : 95)));
-
-        newInterconnectItems.push({
-          instanceId: `transB-${link.id}-${idx}-${Date.now()}`,
-          _skipByScope: (infraScope.sfpAndDac === false),
-          vendorOverride: transBVendor,
-          id: transBSku,
-          model: `${transBName} (for ${nodeB.model} at ${locB})`,
-          sku: transBSku,
-          role: "Optics & DAC",
-          vendor: vendorB,
-          msrp: transBMsrp,
-          poeBudget: 0,
-          baseWatts: 0,
-          qty: multiplier,
-          closetName: locB,
-          rackId: locB,
-          rackSlot: null,
-          source: "topology_auto_sync",
+        const optB = resolveEndpointOptic(isServerB, rawVendorB);
+        queueTransceiverModules({
+          ...optB,
+          tagPrefix: "transB",
+          moduleCount: multiplier,
+          loc: locB,
+          nodeModel: nodeB.model,
           linkId: link.id,
-          medium: isSMF ? "smf" : "mmf",
-          fiberType
+          idx,
+          medium: medKey,
+          fiberType,
+          skipByScope: (infraScope.sfpAndDac === false)
         });
-        if (infraScope.sfpAndDac !== false) synthesizedTransceivers += multiplier;
 
         // Duplex Fiber Patch Cords (1 for Side A, 1 for Side B)
         const patchSku = isSMF ? "FIBER-LC-OS2-2M" : "FIBER-LC-OM4-2M";
@@ -2745,6 +3005,36 @@ function autoSynthesizeInterconnects(silent = false) {
       }
     });
 
+    // Flush aggregated multi-pack optical transceivers (e.g. UniFi -D 2-Packs: Math.ceil(totalModulesForSku / packQty))
+    pendingMultiPackOptics.forEach(bucket => {
+      const orderedPacks = Math.ceil(bucket.totalModules / (bucket.packQty || 1));
+      if (orderedPacks <= 0) return;
+      const locList = Array.from(bucket.locations).join(" & ");
+      newInterconnectItems.push({
+        instanceId: `transPack-${bucket.sku}-${Date.now()}`,
+        _skipByScope: bucket.skipByScope,
+        vendorOverride: bucket.vendorOverride,
+        id: bucket.sku,
+        model: `${bucket.name} (${bucket.totalModules} Modules across ${locList})`,
+        sku: bucket.sku,
+        role: "Optics & DAC",
+        vendor: bucket.vendor,
+        msrp: bucket.msrp,
+        packQty: bucket.packQty,
+        poeBudget: 0,
+        baseWatts: 0,
+        qty: orderedPacks,
+        closetName: bucket.firstLoc,
+        rackId: bucket.firstLoc,
+        rackSlot: null,
+        source: "topology_auto_sync",
+        linkId: bucket.firstLinkId,
+        medium: bucket.medium,
+        fiberType: bucket.fiberType
+      });
+      if (!bucket.skipByScope) synthesizedTransceivers += orderedPacks;
+    });
+
     // Preserve existing mounted Fiber LIU slots so re-synthesizing retains rack positions
     const existingMountedLiuByLoc = {};
     projectBOM.forEach(item => {
@@ -2762,16 +3052,25 @@ function autoSynthesizeInterconnects(silent = false) {
       }
     }
 
-    // Also account for floorplan fiber backbones so closets with drawn fiber trunks receive a 1U Fiber LIU
+    // Also account for floorplan fiber backbones: sum duplexPorts across all trunks terminating at each closet
     if (typeof facilityFloors !== "undefined" && Array.isArray(facilityFloors)) {
+      const trunkDuplexPortsByLoc = {};
       facilityFloors.forEach(fl => {
+        const floorClosets = (fl.nodes || []).filter(n => n.type === "closet");
         (fl.fiberBackbones || []).forEach(fb => {
-          const fromLoc = (typeof FacilityStore !== "undefined") ? FacilityStore.normalize(fb.fromClosetName || "MDF") : (fb.fromClosetName || "MDF");
-          const toLoc = (typeof FacilityStore !== "undefined") ? FacilityStore.normalize(fb.toClosetName || "IDF-1") : (fb.toClosetName || "IDF-1");
-          const duplexPorts = Math.ceil((parseInt(fb.strandCount, 10) || 12) / 2);
-          interRackFiberPortsByLoc[fromLoc] = Math.max(interRackFiberPortsByLoc[fromLoc] || 0, duplexPorts);
-          interRackFiberPortsByLoc[toLoc] = Math.max(interRackFiberPortsByLoc[toLoc] || 0, duplexPorts);
+          const fromNode = floorClosets.find(c => c.id === (fb.fromId || fb.fromClosetId));
+          const toNode = floorClosets.find(c => c.id === (fb.toId || fb.toClosetId));
+          const rawFrom = fromNode ? fromNode.name : (fb.fromClosetName || "MDF");
+          const rawTo = toNode ? toNode.name : (fb.toClosetName || "IDF-1");
+          const fromLoc = (typeof FacilityStore !== "undefined") ? FacilityStore.normalize(rawFrom) : rawFrom;
+          const toLoc = (typeof FacilityStore !== "undefined") ? FacilityStore.normalize(rawTo) : rawTo;
+          const duplexPorts = Math.ceil((parseInt(fb.strandCount || fb.strands, 10) || 12) / 2);
+          trunkDuplexPortsByLoc[fromLoc] = (trunkDuplexPortsByLoc[fromLoc] || 0) + duplexPorts;
+          trunkDuplexPortsByLoc[toLoc] = (trunkDuplexPortsByLoc[toLoc] || 0) + duplexPorts;
         });
+      });
+      Object.entries(trunkDuplexPortsByLoc).forEach(([loc, trunkPorts]) => {
+        interRackFiberPortsByLoc[loc] = Math.max(interRackFiberPortsByLoc[loc] || 0, trunkPorts);
       });
     }
 
@@ -3028,23 +3327,17 @@ function renderTopologyLinks() {
       const nodeA = (typeof projectBOM !== "undefined" && Array.isArray(projectBOM)) ? projectBOM.find(n => n.instanceId === link.fromId) : null;
       const nodeB = (typeof projectBOM !== "undefined" && Array.isArray(projectBOM)) ? projectBOM.find(n => n.instanceId === link.toId) : null;
       if (nodeA && nodeB) {
-        const locA = (typeof FacilityStore !== "undefined") ? FacilityStore.normalize(nodeA.closetName || nodeA.rackId || "MDF") : (nodeA.closetName || "MDF");
-        const locB = (typeof FacilityStore !== "undefined") ? FacilityStore.normalize(nodeB.closetName || nodeB.rackId || "MDF") : (nodeB.closetName || "MDF");
-        const isSameRack = (locA === locB) && !locA.endsWith("• Field") && (typeof FacilityStore === "undefined" || locA !== FacilityStore.UNASSIGNED);
-        const override = getLinkInterconnectOverride(link.id);
-        const med = (override.medium && override.medium !== "auto") ? override.medium : (isSameRack ? "dac" : getProjectFiberType());
+        const info = resolveTopologyLinkInterconnectInfo(link, nodeA, nodeB);
+        const med = info.chosenMedium;
         if (med === "dac") {
           strokeColor = "#f59e0b"; // Golden Amber: DAC Copper
-          const uDiff = calculateUDistance(nodeA, nodeB);
-          const dacLen = (override.dacLength && override.dacLength !== "auto") ? override.dacLength : getDacLengthForUDiff(uDiff);
-          displayLabel = `${link.speedLabel} • DAC ${dacLen}`;
+          displayLabel = `${link.speedLabel} • DAC ${info.dacLength}`;
+        } else if (med === "cat6a_trunk") {
+          strokeColor = "#38bdf8"; // Sky Blue: Cross-Closet Cat6A Trunk
+          displayLabel = `${link.speedLabel} • Cat6A Trunk`;
         } else if (med === "patch" || med === "cat6a") {
           strokeColor = "#38bdf8"; // Sky Blue: RJ45 Copper Patch Cord
-          const uDiff = calculateUDistance(nodeA, nodeB);
-          const cordSpec = (override.patchLength && override.patchLength !== "auto")
-            ? { label: `${override.patchLength} ft` }
-            : getPatchCordLengthForUDiff(uDiff);
-          displayLabel = `${link.speedLabel} • ${cordSpec.label}`;
+          displayLabel = `${link.speedLabel} • ${info.patchCordSpec.label}`;
         } else if (med === "smf") {
           strokeColor = "#eab308"; // Gold/Yellow: OS2 Single-Mode Fiber
         } else {

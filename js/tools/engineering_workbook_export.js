@@ -184,6 +184,47 @@ const EngineeringWorkbookExporter = {
     }
   },
 
+  isUpsOrPduOrPsuItem(it) {
+    if (!it) return false;
+    const cat = String(it.category || "").toLowerCase();
+    const role = String(it.role || "").toLowerCase();
+    const type = String(it.type || "").toLowerCase();
+    return Boolean(
+      it.isPdu ||
+      it.isEbp ||
+      type === "ups" ||
+      type === "pdu" ||
+      type === "ebp" ||
+      cat === "ups" ||
+      cat === "pdu" ||
+      cat === "pdus" ||
+      role === "ups" ||
+      role === "pdu" ||
+      role === "power supply" ||
+      role === "battery pack" ||
+      /\b(ups|pdu|bypass pdu|power supply|battery pack)\b/i.test(role)
+    );
+  },
+
+  getItemOperatingWatts(it) {
+    if (!it) return 0;
+    if (typeof getBomItemOperatingWatts === "function") {
+      return getBomItemOperatingWatts(it);
+    }
+    const isUpsOrPduOrPsu = this.isUpsOrPduOrPsuItem(it);
+    const bw = (it.baseWatts !== undefined && it.baseWatts !== null && !(Number(it.baseWatts) === 0 && (Number(it.powerConsumptionWatts) > 0 || Number(it.poeWattsDrawn) > 0)))
+      ? it.baseWatts
+      : undefined;
+    const raw = Number(
+      bw ??
+      it.powerConsumptionWatts ??
+      it.poeWattsDrawn ??
+      (isUpsOrPduOrPsu ? 0 : it.powerWatts) ??
+      0
+    );
+    return Number.isFinite(raw) && raw > 0 ? raw : 0;
+  },
+
   /**
    * Tab 1: Bill of Materials Worksheet
    */
@@ -197,11 +238,12 @@ const EngineeringWorkbookExporter = {
       const qty = parseInt(item.qty ?? item.quantity, 10) || 1;
       const unitPrice = parseFloat(item.unitMSRP || item.msrp || item.unitPrice || 0);
       const extPrice = qty * unitPrice;
-      const watts = (parseFloat(item.poeBudget) || 0) + (parseFloat(item.baseWatts || item.powerWatts || item.powerConsumptionWatts) || 0);
+      const watts = this.getItemOperatingWatts(item);
+      const extWatts = watts * qty;
 
       totalMSRP += extPrice;
       totalQty += qty;
-      totalWatts += (watts * qty);
+      totalWatts += extWatts;
 
       const seq = item.deviceNumber || `ITEM-${String(idx + 1).padStart(2, '0')}`;
       const name = item.friendlyName || item.model || "Hardware";
@@ -211,7 +253,11 @@ const EngineeringWorkbookExporter = {
       const role = item.role || item.category || "General";
       const closet = item.closetName || item.rackId || "Unassigned";
       const slot = item.rackSlot ? `U${item.rackSlot}` : (item.mountingMethod || "Field");
-      const powerType = item.poeBudget > 0 ? `PoE Budget (${item.poeBudget}W)` : (item.baseWatts > 0 ? `AC (${item.baseWatts}W)` : "Passive / Edge");
+      const powerType = item.poeBudget > 0
+        ? `PoE Budget (${item.poeBudget}W)`
+        : (watts > 0
+            ? ((item.poeStandard || item.powerSource === "poe_switch") ? `PoE Draw (${watts}W)` : `AC (${watts}W)`)
+            : "Passive / Edge");
 
       rowsXml += `
         <Row ss:Height="20">
@@ -226,7 +272,7 @@ const EngineeringWorkbookExporter = {
           <Cell ss:StyleID="CellInteger"><Data ss:Type="Number">${qty}</Data></Cell>
           <Cell ss:StyleID="CellCurrency"><Data ss:Type="Number">${unitPrice.toFixed(2)}</Data></Cell>
           <Cell ss:StyleID="CellCurrency"><Data ss:Type="Number">${extPrice.toFixed(2)}</Data></Cell>
-          <Cell ss:StyleID="CellRight"><Data ss:Type="Number">${watts.toFixed(1)}</Data></Cell>
+          <Cell ss:StyleID="CellRight"><Data ss:Type="Number">${extWatts.toFixed(1)}</Data></Cell>
           <Cell ss:StyleID="CellLeft"><Data ss:Type="String">${this.xmlEscape(powerType)}</Data></Cell>
         </Row>
       `;
@@ -580,21 +626,45 @@ const EngineeringWorkbookExporter = {
    */
   generateRackScheduleWorksheetXml(bom) {
     let rowsXml = "";
-    const mountedItems = bom.filter(i => !i.parentInstanceId && !i.isServerBuildOption && i.category !== "Software" && i.category !== "License" && i.role !== "Software / License" && i.role !== "Stacking Cable" && i.role !== "Uplink Interconnect" && (i.rackSlot || i.closetName || i.rackId));
+    const mountedItems = bom.filter(i => {
+      if (!i || i.parentInstanceId || i.isEnclosureFrame || i.isServerBuildOption) return false;
+      const cat = String(i.category || "").toLowerCase();
+      const role = String(i.role || "").toLowerCase();
+      if (cat === "software" || cat === "license" || cat === "licensing" || cat === "vms_software" || /license|subscription|maintenance/i.test(role)) return false;
+      if (role === "stacking cable" || role === "stackpower cable" || role === "uplink interconnect") return false;
+      if ((role === "camera" || role === "surveillance" || role === "reader") && !i.rackSlot) return false;
+      return Boolean(i.rackSlot) || (Number(i.rackUnits) > 0 && !/camera|access_control|cabling/i.test(cat));
+    });
 
     mountedItems.forEach(item => {
       const name = item.friendlyName || item.model || "Rack Device";
       const closet = item.closetName || item.rackId || "MDF • Main Telecom";
-      const uSlot = item.rackSlot ? `U${item.rackSlot}` : "Shelf";
-      const ruHeight = item.rackUnits || 1;
-      const baseW = parseFloat(item.baseWatts || item.powerWatts || 40);
-      const poeW = parseFloat(item.poeBudget || 0);
-      const btu = Math.round((baseW + poeW) * 3.412);
-      
-      const psuCount = item.psuCount || (baseW > 100 ? 2 : 1);
-      const feedA = (item.pduFeedA || (psuCount >= 2 ? "PDU-A (Primary AC)" : "PDU-A"));
-      const feedB = (psuCount >= 2 ? (item.pduFeedB || "PDU-B (Redundant AC)") : "N/A (Single Cord)");
-      const redundancyStatus = psuCount >= 2 ? "A+B Redundant" : "Single Point of Failure (SPOF)";
+      const uSlot = item.rackSlot ? `U${item.rackSlot}` : ((Number(item.rackUnits) === 0) ? "0U / DIN" : "Unmounted");
+      const stackUnits = (item.stackedUnits && item.stackedUnits >= 2) ? item.stackedUnits : 1;
+      const effectiveUnits = stackUnits >= 2 ? Math.max(stackUnits, parseInt(item.qty, 10) || 1) : (parseInt(item.qty, 10) || 1);
+      const singleHeight = typeof getRackItemHeight === "function"
+        ? getRackItemHeight(item)
+        : ((parseInt(item.rackUnits, 10) || 0) * stackUnits);
+      const ruHeight = stackUnits >= 2
+        ? (singleHeight + Math.max(0, effectiveUnits - stackUnits) * (parseInt(item.rackUnits, 10) || 0))
+        : (singleHeight * effectiveUnits);
+
+      const unitOpWatts = this.getItemOperatingWatts(item);
+      const baseW = unitOpWatts * effectiveUnits;
+      const poeW = (parseFloat(item.poeBudget) || 0) * effectiveUnits;
+      const btu = Math.round(baseW * 3.412);
+
+      const isPassive = baseW === 0 && poeW === 0 && !this.isUpsOrPduOrPsuItem(item);
+      const hasRedundantPsu = Boolean(
+        item.dualPsu ||
+        item.dualPowerSupply ||
+        item.hasRedundantPsu ||
+        (item.secondaryPsuSku && item.secondaryPsuSku !== "none") ||
+        (Number(item.psuCount) >= 2)
+      );
+      const feedA = isPassive ? "Passive (No AC)" : (item.pduFeedA || (hasRedundantPsu ? "PDU-A (Primary AC)" : "PDU-A"));
+      const feedB = isPassive ? "N/A" : (hasRedundantPsu ? (item.pduFeedB || "PDU-B (Redundant AC)") : "N/A (Single Cord)");
+      const redundancyStatus = isPassive ? "Passive Infrastructure" : (hasRedundantPsu ? "A+B Redundant" : "Single Point of Failure (SPOF)");
 
       rowsXml += `
         <Row ss:Height="20">

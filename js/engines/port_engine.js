@@ -179,8 +179,123 @@ const PortEngine = {
     const s = (item.sku || "").toLowerCase();
     // UniFi switches do NOT have dedicated stacking ports - they stack via optical cages
     if (v === "unifi" || /unifi|ubiquiti/i.test(m)) return false;
+    if (item.hasDedicatedStackPorts === true) return true;
+    if (Boolean(item.stackCableSku)) return true;
+    if (/stackwise|stack-t1a|stack-t1|stack-t3|stack-t4|c9350|c9300|c9200|c3850|ms210|ms225|ms250|ms350|ms355|ms390|ms425|ex4100|ex4300|ex4400|\bicx|x930|x530/i.test(m + " " + s)) {
+      return true;
+    }
     if (item.hasDedicatedStackPorts !== undefined) return !!item.hasDedicatedStackPorts;
-    return /stackwise|stack-t1a|stack-t1|stack-t3|stack-t4|c9350|c9300|c9200|c3850|ms350|ms355|ms390|ms425/i.test(m + " " + s);
+    return false;
+  },
+
+  _parseSpeedMbps(spd) {
+    if (!spd) return 1000;
+    const s = String(spd).toUpperCase();
+    if (s.includes("100G")) return 100000;
+    if (s.includes("50G")) return 50000;
+    if (s.includes("40G")) return 40000;
+    if (s.includes("25G")) return 25000;
+    if (s.includes("10G")) return 10000;
+    if (s.includes("5G")) return 5000;
+    if (s.includes("2.5G") || s.includes("MGIG")) return 2500;
+    if (s.includes("100M")) return 100;
+    return 1000;
+  },
+
+  _getDeviceRequiredSpeedMbps(dev) {
+    if (!dev) return 1000;
+    if (dev.portSpeed) return this._parseSpeedMbps(dev.portSpeed);
+    if (dev.throughputGbps && Number(dev.throughputGbps) > 1) {
+      return Number(dev.throughputGbps) > 2.5 ? (Number(dev.throughputGbps) > 5 ? 10000 : 5000) : 2500;
+    }
+    const txt = `${dev.interfaces || ""} ${dev.portFormFactorSummary || ""} ${dev.model || ""}`.toUpperCase();
+    if (/\b10G(?:BE|BASE-T)?\b/.test(txt)) return 10000;
+    if (/\b5G(?:BE|BASE-T)?\b/.test(txt)) return 5000;
+    if (/\b2\.5G(?:BE|BASE-T)?\b|MULTI-?GIG/.test(txt)) return 2500;
+    return 1000;
+  },
+
+  _getDevicePoEDemandWatts(dev) {
+    if (!dev) return 15.0;
+    const qty = parseInt(dev.qty, 10) || 1;
+    const unitW = parseFloat(dev.poeWattsDrawn || dev.powerConsumptionWatts || dev.maxPowerWatts || dev.baseWatts || 15.0);
+    return unitW * qty;
+  },
+
+  _getDeviceRequiredPoeWatts(dev) {
+    const reqWatts = this._getDevicePoEDemandWatts(dev);
+    const maxHardwareWatts = Math.max(reqWatts, parseFloat(dev?.maxPowerWatts || 0) * (parseInt(dev?.qty, 10) || 1));
+    const poeStdStr = String(dev?.poeStandard || dev?.poeStandardRequired || "").toLowerCase();
+    const tierMinWatts = poeStdStr.includes("90") ? 90 : ((poeStdStr.includes("bt") || poeStdStr.includes("60")) ? Math.max(31, maxHardwareWatts) : maxHardwareWatts);
+    return Math.max(reqWatts, tierMinWatts);
+  },
+
+  _getSwitchAccessCapabilities(sw) {
+    if (!sw) return { maxPoeWatts: 0, maxSpeedMbps: 1000 };
+    if (Array.isArray(sw.physicalPorts) && sw.physicalPorts.length > 0) {
+      const freeAccess = sw.physicalPorts.filter(p => p.role === "access" && !p.isUplink && !p.connectedDeviceId && p.adminStatus === "up");
+      let maxPoeWatts = 0;
+      let maxSpeedMbps = 0;
+      freeAccess.forEach(p => {
+        if (p.poeStandard !== null && (p.maxPoeWatts || 0) > maxPoeWatts) maxPoeWatts = p.maxPoeWatts || 0;
+        const spd = this._parseSpeedMbps(p.speed);
+        if (spd > maxSpeedMbps) maxSpeedMbps = spd;
+      });
+      return { maxPoeWatts, maxSpeedMbps: maxSpeedMbps || 1000, hasFreeAccess: freeAccess.length > 0 };
+    }
+    let maxPoeWatts = 0;
+    if ((parseInt(sw.poeBt90Ports, 10) || 0) > 0) maxPoeWatts = 90;
+    else if ((parseInt(sw.poeBt60Ports, 10) || 0) > 0) maxPoeWatts = 60;
+    else if ((parseInt(sw.poeAtPorts, 10) || 0) > 0) maxPoeWatts = 30;
+    else if ((parseInt(sw.poeAfPorts, 10) || 0) > 0) maxPoeWatts = 15.4;
+    else if ((parseFloat(sw.poeBudget) || 0) > 0 && sw.poeAfPorts === undefined && sw.poeAtPorts === undefined && sw.poeBt60Ports === undefined && sw.poeBt90Ports === undefined) {
+      maxPoeWatts = 30;
+    }
+    let maxSpeedMbps = 1000;
+    const bd = sw.portsBreakdown || {};
+    if ((bd.rj45_10g || 0) > 0) maxSpeedMbps = 10000;
+    else if ((bd.rj45_5g || 0) > 0) maxSpeedMbps = 5000;
+    else if ((bd.rj45_2_5g || bd["rj45_2.5g"] || bd.rj45_mgig || bd.rj45_mgeg || 0) > 0) maxSpeedMbps = 2500;
+    else if (sw.portSpeed) maxSpeedMbps = Math.max(1000, this._parseSpeedMbps(sw.portSpeed));
+    return { maxPoeWatts, maxSpeedMbps, hasFreeAccess: true };
+  },
+
+  _selectBestAccessPort(freePorts, dev, needsPoe) {
+    if (!Array.isArray(freePorts) || freePorts.length === 0) return null;
+    const reqWatts = this._getDevicePoEDemandWatts(dev);
+    const requiredWatts = this._getDeviceRequiredPoeWatts(dev);
+    const reqSpeedMbps = this._getDeviceRequiredSpeedMbps(dev);
+    const wantsMultiGig = reqSpeedMbps > 1000;
+    const portSpeed = (p) => this._parseSpeedMbps(p.speed);
+
+    if (needsPoe) {
+      const poePorts = freePorts.filter(p => p.poeStandard !== null && (p.maxPoeWatts || 0) > 0);
+      if (poePorts.length > 0) {
+        const tierSufficient = poePorts.filter(p => (p.maxPoeWatts || 0) >= requiredWatts);
+        const demandSufficient = tierSufficient.length > 0 ? tierSufficient : poePorts.filter(p => (p.maxPoeWatts || 0) >= reqWatts);
+        const pool = demandSufficient.length > 0 ? demandSufficient : poePorts;
+
+        if (wantsMultiGig) {
+          const exactSpeed = pool.find(p => portSpeed(p) >= reqSpeedMbps);
+          if (exactSpeed) return exactSpeed;
+          const anyMgig = pool.find(p => portSpeed(p) > 1000);
+          if (anyMgig) return anyMgig;
+        }
+        if (demandSufficient.length === 0) {
+          return [...poePorts].sort((a, b) => (b.maxPoeWatts || 0) - (a.maxPoeWatts || 0))[0];
+        }
+        return pool[0];
+      }
+      return freePorts[0];
+    }
+
+    const nonPoe = freePorts.filter(p => p.poeStandard === null);
+    const pool = nonPoe.length > 0 ? nonPoe : freePorts;
+    if (wantsMultiGig) {
+      const speedMatch = pool.find(p => portSpeed(p) >= reqSpeedMbps) || freePorts.find(p => portSpeed(p) >= reqSpeedMbps);
+      if (speedMatch) return speedMatch;
+    }
+    return pool[0];
   },
 
   /**
@@ -207,20 +322,53 @@ const PortEngine = {
     }
 
     // Preserve existing connection metadata when resizing stack or reinitializing
+    // Keyed by `${unitIndex}:${role}:${unitPortNumber}` so changing modular uplink sled port counts
+    // on stacked switches never shifts Unit 2's copper devices onto Unit 1's SFP+ cages!
     const existingConnections = {};
+    const legacyConnectionsByPortNum = {};
+    let hasUnitKeyedConnections = false;
     if (Array.isArray(item.physicalPorts)) {
       item.physicalPorts.forEach(p => {
-        if (p.connectedDeviceId) {
-          existingConnections[p.portNumber] = {
-            connectedDeviceId: p.connectedDeviceId,
-            connectedDeviceModel: p.connectedDeviceModel,
-            connectedPortNumber: p.connectedPortNumber,
-            poeOutputWatts: p.poeOutputWatts,
-            linkStatus: p.linkStatus
+        const hasCustomPatch = Boolean(p.customPatchPanelId || p.customKeystoneJack || p.vlan);
+        if ((p.connectedDeviceId && !p.isStackPort && p.role !== "stack_interconnect") || hasCustomPatch) {
+          const roleKey = p.role || (p.isUplink ? "uplink" : "access");
+          const snap = {
+            connectedDeviceId: (p.isStackPort || p.role === "stack_interconnect") ? null : (p.connectedDeviceId || null),
+            connectedDeviceModel: (p.isStackPort || p.role === "stack_interconnect") ? null : (p.connectedDeviceModel || null),
+            connectedDeviceRole: p.connectedDeviceRole || null,
+            connectedLocation: p.connectedLocation || null,
+            connectedPortNumber: (p.isStackPort || p.role === "stack_interconnect") ? null : (p.connectedPortNumber || null),
+            poeOutputWatts: p.poeOutputWatts || 0,
+            poeDemandWatts: p.poeDemandWatts || 0,
+            linkStatus: p.linkStatus,
+            vlan: p.vlan,
+            customPatchPanelId: p.customPatchPanelId,
+            customKeystoneJack: p.customKeystoneJack
           };
+          if (p.unitIndex !== undefined && p.unitPortNumber !== undefined) {
+            hasUnitKeyedConnections = true;
+          }
+          const compKey = `${p.unitIndex || 1}:${roleKey}:${p.unitPortNumber || p.portNumber}`;
+          existingConnections[compKey] = snap;
+          legacyConnectionsByPortNum[p.portNumber] = snap;
         }
       });
     }
+    const resolveSavedPortConn = (uIdx, roleKey, uPortNum, globalPortNum) => {
+      const compKey = `${uIdx}:${roleKey}:${uPortNum}`;
+      if (existingConnections[compKey]) return existingConnections[compKey];
+      if (!hasUnitKeyedConnections && legacyConnectionsByPortNum[globalPortNum]) {
+        return legacyConnectionsByPortNum[globalPortNum];
+      }
+      return {};
+    };
+    const syncConnectedBomPortRef = (connDevId, newPortNum) => {
+      if (!connDevId || typeof projectBOM === "undefined" || !Array.isArray(projectBOM)) return;
+      const devObj = projectBOM.find(d => d && d.instanceId === connDevId);
+      if (devObj && devObj.uplinkTargetId === item.instanceId && devObj.assignedSwitchPort !== newPortNum) {
+        devObj.assignedSwitchPort = newPortNum;
+      }
+    };
 
     // Backward compatibility: if item.ports was previously set to an array of port objects
     if (Array.isArray(item.ports) && item.ports.length > 0 && typeof item.ports[0] === "object") {
@@ -231,10 +379,6 @@ const PortEngine = {
 
     const totalPortCount = parseInt(item.portCount || item.ports, 10) || 24;
     const poeBudget = parseFloat(item.poeBudget) || 0;
-    const poeAfCount = parseInt(item.poeAfPorts, 10) || 0;
-    const poeAtCount = parseInt(item.poeAtPorts, 10) || (poeBudget > 0 ? totalPortCount : 0);
-    const poeBt60Count = parseInt(item.poeBt60Ports, 10) || 0;
-    const poeBt90Count = parseInt(item.poeBt90Ports, 10) || 0;
 
     // Detect optical uplink cages from uplinksSummary, SKU, or port descriptions
     const portDesc = `${item.portFormFactorSummary || ''} ${item.uplinksSummary || ''} ${item.description || ''}`.toLowerCase();
@@ -339,9 +483,10 @@ const PortEngine = {
         const unitOpticalDefs = unitHasMod ? [...opticalCageDefs, ...modularOpticalDefs] : [...opticalCageDefs];
         for (let i = 1; i <= unitOpticalDefs.length; i++) {
           const portNum = globalPortIdx++;
-          const conn = existingConnections[portNum] || {};
+          const conn = resolveSavedPortConn(u, "uplink", i, portNum);
+          syncConnectedBomPortRef(conn.connectedDeviceId, portNum);
           const cDef = unitOpticalDefs[i - 1];
-          ports.push({
+          const pObj = {
             portNumber: portNum,
             unitIndex: u,
             unitPortNumber: i,
@@ -355,6 +500,7 @@ const PortEngine = {
             poeStandard: null,
             maxPoeWatts: 0,
             poeOutputWatts: conn.poeOutputWatts || 0,
+            poeDemandWatts: conn.poeDemandWatts || 0,
             connectedDeviceId: conn.connectedDeviceId || null,
             connectedDeviceModel: conn.connectedDeviceModel || null,
             connectedPortNumber: conn.connectedPortNumber || null,
@@ -362,7 +508,9 @@ const PortEngine = {
             isUplink: true,
             linkStatus: conn.linkStatus || (conn.connectedDeviceId ? "up" : "down"),
             adminStatus: "up"
-          });
+          };
+          if (conn.vlan) pObj.vlan = conn.vlan;
+          ports.push(pObj);
         }
       }
 
@@ -524,6 +672,37 @@ const PortEngine = {
       accessPortCount = Math.max(1, totalPortCount - uplinkPortCount);
     }
 
+    // Normalize Cumulative vs Exclusive PoE Port Tier Counts
+    const rawAf = Math.max(0, parseInt(item.poeAfPorts, 10) || 0);
+    const rawAt = Math.max(0, parseInt(item.poeAtPorts, 10) || 0);
+    const rawBt60 = Math.max(0, parseInt(item.poeBt60Ports, 10) || 0);
+    const rawBt90 = Math.max(0, parseInt(item.poeBt90Ports, 10) || 0);
+    const allExplicitPoeZero = (rawAf === 0 && rawAt === 0 && rawBt60 === 0 && rawBt90 === 0);
+
+    let poeBt90Count = rawBt90;
+    let poeBt60Count = rawBt60;
+    let poeAtCount = allExplicitPoeZero ? (poeBudget > 0 ? accessPortCount : 0) : rawAt;
+    let poeAfCount = rawAf;
+
+    if (!allExplicitPoeZero) {
+      const isCumulativePoe =
+        (rawAf + rawAt + rawBt60 + rawBt90) > accessPortCount ||
+        (rawBt90 > 0 && rawBt60 === rawBt90) ||
+        (rawAt > 0 && rawAf === rawAt);
+      if (isCumulativePoe) {
+        poeBt90Count = rawBt90;
+        poeBt60Count = Math.max(0, rawBt60 - rawBt90);
+        poeAtCount = Math.max(0, rawAt - Math.max(rawBt60, rawBt90));
+        poeAfCount = Math.max(0, rawAf - Math.max(rawAt, rawBt60, rawBt90));
+      }
+    }
+
+    const totalOpticalOrDedicatedUplinks = parsedCages.length + modularCages.length + (parseInt(item.dedicatedCopperUplinks, 10) || 0);
+    const hasCopperPoeIngestPort1 = (totalOpticalOrDedicatedUplinks === 0) && Boolean(
+      (item.uplinksSummary && /ingest|poe-in|poe\s*\+*in\b/i.test(item.uplinksSummary)) ||
+      item.poePassThrough
+    );
+
     let globalPortIdx = 1;
     for (let u = 1; u <= stackUnits; u++) {
       const nextU = u === stackUnits ? 1 : u + 1;
@@ -532,22 +711,26 @@ const PortEngine = {
       // 1. Generate Access / Downlink Ports (RJ-45) for Unit u with accurate Multi-Gig speeds
       for (let i = 1; i <= accessPortCount; i++) {
         const portNum = globalPortIdx++;
-        const conn = existingConnections[portNum] || {};
+        const isPoEIngest = (i === 1 && hasCopperPoeIngestPort1);
+        const portRole = isPoEIngest ? "uplink" : "access";
+        const conn = resolveSavedPortConn(u, portRole, i, portNum);
+        syncConnectedBomPortRef(conn.connectedDeviceId, portNum);
         let poeStandard = null;
         let maxPoeWatts = 0;
 
-        if (poeBudget > 0) {
+        if (poeBudget > 0 && !isPoEIngest) {
+          const poeSlotIdx = hasCopperPoeIngestPort1 ? (i - 1) : i;
           const totalExplicitPoe = poeBt90Count + poeBt60Count + poeAtCount + poeAfCount;
-          if (i <= poeBt90Count) {
+          if (poeSlotIdx <= poeBt90Count) {
             poeStandard = "bt90";
             maxPoeWatts = 90;
-          } else if (i <= (poeBt90Count + poeBt60Count)) {
+          } else if (poeSlotIdx <= (poeBt90Count + poeBt60Count)) {
             poeStandard = "bt60";
             maxPoeWatts = 60;
-          } else if (i <= (poeBt90Count + poeBt60Count + poeAtCount)) {
+          } else if (poeSlotIdx <= (poeBt90Count + poeBt60Count + poeAtCount)) {
             poeStandard = "at";
             maxPoeWatts = 30;
-          } else if (i <= totalExplicitPoe) {
+          } else if (poeSlotIdx <= totalExplicitPoe) {
             poeStandard = "af";
             maxPoeWatts = 15.4;
           } else if (totalExplicitPoe === 0) {
@@ -596,12 +779,7 @@ const PortEngine = {
           mediaType = "rj45_100m";
         }
 
-        const isPoEIngest = (i === 1 && Boolean(
-          (item.uplinksSummary && /ingest|poe-in|poe\s*in/i.test(item.uplinksSummary)) ||
-          item.poePassThrough
-        ));
-
-        ports.push({
+        const accessPortObj = {
           portNumber: portNum,
           unitIndex: u,
           unitPortNumber: i,
@@ -614,15 +792,22 @@ const PortEngine = {
           poeStandard,
           maxPoeWatts,
           poeOutputWatts: conn.poeOutputWatts || 0,
+          poeDemandWatts: conn.poeDemandWatts || 0,
           connectedDeviceId: conn.connectedDeviceId || null,
           connectedDeviceModel: conn.connectedDeviceModel || null,
+          connectedDeviceRole: conn.connectedDeviceRole || null,
+          connectedLocation: conn.connectedLocation || null,
           connectedPortNumber: conn.connectedPortNumber || null,
-          role: isPoEIngest ? "uplink" : "access",
+          role: portRole,
           isUplink: isPoEIngest,
           isPoEIngest: isPoEIngest,
           linkStatus: conn.linkStatus || (conn.connectedDeviceId ? "up" : "down"),
           adminStatus: "up"
-        });
+        };
+        if (conn.vlan) accessPortObj.vlan = conn.vlan;
+        if (conn.customPatchPanelId) accessPortObj.customPatchPanelId = conn.customPatchPanelId;
+        if (conn.customKeystoneJack) accessPortObj.customKeystoneJack = conn.customKeystoneJack;
+        ports.push(accessPortObj);
       }
 
       // 2. Generate Uplink / Backbone Optical Cages for Unit u
@@ -634,23 +819,28 @@ const PortEngine = {
       // If stacked without dedicated stack ports (e.g. UniFi), the last 2 cages act as the Stacking Interconnect Ring!
       for (let j = 1; j <= unitCages.length; j++) {
         const portNum = globalPortIdx++;
-        const conn = existingConnections[portNum] || {};
         const cageDef = unitCages[j - 1];
         const isStackInterconnect = (isStacked && !hasDedicatedStack && j > (unitCages.length - 2));
+        const isSecondStackPort = (isStackInterconnect && j === unitCages.length);
+        const targetStackUnit = isSecondStackPort ? prevU : nextU;
 
         let role = isStackInterconnect ? "stack_interconnect" : "uplink";
         let isUplink = !isStackInterconnect;
+        const conn = isStackInterconnect ? {} : resolveSavedPortConn(u, role, accessPortCount + j, portNum);
+        if (!isStackInterconnect) {
+          syncConnectedBomPortRef(conn.connectedDeviceId, portNum);
+        }
         let speedLabel = isStackInterconnect 
           ? `${cageDef.speed} Stacking DAC Ring` 
           : (cageDef.connector === "RJ-45" ? `${cageDef.speed} RJ-45 Copper Uplink` : `${cageDef.speed} ${cageDef.connector} Optical Cage`);
         let label = isStackInterconnect
-          ? (j === unitCages.length ? `Unit ${u} - Stk DAC 2 (${cageDef.speed}) ← Unit ${prevU}` : `Unit ${u} - Stk DAC 1 (${cageDef.speed}) → Unit ${nextU}`)
+          ? (isSecondStackPort ? `Unit ${u} - Stk DAC 2 (${cageDef.speed}) ← Unit ${prevU}` : `Unit ${u} - Stk DAC 1 (${cageDef.speed}) → Unit ${nextU}`)
           : (stackUnits > 1 ? `Unit ${u} - Uplink ${j} (${cageDef.speed})` : `Uplink ${j} (${cageDef.speed})`);
         let shortLabel = isStackInterconnect
           ? `U${u}:Stk${j - (unitCages.length - 2)}`
           : (stackUnits > 1 ? `U${u}:${cageDef.connector === "RJ-45" ? "U" : "Q"}${j}` : `${cageDef.connector === "RJ-45" ? "U" : "Q"}${j}`);
 
-        ports.push({
+        const uplinkPortObj = {
           portNumber: portNum,
           unitIndex: u,
           unitPortNumber: accessPortCount + j,
@@ -666,14 +856,17 @@ const PortEngine = {
           poeStandard: null,
           maxPoeWatts: 0,
           poeOutputWatts: 0,
-          connectedDeviceId: isStackInterconnect ? `stack-member-${nextU}` : (conn.connectedDeviceId || null),
-          connectedDeviceModel: isStackInterconnect ? `Chassis Unit ${nextU} (Stack Interconnect Ring)` : (conn.connectedDeviceModel || null),
+          poeDemandWatts: 0,
+          connectedDeviceId: isStackInterconnect ? `stack-member-${targetStackUnit}` : (conn.connectedDeviceId || null),
+          connectedDeviceModel: isStackInterconnect ? `Chassis Unit ${targetStackUnit} (Stack Interconnect Ring)` : (conn.connectedDeviceModel || null),
           connectedPortNumber: isStackInterconnect ? `Stk-${j}` : (conn.connectedPortNumber || null),
           role: role,
           isUplink: isUplink,
           linkStatus: isStackInterconnect ? "up" : (conn.linkStatus || (conn.connectedDeviceId ? "up" : "down")),
           adminStatus: "up"
-        });
+        };
+        if (conn.vlan) uplinkPortObj.vlan = conn.vlan;
+        ports.push(uplinkPortObj);
       }
     }
 
@@ -891,23 +1084,27 @@ const PortEngine = {
     // 2. Track assigned ports and reconcile existing vs new connections
     const assignedDevIds = new Set();
 
-    // First pass: Honor devices that already have an explicit assignedSwitchPort
+    // First pass: Honor devices that already have an explicit assignedSwitchPort (or preserved unit-keyed connection)
     edgeDevices.forEach(dev => {
-      if (dev.assignedSwitchPort) {
+      const preservedPort = ports.find(pt => pt.connectedDeviceId === dev.instanceId && pt.role === "access" && !pt.isUplink);
+      if (dev.assignedSwitchPort || preservedPort) {
         const portNum = parseInt(dev.assignedSwitchPort, 10);
-        const p = ports.find(pt => pt.portNumber === portNum && pt.role === "access" && !pt.isUplink);
+        const p = preservedPort || ports.find(pt => pt.portNumber === portNum && pt.role === "access" && !pt.isUplink);
         if (p) {
           dev.uplinkTargetId = switchItem.instanceId;
+          dev.assignedSwitchPort = p.portNumber;
           const devPower = this.getDevicePowerSource(dev);
-          const devWatts = parseFloat(dev.powerConsumptionWatts || dev.maxPowerWatts || 15.0) * (parseInt(dev.qty, 10) || 1);
+          const devWatts = this._getDevicePoEDemandWatts(dev);
           p.connectedDeviceId = dev.instanceId;
           p.connectedDeviceModel = dev.friendlyName || dev.model || "Device";
           p.connectedDeviceRole = dev.role || "Edge Device";
           p.connectedLocation = dev.closetName || dev.rackId || switchLoc;
           p.linkStatus = "up";
-          if (devPower === "poe_switch" && p.poeStandard) {
-            p.poeOutputWatts = Math.min(devWatts, p.maxPoeWatts);
+          if (devPower === "poe_switch") {
+            p.poeDemandWatts = devWatts;
+            p.poeOutputWatts = p.poeStandard ? devWatts : 0;
           } else {
+            p.poeDemandWatts = 0;
             p.poeOutputWatts = 0;
           }
           assignedDevIds.add(dev.instanceId);
@@ -917,22 +1114,56 @@ const PortEngine = {
       }
     });
 
-    // Second pass: For unassigned devices, find the best matching free port (PoE capable if needed, speed match)
-    edgeDevices.forEach(dev => {
+    // Second pass: For unassigned devices, prioritize higher-wattage / Multi-Gig devices first and select best matching free port
+    const siblingSwitches = projectBOM.filter(s => {
+      if (!s || s.parentInstanceId || s.instanceId === switchItem.instanceId) return false;
+      const r = String(s.role || "").toLowerCase();
+      const c = String(s.category || "").toLowerCase();
+      const isSw = r === "access" || r === "core" || r === "aggregation" || r === "core & agg" ||
+                   r.includes("switch") || c === "switch" || c === "switches" || c.includes("switch");
+      if (!isSw) return false;
+      const sLoc = (typeof FacilityStore !== "undefined") ? FacilityStore.normalize(s.closetName || s.rackId) : (s.closetName || s.rackId);
+      if (sLoc === switchLoc) return true;
+      if (switchSpace && typeof FacilityStore !== "undefined" && FacilityStore.parse(sLoc).space.toLowerCase() === switchSpace) return true;
+      return false;
+    });
+
+    const pendingDevices = edgeDevices
+      .filter(dev => !assignedDevIds.has(dev.instanceId))
+      .sort((a, b) => {
+        const spdDiff = this._getDeviceRequiredSpeedMbps(b) - this._getDeviceRequiredSpeedMbps(a);
+        if (spdDiff !== 0) return spdDiff;
+        return this._getDeviceRequiredPoeWatts(b) - this._getDeviceRequiredPoeWatts(a);
+      });
+
+    pendingDevices.forEach(dev => {
       if (assignedDevIds.has(dev.instanceId)) return;
 
       const devPower = this.getDevicePowerSource(dev);
       const needsPoe = (devPower === "poe_switch");
-      const devWatts = parseFloat(dev.powerConsumptionWatts || dev.maxPowerWatts || 15.0) * (parseInt(dev.qty, 10) || 1);
+      const devWatts = this._getDevicePoEDemandWatts(dev);
 
       // Candidate free access ports
       const freePorts = ports.filter(p => p.role === "access" && !p.isUplink && !p.connectedDeviceId && p.adminStatus === "up");
-      
-      let chosenPort = null;
-      if (needsPoe) {
-        chosenPort = freePorts.find(p => p.poeStandard !== null) || freePorts[0];
-      } else {
-        chosenPort = freePorts.find(p => p.poeStandard === null) || freePorts[0];
+      const chosenPort = this._selectBestAccessPort(freePorts, dev, needsPoe);
+
+      if (chosenPort && !dev.uplinkTargetId && siblingSwitches.length > 0) {
+        const reqTierWatts = this._getDeviceRequiredPoeWatts(dev);
+        const reqSpeedMbps = this._getDeviceRequiredSpeedMbps(dev);
+        const meetsPoe = !needsPoe || (chosenPort.poeStandard !== null && (chosenPort.maxPoeWatts || 0) >= reqTierWatts);
+        const meetsSpeed = reqSpeedMbps <= 1000 || this._parseSpeedMbps(chosenPort.speed) >= reqSpeedMbps;
+        if (!meetsPoe || !meetsSpeed) {
+          const curPortWatts = chosenPort.poeStandard !== null ? (chosenPort.maxPoeWatts || 0) : 0;
+          const curPortSpeed = this._parseSpeedMbps(chosenPort.speed);
+          const betterSiblingExists = siblingSwitches.some(otherSw => {
+            const caps = this._getSwitchAccessCapabilities(otherSw);
+            if (!caps.hasFreeAccess) return false;
+            if (!meetsPoe && caps.maxPoeWatts > curPortWatts) return true;
+            if (!meetsSpeed && caps.maxSpeedMbps > curPortSpeed && (!needsPoe || caps.maxPoeWatts >= curPortWatts)) return true;
+            return false;
+          });
+          if (betterSiblingExists) return;
+        }
       }
 
       if (chosenPort) {
@@ -943,9 +1174,11 @@ const PortEngine = {
         chosenPort.connectedDeviceRole = dev.role || "Edge Device";
         chosenPort.connectedLocation = dev.closetName || dev.rackId || switchLoc;
         chosenPort.linkStatus = "up";
-        if (needsPoe && chosenPort.poeStandard) {
-          chosenPort.poeOutputWatts = Math.min(devWatts, chosenPort.maxPoeWatts);
+        if (needsPoe) {
+          chosenPort.poeDemandWatts = devWatts;
+          chosenPort.poeOutputWatts = chosenPort.poeStandard ? devWatts : 0;
         } else {
+          chosenPort.poeDemandWatts = 0;
           chosenPort.poeOutputWatts = 0;
         }
         assignedDevIds.add(dev.instanceId);
@@ -960,6 +1193,7 @@ const PortEngine = {
         p.connectedDeviceRole = null;
         p.connectedLocation = null;
         p.poeOutputWatts = 0;
+        p.poeDemandWatts = 0;
         p.linkStatus = "down";
       }
     });
@@ -1025,45 +1259,86 @@ const PortEngine = {
       if (candidateSwitches.length === 0) candidateSwitches = allSwitches;
     }
 
+    const devPower = this.getDevicePowerSource(deviceItem);
+    const needsPoe = (devPower === "poe_switch");
+    const reqWatts = this._getDevicePoEDemandWatts(deviceItem);
+    const reqTierWatts = this._getDeviceRequiredPoeWatts(deviceItem);
+    const reqSpeedMbps = this._getDeviceRequiredSpeedMbps(deviceItem);
+
     candidateSwitches.sort((a, b) => {
+      const aCaps = this._getSwitchAccessCapabilities(a);
+      const bCaps = this._getSwitchAccessCapabilities(b);
+      const aMeets = (!needsPoe || aCaps.maxPoeWatts >= reqTierWatts) && (reqSpeedMbps <= 1000 || aCaps.maxSpeedMbps >= reqSpeedMbps) ? 0 : 1;
+      const bMeets = (!needsPoe || bCaps.maxPoeWatts >= reqTierWatts) && (reqSpeedMbps <= 1000 || bCaps.maxSpeedMbps >= reqSpeedMbps) ? 0 : 1;
+      if (aMeets !== bMeets) return aMeets - bMeets;
       const aIsAccess = (a.role || "").toLowerCase() === "access" ? 0 : 1;
       const bIsAccess = (b.role || "").toLowerCase() === "access" ? 0 : 1;
       if (aIsAccess !== bIsAccess) return aIsAccess - bIsAccess;
+      if (needsPoe && aCaps.maxPoeWatts !== bCaps.maxPoeWatts && aMeets !== 0) {
+        return bCaps.maxPoeWatts - aCaps.maxPoeWatts;
+      }
       return (a.portsTotal || a.ports || 24) - (b.portsTotal || b.ports || 24);
     });
 
-    const devPower = this.getDevicePowerSource(deviceItem);
-    const needsPoe = (devPower === "poe_switch");
-
+    // Check if device is already connected on one of the candidate switches
+    let existingFallback = null;
     for (const sw of candidateSwitches) {
       const ports = this.initSwitchPorts(sw);
-      // Check if sw already has deviceItem connected to a port (e.g. from syncSwitchEdgePorts or previous call)
       const existingPort = ports.find(p => p.connectedDeviceId === deviceItem.instanceId);
       if (existingPort) {
-        deviceItem.uplinkTargetId = sw.instanceId;
-        deviceItem.assignedSwitchPort = existingPort.portNumber;
-        return { switchItem: sw, port: existingPort };
+        const exMeetsPoe = !needsPoe || (existingPort.poeStandard !== null && (existingPort.maxPoeWatts || 0) >= reqTierWatts);
+        const exMeetsSpeed = reqSpeedMbps <= 1000 || this._parseSpeedMbps(existingPort.speed) >= reqSpeedMbps;
+        if (exMeetsPoe && exMeetsSpeed) {
+          deviceItem.uplinkTargetId = sw.instanceId;
+          deviceItem.assignedSwitchPort = existingPort.portNumber;
+          return { switchItem: sw, port: existingPort };
+        }
+        if (!existingFallback) {
+          existingFallback = { sw, port: existingPort };
+        }
       }
+    }
 
+    // First pass: Prefer a switch with a port satisfying PoE wattage & Multi-Gig speed requirements
+    let fallbackMatch = null;
+    for (const sw of candidateSwitches) {
+      const ports = this.initSwitchPorts(sw);
       const freePorts = ports.filter(p => p.role === "access" && !p.isUplink && !p.connectedDeviceId && p.adminStatus === "up");
       if (freePorts.length === 0) continue;
 
-      let port = null;
-      if (needsPoe) {
-        port = freePorts.find(p => p.poeStandard !== null);
-      } else {
-        port = freePorts.find(p => p.poeStandard === null) || freePorts[0];
-      }
+      const port = this._selectBestAccessPort(freePorts, deviceItem, needsPoe);
+      if (!port) continue;
 
-      if (port) {
-        if (deviceItem.uplinkTargetId && deviceItem.uplinkTargetId !== sw.instanceId) {
+      const meetsPoe = !needsPoe || (port.poeStandard !== null && (port.maxPoeWatts || 0) >= reqTierWatts);
+      const meetsSpeed = reqSpeedMbps <= 1000 || this._parseSpeedMbps(port.speed) >= reqSpeedMbps;
+      if (meetsPoe && meetsSpeed) {
+        if (existingFallback) {
+          this.disconnectPort(existingFallback.sw, existingFallback.port.portNumber);
+        } else if (deviceItem.uplinkTargetId && deviceItem.uplinkTargetId !== sw.instanceId) {
           const oldSw = allSwitches.find(i => i.instanceId === deviceItem.uplinkTargetId);
           if (oldSw) this.disconnectPort(oldSw, deviceItem.assignedSwitchPort);
         }
-
         this.connect(sw, port.portNumber, deviceItem, 1);
         return { switchItem: sw, port: port };
       }
+      if (!fallbackMatch && (!needsPoe || port.poeStandard !== null)) {
+        fallbackMatch = { sw, port };
+      }
+    }
+
+    if (existingFallback) {
+      deviceItem.uplinkTargetId = existingFallback.sw.instanceId;
+      deviceItem.assignedSwitchPort = existingFallback.port.portNumber;
+      return { switchItem: existingFallback.sw, port: existingFallback.port };
+    }
+
+    if (fallbackMatch) {
+      if (deviceItem.uplinkTargetId && deviceItem.uplinkTargetId !== fallbackMatch.sw.instanceId) {
+        const oldSw = allSwitches.find(i => i.instanceId === deviceItem.uplinkTargetId);
+        if (oldSw) this.disconnectPort(oldSw, deviceItem.assignedSwitchPort);
+      }
+      this.connect(fallbackMatch.sw, fallbackMatch.port.portNumber, deviceItem, 1);
+      return { switchItem: fallbackMatch.sw, port: fallbackMatch.port };
     }
 
     return null;
@@ -1079,7 +1354,12 @@ const PortEngine = {
     const switches = projectBOM.filter(i => i && !i.parentInstanceId && (
       (i.role || "").toLowerCase().includes("switch") || (i.category || "").toLowerCase().includes("switch") ||
       i.role === "Access" || i.role === "Core" || i.role === "Aggregation" || i.role === "Core & Agg" || i.role === "Security WAN"
-    ));
+    )).sort((a, b) => {
+      const aCaps = this._getSwitchAccessCapabilities(a);
+      const bCaps = this._getSwitchAccessCapabilities(b);
+      if (bCaps.maxPoeWatts !== aCaps.maxPoeWatts) return bCaps.maxPoeWatts - aCaps.maxPoeWatts;
+      return bCaps.maxSpeedMbps - aCaps.maxSpeedMbps;
+    });
     switches.forEach(sw => {
       this.initSwitchPorts(sw);
       this.syncSwitchUplinks(sw, bomById);
@@ -1209,21 +1489,25 @@ const PortEngine = {
       }
     }
 
-    // If PoE is needed, filter for ports with PoE capability and prioritize ports meeting device wattage demand
-    if (needsPoe) {
-      const poeCandidates = candidates.filter(p => p.poeStandard !== null);
-      if (poeCandidates.length > 0) {
-        const devWatts = parseFloat(deviceItem.powerConsumptionWatts || deviceItem.poeWattsDrawn || deviceItem.maxPowerWatts || 15.0);
-        const sufficientPoeCandidates = poeCandidates.filter(p => (p.maxPoeWatts || 30) >= devWatts);
-        candidates = sufficientPoeCandidates.length > 0 ? sufficientPoeCandidates : poeCandidates;
+    let allocatedPort = null;
+    if (!isUplink) {
+      allocatedPort = this._selectBestAccessPort(candidates, deviceItem, needsPoe);
+    } else {
+      if (needsPoe) {
+        const poeCandidates = candidates.filter(p => p.poeStandard !== null);
+        if (poeCandidates.length > 0) {
+          const devWatts = this._getDevicePoEDemandWatts(deviceItem);
+          const sufficientPoeCandidates = poeCandidates.filter(p => (p.maxPoeWatts || 30) >= devWatts);
+          candidates = sufficientPoeCandidates.length > 0 ? sufficientPoeCandidates : poeCandidates;
+        }
       }
+      allocatedPort = candidates[0] || null;
     }
 
-    if (candidates.length === 0) {
+    if (!allocatedPort) {
       return null; // All ports exhausted
     }
 
-    const allocatedPort = candidates[0];
     this.connect(switchItem, allocatedPort.portNumber, deviceItem, 1, options);
     return allocatedPort;
   },
@@ -1255,13 +1539,14 @@ const PortEngine = {
         p.connectedDeviceRole = null;
         p.connectedLocation = null;
         p.poeOutputWatts = 0;
+        p.poeDemandWatts = 0;
         p.linkStatus = "down";
       }
     });
 
     // Determine power delivery
     const devPowerSource = options.powerSource || this.getDevicePowerSource(deviceItem);
-    const devWatts = parseFloat(deviceItem.powerConsumptionWatts || deviceItem.maxPowerWatts || 15.0) * (parseInt(deviceItem.qty, 10) || 1);
+    const devWatts = this._getDevicePoEDemandWatts(deviceItem);
 
     sPort.connectedDeviceId = deviceItem.instanceId;
     sPort.connectedDeviceModel = deviceItem.model || "Device";
@@ -1276,10 +1561,12 @@ const PortEngine = {
       switchItem.customUplinkTargetId = deviceItem.instanceId;
     }
 
-    // Configure PoE delivery
-    if (devPowerSource === "poe_switch" && sPort.poeStandard) {
-      sPort.poeOutputWatts = Math.min(devWatts, sPort.maxPoeWatts);
+    // Configure PoE delivery (store un-clamped demand & requested output without hiding overdraws from DRC)
+    if (devPowerSource === "poe_switch") {
+      sPort.poeDemandWatts = devWatts;
+      sPort.poeOutputWatts = sPort.poeStandard ? devWatts : 0;
     } else {
+      sPort.poeDemandWatts = 0;
       sPort.poeOutputWatts = 0; // External power: Injector, DC, or AC
     }
 
@@ -1314,6 +1601,7 @@ const PortEngine = {
     port.connectedDeviceModel = null;
     port.connectedPortNumber = null;
     port.poeOutputWatts = 0;
+    port.poeDemandWatts = 0;
     port.linkStatus = "down";
     if (port.role !== "uplink") {
       port.isUplink = false;
@@ -1358,11 +1646,13 @@ const PortEngine = {
       const ports = this.initSwitchPorts(sw);
       const port = ports.find(p => p.connectedDeviceId === deviceItem.instanceId || p.portNumber === deviceItem.assignedSwitchPort);
       if (port) {
-        if (newPowerSource === "poe_switch" && port.poeStandard) {
-          const watts = parseFloat(deviceItem.powerConsumptionWatts || deviceItem.maxPowerWatts || 15.0) * (parseInt(deviceItem.qty, 10) || 1);
-          port.poeOutputWatts = Math.min(watts, port.maxPoeWatts);
+        if (newPowerSource === "poe_switch") {
+          const watts = this._getDevicePoEDemandWatts(deviceItem);
+          port.poeDemandWatts = watts;
+          port.poeOutputWatts = port.poeStandard ? watts : 0;
         } else {
           // PoE injector, DC, AC, or solar draws 0W from switch
+          port.poeDemandWatts = 0;
           port.poeOutputWatts = 0;
         }
       }
@@ -1676,10 +1966,12 @@ const PortEngine = {
       const ports = this.initSwitchPorts(sw);
       const port = ports.find(p => p.connectedDeviceId === deviceItem.instanceId || p.portNumber === deviceItem.assignedSwitchPort);
       if (port) {
-        if (newPowerMode === "poe_switch" && port.poeStandard) {
-          const watts = parseFloat(deviceItem.powerConsumptionWatts || deviceItem.maxPowerWatts || 15.0) * (parseInt(deviceItem.qty, 10) || 1);
-          port.poeOutputWatts = Math.min(watts, port.maxPoeWatts);
+        if (newPowerMode === "poe_switch") {
+          const watts = this._getDevicePoEDemandWatts(deviceItem);
+          port.poeDemandWatts = watts;
+          port.poeOutputWatts = port.poeStandard ? watts : 0;
         } else {
+          port.poeDemandWatts = 0;
           port.poeOutputWatts = 0;
         }
       }

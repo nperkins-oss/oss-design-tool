@@ -79,23 +79,54 @@ const SubmittalGenerator = {
       totalMSRP += qty * price;
 
       const sub = (item.subsystem || item.category || "").toLowerCase();
+      const role = (item.role || "").toLowerCase();
       const model = (item.model || "").toLowerCase();
-      const watts = Number(item.poeWattsDrawn || item.powerConsumptionWatts || item.poeWatts || item.watts || item.powerWatts || 0);
-      totalPoEWatts += (watts * qty);
 
-      if (sub.includes("video") || sub.includes("camera") || model.includes("cam") || model.includes("nvr")) {
+      const isSoftwareLicense = sub === "vms_software" || sub === "licensing" || sub === "license" || sub === "software" ||
+        /license|subscription|maintenance|advantage|care\b|care plus|care premium/i.test(`${role} ${model}`);
+
+      const isTrueSwitch = !item.parentInstanceId && !isSoftwareLicense && (
+        item.role === "Access" ||
+        item.role === "Core" ||
+        item.role === "Aggregation" ||
+        item.role === "Core & Agg" ||
+        sub === "switches" ||
+        (typeof isNetworkSwitchItem === "function" && isNetworkSwitchItem(item))
+      ) && !/cabling|patch/i.test(sub) && role !== "structured cabling" && role !== "patch cord";
+
+      // Sum PoE Headend Load strictly across PoE-powered edge devices (never UPS/PDU ratings!)
+      if (!item.parentInstanceId && !isSoftwareLicense) {
+        const isNonPoePoweredSwitch = (isTrueSwitch && item.powerSource !== "poe_switch" && !item.isPoEPowered) ||
+          (Number(item.poeBudget) > 0 && item.powerSource !== "poe_switch" && !item.isPoEPowered);
+        const pwrSrc = (typeof PortEngine !== "undefined" && typeof PortEngine.getDevicePowerSource === "function")
+          ? PortEngine.getDevicePowerSource(item)
+          : (item.powerSource || (!isNonPoePoweredSwitch && (item.poeStandard || item.poeWattsDrawn || sub === "camera" || sub === "cameras" || item.role === "Camera") ? "poe_switch" : "internal_psu"));
+        if (!isNonPoePoweredSwitch && pwrSrc === "poe_switch") {
+          const edgeW = Number(item.poeWattsDrawn ?? item.powerConsumptionWatts ?? item.baseWatts ?? 0) || 0;
+          totalPoEWatts += (edgeW * qty);
+        }
+      }
+
+      if (isSoftwareLicense) {
+        subsystems.other.count += qty;
+        subsystems.other.items.push(item);
+      } else if (isTrueSwitch) {
+        const units = (item.stackedUnits && item.stackedUnits >= 2) ? Math.max(item.stackedUnits, qty) : qty;
+        const copperPorts = (typeof getSwitchCopperPortCount === "function")
+          ? getSwitchCopperPortCount(item)
+          : (Number(item.rj45Ports ?? item.ports) || 0);
+        subsystems.network.count += units;
+        subsystems.network.items.push(item);
+        totalSwitchPorts += (copperPorts * units);
+      } else if (sub.includes("cable") || sub.includes("cabling") || sub.includes("patch") || role === "structured cabling" || model.includes("cat6") || model.includes("fiber") || model.includes("patch panel") || model.includes("patch cord")) {
+        subsystems.cabling.count += qty;
+        subsystems.cabling.items.push(item);
+      } else if (!item.parentInstanceId && (sub.includes("video") || sub.includes("camera") || role === "camera" || model.includes("cam") || model.includes("nvr"))) {
         subsystems.video.count += qty;
         subsystems.video.items.push(item);
       } else if (sub.includes("access") || sub.includes("reader") || model.includes("card") || model.includes("controller")) {
         subsystems.access.count += qty;
         subsystems.access.items.push(item);
-      } else if (sub.includes("network") || model.includes("switch")) {
-        subsystems.network.count += qty;
-        subsystems.network.items.push(item);
-        totalSwitchPorts += (Number(item.rj45Ports || item.ports || 24) * qty);
-      } else if (sub.includes("cable") || sub.includes("patch") || model.includes("cat6") || model.includes("fiber")) {
-        subsystems.cabling.count += qty;
-        subsystems.cabling.items.push(item);
       } else if (sub.includes("ups") || model.includes("smart-ups") || model.includes("battery")) {
         subsystems.power.count += qty;
         subsystems.power.items.push(item);
@@ -140,39 +171,79 @@ const SubmittalGenerator = {
 
     // Telecom Closet & UPS Power Standby Breakdown
     const upsSummary = allClosets.map(cl => {
-      const normName = (cl.name || "").trim().toLowerCase();
-      const clItems = bom.filter(b => (b.closetName || b.rackId || "").trim().toLowerCase() === normName);
-      
-      const activeItems = clItems.filter(i => {
-        const role = (i.role || "").toLowerCase();
-        const cat = (i.category || "").toLowerCase();
-        return role.includes("switch") || role.includes("server") || role.includes("storage") || cat.includes("network") || cat.includes("compute");
+      const normCloset = (typeof FacilityStore !== "undefined" && typeof FacilityStore.normalize === "function")
+        ? FacilityStore.normalize(cl.name || "")
+        : (cl.name || "").trim();
+      const normNameLower = (cl.name || "").trim().toLowerCase();
+      const clSpacePrefix = normNameLower.split("•")[0].trim();
+
+      const clItems = bom.filter(b => {
+        const bRaw = b.closetName || b.rackId || "";
+        const bNorm = (typeof FacilityStore !== "undefined" && typeof FacilityStore.normalize === "function")
+          ? FacilityStore.normalize(bRaw)
+          : String(bRaw).trim();
+        return bNorm === normCloset || bNorm.toLowerCase() === normNameLower || (clSpacePrefix && bNorm.toLowerCase().startsWith(clSpacePrefix + " •"));
       });
 
-      const upsItem = clItems.find(i => (i.role || "").toLowerCase() === "ups" || (i.category || "").toLowerCase() === "ups" || (i.type || "").toLowerCase() === "ups");
+      const activeItems = clItems.filter(i => {
+        if (i.parentInstanceId) return false;
+        const role = (i.role || "").toLowerCase();
+        const cat = (i.category || "").toLowerCase();
+        if (role === "ups" || cat === "ups" || cat === "pdu" || cat === "pdus" || i.isPdu || i.isEbp) return false;
+        return role === "access" || role === "core" || role === "aggregation" || role.includes("switch") || role.includes("server") || role.includes("storage") || role.includes("firewall") || cat.includes("switch") || cat.includes("network") || cat.includes("server") || cat.includes("compute");
+      });
+
+      const upsList = clItems.filter(i => !i.parentInstanceId && ((i.role || "").toLowerCase() === "ups" || (i.category || "").toLowerCase() === "ups" || (i.type || "").toLowerCase() === "ups") && !i.isEbp && !i.isPdu);
+      const upsItem = upsList[0] || null;
+      const upsQtyQuoted = upsList.reduce((sum, u) => sum + (Number(u.qty ?? u.quantity) || 1), 0) || 1;
       const ebpCount = clItems.filter(i => (i.role || "").toLowerCase().includes("battery") || (i.type || "").toLowerCase() === "ebp" || i.isEbp).reduce((sum, e) => sum + (Number(e.qty ?? e.quantity) || 1), 0);
 
       let headendWatts = 0;
       activeItems.forEach(i => {
-        headendWatts += (Number(i.powerWatts || i.baseWatts || 45)) * (Number(i.qty ?? i.quantity) || 1);
+        const unitW = (typeof getBomItemOperatingWatts === "function")
+          ? getBomItemOperatingWatts(i)
+          : (Number(i.baseWatts ?? i.powerConsumptionWatts ?? 45) || 45);
+        headendWatts += unitW * (Number(i.qty ?? i.quantity) || 1);
       });
 
       let homeredPoE = 0;
       floors.forEach(fl => {
-        (fl.nodes || []).filter(n => n.type === "device" && (n.assignedClosetId === cl.id || (n.assignedClosetName || "").toLowerCase() === normName)).forEach(d => {
+        (fl.nodes || []).filter(n => n.type === "device" && (n.assignedClosetId === cl.id || (n.assignedClosetName || "").toLowerCase() === normNameLower)).forEach(d => {
           homeredPoE += Number(d.powerConsumptionWatts || d.poeWattsDrawn || 15);
         });
       });
+      if (homeredPoE === 0) {
+        clItems.forEach(i => {
+          if (i.parentInstanceId) return;
+          const pwrSrc = (typeof PortEngine !== "undefined" && typeof PortEngine.getDevicePowerSource === "function")
+            ? PortEngine.getDevicePowerSource(i)
+            : i.powerSource;
+          if (pwrSrc === "poe_switch" && !(Number(i.poeBudget) > 0 && !i.isPoEPowered)) {
+            homeredPoE += (Number(i.poeWattsDrawn ?? i.powerConsumptionWatts ?? 0) || 0) * (Number(i.qty ?? i.quantity) || 1);
+          }
+        });
+      }
 
       const operatingWatts = Math.round(headendWatts + (homeredPoE * 1.10));
       const operatingAmps = Math.round((operatingWatts / (120 * 0.92)) * 10) / 10;
 
       let estRuntimeMin = 0;
       if (upsItem) {
-        const capWatts = Number(upsItem.powerWatts || 1000);
-        const loadPct = Math.min(100, Math.round((operatingWatts / (capWatts || 1)) * 100));
-        const baseRuntime = Math.round(15 * (100 / Math.max(30, loadPct)));
-        estRuntimeMin = baseRuntime + (ebpCount * 90);
+        if (typeof NetworkSizer !== "undefined" && typeof NetworkSizer.calculateUPSPlan === "function") {
+          const plan = NetworkSizer.calculateUPSPlan(Math.max(1, operatingWatts), {
+            selectedModelSku: upsItem.sku || upsItem.id,
+            connectedWatts: Math.max(1, operatingWatts),
+            loadMode: "connected",
+            targetRuntimeMinutes: 240
+          });
+          const ebpPerUps = ebpCount / upsQtyQuoted;
+          estRuntimeMin = Math.round(plan.internalRuntime + (plan.hasEbpSupport ? (ebpPerUps * plan.addedTimePerEbp) : 0));
+        } else {
+          const capWatts = Number(upsItem.maxCapacityWatts || upsItem.powerWatts || 1000);
+          const loadPct = Math.min(100, Math.round((operatingWatts / (capWatts || 1)) * 100));
+          const baseRuntime = Math.round(15 * (100 / Math.max(30, loadPct)));
+          estRuntimeMin = baseRuntime + (ebpCount * 90);
+        }
       }
 
       return {
@@ -354,16 +425,24 @@ function renderSubmittalPreview() {
     let subtotalCost = 0;
     let subtotalWatts = 0;
     items.forEach(it => {
-      subtotalCost += (it.msrp || 0) * (it.qty || 1);
-      subtotalWatts += ((it.baseWatts || it.powerWatts || 0) + (it.poeBudget || 0)) * (it.qty || 1);
+      const q = it.qty || 1;
+      subtotalCost += (it.msrp || 0) * q;
+      const opW = (typeof getBomItemOperatingWatts === "function")
+        ? getBomItemOperatingWatts(it)
+        : (Number(it.baseWatts ?? it.powerConsumptionWatts ?? it.poeWattsDrawn ?? 0) || 0);
+      subtotalWatts += opW * q;
     });
+    subtotalWatts = Math.round(subtotalWatts * 10) / 10;
 
     const rows = items.map((i, idx) => {
       const rawLoc = i.closetName || i.rackId || (typeof FacilityStore !== "undefined" ? FacilityStore.UNASSIGNED : "Unassigned");
       const normalizedLoc = (typeof FacilityStore !== "undefined" && typeof FacilityStore.normalize === "function") ? FacilityStore.normalize(rawLoc) : rawLoc;
       const devNum = i.deviceNumber || `DEV-${idx + 1}`;
       const friendly = (typeof DeviceTaxonomy !== "undefined" && typeof DeviceTaxonomy.getFriendlyName === "function" ? DeviceTaxonomy.getFriendlyName(i) : (i.friendlyName || i.model)) || "";
-      const itemW = ((i.baseWatts || i.powerWatts || 0) + (i.poeBudget || 0)) * (i.qty || 1);
+      const opW = (typeof getBomItemOperatingWatts === "function")
+        ? getBomItemOperatingWatts(i)
+        : (Number(i.baseWatts ?? i.powerConsumptionWatts ?? i.poeWattsDrawn ?? 0) || 0);
+      const itemW = Math.round(opW * (i.qty || 1) * 10) / 10;
       const extCost = (i.msrp || 0) * (i.qty || 1);
       const asset = (typeof CATALOG_ASSETS !== "undefined" ? (CATALOG_ASSETS[i.id] || CATALOG_ASSETS[i.sku]) : null) || {};
       const img = i.image || asset.image;
@@ -500,11 +579,11 @@ function renderSubmittalPreview() {
           </div>
           <div class="flex items-center gap-2 p-2 rounded bg-slate-900 border border-slate-800 text-slate-300">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
-            <span><strong>Section 7:</strong> Design Rule Checker (DRC) &amp; Technical Datasheet Appendix</span>
+            <span><strong>Section 7:</strong> Design Rule Checker (DRC) &amp; Code Compliance Audit</span>
           </div>
           <div class="flex items-center gap-2 p-2 rounded bg-slate-900 border border-slate-800 text-slate-300">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
-            <span><strong>Section 8:</strong> Engineering Transmittal &amp; Quality Sign-Off Block</span>
+            <span><strong>Section 8 &amp; 9:</strong> Technical Datasheet Appendix &amp; Engineering Sign-Off</span>
           </div>
         </div>
       </div>
@@ -989,18 +1068,42 @@ function printSubmittalPackage() {
                   </td>
                   <td>Max run: ${data.metrics.maxRunFt} ft. ${data.metrics.overlengthCount === 0 ? 'All horizontal links within 90m permanent link limit.' : 'Overlength runs flagged for intermediate TR or fiber extender.'}</td>
                 </tr>
+                ${(() => {
+                  const allIssues = Array.isArray(data.healthAudit?.issues) ? data.healthAudit.issues : [];
+                  const poeIssues = allIssues.filter(iss => iss.category === "poe");
+                  const poeCrit = poeIssues.filter(iss => iss.severity === "critical").length;
+                  const poeColor = poeIssues.length === 0 ? "#276749" : (poeCrit > 0 ? "#e53e3e" : "#d69e2e");
+                  const poeStatus = poeIssues.length === 0
+                    ? "COMPLIANT"
+                    : (poeCrit > 0 ? `${poeCrit} DEFICIT${poeCrit > 1 ? "S" : ""}` : `${poeIssues.length} WARNING${poeIssues.length > 1 ? "S" : ""}`);
+                  const poeNote = poeIssues.length === 0
+                    ? `All connected PoE devices within switch port &amp; chassis power budgets. Total load: ${data.metrics.totalPoEWatts}W.`
+                    : escapeHTML(poeIssues.map(x => x.summary).slice(0, 2).join(" | "));
+
+                  const capIssues = allIssues.filter(iss => iss.category === "capacity" || (iss.id && iss.id.startsWith("rack_")));
+                  const capCrit = capIssues.filter(iss => iss.severity === "critical").length;
+                  const capColor = capIssues.length === 0 ? "#276749" : (capCrit > 0 ? "#e53e3e" : "#d69e2e");
+                  const capStatus = capIssues.length === 0
+                    ? "COMPLIANT"
+                    : (capCrit > 0 ? `${capCrit} DEFICIT${capCrit > 1 ? "S" : ""}` : `${capIssues.length} WARNING${capIssues.length > 1 ? "S" : ""}`);
+                  const capNote = capIssues.length === 0
+                    ? "Sufficient active switch RJ-45 ports, rack RU space, and modular patch panels provisioned across all telecommunications closets."
+                    : escapeHTML(capIssues.map(x => x.summary).slice(0, 2).join(" | "));
+
+                  return `
                 <tr>
                   <td><strong>IEEE 802.3 PoE Compatibility</strong></td>
                   <td>IEEE 802.3af/at/bt</td>
-                  <td style="text-align: center; font-weight: bold; color: #276749;">COMPLIANT</td>
-                  <td>All high-draw PTZ / multi-sensor devices paired with 802.3bt Class 6/8 capable switch ports. Total load: ${data.metrics.totalPoEWatts}W.</td>
+                  <td style="text-align: center; font-weight: bold; color: ${poeColor};">${poeStatus}</td>
+                  <td>${poeNote}</td>
                 </tr>
                 <tr>
                   <td><strong>Closet Port &amp; Patch Capacity</strong></td>
                   <td>TIA-569-E Pathway &amp; Spaces</td>
-                  <td style="text-align: center; font-weight: bold; color: #276749;">COMPLIANT</td>
-                  <td>Sufficient active switch RJ-45 ports and modular patch panels provisioned across all telecommunications closets.</td>
-                </tr>
+                  <td style="text-align: center; font-weight: bold; color: ${capColor};">${capStatus}</td>
+                  <td>${capNote}</td>
+                </tr>`;
+                })()}
                 <tr>
                   <td><strong>UL 294 Standby Power Continuity</strong></td>
                   <td>UL 294 / NFPA 731 / Article 725</td>
@@ -1014,9 +1117,9 @@ function printSubmittalPackage() {
           </div>
         ` : ''}
 
-        <!-- SECTION 7: TECHNICAL EQUIPMENT CUT SHEET APPENDIX -->
+        <!-- SECTION 8: TECHNICAL EQUIPMENT CUT SHEET APPENDIX -->
         <div class="page">
-          <h2>Section 7: Technical Equipment Datasheet &amp; Cut Sheet Appendix</h2>
+          <h2>Section 8: Technical Equipment Datasheet &amp; Cut Sheet Appendix</h2>
           <p>Technical specification cut sheets for all major Division 27 and Division 28 hardware quoted in this project submittal:</p>
           <table>
             <thead>
@@ -1062,7 +1165,7 @@ function printSubmittalPackage() {
 
         <!-- FINAL PAGE: CODE STANDARDS & SIGNOFF -->
         <div class="page">
-          <h2>Section 8: Code Standards &amp; Engineering Sign-Off</h2>
+          <h2>Section 9: Code Standards &amp; Engineering Sign-Off</h2>
           <p>All structured cabling and equipment installations specified herein are designed in strict accordance with the following engineering standards:</p>
           <ul style="font-size: 8.5pt; color: #2d3748; line-height: 1.6;">
             <li><strong>ANSI/TIA-568-D:</strong> Balanced Twisted-Pair Telecommunications Cabling &amp; Components Standard (100m / 328ft max channel limit verified).</li>

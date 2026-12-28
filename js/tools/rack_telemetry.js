@@ -1639,42 +1639,175 @@ function renderHostTelemetry(assignedItems, parsed, activeEnc) {
     // Standard 19" EIA Rack Elevation Power & Thermal
     // -------------------------------------------------------
     let occupiedU = 0, totalPoE = 0, totalBaseWatts = 0, totalOutlets = 0;
+    let worstCaseWattsAcc = 0;
     let totalEquipmentWeightLbs = 0;
     const cogAdvisories = [];
+    const passedIds = new Set(assignedItems.filter(Boolean).map(x => x.instanceId).filter(Boolean));
+
+    const isNonRackFieldOrFrame = (it) => {
+      if (!it) return true;
+      const r = (it.role || "").toLowerCase();
+      const c = (it.category || "").toLowerCase();
+      const t = (it.type || "").toLowerCase();
+      if (it.isEnclosureFrame || (c === "racks" && t === "equipment_rack")) return true;
+      if (
+        r === "camera" || r === "surveillance" || c === "camera" || c === "cameras" || c === "surveillance" ||
+        r === "reader" || r === "door lock" || c === "readers" || c === "locks" ||
+        ((c === "access_control" || r === "access control") && !it.rackUnits) ||
+        c === "bulk_cable" || t === "bulk_cable" || it.isBulkCable ||
+        it.isFieldDevice === true ||
+        (it.isCustomWriteIn && !it.rackSlot && !(parseInt(it.rackUnits, 10) > 0))
+      ) {
+        return true;
+      }
+      return false;
+    };
 
     assignedItems.forEach(it => {
-      const units = (it.stackedUnits && it.stackedUnits >= 2) ? it.stackedUnits : (parseInt(it.qty, 10) || 1);
+      if (isNonRackFieldOrFrame(it)) return;
+
+      const units = Math.max(it.stackedUnits || 1, parseInt(it.qty, 10) || 1);
       const ru = (it.rackUnits !== undefined && it.rackUnits !== null) ? (parseInt(it.rackUnits, 10) || 0) : 1;
       if (it.rackSlot) occupiedU += getRackItemHeight(it);
-      totalPoE += parseFloat(it.poeBudget || 0) * units;
-      totalBaseWatts += parseFloat(it.baseWatts || 0) * units;
-      totalOutlets += units;
 
       const role = it.role || "";
       const cat = (it.category || "").toLowerCase();
+      const type = (it.type || "").toLowerCase();
+
+      // Gather attached child items (redundant PSUs, modular sleds, rack shelves/rails, Standard Pod patch panels/HCMs)
+      let childWeightLbs = 0;
+      let childBaseWatts = 0;
+      if (it.instanceId && typeof projectBOM !== "undefined" && Array.isArray(projectBOM)) {
+        projectBOM.forEach(ch => {
+          if (!ch || ch.parentInstanceId !== it.instanceId || passedIds.has(ch.instanceId)) return;
+          const chQty = Math.max(1, parseInt(ch.qty, 10) || 1);
+          childWeightLbs += (parseFloat(ch.weightLbs) || 0) * chQty;
+          childBaseWatts += (parseFloat(ch.baseWatts) || 0) * chQty;
+        });
+      }
+
       let unitWeight = 8;
-      if (it.weightLbs) unitWeight = parseFloat(it.weightLbs);
-      else if (role === "Server" || cat.includes("server")) unitWeight = 36;
+      if (it.weightLbs !== undefined && it.weightLbs !== null && parseFloat(it.weightLbs) >= 0) {
+        unitWeight = parseFloat(it.weightLbs);
+      } else if (role === "Server" || cat.includes("server")) unitWeight = 36;
       else if (role === "UPS" || cat.includes("ups")) unitWeight = 48;
       else if (role === "Access" || role === "Core" || role === "Aggregation" || cat.includes("switch")) unitWeight = (it.poeBudget > 400 ? 18 : 12);
       else if (role === "Structured Cabling") unitWeight = (it.sku?.includes("48") ? 4.5 : 2.5);
-      else unitWeight = 6 * ru;
+      else unitWeight = 6 * Math.max(1, ru);
 
-      const itemTotalWeight = unitWeight * units;
+      const itemTotalWeight = (unitWeight * units) + childWeightLbs;
       totalEquipmentWeightLbs += itemTotalWeight;
 
       if (it.rackSlot && it.rackSlot > 30 && itemTotalWeight >= 25) {
         cogAdvisories.push(`U${it.rackSlot}: ${it.model} (${Math.round(itemTotalWeight)} lbs) mounted high. Relocate to lower rack for stability.`);
       }
+
+      // Skip passive panels, PDUs, EBPs, power cords, and UPS units from IT electrical load and AC outlet count
+      const isNonItLoad = (
+        isPassiveInfrastructure(it) ||
+        it.isPdu || it.isEbp ||
+        cat === "pdus" || type === "pdu" || role === "PDU" ||
+        cat === "power_cords" || type === "power_cord" || role === "Power Cord" ||
+        cat === "ups" || type === "ups" || type === "ebp" || role === "UPS" || role === "Battery Pack"
+      );
+      if (!isNonItLoad) {
+        const baseW = parseFloat(it.baseWatts || 0);
+        const poeW = parseFloat(it.poeBudget || 0);
+        const maxW = parseFloat(it.maxPowerWatts || 0);
+        const unitPeakW = (poeW > 0) ? (baseW + poeW) : Math.max(baseW, maxW);
+
+        totalPoE += poeW * units;
+        totalBaseWatts += (baseW * units) + childBaseWatts;
+        worstCaseWattsAcc += (unitPeakW * units) + childBaseWatts;
+
+        if (typeof getDevicePsuSpecs === "function") {
+          const psuSpecs = getDevicePsuSpecs(it);
+          const unstackedMultiplier = (it.stackedUnits && it.stackedUnits >= 2) ? 1 : (parseInt(it.qty, 10) || 1);
+          totalOutlets += psuSpecs.psuCount * unstackedMultiplier;
+        } else {
+          totalOutlets += units;
+        }
+      }
     });
 
-    const operatingAcWatts = Math.round(totalBaseWatts + (totalPoE * 0.5));
-    const worstCaseWatts = Math.round(totalBaseWatts + totalPoE);
+    // Calculate actual active field PoE draw homered to this rack so Electrical card and UPS card show identical operating wattage
+    const hostNorm = FacilityStore.normalize(activeRackId);
+    let fieldPoEWatts = 0;
+    let fieldDeviceCount = 0;
+
+    if (typeof projectBOM !== "undefined" && Array.isArray(projectBOM)) {
+      projectBOM.forEach(item => {
+        if (!item || item.parentInstanceId) return;
+        const itemLoc = FacilityStore.normalize(item.closetName || item.rackId);
+        if (itemLoc === hostNorm && !isPassiveInfrastructure(item)) {
+          const r = (item.role || "").toLowerCase();
+          const c = (item.category || "").toLowerCase();
+          const isField = r === "camera" || r === "access control" || r === "intercom" ||
+                          c.includes("camera") || c.includes("access") || c.includes("intercom") ||
+                          c.includes("wireless") || r === "wireless bridge" || r === "edge device";
+          if (isField) {
+            const pwr = (typeof PortEngine !== "undefined" && typeof PortEngine.getDevicePowerSource === "function")
+              ? PortEngine.getDevicePowerSource(item)
+              : (item.powerSourceOverride || item.powerSource || "poe_switch");
+            if (pwr === "poe_switch") {
+              const draw = parseFloat(item.poeWattsDrawn || item.powerConsumptionWatts || item.baseWatts || 15);
+              fieldPoEWatts += draw * (parseInt(item.qty, 10) || 1);
+              fieldDeviceCount += (parseInt(item.qty, 10) || 1);
+            }
+          }
+        }
+      });
+    }
+
+    if (typeof facilityFloors !== "undefined" && Array.isArray(facilityFloors)) {
+      facilityFloors.forEach(floor => {
+        if (!floor.nodes) return;
+        const floorClosets = floor.nodes.filter(n => n.type === "closet");
+        floor.nodes.filter(n => n.type === "device").forEach(dev => {
+          let c = floorClosets.find(cl => cl.id === dev.assignedClosetId);
+          if (!c && floorClosets.length > 0) c = floorClosets[0];
+          const cNorm = c ? FacilityStore.normalize(c.name) : hostNorm;
+          if (cNorm === hostNorm) {
+            if (!dev.instanceId || !projectBOM.some(b => b.instanceId === dev.instanceId && FacilityStore.normalize(b.closetName) === hostNorm)) {
+              const devWatts = parseFloat(dev.powerConsumptionWatts || dev.poeWattsDrawn || 15);
+              fieldPoEWatts += devWatts;
+              fieldDeviceCount++;
+            }
+          }
+        });
+      });
+    }
+
+    const totalConnectedPoEWithLoss = Math.round(fieldPoEWatts * 1.10);
+    // Unified 0.50 default PoE assumption when no field endpoints are patched yet
+    const effectiveConnectedPoE = fieldDeviceCount > 0 ? totalConnectedPoEWithLoss : Math.round(totalPoE * 0.50);
+    const operatingAcWatts = Math.round(totalBaseWatts + effectiveConnectedPoE);
+    const connectedAcWatts = operatingAcWatts;
+    window._lastRackConnectedAcWatts = connectedAcWatts;
+
+    const worstCaseWatts = Math.round(worstCaseWattsAcc);
     const worstCaseBTU = Math.round(worstCaseWatts * 3.412142);
     const tonsCooling = Math.round((worstCaseBTU / 12000) * 10) / 10;
-    const operatingAmps = Math.round((operatingAcWatts / (120 * 0.92)) * 10) / 10;
-    const worstCaseAmps = Math.round((worstCaseWatts / (120 * 0.92)) * 10) / 10;
-    const circuitSpec = worstCaseWatts > 1440 ? "120V 20A Dedicated Circuit (NEMA 5-20R)" : "120V 15A Dedicated Circuit (NEMA 5-15R)";
+    const powerFactor = 0.92;
+    const worstCaseVA = worstCaseWatts / powerFactor;
+    const circuitVoltage = worstCaseVA > 2880 ? 208 : 120;
+    const operatingAmps = Math.round((operatingAcWatts / (circuitVoltage * powerFactor)) * 10) / 10;
+    const worstCaseAmps = Math.round((worstCaseWatts / (circuitVoltage * powerFactor)) * 10) / 10;
+
+    let circuitSpec = "120V 15A Dedicated Circuit (NEMA 5-15R)";
+    if (worstCaseVA <= 1440) {
+      circuitSpec = "120V 15A Dedicated Circuit (NEMA 5-15R)";
+    } else if (worstCaseVA <= 1920) {
+      circuitSpec = "120V 20A Dedicated Circuit (NEMA 5-20R)";
+    } else if (worstCaseVA <= 2880) {
+      circuitSpec = "120V 30A Dedicated Circuit (NEMA L5-30R)";
+    } else if (worstCaseVA <= 3328) {
+      circuitSpec = "208V 20A Dedicated Circuit (NEMA L6-20R)";
+    } else if (worstCaseVA <= 4992) {
+      circuitSpec = "208V 30A Dedicated Circuit (NEMA L6-30R)";
+    } else {
+      circuitSpec = "Dual 208V 30A Circuits (2x NEMA L6-30R)";
+    }
 
     const tareWeight = (activeEnc && activeEnc.tareWeightLbs) ? activeEnc.tareWeightLbs : 160;
     const maxWeight = (activeEnc && activeEnc.maxWeightLbs) ? activeEnc.maxWeightLbs : 3000;
@@ -1687,6 +1820,7 @@ function renderHostTelemetry(assignedItems, parsed, activeEnc) {
     // Audit device depth compliance against physical enclosure depth
     const depthViolations = [];
     assignedItems.forEach(it => {
+      if (isNonRackFieldOrFrame(it)) return;
       let itemDepth = it.depthInches;
       if (!itemDepth) {
         const m = (it.model || '').toLowerCase();
@@ -1702,8 +1836,8 @@ function renderHostTelemetry(assignedItems, parsed, activeEnc) {
       }
     });
 
-    const upsMinVA = Math.round(worstCaseWatts / 0.90);
-    const upsRecVA = Math.round((worstCaseWatts / 0.90) * 1.25);
+    const upsMinVA = Math.round(worstCaseWatts / powerFactor);
+    const upsRecVA = Math.round(upsMinVA * 1.25);
     const upsModel = worstCaseWatts > 1200 ? "2200VA 2U Line-Interactive" : "1500VA 2U Line-Interactive";
 
     const accState = window.rackAccordionOpenState || { electrical: true, pdu: false, ups: true, structural: false, passive: false };
@@ -1730,15 +1864,15 @@ function renderHostTelemetry(assignedItems, parsed, activeEnc) {
           </div>
           <div class="flex justify-between text-slate-400">
             <span>Chassis Power Feeds:</span>
-            <span class="font-mono text-indigo-300 font-semibold">${totalOutlets}x AC Outlets (NEMA 5-15P)</span>
+            <span class="font-mono text-indigo-300 font-semibold">${totalOutlets}x AC Outlets</span>
           </div>
           <div class="flex justify-between text-slate-400">
             <span>Operating Design Load:</span>
-            <span class="font-mono text-sky-400 font-semibold">${operatingAcWatts} W (${operatingAmps} A @ 120V)</span>
+            <span class="font-mono text-sky-400 font-semibold">${operatingAcWatts} W (${operatingAmps} A @ ${circuitVoltage}V)</span>
           </div>
           <div class="flex justify-between text-slate-300 font-bold pt-1.5 border-t border-slate-800">
             <span>Worst-Case Nameplate:</span>
-            <span class="font-mono text-amber-400">${worstCaseWatts.toLocaleString()} W (${worstCaseAmps} A)</span>
+            <span class="font-mono text-amber-400">${worstCaseWatts.toLocaleString()} W (${worstCaseAmps} A @ ${circuitVoltage}V)</span>
           </div>
           <div class="flex justify-between text-slate-400 text-[11px]">
             <span>BTU Heat Output:</span>
@@ -1746,63 +1880,13 @@ function renderHostTelemetry(assignedItems, parsed, activeEnc) {
           </div>
           <div class="pt-1.5 border-t border-slate-800/80 flex items-center justify-between gap-2">
             <span class="text-[10px] text-slate-500 uppercase font-mono">Branch Circuit:</span>
-            <span class="font-mono text-emerald-400 text-[10px] font-bold truncate">${circuitSpec}</span>
+            <span class="font-mono text-emerald-400 text-[10px] font-bold truncate" title="${circuitSpec}">${circuitSpec}</span>
           </div>
         </div>
       </details>
     `;
 
     if (auxContainer) {
-      // Calculate actual active field PoE draw homered to this rack
-      const hostNorm = FacilityStore.normalize(activeRackId);
-      let fieldPoEWatts = 0;
-      let fieldDeviceCount = 0;
-
-      if (typeof projectBOM !== "undefined" && Array.isArray(projectBOM)) {
-        projectBOM.forEach(item => {
-          if (item.parentInstanceId) return;
-          const itemLoc = FacilityStore.normalize(item.closetName || item.rackId);
-          if (itemLoc === hostNorm && !isPassiveInfrastructure(item)) {
-            const r = (item.role || "").toLowerCase();
-            const c = (item.category || "").toLowerCase();
-            const isField = r === "camera" || r === "access control" || r === "intercom" ||
-                            c.includes("camera") || c.includes("access") || c.includes("intercom") ||
-                            c.includes("wireless") || r === "wireless bridge" || r === "edge device";
-            if (isField) {
-              const pwr = (typeof PortEngine !== "undefined") ? PortEngine.getDevicePowerSource(item) : (item.powerSource || "poe_switch");
-              if (pwr === "poe_switch") {
-                const draw = parseFloat(item.poeWattsDrawn || item.powerConsumptionWatts || item.baseWatts || 15);
-                fieldPoEWatts += draw * (parseInt(item.qty, 10) || 1);
-                fieldDeviceCount += (parseInt(item.qty, 10) || 1);
-              }
-            }
-          }
-        });
-      }
-
-      if (typeof facilityFloors !== "undefined" && Array.isArray(facilityFloors)) {
-        facilityFloors.forEach(floor => {
-          if (!floor.nodes) return;
-          const floorClosets = floor.nodes.filter(n => n.type === "closet");
-          floor.nodes.filter(n => n.type === "device").forEach(dev => {
-            let c = floorClosets.find(cl => cl.id === dev.assignedClosetId);
-            if (!c && floorClosets.length > 0) c = floorClosets[0];
-            const cNorm = c ? FacilityStore.normalize(c.name) : hostNorm;
-            if (cNorm === hostNorm) {
-              if (!dev.instanceId || !projectBOM.some(b => b.instanceId === dev.instanceId && FacilityStore.normalize(b.closetName) === hostNorm)) {
-                const devWatts = parseFloat(dev.powerConsumptionWatts || dev.poeWattsDrawn || 15);
-                fieldPoEWatts += devWatts;
-                fieldDeviceCount++;
-              }
-            }
-          });
-        });
-      }
-
-      const totalConnectedPoEWithLoss = Math.round(fieldPoEWatts * 1.10);
-      const effectiveConnectedPoE = fieldDeviceCount > 0 ? totalConnectedPoEWithLoss : Math.round(totalPoE * 0.40);
-      const connectedAcWatts = Math.round(totalBaseWatts + effectiveConnectedPoE);
-      window._lastRackConnectedAcWatts = connectedAcWatts;
 
       // Sizing calculation powered by upgraded NetworkSizer engine
       const upsPlan = (typeof NetworkSizer !== "undefined" && typeof NetworkSizer.calculateUPSPlan === "function")
@@ -1841,15 +1925,19 @@ function renderHostTelemetry(assignedItems, parsed, activeEnc) {
       const planTargetRuntime = upsPlan ? upsPlan.targetRuntime : window.currentUpsTargetRuntime;
       const planUpsQty = upsPlan ? upsPlan.upsQty : 1;
       const planEbpQty = upsPlan ? upsPlan.totalEbpQty : 0;
-      const planEbpModel = upsPlan ? upsPlan.ebpModel : "BP72VRM2U";
+      const planEbpQtyPerUps = upsPlan ? upsPlan.ebpQtyPerUps : 0;
+      const planEbpModel = upsPlan ? upsPlan.ebpModel : "BP48V24-2U";
       const planBreakerStatus = upsPlan ? upsPlan.feederCircuit.circuitStatus : "SAFE";
       const planLoadingPct = upsPlan ? upsPlan.feederCircuit.circuitLoadingPct : 65;
       const isConnectedMode = (window.currentUpsLoadMode || "connected") === "connected";
       const isUL294Passed = upsPlan ? upsPlan.ul294.compliant : (planAchievedRuntime >= 240);
 
-      // Render Multi-EBP Runtime Curve Pills (0 to 4 EBPs)
-      const curveHtml = (upsPlan && Array.isArray(upsPlan.runtimeCurve)) ? upsPlan.runtimeCurve.map(c => `
-        <div class="p-1.5 rounded-lg border flex flex-col items-center justify-between transition-all ${c.ebpQty === planEbpQty ? 'bg-indigo-950/80 border-indigo-500 shadow-sm ring-1 ring-indigo-500/40' : (c.meetsUL294 ? 'bg-slate-900 border-emerald-800/60 hover:border-emerald-600' : 'bg-slate-900 border-slate-800 hover:border-slate-700')}">
+      // Render Multi-EBP Runtime Curve Pills (0 to maxEbpPerUps EBPs)
+      const curveHtml = (upsPlan && Array.isArray(upsPlan.runtimeCurve)) ? upsPlan.runtimeCurve.map(c => {
+        const isActivePill = (c.ebpQty === planEbpQtyPerUps);
+        const targetTotalEbp = (c.totalEbpQty !== undefined && c.totalEbpQty !== null) ? c.totalEbpQty : (c.ebpQty * upsPlan.upsQty);
+        return `
+        <div class="p-1.5 rounded-lg border flex flex-col items-center justify-between transition-all ${isActivePill ? 'bg-indigo-950/80 border-indigo-500 shadow-sm ring-1 ring-indigo-500/40' : (c.meetsUL294 ? 'bg-slate-900 border-emerald-800/60 hover:border-emerald-600' : 'bg-slate-900 border-slate-800 hover:border-slate-700')}">
           <div class="text-[9px] font-mono text-slate-400 font-semibold mb-0.5">${c.ebpQty === 0 ? 'Internal' : `+${c.ebpQty} EBP`}</div>
           <div class="text-xs font-mono font-bold ${c.meetsUL294 ? 'text-emerald-300' : (c.meetsTarget ? 'text-sky-300' : 'text-slate-300')}">
             ${c.runtimeMin >= 60 ? `${c.runtimeHours}h` : `${c.runtimeMin}m`}
@@ -1859,14 +1947,15 @@ function renderHostTelemetry(assignedItems, parsed, activeEnc) {
           </div>
           <button 
             type="button" 
-            onclick="window.addSpecificEbpCountToRack(${c.ebpQty})" 
-            class="mt-1 w-full py-0.5 rounded text-[9px] font-mono font-bold transition-all cursor-pointer ${c.ebpQty === planEbpQty ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-indigo-700 hover:text-white'}"
-            title="Configure rack with ${c.ebpQty}x external battery pack(s)"
+            onclick="window.addSpecificEbpCountToRack(${targetTotalEbp})" 
+            class="mt-1 w-full py-0.5 rounded text-[9px] font-mono font-bold transition-all cursor-pointer ${isActivePill ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-indigo-700 hover:text-white'}"
+            title="Configure rack with ${targetTotalEbp}x external battery pack(s)${upsPlan.upsQty > 1 ? ` (${c.ebpQty} per UPS across ${upsPlan.upsQty}x UPS)` : ''}"
           >
-            ${c.ebpQty === planEbpQty ? 'Active' : 'Select'}
+            ${isActivePill ? 'Active' : 'Select'}
           </button>
         </div>
-      `).join('') : '';
+        `;
+      }).join('') : '';
 
       auxContainer.innerHTML = `
         <div class="space-y-3">
@@ -1978,7 +2067,7 @@ function renderHostTelemetry(assignedItems, parsed, activeEnc) {
                   </span>
                   <span class="font-mono text-[11px]">${upsPlan ? upsPlan.ul294.achievedHours : (planAchievedRuntime / 60).toFixed(1)} / 4.0 Hrs</span>
                 </div>
-                ${!isUL294Passed && upsPlan && upsPlan.ul294.requiredEbpQty > 0 ? `
+                ${!isUL294Passed && upsPlan && upsPlan.ul294.requiredEbpQty > 0 && upsPlan.ul294.achievable !== false ? `
                   <button 
                     type="button" 
                     onclick="window.addSpecificEbpCountToRack(${upsPlan.ul294.requiredEbpQty})" 
@@ -1987,7 +2076,11 @@ function renderHostTelemetry(assignedItems, parsed, activeEnc) {
                     <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
                     <span>+ Add ${upsPlan.ul294.requiredEbpQty}x ${planEbpModel} for UL 294 4-Hr</span>
                   </button>
-                ` : ''}
+                ` : (!isUL294Passed && upsPlan && upsPlan.ul294.achievable === false ? `
+                  <div class="mt-1 text-[10px] font-mono text-amber-300/90">
+                    Max EBP chain reaches ${((upsPlan.ul294.maxRuntimeMin || planAchievedRuntime) / 60).toFixed(1)} hrs — select higher-capacity or dual UPS for 4.0-Hr UL 294.
+                  </div>
+                ` : '')}
               </div>
 
               <!-- Live Telemetry Readout -->
@@ -2099,7 +2192,7 @@ function renderHostTelemetry(assignedItems, parsed, activeEnc) {
     }
 
     if (fieldContainer) {
-      const fieldItems = assignedItems.filter(i => !i.rackSlot);
+      const fieldItems = assignedItems.filter(i => !i.rackSlot && !isNonRackFieldOrFrame(i) && !i.isPdu && i.category !== "pdus" && i.category !== "power_cords");
       fieldContainer.innerHTML = `
         <details ${(accState.passive || fieldItems.length > 0) ? 'open' : ''} ontoggle="toggleRackAccordionSection('passive', this.open)" class="group">
           <summary class="list-none cursor-pointer select-none flex items-center justify-between gap-2 py-0.5">
@@ -2259,7 +2352,7 @@ function renderHostTelemetry(assignedItems, parsed, activeEnc) {
                 </div>
                 <div class="text-[10px] font-mono text-slate-400 mb-1.5">Upstream: <strong class="text-slate-200">${escapeHTML(pduMetrics.pduA.upstreamFull)}</strong></div>
                 <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden mb-1.5">
-                  <div class="${pduABarColor} h-1.5 rounded-full transition-all" style="width: ${pduMetrics.pduA.pct}%"></div>
+                  <div class="${pduABarColor} h-1.5 rounded-full transition-all" style="width: ${Math.min(100, pduMetrics.pduA.pct)}%"></div>
                 </div>
                 <div class="flex justify-between text-[10px] font-mono text-slate-400">
                   <span>${pduMetrics.pduA.watts} W (${pduMetrics.pduA.pct}% continuous)</span>
@@ -2301,7 +2394,7 @@ function renderHostTelemetry(assignedItems, parsed, activeEnc) {
                 </div>
                 <div class="text-[10px] font-mono text-slate-400 mb-1.5">Upstream: <strong class="text-slate-200">${escapeHTML(pduMetrics.pduA.upstreamFull)}</strong></div>
                 <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden mb-1.5">
-                  <div class="${pduABarColor} h-1.5 rounded-full transition-all" style="width: ${pduMetrics.pduA.pct}%"></div>
+                  <div class="${pduABarColor} h-1.5 rounded-full transition-all" style="width: ${Math.min(100, pduMetrics.pduA.pct)}%"></div>
                 </div>
                 <div class="flex justify-between text-[10px] font-mono text-slate-400">
                   <span>${pduMetrics.pduA.watts} W (${pduMetrics.pduA.pct}% continuous)</span>
@@ -2356,7 +2449,7 @@ function renderHostTelemetry(assignedItems, parsed, activeEnc) {
                   </div>
                   <div class="text-[9.5px] font-mono text-slate-400 mb-1 truncate">Feed: <strong class="text-slate-300">${escapeHTML(pduMetrics.pduA.upstreamFull)}</strong></div>
                   <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden mb-1">
-                    <div class="${pduABarColor} h-1.5 rounded-full transition-all" style="width: ${pduMetrics.pduA.pct}%"></div>
+                    <div class="${pduABarColor} h-1.5 rounded-full transition-all" style="width: ${Math.min(100, pduMetrics.pduA.pct)}%"></div>
                   </div>
                   <div class="flex justify-between text-[10px] font-mono text-slate-400">
                     <span>${pduMetrics.pduA.watts} W (${pduMetrics.pduA.pct}%)</span>
@@ -2374,7 +2467,7 @@ function renderHostTelemetry(assignedItems, parsed, activeEnc) {
                   </div>
                   <div class="text-[9.5px] font-mono text-slate-400 mb-1 truncate">Feed: <strong class="text-slate-300">${escapeHTML(pduMetrics.pduB.upstreamFull)}</strong></div>
                   <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden mb-1">
-                    <div class="${pduBBarColor} h-1.5 rounded-full transition-all" style="width: ${pduMetrics.pduB.pct}%"></div>
+                    <div class="${pduBBarColor} h-1.5 rounded-full transition-all" style="width: ${Math.min(100, pduMetrics.pduB.pct)}%"></div>
                   </div>
                   <div class="flex justify-between text-[10px] font-mono text-slate-400">
                     <span>${pduMetrics.pduB.watts} W (${pduMetrics.pduB.pct}%)</span>
@@ -2382,6 +2475,12 @@ function renderHostTelemetry(assignedItems, parsed, activeEnc) {
                   </div>
                 </div>
               </div>
+
+              ${Array.isArray(pduMetrics.alerts) && pduMetrics.alerts.length > 0 ? `
+                <div class="p-2 rounded-lg bg-rose-950/70 border border-rose-500/70 space-y-1 text-[10px] font-mono text-rose-200">
+                  ${pduMetrics.alerts.map(al => `<div class="flex items-start gap-1.5"><i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-rose-400 shrink-0 mt-0.5"></i><span>${escapeHTML(al)}</span></div>`).join("")}
+                </div>
+              ` : ''}
 
               <!-- A+B Redundancy Diagnostic Breakdown -->
               <div class="pt-2 border-t border-slate-800 space-y-1 text-xs">
@@ -2441,14 +2540,22 @@ function updateLegacyTelemetryElements(assignedItems) {
 
   if (!baseEl && !poeEl) return;
 
-  let totalBase = 0, totalPoE = 0;
+  let totalBase = 0, totalPoE = 0, totalPeak = 0;
   assignedItems.forEach(it => {
-    const units = (it.stackedUnits && it.stackedUnits >= 2) ? it.stackedUnits : 1;
-    totalBase += parseFloat(it.baseWatts || 0) * units;
-    totalPoE += parseFloat(it.poeBudget || 0) * units;
+    if (!it || it.isEnclosureFrame || it.isPdu || it.isEbp || isPassiveInfrastructure(it)) return;
+    const cat = (it.category || "").toLowerCase();
+    const role = (it.role || "").toLowerCase();
+    if (cat === "ups" || cat === "pdus" || cat === "power_cords" || role === "ups" || role === "camera" || cat.includes("camera")) return;
+    const units = Math.max(it.stackedUnits || 1, parseInt(it.qty, 10) || 1);
+    const baseW = parseFloat(it.baseWatts || 0);
+    const poeW = parseFloat(it.poeBudget || 0);
+    const maxW = parseFloat(it.maxPowerWatts || 0);
+    totalBase += baseW * units;
+    totalPoE += poeW * units;
+    totalPeak += (poeW > 0 ? (baseW + poeW) : Math.max(baseW, maxW)) * units;
   });
-  const operatingWatts = Math.round(totalBase + (totalPoE * 0.5));
-  const worstCaseWatts = Math.round(totalBase + totalPoE);
+  const operatingWatts = window._lastRackConnectedAcWatts || Math.round(totalBase + (totalPoE * 0.5));
+  const worstCaseWatts = Math.round(totalPeak);
 
   if (baseEl) baseEl.innerText = `${Math.round(totalBase)} W`;
   if (poeEl) poeEl.innerText = `${Math.round(totalPoE)} W`;

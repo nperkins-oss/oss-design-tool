@@ -182,6 +182,10 @@ function autoFitHuskyToBom() {
   addToBOM(hp.primaryAppliance.id, hp.primaryQty);
   addedDesc.push(`${hp.primaryQty}x ${hp.primaryAppliance.model}`);
 
+  if (hp.failoverAppliance && hp.failoverQty > 0) {
+    addToBOM(hp.failoverAppliance.id, hp.failoverQty);
+    addedDesc.push(`${hp.failoverQty}x ${hp.failoverAppliance.model} (Failover)`);
+  }
   if (hp.analyticsAppliance && hp.analyticsQty > 0) {
     addToBOM(hp.analyticsAppliance.id, hp.analyticsQty);
     addedDesc.push(`${hp.analyticsQty}x ${hp.analyticsAppliance.model}`);
@@ -189,6 +193,10 @@ function autoFitHuskyToBom() {
   if (hp.cloudGatewayAppliance && hp.cloudGatewayQty > 0) {
     addToBOM(hp.cloudGatewayAppliance.id, hp.cloudGatewayQty);
     addedDesc.push(`${hp.cloudGatewayQty}x ${hp.cloudGatewayAppliance.model}`);
+  }
+  if (hp.viewingStation && hp.viewingStationQty > 0) {
+    addToBOM(hp.viewingStation.id, hp.viewingStationQty);
+    addedDesc.push(`${hp.viewingStationQty}x ${hp.viewingStation.model}`);
   }
 
   if (typeof showToast === "function") {
@@ -253,11 +261,20 @@ function addMilestoneLicensesToBom(skipConfirm = false) {
 
   // Remove any previously auto-added Milestone VMS software SKUs before re-adding updated quantities
   const milestoneSkus = new Set(res.lineItems.map(li => li.sku));
+  const milestoneIds = new Set(res.lineItems.map(li => li.catalogId).filter(Boolean));
   if (Array.isArray(projectBOM)) {
     for (let i = projectBOM.length - 1; i >= 0; i--) {
       const entry = projectBOM[i];
       const item = entry && (entry.item || entry);
-      if (item && (milestoneSkus.has(item.sku) || String(item.id || "").startsWith("milestone-xp") || String(item.id || "").startsWith("milestone-mc"))) {
+      if (
+        item &&
+        (milestoneSkus.has(item.sku) ||
+          milestoneIds.has(item.id) ||
+          String(item.id || "").startsWith("milestone-xp") ||
+          String(item.id || "").startsWith("milestone-mc") ||
+          String(item.sku || "").startsWith("MCPL-") ||
+          String(item.sku || "").startsWith("MCPR-"))
+      ) {
         projectBOM.splice(i, 1);
       }
     }
@@ -268,13 +285,37 @@ function addMilestoneLicensesToBom(skipConfirm = false) {
   try {
     res.lineItems.forEach(li => {
       if (li.qty > 0 && !li.isIncludedZeroCost && (li.unitMsrp || 0) > 0) {
-        addToBOM(li.catalogId || li.id || li.sku, li.qty, null, true);
+        const cid = li.catalogId || li.id || li.sku;
+        addToBOM(cid, li.qty, null, true);
         count++;
+        if (Array.isArray(projectBOM)) {
+          const isCareSku = String(li.sku || "").startsWith("MCPL-") || String(li.sku || "").startsWith("MCPR-");
+          const resolvedSku = (isCareSku && res.careYears >= 1 && !/-\dY$/i.test(String(li.sku || "")))
+            ? `${li.sku}-${res.careYears}Y`
+            : li.sku;
+          const bomEntry = projectBOM.find(b => {
+            const bi = b?.item || b;
+            return bi && !bi.parentInstanceId && (bi.id === cid || bi.sku === li.sku || bi.sku === resolvedSku);
+          });
+          if (bomEntry) {
+            const target = bomEntry.item || bomEntry;
+            target.msrp = Math.round((Number(li.unitMsrp) || 0) * 100) / 100;
+            if (resolvedSku) target.sku = resolvedSku;
+            if (li.model || li.name || li.label) {
+              target.model = li.model || li.name || li.label;
+            }
+          }
+        }
       }
     });
   } finally {
     window._bypassLicScopePromptOnce = false;
   }
+
+  if (typeof FacilityStore !== "undefined" && typeof FacilityStore.notifyWorkspaceChange === "function") {
+    FacilityStore.notifyWorkspaceChange();
+  }
+  if (typeof updateBOMView === "function") updateBOMView();
 
   if (typeof showToast === "function") {
     showToast(`Added ${count} Milestone XProtect 2026 R2 license SKU(s) ($${res.totalSoftwareMsrp.toLocaleString()} MSRP) to BOM.`, "success");
@@ -372,7 +413,7 @@ function renderMilestoneLicensingBuilderHtml(licRes, isCompactDrawer = false) {
               </label>
               <select onchange="setMilestoneLicParam('tierMode', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-bold text-white focus:outline-none">
                 <option value="auto" ${(cfg.tierMode === 'auto' || !cfg.tierMode) ? 'selected' : ''}>Auto-Select Edition (${ed.shortLabel || 'Professional+'})</option>
-                <option value="express_plus" ${cfg.tierMode === 'express_plus' ? 'selected' : ''}>XProtect Express+ (≤100 Cameras, 1 Server • $29 Base + $109 per Device)</option>
+                <option value="express_plus" ${cfg.tierMode === 'express_plus' ? 'selected' : ''}>XProtect Express+ (≤48 Cameras, 1 Server • $29 Base + $109 per Device)</option>
                 <option value="professional_plus" ${cfg.tierMode === 'professional_plus' ? 'selected' : ''}>XProtect Professional+ (Unlimited Cameras • $566 Base + $192 per Device)</option>
                 <option value="expert" ${cfg.tierMode === 'expert' ? 'selected' : ''}>XProtect Expert (Failover &amp; Encryption • $2,267 Base + $305 per Device)</option>
                 <option value="corporate" ${cfg.tierMode === 'corporate' ? 'selected' : ''}>XProtect Corporate (Smart Wall &amp; Incident Manager Included • $3,610 Base + $373 per Device)</option>
@@ -410,6 +451,17 @@ function renderMilestoneLicensingBuilderHtml(licRes, isCompactDrawer = false) {
             <span class="font-mono text-slate-400">XPMSFSL / XPSWBL</span>
           </div>
 
+          <div class="space-y-1">
+            <label class="text-[10px] text-slate-300 block font-semibold" title="Hot Standby (1:1) and Cold Standby (N:1 Failover Group) Recording Servers are included at $0 software license cost in XProtect Expert and Corporate.">
+              Failover Recording Server Architecture:
+            </label>
+            <select onchange="setMilestoneLicParam('failoverRecordingMode', this.value)" class="w-full bg-slate-900 border ${licRes.failoverRecordingMode && licRes.failoverRecordingMode !== 'none' ? 'border-cyan-500/50 text-cyan-300' : 'border-slate-700 text-slate-200'} rounded-lg px-2 py-1 text-[11px] font-bold focus:outline-none">
+              <option value="none" ${(!licRes.failoverRecordingMode || licRes.failoverRecordingMode === 'none') ? 'selected' : ''}>None — Standalone Recording Servers</option>
+              <option value="cold_group" ${licRes.failoverRecordingMode === 'cold_group' ? 'selected' : ''}>Cold Standby Failover Group (N:1 Shared Server • Expert/Corp $0)</option>
+              <option value="hot_standby" ${licRes.failoverRecordingMode === 'hot_standby' ? 'selected' : ''}>Hot Standby Failover (1:1 Dedicated Mirror • Expert/Corp $0)</option>
+            </select>
+          </div>
+
           <label class="flex items-center justify-between gap-2 p-2 rounded-lg border ${licRes.managementServerFailover ? 'border-cyan-500/40 bg-cyan-950/20' : 'border-slate-800/90 bg-slate-900/50'} cursor-pointer select-none">
             <div>
               <div class="text-[11px] font-bold ${licRes.managementServerFailover ? 'text-cyan-300' : 'text-slate-300'}">Management Server Failover (<code class="text-cyan-400">XPMSFSL</code>)</div>
@@ -421,7 +473,7 @@ function renderMilestoneLicensingBuilderHtml(licRes, isCompactDrawer = false) {
           <label class="flex items-center justify-between gap-2 p-2 rounded-lg border ${licRes.enableSmartWall || ed.includesSmartWall ? 'border-indigo-500/40 bg-indigo-950/20' : 'border-slate-800/90 bg-slate-900/50'} cursor-pointer select-none">
             <div>
               <div class="text-[11px] font-bold ${licRes.enableSmartWall || ed.includesSmartWall ? 'text-indigo-300' : 'text-slate-300'}">XProtect Smart Wall Video Wall (<code class="text-indigo-400">XPSWBL</code>)</div>
-              <div class="text-[9.5px] text-slate-400">${ed.includesSmartWall ? 'Included FREE ($0) in XProtect Corporate ($15,799 Value)!' : 'Add-On for XProtect Expert ($15,799) — Auto-upgrades to Corporate'}</div>
+              <div class="text-[9.5px] text-slate-400">${ed.includesSmartWall ? 'Included FREE ($0) in XProtect Corporate ($15,799 Value)!' : 'Add-On for XProtect Expert ($15,799) — Auto-selects lowest-cost Expert vs Corporate'}</div>
             </div>
             <input type="checkbox" ${licRes.enableSmartWall || ed.includesSmartWall ? 'checked' : ''} onchange="setMilestoneLicParam('enableSmartWall', this.checked)" class="rounded border-slate-700 bg-slate-900 text-indigo-500 focus:ring-0" />
           </label>
@@ -594,10 +646,28 @@ function renderMilestoneLicensingBuilderHtml(licRes, isCompactDrawer = false) {
               Add cameras to the project or storage calculator to automatically size Milestone Husky IVO appliances.
             </div>
           `}
+          ${hp.failoverAppliance && hp.failoverQty > 0 ? `
+            <div class="p-1.5 rounded-lg bg-cyan-950/30 border border-cyan-500/30 flex items-center justify-between text-[10px]">
+              <span class="text-cyan-300 font-bold">+ ${hp.failoverQty}x ${hp.failoverAppliance.model} (${licRes.failoverRecordingMode === 'hot_standby' ? '1:1 Hot Standby' : 'Cold Failover Group'})</span>
+              <span class="font-mono text-white">$${(hp.failoverQty * (hp.failoverAppliance.msrp || 0)).toLocaleString()}</span>
+            </div>
+          ` : ''}
           ${hp.analyticsAppliance ? `
             <div class="p-1.5 rounded-lg bg-purple-950/30 border border-purple-500/30 flex items-center justify-between text-[10px]">
               <span class="text-purple-300 font-bold">+ ${hp.analyticsQty}x ${hp.analyticsAppliance.model} BriefCam Analytics</span>
               <span class="font-mono text-white">$${(hp.analyticsQty * (hp.analyticsAppliance.msrp || 0)).toLocaleString()}</span>
+            </div>
+          ` : ''}
+          ${hp.cloudGatewayAppliance && hp.cloudGatewayQty > 0 ? `
+            <div class="p-1.5 rounded-lg bg-emerald-950/30 border border-emerald-500/30 flex items-center justify-between text-[10px]">
+              <span class="text-emerald-300 font-bold">+ ${hp.cloudGatewayQty}x ${hp.cloudGatewayAppliance.model} Arcules Gateway</span>
+              <span class="font-mono text-white">$${(hp.cloudGatewayQty * (hp.cloudGatewayAppliance.msrp || 0)).toLocaleString()}</span>
+            </div>
+          ` : ''}
+          ${hp.viewingStation && hp.viewingStationQty > 0 ? `
+            <div class="p-1.5 rounded-lg bg-slate-900/80 border border-slate-700/80 flex items-center justify-between text-[10px]">
+              <span class="text-sky-200 font-bold">+ ${hp.viewingStationQty}x ${hp.viewingStation.model}</span>
+              <span class="font-mono text-white">$${(hp.viewingStationQty * (hp.viewingStation.msrp || 0)).toLocaleString()}</span>
             </div>
           ` : ''}
         </div>

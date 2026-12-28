@@ -1017,6 +1017,70 @@ function commitCablingToBOM(options = {}) {
   let grossFootage = 0;
   let totalDrops = 0;
   const dropsByCloset = {}; // key: closetName -> { name, drops, footage, closetId, devices: [] }
+  const footageByCableSku = {}; // key: effectiveCableSku -> { sku, footage, drops }
+
+  const bulkCatalog = (typeof CABLING_CATALOG !== "undefined" && Array.isArray(CABLING_CATALOG.bulkCable))
+    ? CABLING_CATALOG.bulkCable
+    : [];
+  const bomById = new Map(
+    (typeof projectBOM !== "undefined" && Array.isArray(projectBOM))
+      ? projectBOM.filter(Boolean).map(i => [i.instanceId, i])
+      : []
+  );
+
+  const projDefs = (typeof StorageService !== "undefined" && typeof StorageService.getProjectDefaults === "function")
+    ? StorageService.getProjectDefaults()
+    : null;
+  const defRunCategory = projDefs?.cabling?.standards?.defaultRunCategory || projDefs?.cabling?.horizontalCategories?.[0] || null;
+  const normBaseSpec = (s) => String(s || "").toUpperCase().replace(/-(YL|BL|WH|GN|OR|GY|BK|RD|PU|VT)$/, "");
+  const hasLocalFloorCableOverride = Boolean(activeCableSku && defRunCategory && normBaseSpec(activeCableSku) !== normBaseSpec(defRunCategory));
+
+  const resolveEffectiveCableSkuForDrop = (dev, closetName) => {
+    const bomItem = dev.instanceId ? (bomById.get(dev.instanceId) || null) : null;
+    const explicitSku = dev.cableSku || bomItem?.cableSku || null;
+    if (explicitSku) {
+      return explicitSku === "C6A-OSP-SHLD" ? "C6A-OUTDOOR-1K" : explicitSku;
+    }
+
+    const targetDev = bomItem || dev || {};
+    const devLayer = (typeof getDeviceLayerType === "function") ? getDeviceLayerType(targetDev) : "cameras";
+    const locLower = `${dev.spaceName || ""} ${closetName || ""} ${targetDev.model || ""} ${dev.name || ""}`.toLowerCase();
+    const isOutdoorDrop = targetDev.outdoor === true || targetDev.isOutdoor === true ||
+      /\b(outdoor|pole|exterior|perimeter|yard|parking|roof)\b/.test(locLower);
+    const isAcsCompositeDrop = devLayer === "access" && (
+      (targetDev.role || "").toLowerCase() === "reader" ||
+      (targetDev.connectionType || "").toUpperCase().includes("OSDP") ||
+      (targetDev.model || "").toLowerCase().includes("signo")
+    );
+
+    const runStd = (typeof getProjectCablingStandard === "function")
+      ? getProjectCablingStandard(targetDev, "run")
+      : null;
+
+    let resolvedSubsystemSku = null;
+    if (isAcsCompositeDrop) {
+      if (runStd?.category && /^(AC-COMP|LV-)/i.test(runStd.category) && bulkCatalog.some(c => c.sku === runStd.category)) {
+        resolvedSubsystemSku = runStd.category;
+      } else {
+        resolvedSubsystemSku = /CMR/i.test(activeCableSku || runStd?.category || "") ? "AC-COMP-CMR-500" : "AC-COMP-CMP-500";
+      }
+    } else if (isOutdoorDrop) {
+      resolvedSubsystemSku = "C6A-OUTDOOR-1K";
+    } else if (runStd && runStd.category && !hasLocalFloorCableOverride) {
+      if (bulkCatalog.some(c => c.sku === runStd.category)) {
+        resolvedSubsystemSku = runStd.category;
+      } else if (runStd.color) {
+        const basePrefix = normBaseSpec(activeCableSku || "C6A-CMP-1K-BL");
+        const colorMatch = bulkCatalog.find(c =>
+          normBaseSpec(c.sku) === basePrefix &&
+          String(c.color || "").toLowerCase() === String(runStd.color).toLowerCase()
+        );
+        if (colorMatch) resolvedSubsystemSku = colorMatch.sku;
+      }
+    }
+
+    return resolvedSubsystemSku || activeCableSku;
+  };
 
   facilityFloors.forEach(fl => {
     (fl.nodes || []).filter(n => n.type === "device").forEach(dev => {
@@ -1032,18 +1096,17 @@ function commitCablingToBOM(options = {}) {
       dropsByCloset[normalizedCloset].drops++;
       dropsByCloset[normalizedCloset].footage += runFt;
       dropsByCloset[normalizedCloset].devices.push(dev);
+
+      const effSku = resolveEffectiveCableSkuForDrop(dev, normalizedCloset);
+      if (!footageByCableSku[effSku]) {
+        footageByCableSku[effSku] = { sku: effSku, footage: 0, drops: 0 };
+      }
+      footageByCableSku[effSku].footage += runFt;
+      footageByCableSku[effSku].drops++;
     });
   });
 
-  const orderedFootage = Math.ceil(grossFootage * 1.15); // 15% slack & waste buffer
-  const spoolCount = totalDrops > 0 ? Math.max(1, Math.ceil(orderedFootage / 1000)) : 0;
-
-  const selectedCable = (typeof CABLING_CATALOG !== "undefined" && CABLING_CATALOG.bulkCable?.find(c => c.sku === activeCableSku)) || {
-    sku: activeCableSku,
-    name: "Cat6A Plenum F/UTP Solid Bulk Cable (1,000 ft Spool Box)",
-    vendor: "Superior Essex",
-    msrp: 410
-  };
+  let spoolCount = 0;
 
   const defaultJack = (typeof CABLING_CATALOG !== "undefined" && CABLING_CATALOG.connectors?.[0]) || {
     sku: "C6A-KEY-SLD-24",
@@ -1123,23 +1186,44 @@ function commitCablingToBOM(options = {}) {
     const closetKeys = Object.keys(dropsByCloset);
     const primaryCloset = closetKeys.find(k => k.toLowerCase().includes("mdf")) || closetKeys[0] || "MDF • Rack-1";
 
-    // 2. Add Bulk Cable Spools (Allocated to primary MDF or bulk pool) — gated by infraScope.horizontalCabling
-    if (spoolCount > 0 && infraScope.horizontalCabling !== false) {
-      projectBOM.push({
-        instanceId: `spool-${Date.now()}`,
-        id: selectedCable.sku,
-        model: `${selectedCable.name} (${spoolCount}x 1,000' Spools for ${grossFootage.toLocaleString()} ft run)`,
-        sku: selectedCable.sku,
-        role: "Structured Cabling",
-        vendor: selectedCable.vendor,
-        msrp: selectedCable.msrp,
-        poeBudget: 0,
-        baseWatts: 0,
-        qty: spoolCount,
-        closetName: primaryCloset,
-        rackId: primaryCloset,
-        rackSlot: null,
-        source: "cabling_sync"
+    // 2. Add Bulk Cable Spools grouped by effective cable SKU (CMR, OSP outdoor, ACS Composite, CMP) — gated by infraScope.horizontalCabling
+    if (totalDrops > 0 && infraScope.horizontalCabling !== false) {
+      Object.values(footageByCableSku).forEach((bucket, sIdx) => {
+        if (bucket.drops <= 0) return;
+        const matchedCable = bulkCatalog.find(c => c.sku === bucket.sku) || {
+          sku: bucket.sku,
+          name: /OUTDOOR|OSP/i.test(bucket.sku)
+            ? "Cat6A Shielded OSP Direct Burial / UV Outdoor Cable (1,000 ft Spool)"
+            : (/AC-COMP/i.test(bucket.sku)
+                ? "Access Control Composite Cable (4-Element Banana Cable, 500 ft Spool)"
+                : (/CMR/i.test(bucket.sku)
+                    ? "Cat6A Riser F/UTP Solid Bulk Cable (1,000 ft Spool Box)"
+                    : "Cat6A Plenum F/UTP Solid Bulk Cable (1,000 ft Spool Box)")),
+          vendor: "Superior Essex",
+          ftPerBox: /AC-COMP|-500$/i.test(bucket.sku) ? 500 : 1000,
+          msrp: /OUTDOOR|OSP/i.test(bucket.sku) ? 495 : (/AC-COMP/i.test(bucket.sku) ? 460 : (/CMR/i.test(bucket.sku) ? 340 : 410))
+        };
+        const ftPerBox = Number(matchedCable.ftPerBox) || 1000;
+        const orderedBucketFt = Math.ceil(bucket.footage * 1.15); // 15% pull & waste buffer
+        const bucketSpools = Math.max(1, Math.ceil(orderedBucketFt / ftPerBox));
+        spoolCount += bucketSpools;
+
+        projectBOM.push({
+          instanceId: `spool-${matchedCable.sku.replace(/\W+/g, '_')}-${Date.now()}-${sIdx}`,
+          id: matchedCable.sku,
+          model: `${matchedCable.name} (${bucketSpools}x ${ftPerBox.toLocaleString()}' Spools for ${bucket.footage.toLocaleString()} ft across ${bucket.drops} drop${bucket.drops === 1 ? '' : 's'})`,
+          sku: matchedCable.sku,
+          role: "Structured Cabling",
+          vendor: matchedCable.vendor || "Superior Essex",
+          msrp: matchedCable.msrp,
+          poeBudget: 0,
+          baseWatts: 0,
+          qty: bucketSpools,
+          closetName: primaryCloset,
+          rackId: primaryCloset,
+          rackSlot: null,
+          source: "cabling_sync"
+        });
       });
     }
 
@@ -1153,7 +1237,24 @@ function commitCablingToBOM(options = {}) {
       // Deduct copper patch panel capacity already provided in this closet by Standard Switch Pods, Stack Panels, or Manual Rack Passives
       let existingPanelCapacity = 0;
       let existingPodKeystoneCount = 0;
-      let existingPodPatchCordsCount = 0;
+      const existingPodPatchCordsByColor = {};
+      const skuSuffixToColor = {
+        YL: "Yellow", BL: "Blue", GN: "Green", OR: "Orange",
+        VT: "Purple", PU: "Purple", WH: "White", GY: "Gray",
+        RD: "Red", BK: "Black"
+      };
+      const detectPodCordColor = (item) => {
+        if (item.color) return String(item.color).trim();
+        const skuHit = String(item.sku || item.id || "").toUpperCase().match(/-(YL|BL|GN|OR|VT|PU|WH|GY|RD|BK)\b/);
+        if (skuHit && skuSuffixToColor[skuHit[1]]) return skuSuffixToColor[skuHit[1]];
+        const modHit = String(item.model || "").match(/\b(Yellow|Blue|Green|Orange|Purple|Violet|White|Gray|Red|Black)\b/i);
+        if (modHit) {
+          const c = modHit[1].toLowerCase();
+          return c === "violet" ? "Purple" : (c.charAt(0).toUpperCase() + c.slice(1));
+        }
+        const defStd = (typeof getProjectCablingStandard === "function") ? getProjectCablingStandard(null, "patch") : null;
+        return defStd?.color || "Yellow";
+      };
 
       projectBOM.forEach(item => {
         if (item.source === "cabling_sync") return;
@@ -1173,9 +1274,10 @@ function commitCablingToBOM(options = {}) {
         if (sku === "C6A-KEY-SLD-24" || model.includes("keystone jacks")) {
           existingPodKeystoneCount += 24 * qty;
         }
-        // Headend patch cords already provided by Standard Switch Pods
+        // Headend patch cords already provided by Standard Switch Pods (tracked by color!)
         if (item.source === "switch_standard_pod" && (sku.includes("SLIM") || model.includes("patch cord"))) {
-          existingPodPatchCordsCount += qty;
+          const podColor = detectPodCordColor(item);
+          existingPodPatchCordsByColor[podColor] = (existingPodPatchCordsByColor[podColor] || 0) + qty;
         }
       });
 
@@ -1236,9 +1338,10 @@ function commitCablingToBOM(options = {}) {
           });
         }
 
-        // Keystone jacks: 2 per horizontal drop (1 at rack patch panel + 1 at field biscuit/surface-mount box), minus any pod headend keystones
-        const totalKeystonesRequired = closetDropsCount * (infraScope.horizontalCabling !== false ? 2 : 1);
-        const netKeystonesNeeded = Math.max(0, totalKeystonesRequired - existingPodKeystoneCount);
+        // Keystone jacks: only deduct existingPodKeystoneCount from the headend rack half of keystones so field biscuit terminations are never starved!
+        const headendNetKeystones = Math.max(0, closetDropsCount - existingPodKeystoneCount);
+        const fieldBiscuitKeystones = infraScope.horizontalCabling !== false ? closetDropsCount : 0;
+        const netKeystonesNeeded = headendNetKeystones + fieldBiscuitKeystones;
         const keystonePacks = Math.ceil(netKeystonesNeeded / 24);
 
         if (keystonePacks > 0) {
@@ -1325,12 +1428,13 @@ function commitCablingToBOM(options = {}) {
       });
 
       if (infraScope.patchCords !== false) {
-        // Deduct headend patch cords already provided by Standard Switch Pods in this closet (skip headend cords when Direct RJ45 Field Plugs terminate directly into switches)
-        let remainingPodDeduct = existingPodPatchCordsCount;
+        // Deduct headend patch cords already provided by Standard Switch Pods in this closet BY PATCH CORD COLOR
         if (!isDirectRj45) {
           Object.entries(headendColorCounts).forEach(([colorName, count]) => {
-            const deduct = Math.min(count, remainingPodDeduct);
-            remainingPodDeduct -= deduct;
+            const matchColorKey = Object.keys(existingPodPatchCordsByColor).find(k => k.toLowerCase() === colorName.toLowerCase());
+            const availForColor = matchColorKey ? (existingPodPatchCordsByColor[matchColorKey] || 0) : 0;
+            const deduct = Math.min(count, availForColor);
+            if (matchColorKey) existingPodPatchCordsByColor[matchColorKey] -= deduct;
             const netCount = count - deduct;
             if (netCount <= 0) return;
 

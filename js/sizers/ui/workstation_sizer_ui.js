@@ -135,17 +135,27 @@ function setWorkstationSizerParam(key, val, skipConfirm = false) {
     st.adaptiveStreaming = Boolean(val);
   } else if (key === "monitorCount") {
     st.monitorCount = Math.max(1, Math.min(16, parseInt(val, 10) || 2));
+    st.monitorsPerWorkstation = st.monitorCount;
+  } else if (key === "displayResolution") {
+    st.displayResolution = val === "fhd" ? "fhd" : "4k";
   } else if (key === "workstationCount") {
     st.workstationCount = Math.max(1, Math.min(200, parseInt(val, 10) || 1));
-    if (typeof setGenetecLicParam === "function") {
+    st.operatorStationsCount = st.workstationCount;
+    if (st.vmsPlatform === "milestone" && typeof setMilestoneLicParam === "function") {
+      setMilestoneLicParam("workstationClients", st.workstationCount);
+    } else if (typeof setGenetecLicParam === "function") {
       setGenetecLicParam("workstationClients", st.workstationCount);
     }
   } else if (key === "usageMode") {
     st.usageMode = val === "video_wall" ? "video_wall" : "active_operator";
+    st.scenarioMode = st.usageMode;
+  } else if (key === "layoutDistributionMode") {
+    st.layoutDistributionMode = val === "split_wall" ? "split_wall" : "per_station";
   } else if (key === "watermarking") {
     st.watermarking = Boolean(val);
   } else if (key === "hwAccelDecode") {
     st.hwAccelDecode = Boolean(val);
+    st.hardwareAcceleration = st.hwAccelDecode;
   } else if (key === "encryptedStreams") {
     st.encryptedStreams = Boolean(val);
   } else if (key === "preferredFormFactor") {
@@ -233,7 +243,7 @@ function autoFitWorkstationToBom() {
   const wsCalc = ClientWorkstationSizer.calculate(projectBOM);
   const chosen = wsCalc.recommendedCatalogWorkstation;
   if (!chosen) return;
-  const qty = Math.max(1, wsCalc.workstationCount * (wsCalc.workstationsNeededPerOperator || 1));
+  const qty = Math.max(1, wsCalc.minRequiredWorkstations || (wsCalc.workstationCount * (wsCalc.workstationsNeededPerOperator || 1)));
   addToBOM(chosen.id || chosen.sku, qty);
   if (typeof showToast === "function") {
     showToast(`Auto-Fitted ${qty}x ${chosen.model} (${chosen.sku}) to BOM for ${wsCalc.totalViewedStreams} simultaneously decoded streams (${wsCalc.recommendedProfile.shortLabel} tier).`, "success");
@@ -321,7 +331,7 @@ function renderWorkstationSizerStudioHtml(isFullStudio = true) {
 
           <button onclick="autoFitWorkstationToBom()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer" title="Add the recommended Client Workstation(s) to the Project BOM">
             <i data-lucide="wand-2" class="w-4 h-4"></i>
-            <span>+ Auto-Fit ${wsCalc.workstationCount * (wsCalc.workstationsNeededPerOperator || 1)}x ${recHw ? recHw.sku : 'Workstation'}</span>
+            <span>+ Auto-Fit ${wsCalc.minRequiredWorkstations || 1}x ${recHw ? recHw.sku : 'Workstation'}</span>
           </button>
         </div>
       </div>
@@ -336,10 +346,19 @@ function renderWorkstationSizerStudioHtml(isFullStudio = true) {
           </div>
 
           <!-- Monitors per Workstation -->
-          <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5" title="Displays connected per workstation (Genetec 5.14 Rule: Connecting >2 monitors requires High-Performance tier with Dual GPUs)">
+          <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5" title="Displays connected per workstation (Recommended tier supports up to 4 displays; >4 monitors requires High-Performance tier with Dual GPUs)">
             <span class="text-[10px] font-bold uppercase text-slate-300">Monitors / Station:</span>
             <select onchange="setWorkstationSizerParam('monitorCount', this.value)" class="bg-slate-950 border border-slate-700 rounded px-2 py-0.5 text-sky-300 font-mono font-bold text-xs focus:outline-none cursor-pointer">
-              ${[1, 2, 3, 4, 6, 8].map(m => `<option value="${m}" class="bg-slate-900" ${wsCalc.monitorCount === m ? 'selected' : ''}>${m} Monitor${m === 1 ? '' : 's'}${m > 2 ? ' (Requires Dual GPU)' : ''}</option>`).join('')}
+              ${[1, 2, 3, 4, 6, 8].map(m => `<option value="${m}" class="bg-slate-900" ${wsCalc.monitorCount === m ? 'selected' : ''}>${m} Monitor${m === 1 ? '' : 's'}${m > 4 ? ' (Dual GPU)' : ''}</option>`).join('')}
+            </select>
+          </div>
+
+          <!-- Display Resolution (1080p FHD vs 4K UHD) -->
+          <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5" title="Monitor output resolution (Genetec Minimum Profile supports up to 2x 1080p FHD / 1920x1200 displays; 4K UHD displays require Recommended or High-Performance)">
+            <span class="text-[10px] font-bold uppercase text-slate-300">Display Res:</span>
+            <select onchange="setWorkstationSizerParam('displayResolution', this.value)" class="bg-slate-950 border border-slate-700 rounded px-2 py-0.5 text-sky-300 font-mono font-bold text-xs focus:outline-none cursor-pointer">
+              <option value="fhd" class="bg-slate-900" ${wsCalc.displayResolution === 'fhd' ? 'selected' : ''}>1080p FHD (1920×1080)</option>
+              <option value="4k" class="bg-slate-900" ${wsCalc.displayResolution !== 'fhd' ? 'selected' : ''}>4K UHD (3840×2160)</option>
             </select>
           </div>
 
@@ -519,7 +538,9 @@ function renderWorkstationSizerStudioHtml(isFullStudio = true) {
                       <select onchange="updateWorkstationCameraGroup(${idx}, 'codec', this.value)" class="w-full bg-slate-900 border border-slate-700/80 rounded px-1.5 py-1 text-sky-300 font-bold text-xs focus:outline-none cursor-pointer">
                         <option value="H.264" class="bg-slate-900" ${grp.codec === 'H.264' ? 'selected' : ''}>H.264 (AVC)</option>
                         <option value="H.265" class="bg-slate-900" ${grp.codec === 'H.265' ? 'selected' : ''}>H.265 (HEVC)</option>
-                        <option value="AV1" class="bg-slate-900" ${grp.codec === 'AV1' ? 'selected' : ''}>AV1 (Genetec 5.14)</option>
+                        <option value="H.265+" class="bg-slate-900" ${grp.codec === 'H.265+' ? 'selected' : ''}>H.265+ (Smart)</option>
+                        <option value="AV1" class="bg-slate-900" ${grp.codec === 'AV1' ? 'selected' : ''}>AV1</option>
+                        <option value="AVI" class="bg-slate-900" ${grp.codec === 'AVI' ? 'selected' : ''}>AVI / MJPEG</option>
                       </select>
                     </td>
                     <td class="py-1.5 px-2 text-right font-mono font-bold text-white">${recGroupDetail.streams || (grp.qty * (grp.heads || 1))} Streams</td>
@@ -578,7 +599,7 @@ function renderWorkstationSizerStudioHtml(isFullStudio = true) {
                       ? 'bg-emerald-950 text-emerald-300 border border-emerald-700/60'
                       : 'bg-rose-950 text-rose-300 border border-rose-700/60'
                   }">
-                    ${ev.isCompliant ? `✓ PASS (${ev.utilizationPct}%)` : (!ev.isMonitorCompliant ? `⚠ MAXIMUM ${prof.maxMonitors} MONITORS` : `✗ OVERLOAD (${ev.utilizationPct}%)`)}
+                    ${ev.isCompliant ? `✓ PASS (${ev.utilizationPct}%)` : (!ev.isMonitorCompliant ? (ev.monitorsExceedMax ? `⚠ MAXIMUM ${prof.maxMonitors} MONITORS` : '⚠ 1080P FHD DISPLAYS ONLY') : `✗ OVERLOAD (${ev.utilizationPct}%)`)}
                   </span>
                 </div>
 
@@ -679,15 +700,15 @@ function renderWorkstationSizerStudioHtml(isFullStudio = true) {
                   <span class="text-xs font-mono font-bold text-emerald-400">$${(w.msrp || 0).toLocaleString()}</span>
                 </div>
                 <div class="text-[9.5px] font-mono text-slate-400 leading-snug">
-                  ${w.processor} &bull; ${w.ramGb}GB RAM &bull; ${w.gpu} &bull; Up to ${w.maxMonitors} Monitors
+                  ${w.cpu || w.processor || 'Multi-Core CPU'} &bull; ${w.ramGb}GB RAM &bull; ${w.gpu} &bull; Up to ${w.maxMonitors} Monitors
                 </div>
                 ${typeof renderApplianceBuildOptionsAndAccessoriesHtml === 'function' ? renderApplianceBuildOptionsAndAccessoriesHtml(w) : ''}
                 <div class="flex items-center justify-between pt-1 border-t border-slate-800/80">
                   <span class="text-[9px] font-mono ${w.meetsSpec ? 'text-emerald-400' : 'text-rose-400'}">
                     ${w.meetsSpec ? '✓ Meets Viewed Stream Specification' : 'Below Required Tier/Monitors'}
                   </span>
-                  <button onclick="addToBOM('${w.id}', ${wsCalc.workstationCount}); if(typeof showToast==='function') showToast('Added ${wsCalc.workstationCount}x ${w.sku} to BOM.', 'success');" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-bold cursor-pointer">
-                    + Add ${wsCalc.workstationCount}x to BOM
+                  <button onclick="addToBOM('${w.id}', ${wsCalc.minRequiredWorkstations}); if(typeof showToast==='function') showToast('Added ${wsCalc.minRequiredWorkstations}x ${w.sku} to BOM.', 'success');" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-bold cursor-pointer">
+                    + Add ${wsCalc.minRequiredWorkstations}x to BOM
                   </button>
                 </div>
               </div>
