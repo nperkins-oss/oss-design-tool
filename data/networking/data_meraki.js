@@ -66,7 +66,15 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "qsfp_plus_40g": 12,
       "qsfp28_100g": 2
-    }
+    },
+    "psuSku": "MA-PWR-250WAC",
+    "defaultPsuSku": "MA-PWR-250WAC",
+    "supportedPrimaryPsus": [
+      "MA-PWR-250WAC"
+    ],
+    "supportedSecondaryPsus": [
+      "MA-PWR-250WAC"
+    ]
   },
   {
     "id": "meraki-ms425-32",
@@ -130,7 +138,15 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "sfp_plus_10g": 32,
       "qsfp_plus_40g": 2
-    }
+    },
+    "psuSku": "MA-PWR-250WAC",
+    "defaultPsuSku": "MA-PWR-250WAC",
+    "supportedPrimaryPsus": [
+      "MA-PWR-250WAC"
+    ],
+    "supportedSecondaryPsus": [
+      "MA-PWR-250WAC"
+    ]
   },
   {
     "id": "meraki-ms425-16",
@@ -194,7 +210,15 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "sfp_plus_10g": 16,
       "qsfp_plus_40g": 2
-    }
+    },
+    "psuSku": "MA-PWR-250WAC",
+    "defaultPsuSku": "MA-PWR-250WAC",
+    "supportedPrimaryPsus": [
+      "MA-PWR-250WAC"
+    ],
+    "supportedSecondaryPsus": [
+      "MA-PWR-250WAC"
+    ]
   },
   {
     "id": "meraki-ms410-32",
@@ -258,7 +282,16 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "sfp_1g": 32,
       "sfp_plus_10g": 4
-    }
+    },
+    "psuSku": "MA-PWR-250WAC",
+    "defaultPsuSku": "MA-PWR-250WAC",
+    "supportedPrimaryPsus": [
+      "MA-PWR-250WAC"
+    ],
+    "supportedSecondaryPsus": [
+      "MA-PWR-250WAC"
+    ],
+    "fanSku": "MA-FAN-16K"
   },
   {
     "id": "meraki-ms410-16",
@@ -322,7 +355,16 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "sfp_1g": 16,
       "sfp_plus_10g": 2
-    }
+    },
+    "psuSku": "MA-PWR-250WAC",
+    "defaultPsuSku": "MA-PWR-250WAC",
+    "supportedPrimaryPsus": [
+      "MA-PWR-250WAC"
+    ],
+    "supportedSecondaryPsus": [
+      "MA-PWR-250WAC"
+    ],
+    "fanSku": "MA-FAN-16K"
   },
   {
     "id": "cisco-c9300x-24y-m",
@@ -1760,7 +1802,11 @@ const MERAKI_SWITCHES = [
       "rj45_1g": 6,
       "rj45_2_5g": 2,
       "sfp_plus_10g": 2
-    }
+    },
+    "defaultPsuSku": "MA-PWR-150WAC-ADP",
+    "compatibleMounts": [
+      "MA-WMNTBR-PWR-ADP"
+    ]
   },
   {
     "id": "meraki-ms130-12x",
@@ -1827,7 +1873,11 @@ const MERAKI_SWITCHES = [
       "rj45_1g": 8,
       "rj45_2_5g": 4,
       "sfp_plus_10g": 2
-    }
+    },
+    "defaultPsuSku": "MA-PWR-300WAC-ADP",
+    "compatibleMounts": [
+      "MA-WMNTBR-PWR-ADP"
+    ]
   },
   {
     "id": "meraki-ms130-24",
@@ -2351,7 +2401,8 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_1g": 2
-    }
+    },
+    "defaultPsuSku": "MA-PWR-300W-INDADP"
   },
   {
     "id": "meraki-ms150-24t-4g",
@@ -3286,7 +3337,11 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_plus_10g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-MNT-MID-1",
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms225-24p",
@@ -3353,7 +3408,11 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_plus_10g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-MNT-MID-1",
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms225-48",
@@ -3417,7 +3476,11 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_plus_10g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-MNT-MID-1",
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms225-48lp",
@@ -3484,7 +3547,11 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_plus_10g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-MNT-MID-1",
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms225-48fp",
@@ -3551,7 +3618,11 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_plus_10g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-MNT-MID-1",
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms250-24",
@@ -3626,6 +3697,10 @@ const MERAKI_SWITCHES = [
       "MA-PWR-250WAC",
       "MA-PWR-640WAC",
       "MA-PWR-1025WAC"
+    ],
+    "compatibleMounts": [
+      "MA-MNT-MID-1",
+      "MA-RCKMNT"
     ]
   },
   {
@@ -3705,7 +3780,11 @@ const MERAKI_SWITCHES = [
       "MA-PWR-640WAC",
       "MA-PWR-1025WAC"
     ],
-    "maxPoeBudget": 740
+    "maxPoeBudget": 740,
+    "compatibleMounts": [
+      "MA-MNT-MID-1",
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms250-48",
@@ -3780,6 +3859,10 @@ const MERAKI_SWITCHES = [
       "MA-PWR-250WAC",
       "MA-PWR-640WAC",
       "MA-PWR-1025WAC"
+    ],
+    "compatibleMounts": [
+      "MA-MNT-MID-1",
+      "MA-RCKMNT"
     ]
   },
   {
@@ -3859,7 +3942,11 @@ const MERAKI_SWITCHES = [
       "MA-PWR-640WAC",
       "MA-PWR-1025WAC"
     ],
-    "maxPoeBudget": 740
+    "maxPoeBudget": 740,
+    "compatibleMounts": [
+      "MA-MNT-MID-1",
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms250-48fp",
@@ -3938,7 +4025,11 @@ const MERAKI_SWITCHES = [
       "MA-PWR-640WAC",
       "MA-PWR-1025WAC"
     ],
-    "maxPoeBudget": 1440
+    "maxPoeBudget": 1440,
+    "compatibleMounts": [
+      "MA-MNT-MID-1",
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms350-24",
@@ -4708,19 +4799,12 @@ const MERAKI_SWITCHES = [
     "stackCableSku": "STACK-T1-50CM-M",
     "modularUplink": {
       "hasSlot": true,
-      "defaultModuleSku": "C9300-NM-8X",
+      "defaultModuleSku": "MA-MOD-8X10G",
       "supportedModules": [
-        "C9300-NM-8X",
-        "C9300-NM-4G",
-        "C9300-NM-2Q",
-        "C9300-NM-4M",
-        "C9300-NM-2Y-M",
         "MA-MOD-4X10G",
         "MA-MOD-8X10G",
         "MA-MOD-2X40G",
-        "C9300-NM-8X-M",
-        "C9300-NM-2Q-M",
-        "C9300-NM-BLANK"
+        "MA-MOD-BLANK"
       ]
     },
     "keyFeatures": [
@@ -4733,22 +4817,18 @@ const MERAKI_SWITCHES = [
     "image": "assets/images/products/meraki-ms390-24p.webp",
     "mountSku": "4PT-KIT-T2-M",
     "fanSku": "FAN-T2-M",
-    "psuSku": "PWR-C1-715WAC-P-M",
+    "psuSku": "MA-PWR-715WAC",
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_plus_10g": 8
     },
-    "defaultPsuSku": "PWR-C1-715WAC-P-M",
+    "defaultPsuSku": "MA-PWR-715WAC",
     "maxPsuBays": 2,
     "supportedPrimaryPsus": [
-      "PWR-C1-715WAC-P-M",
-      "PWR-C1-1100WAC-P-M-O",
+      "MA-PWR-715WAC",
       "MA-PWR-1100WAC"
     ],
     "supportedSecondaryPsus": [
-      "PWR-C1-350WAC-P-M",
-      "PWR-C1-715WAC-P-M",
-      "PWR-C1-1100WAC-P-M",
       "MA-PWR-350WAC",
       "MA-PWR-715WAC",
       "MA-PWR-1100WAC"
@@ -4816,19 +4896,12 @@ const MERAKI_SWITCHES = [
     "stackCableSku": "STACK-T1-50CM-M",
     "modularUplink": {
       "hasSlot": true,
-      "defaultModuleSku": "C9300-NM-8X",
+      "defaultModuleSku": "MA-MOD-8X10G",
       "supportedModules": [
-        "C9300-NM-8X",
-        "C9300-NM-4G",
-        "C9300-NM-2Q",
-        "C9300-NM-4M",
-        "C9300-NM-2Y-M",
         "MA-MOD-4X10G",
         "MA-MOD-8X10G",
         "MA-MOD-2X40G",
-        "C9300-NM-8X-M",
-        "C9300-NM-2Q-M",
-        "C9300-NM-BLANK"
+        "MA-MOD-BLANK"
       ]
     },
     "keyFeatures": [
@@ -4841,20 +4914,17 @@ const MERAKI_SWITCHES = [
     "image": "assets/images/products/meraki-ms390-24p.webp",
     "mountSku": "4PT-KIT-T2-M",
     "fanSku": "FAN-T2-M",
-    "psuSku": "PWR-C1-1100WAC-P-M",
+    "psuSku": "MA-PWR-1100WAC",
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_plus_10g": 8
     },
-    "defaultPsuSku": "PWR-C1-1100WAC-P-M",
+    "defaultPsuSku": "MA-PWR-1100WAC",
     "maxPsuBays": 2,
     "supportedPrimaryPsus": [
-      "PWR-C1-1100WAC-P-M"
+      "MA-PWR-1100WAC"
     ],
     "supportedSecondaryPsus": [
-      "PWR-C1-350WAC-P-M",
-      "PWR-C1-715WAC-P-M",
-      "PWR-C1-1100WAC-P-M",
       "MA-PWR-350WAC",
       "MA-PWR-715WAC",
       "MA-PWR-1100WAC"
@@ -4926,7 +4996,8 @@ const MERAKI_SWITCHES = [
       "supportedModules": [
         "MA-MOD-4X10G",
         "MA-MOD-8X10G",
-        "MA-MOD-2X40G"
+        "MA-MOD-2X40G",
+        "MA-MOD-BLANK"
       ]
     },
     "keyFeatures": [
@@ -4939,20 +5010,17 @@ const MERAKI_SWITCHES = [
     "image": "assets/images/products/meraki-ms390-24p.webp",
     "mountSku": "4PT-KIT-T2-M",
     "fanSku": "FAN-T2-M",
-    "psuSku": "PWR-C1-1100WAC-P-M",
+    "psuSku": "MA-PWR-1100WAC",
     "portsBreakdown": {
       "rj45_10g": 24,
       "sfp_plus_10g": 8
     },
-    "defaultPsuSku": "PWR-C1-1100WAC-P-M",
+    "defaultPsuSku": "MA-PWR-1100WAC",
     "maxPsuBays": 2,
     "supportedPrimaryPsus": [
-      "PWR-C1-1100WAC-P-M"
+      "MA-PWR-1100WAC"
     ],
     "supportedSecondaryPsus": [
-      "PWR-C1-350WAC-P-M",
-      "PWR-C1-715WAC-P-M",
-      "PWR-C1-1100WAC-P-M",
       "MA-PWR-350WAC",
       "MA-PWR-715WAC",
       "MA-PWR-1100WAC"
@@ -5018,19 +5086,12 @@ const MERAKI_SWITCHES = [
     "stackCableSku": "STACK-T1-50CM-M",
     "modularUplink": {
       "hasSlot": true,
-      "defaultModuleSku": "C9300-NM-8X",
+      "defaultModuleSku": "MA-MOD-8X10G",
       "supportedModules": [
-        "C9300-NM-8X",
-        "C9300-NM-4G",
-        "C9300-NM-2Q",
-        "C9300-NM-4M",
-        "C9300-NM-2Y-M",
         "MA-MOD-4X10G",
         "MA-MOD-8X10G",
         "MA-MOD-2X40G",
-        "C9300-NM-8X-M",
-        "C9300-NM-2Q-M",
-        "C9300-NM-BLANK"
+        "MA-MOD-BLANK"
       ]
     },
     "keyFeatures": [
@@ -5043,22 +5104,18 @@ const MERAKI_SWITCHES = [
     "image": "assets/images/products/meraki-ms390-48p.webp",
     "mountSku": "4PT-KIT-T2-M",
     "fanSku": "FAN-T2-M",
-    "psuSku": "PWR-C1-715WAC-P-M",
+    "psuSku": "MA-PWR-715WAC",
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_plus_10g": 8
     },
-    "defaultPsuSku": "PWR-C1-715WAC-P-M",
+    "defaultPsuSku": "MA-PWR-715WAC",
     "maxPsuBays": 2,
     "supportedPrimaryPsus": [
-      "PWR-C1-715WAC-P-M",
-      "PWR-C1-1100WAC-P-M-O",
+      "MA-PWR-715WAC",
       "MA-PWR-1100WAC"
     ],
     "supportedSecondaryPsus": [
-      "PWR-C1-350WAC-P-M",
-      "PWR-C1-715WAC-P-M",
-      "PWR-C1-1100WAC-P-M",
       "MA-PWR-350WAC",
       "MA-PWR-715WAC",
       "MA-PWR-1100WAC"
@@ -5126,19 +5183,12 @@ const MERAKI_SWITCHES = [
     "stackCableSku": "STACK-T1-50CM-M",
     "modularUplink": {
       "hasSlot": true,
-      "defaultModuleSku": "C9300-NM-8X",
+      "defaultModuleSku": "MA-MOD-8X10G",
       "supportedModules": [
-        "C9300-NM-8X",
-        "C9300-NM-4G",
-        "C9300-NM-2Q",
-        "C9300-NM-4M",
-        "C9300-NM-2Y-M",
         "MA-MOD-4X10G",
         "MA-MOD-8X10G",
         "MA-MOD-2X40G",
-        "C9300-NM-8X-M",
-        "C9300-NM-2Q-M",
-        "C9300-NM-BLANK"
+        "MA-MOD-BLANK"
       ]
     },
     "keyFeatures": [
@@ -5151,20 +5201,17 @@ const MERAKI_SWITCHES = [
     "image": "assets/images/products/meraki-ms390-48p.webp",
     "mountSku": "4PT-KIT-T2-M",
     "fanSku": "FAN-T2-M",
-    "psuSku": "PWR-C1-1100WAC-P-M",
+    "psuSku": "MA-PWR-1100WAC",
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_plus_10g": 8
     },
-    "defaultPsuSku": "PWR-C1-1100WAC-P-M",
+    "defaultPsuSku": "MA-PWR-1100WAC",
     "maxPsuBays": 2,
     "supportedPrimaryPsus": [
-      "PWR-C1-1100WAC-P-M"
+      "MA-PWR-1100WAC"
     ],
     "supportedSecondaryPsus": [
-      "PWR-C1-350WAC-P-M",
-      "PWR-C1-715WAC-P-M",
-      "PWR-C1-1100WAC-P-M",
       "MA-PWR-350WAC",
       "MA-PWR-715WAC",
       "MA-PWR-1100WAC"
@@ -5236,7 +5283,8 @@ const MERAKI_SWITCHES = [
       "supportedModules": [
         "MA-MOD-4X10G",
         "MA-MOD-8X10G",
-        "MA-MOD-2X40G"
+        "MA-MOD-2X40G",
+        "MA-MOD-BLANK"
       ]
     },
     "keyFeatures": [
@@ -5249,21 +5297,18 @@ const MERAKI_SWITCHES = [
     "image": "assets/images/products/meraki-ms390-48p.webp",
     "mountSku": "4PT-KIT-T2-M",
     "fanSku": "FAN-T2-M",
-    "psuSku": "PWR-C1-1100WAC-P-M",
+    "psuSku": "MA-PWR-1100WAC",
     "portsBreakdown": {
       "rj45_2_5g": 36,
       "rj45_10g": 12,
       "sfp_plus_10g": 8
     },
-    "defaultPsuSku": "PWR-C1-1100WAC-P-M",
+    "defaultPsuSku": "MA-PWR-1100WAC",
     "maxPsuBays": 2,
     "supportedPrimaryPsus": [
-      "PWR-C1-1100WAC-P-M"
+      "MA-PWR-1100WAC"
     ],
     "supportedSecondaryPsus": [
-      "PWR-C1-350WAC-P-M",
-      "PWR-C1-715WAC-P-M",
-      "PWR-C1-1100WAC-P-M",
       "MA-PWR-350WAC",
       "MA-PWR-715WAC",
       "MA-PWR-1100WAC"
@@ -5335,7 +5380,8 @@ const MERAKI_SWITCHES = [
       "supportedModules": [
         "MA-MOD-4X10G",
         "MA-MOD-8X10G",
-        "MA-MOD-2X40G"
+        "MA-MOD-2X40G",
+        "MA-MOD-BLANK"
       ]
     },
     "keyFeatures": [
@@ -5348,20 +5394,17 @@ const MERAKI_SWITCHES = [
     "image": "assets/images/products/meraki-ms390-48p.webp",
     "mountSku": "4PT-KIT-T2-M",
     "fanSku": "FAN-T2-M",
-    "psuSku": "PWR-C1-1100WAC-P-M",
+    "psuSku": "MA-PWR-1100WAC",
     "portsBreakdown": {
       "rj45_5g": 48,
       "sfp_plus_10g": 8
     },
-    "defaultPsuSku": "PWR-C1-1100WAC-P-M",
+    "defaultPsuSku": "MA-PWR-1100WAC",
     "maxPsuBays": 2,
     "supportedPrimaryPsus": [
-      "PWR-C1-1100WAC-P-M"
+      "MA-PWR-1100WAC"
     ],
     "supportedSecondaryPsus": [
-      "PWR-C1-350WAC-P-M",
-      "PWR-C1-715WAC-P-M",
-      "PWR-C1-1100WAC-P-M",
       "MA-PWR-350WAC",
       "MA-PWR-715WAC",
       "MA-PWR-1100WAC"

@@ -516,7 +516,8 @@ const AMG_SWITCHES = [
       "rj45_1g": 24,
       "sfp_plus_10g": 4
     },
-    "poeStandard": "802.3at"
+    "poeStandard": "802.3at",
+    "dualPsusIncluded": true
   },
   {
     "id": "amg-510-48gat-4xs",
@@ -642,7 +643,8 @@ const AMG_SWITCHES = [
       "sfp_1g": 24,
       "rj45_1g": 4,
       "sfp_plus_10g": 4
-    }
+    },
+    "dualPsusIncluded": true
   },
   {
     "id": "amg-570-4g-2s",
@@ -2083,7 +2085,8 @@ const AMG_SWITCHES = [
       "rj45_1g": 24,
       "sfp_plus_10g": 4
     },
-    "poeStandard": "802.3at"
+    "poeStandard": "802.3at",
+    "dualPsusIncluded": true
   },
   {
     "id": "amg-560-24gat-4s-rp-ad",
@@ -2148,7 +2151,8 @@ const AMG_SWITCHES = [
       "rj45_1g": 24,
       "sfp_1g": 4
     },
-    "poeStandard": "802.3at"
+    "poeStandard": "802.3at",
+    "dualPsusIncluded": true
   },
   {
     "id": "amg-350-2g-2s",
@@ -2972,9 +2976,9 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_2_5g": 6,
       "sfp_plus_10g": 4
-    }
-  }
-,
+    },
+    "dualPsusIncluded": true
+  },
   {
     "id": "amg-350-5g-2s",
     "vendor": "AMG",

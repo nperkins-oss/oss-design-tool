@@ -39,9 +39,8 @@ const UPS_PDU_DATABASE = [
       "SSH"
     ],
     "compatibleAccessories": [
-      "USP-RPS Redundant Power System",
-      "LiFePO4 Backup Battery Module",
-      "2U Four-Post Rack Rails"
+      "USP-RPS",
+      "USP-Cable"
     ],
     "requiredLicenses": "None (Included UniFi OS)",
     "internalRuntimeFullLoad": 9,
@@ -64,7 +63,10 @@ const UPS_PDU_DATABASE = [
     "image": "assets/images/products/unifi_ups_2u_pro.webp",
     "plugType": "NEMA 5-20P (120V 20A)",
     "acOutletsCount": 8,
-    "portCount": 8
+    "portCount": 8,
+    "includedAccessories": [
+      "2U Four-Post Rack Rails"
+    ]
   },
   {
     "id": "unifi-usw-mission-critical",
@@ -101,9 +103,7 @@ const UPS_PDU_DATABASE = [
     "managementProtocols": [
       "UniFi Network Application"
     ],
-    "compatibleAccessories": [
-      "External 48V Battery Connector"
-    ],
+    "compatibleAccessories": [],
     "requiredLicenses": "None (Included UniFi OS)",
     "internalRuntimeFullLoad": 12,
     "internalRuntimeHalfLoad": 35,
@@ -124,7 +124,10 @@ const UPS_PDU_DATABASE = [
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi UPS PoE Switch - Tech Specs.pdf",
     "image": "assets/images/products/unifi_usw_mission_critical.webp",
     "acOutletsCount": 2,
-    "portCount": 9
+    "portCount": 9,
+    "includedAccessories": [
+      "External 48V Battery Connector"
+    ]
   },
   {
     "id": "unifi-usp-rps",
@@ -399,15 +402,18 @@ const UPS_PDU_DATABASE = [
       "Telnet/SSH"
     ],
     "compatibleAccessories": [
-      "SMX120RMBP2U (External Battery Pack)",
-      "AP9335T (Temperature Probe)",
-      "2U Rail Kit Included"
+      "SMX120RMBP2U",
+      "AP9335T",
+      "AP9335TH"
     ],
     "requiredLicenses": "None",
     "phase": "Single Phase",
     "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS X SMX3000RMLV2UNC - Datasheet.pdf",
     "image": "assets/images/products/apc_smx3000rmlv2unc.webp",
-    "acOutletsCount": 7
+    "acOutletsCount": 7,
+    "includedAccessories": [
+      "2U Rail Kit Included"
+    ]
   },
   {
     "id": "apc-smt1500rm2uc",
@@ -462,11 +468,13 @@ const UPS_PDU_DATABASE = [
       "SNMP via Optional NMC (AP9641)"
     ],
     "compatibleAccessories": [
-      "AP9641 (Network Management Card 3)",
-      "2U Rail Kit Included"
+      "AP9641"
     ],
     "requiredLicenses": "None",
-    "phase": "Single Phase"
+    "phase": "Single Phase",
+    "includedAccessories": [
+      "2U Rail Kit Included"
+    ]
   },
   {
     "id": "tripplite-su5000rt",
@@ -538,9 +546,9 @@ const UPS_PDU_DATABASE = [
       "Modbus-TCP"
     ],
     "compatibleAccessories": [
-      "BP192V12-3U (External Battery Pack)",
-      "WEBCARDLXE (Network Card)",
-      "ENVIROSENSE (Temp/Humidity)"
+      "BP192V12-3U",
+      "WEBCARDLXE",
+      "E2MT"
     ],
     "requiredLicenses": "None",
     "phase": "Single Phase",
@@ -612,8 +620,8 @@ const UPS_PDU_DATABASE = [
       "Modbus-TCP"
     ],
     "compatibleAccessories": [
-      "BP192V12-3U (External Battery Pack)",
-      "WEBCARDLXE (Network Card)"
+      "BP192V12-3U",
+      "WEBCARDLXE"
     ],
     "requiredLicenses": "None",
     "phase": "Single Phase",
@@ -675,12 +683,13 @@ const UPS_PDU_DATABASE = [
       "HID USB",
       "DB9 Serial"
     ],
-    "compatibleAccessories": [
+    "compatibleAccessories": [],
+    "requiredLicenses": "None",
+    "phase": "Single Phase",
+    "includedAccessories": [
       "PowerAlert Software",
       "2U Mounting Brackets"
-    ],
-    "requiredLicenses": "None",
-    "phase": "Single Phase"
+    ]
   },
   {
     "id": "tripplite-smart2200rm2u",
@@ -744,12 +753,14 @@ const UPS_PDU_DATABASE = [
       "USB/Serial"
     ],
     "compatibleAccessories": [
-      "WEBCARDLXE (Network Card)",
-      "4-Post Rail Kit Included"
+      "WEBCARDLXE"
     ],
     "requiredLicenses": "None",
     "phase": "Single Phase",
-    "acOutletsCount": 8
+    "acOutletsCount": 8,
+    "includedAccessories": [
+      "4-Post Rail Kit Included"
+    ]
   },
   {
     "id": "tripplite-smart1000rm2un",
@@ -809,11 +820,13 @@ const UPS_PDU_DATABASE = [
       "SSH/Telnet"
     ],
     "compatibleAccessories": [
-      "ENVIROSENSE (Temp/Humidity Probe)",
-      "4-Post Rail Kit Included"
+      "E2MT"
     ],
     "requiredLicenses": "None",
-    "phase": "Single Phase"
+    "phase": "Single Phase",
+    "includedAccessories": [
+      "4-Post Rail Kit Included"
+    ]
   },
   {
     "id": "tripplite-smart3000rm2u",
@@ -877,8 +890,7 @@ const UPS_PDU_DATABASE = [
       "USB/Serial"
     ],
     "compatibleAccessories": [
-      "BP48V24-2U (Battery Pack)",
-      "WEBCARDLXE (Network Card)"
+      "WEBCARDLXE"
     ],
     "requiredLicenses": "None",
     "phase": "Single Phase"
@@ -942,12 +954,13 @@ const UPS_PDU_DATABASE = [
     "managementProtocols": [
       "HID USB"
     ],
-    "compatibleAccessories": [
-      "USB HID Shutdown Cable Included"
-    ],
+    "compatibleAccessories": [],
     "requiredLicenses": "None",
     "phase": "Single Phase",
-    "acOutletsCount": 8
+    "acOutletsCount": 8,
+    "includedAccessories": [
+      "USB HID Shutdown Cable Included"
+    ]
   },
   {
     "id": "tripplite-avrx550ua",
@@ -1008,12 +1021,13 @@ const UPS_PDU_DATABASE = [
     "managementProtocols": [
       "HID USB"
     ],
-    "compatibleAccessories": [
-      "USB HID Cable Included"
-    ],
+    "compatibleAccessories": [],
     "requiredLicenses": "None",
     "phase": "Single Phase",
-    "acOutletsCount": 8
+    "acOutletsCount": 8,
+    "includedAccessories": [
+      "USB HID Cable Included"
+    ]
   },
   {
     "id": "tripplite-avrx750ua",
@@ -1074,12 +1088,13 @@ const UPS_PDU_DATABASE = [
     "managementProtocols": [
       "HID USB"
     ],
-    "compatibleAccessories": [
-      "USB HID Cable Included"
-    ],
+    "compatibleAccessories": [],
     "requiredLicenses": "None",
     "phase": "Single Phase",
-    "acOutletsCount": 8
+    "acOutletsCount": 8,
+    "includedAccessories": [
+      "USB HID Cable Included"
+    ]
   },
   {
     "id": "tripplite-su1500rt",
@@ -1140,7 +1155,7 @@ const UPS_PDU_DATABASE = [
       "USB/Serial"
     ],
     "compatibleAccessories": [
-      "BP48V24-2U (Battery Pack)",
+      "BP48V24-2U",
       "WEBCARDLXE"
     ],
     "requiredLicenses": "None",
@@ -1209,12 +1224,14 @@ const UPS_PDU_DATABASE = [
       "USB/Serial"
     ],
     "compatibleAccessories": [
-      "BP72VRM2U (72V External Battery Pack)",
-      "WEBCARDLXE (HTML5 Network Card)",
-      "4-Post Rail Kit Included"
+      "BP72VRM2U",
+      "WEBCARDLXE"
     ],
     "requiredLicenses": "None",
-    "phase": "Single Phase"
+    "phase": "Single Phase",
+    "includedAccessories": [
+      "4-Post Rail Kit Included"
+    ]
   },
   {
     "id": "tripplite-su3000rt",
@@ -1279,11 +1296,16 @@ const UPS_PDU_DATABASE = [
       "USB/Serial"
     ],
     "compatibleAccessories": [
-      "BP72VRM2U (Battery Pack)",
-      "WEBCARDLXE"
+      "BP72VRM2U",
+      "WEBCARDLXE",
+      "BP72V18-2US"
     ],
     "requiredLicenses": "None",
-    "phase": "Single Phase"
+    "phase": "Single Phase",
+    "compatibleEbpModels": [
+      "BP72VRM2U",
+      "BP72V18-2US"
+    ]
   },
   {
     "id": "apc-surt5000xli",
@@ -1345,11 +1367,13 @@ const UPS_PDU_DATABASE = [
       "Telnet/SSH"
     ],
     "compatibleAccessories": [
-      "SURT192XLBP (Battery Pack)",
-      "Rail Kit Included"
+      "SURT192XLBP"
     ],
     "requiredLicenses": "None",
-    "phase": "Single Phase"
+    "phase": "Single Phase",
+    "includedAccessories": [
+      "Rail Kit Included"
+    ]
   },
   {
     "id": "apc-surt5000rmxlt",
@@ -1411,12 +1435,14 @@ const UPS_PDU_DATABASE = [
       "Telnet/SSH"
     ],
     "compatibleAccessories": [
-      "SURT192XLBP (Battery Pack)",
-      "Rail Kit Included"
+      "SURT192XLBP"
     ],
     "requiredLicenses": "None",
     "phase": "Single Phase",
-    "acOutletsCount": 4
+    "acOutletsCount": 4,
+    "includedAccessories": [
+      "Rail Kit Included"
+    ]
   },
   {
     "id": "apc-smt750i",
@@ -1471,7 +1497,7 @@ const UPS_PDU_DATABASE = [
       "USB / Serial"
     ],
     "compatibleAccessories": [
-      "AP9641 (Optional NMC3)"
+      "AP9641"
     ],
     "requiredLicenses": "None",
     "phase": "Single Phase"
@@ -1529,7 +1555,7 @@ const UPS_PDU_DATABASE = [
       "USB / Serial"
     ],
     "compatibleAccessories": [
-      "AP9641 (Optional NMC3)"
+      "AP9641"
     ],
     "requiredLicenses": "None",
     "phase": "Single Phase"
@@ -1592,12 +1618,14 @@ const UPS_PDU_DATABASE = [
       "SNMP via Optional NMC (AP9641)"
     ],
     "compatibleAccessories": [
-      "AP9641 (NMC3)",
-      "2U Rail Kit Included"
+      "AP9641"
     ],
     "requiredLicenses": "None",
     "phase": "Single Phase",
-    "acOutletsCount": 8
+    "acOutletsCount": 8,
+    "includedAccessories": [
+      "2U Rail Kit Included"
+    ]
   },
   {
     "id": "apc-smt3000rm2u",
@@ -1656,14 +1684,16 @@ const UPS_PDU_DATABASE = [
       "SNMP via Optional NMC (AP9641)"
     ],
     "compatibleAccessories": [
-      "AP9641 (NMC3)",
-      "2U Rail Kit Included"
+      "AP9641"
     ],
     "requiredLicenses": "None",
     "phase": "Single Phase",
     "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS SMT3000RM2U - Datasheet.pdf",
     "image": "assets/images/products/apc_smt3000rm2u.webp",
-    "acOutletsCount": 8
+    "acOutletsCount": 8,
+    "includedAccessories": [
+      "2U Rail Kit Included"
+    ]
   },
   {
     "id": "tripplite-su3000lcd2uhv",
@@ -1728,11 +1758,16 @@ const UPS_PDU_DATABASE = [
       "USB/Serial"
     ],
     "compatibleAccessories": [
-      "BP72VRM2U (Battery Pack)",
-      "WEBCARDLXE"
+      "BP72VRM2U",
+      "WEBCARDLXE",
+      "BP72V18-2US"
     ],
     "requiredLicenses": "None",
-    "phase": "Single Phase"
+    "phase": "Single Phase",
+    "compatibleEbpModels": [
+      "BP72VRM2U",
+      "BP72V18-2US"
+    ]
   },
   {
     "id": "tripplite-su5000rtf",
@@ -1803,13 +1838,15 @@ const UPS_PDU_DATABASE = [
       "SSH/Telnet"
     ],
     "compatibleAccessories": [
-      "BP192V12-3U (Battery Pack)",
-      "Step-Down Transformer Included",
-      "Rail Kits Included"
+      "BP192V12-3U"
     ],
     "requiredLicenses": "None",
     "phase": "Single Phase",
-    "acOutletsCount": 15
+    "acOutletsCount": 15,
+    "includedAccessories": [
+      "Step-Down Transformer Included",
+      "Rail Kits Included"
+    ]
   },
   {
     "id": "apc-smx3000rmhv2u-us",
@@ -1871,8 +1908,8 @@ const UPS_PDU_DATABASE = [
       "USB / Serial"
     ],
     "compatibleAccessories": [
-      "SMX120RMBP2U (Battery Pack)",
-      "AP9641 (NMC3)"
+      "SMX120RMBP2U",
+      "AP9641"
     ],
     "requiredLicenses": "None",
     "phase": "Single Phase",
@@ -1943,8 +1980,8 @@ const UPS_PDU_DATABASE = [
       "REST API"
     ],
     "compatibleAccessories": [
-      "5PXEBM48RTG2 (Battery Pack)",
-      "EMPDT1H1C2 (Temp/Humidity Probe)"
+      "5PXEBM48RTG2",
+      "EMPDT1H1C2"
     ],
     "requiredLicenses": "None",
     "phase": "Single Phase"
@@ -2014,11 +2051,13 @@ const UPS_PDU_DATABASE = [
       "REST API"
     ],
     "compatibleAccessories": [
-      "9PXEBM72RT-L (Battery Pack)",
-      "4-Post Rail Kit Included"
+      "9PXEBM72RT-L"
     ],
     "requiredLicenses": "None",
-    "phase": "Single Phase"
+    "phase": "Single Phase",
+    "includedAccessories": [
+      "4-Post Rail Kit Included"
+    ]
   },
   {
     "id": "tripplite-smart2200rmxl2u",
@@ -2084,7 +2123,7 @@ const UPS_PDU_DATABASE = [
       "USB/Serial"
     ],
     "compatibleAccessories": [
-      "BP48V24-2U (Battery Pack)",
+      "BP48V24-2U",
       "WEBCARDLXE"
     ],
     "requiredLicenses": "None",
@@ -2149,11 +2188,11 @@ const UPS_PDU_DATABASE = [
       "MQTT"
     ],
     "compatibleAccessories": [
-      "5PXEBM48RTG2 (Battery Pack)",
-      "NETWORK-M2 (Gigabit Network Card)",
-      "EMPDT1H1C2 (Temp/Humidity Probe)",
-      "RK2PC (2-Post Rail Kit)",
-      "PDUB15 (Maintenance Bypass PDU)"
+      "5PXEBM48RTG2",
+      "NETWORK-M2",
+      "EMPDT1H1C2",
+      "RK2PC",
+      "PDUB15"
     ],
     "requiredLicenses": "None",
     "phase": "Single Phase",
@@ -2219,11 +2258,11 @@ const UPS_PDU_DATABASE = [
       "MQTT"
     ],
     "compatibleAccessories": [
-      "5PXEBM48RTG2 (Battery Pack)",
-      "EMPDT1H1C2 (Temp/Humidity Probe)",
-      "RK2PC (2-Post Rail Kit)",
-      "PDUB15 (Maintenance Bypass PDU)",
-      "IPM-OPTIMIZE-1Y (Software License)"
+      "5PXEBM48RTG2",
+      "EMPDT1H1C2",
+      "RK2PC",
+      "PDUB15",
+      "IPM-OPTIMIZE-1Y"
     ],
     "requiredLicenses": "None",
     "phase": "Single Phase",
@@ -2293,9 +2332,9 @@ const UPS_PDU_DATABASE = [
       "MQTT"
     ],
     "compatibleAccessories": [
-      "5PXEBM72RTG2 (72V External Battery Module)",
-      "EMPDT1H1C2 (Temp/Humidity Probe)",
-      "RK2PC (2-Post Rail Kit)"
+      "5PXEBM72RTG2",
+      "EMPDT1H1C2",
+      "RK2PC"
     ],
     "requiredLicenses": "None",
     "phase": "Single Phase",
@@ -2361,10 +2400,11 @@ const UPS_PDU_DATABASE = [
       "MQTT"
     ],
     "compatibleAccessories": [
-      "NETWORK-M2 (Gigabit Network Card)",
-      "EMPDT1H1C2 (Temp/Humidity Probe)",
-      "RK2PC (2-Post Rail Kit)",
-      "PDUB15 (Maintenance Bypass PDU)"
+      "9PXEBM48RT",
+      "NETWORK-M2",
+      "EMPDT1H1C2",
+      "RK2PC",
+      "PDUB15"
     ],
     "requiredLicenses": "None",
     "phase": "Single Phase",
@@ -2434,10 +2474,11 @@ const UPS_PDU_DATABASE = [
       "MQTT"
     ],
     "compatibleAccessories": [
-      "NETWORK-M2 (Gigabit Network Card)",
-      "EMPDT1H1C2 (Temp/Humidity Probe)",
-      "RK2PC (2-Post Rail Kit)",
-      "PDUB20 (Maintenance Bypass PDU)"
+      "9PXEBM72RT",
+      "NETWORK-M2",
+      "EMPDT1H1C2",
+      "RK2PC",
+      "PDUB20"
     ],
     "requiredLicenses": "None",
     "phase": "Single Phase",
@@ -2507,10 +2548,11 @@ const UPS_PDU_DATABASE = [
       "MQTT"
     ],
     "compatibleAccessories": [
-      "NETWORK-M2 (Gigabit Network Card)",
-      "EMPDT1H1C2 (Temp/Humidity Probe)",
-      "MBP3000 (Maintenance Bypass PDU)",
-      "RK2PC (2-Post Rail Kit)"
+      "9PXEBM72RT",
+      "NETWORK-M2",
+      "EMPDT1H1C2",
+      "MBP3000",
+      "RK2PC"
     ],
     "requiredLicenses": "None",
     "phase": "Single Phase",
@@ -2549,15 +2591,16 @@ const UPS_PDU_DATABASE = [
       "Daisy-chain connector allows multiple battery packs to be added in parallel",
       "3U 19-inch rackmount chassis with included mounting hardware"
     ],
-    "compatibleAccessories": [
-      "Heavy-Duty DC Interconnect Cable Included",
-      "3U Rackmount Rail Kit Included"
-    ],
+    "compatibleAccessories": [],
     "requiredLicenses": "None",
     "compatibleUps": [
       "SU5000RT",
       "SU5000RTF",
       "SU6000RT"
+    ],
+    "includedAccessories": [
+      "Heavy-Duty DC Interconnect Cable Included",
+      "3U Rackmount Rail Kit Included"
     ]
   },
   {
@@ -2592,15 +2635,16 @@ const UPS_PDU_DATABASE = [
       "Multi-pack daisy-chain support for extended multi-hour runtime",
       "2U rackmount form factor with front handles"
     ],
-    "compatibleAccessories": [
-      "Heavy-Duty DC Interconnect Cable Included",
-      "2U Rackmount Rail Kit Included"
-    ],
+    "compatibleAccessories": [],
     "requiredLicenses": "None",
     "compatibleUps": [
       "SU2200RT",
       "SU3000RT",
       "SU3000LCD2UHV"
+    ],
+    "includedAccessories": [
+      "Heavy-Duty DC Interconnect Cable Included",
+      "2U Rackmount Rail Kit Included"
     ]
   },
   {
@@ -2634,14 +2678,15 @@ const UPS_PDU_DATABASE = [
       "Hot-swappable installation without taking connected loads offline",
       "2U rackmount / tower versatile form factor"
     ],
-    "compatibleAccessories": [
-      "Heavy-Duty DC Interconnect Cable Included",
-      "2U Rackmount Rail Kit Included"
-    ],
+    "compatibleAccessories": [],
     "requiredLicenses": "None",
     "compatibleUps": [
       "SMART2200RMXL2U",
       "SU1500RT"
+    ],
+    "includedAccessories": [
+      "Heavy-Duty DC Interconnect Cable Included",
+      "2U Rackmount Rail Kit Included"
     ]
   },
   {
@@ -2675,14 +2720,15 @@ const UPS_PDU_DATABASE = [
       "Scalable daisy-chain architecture",
       "2U rackmount chassis"
     ],
-    "compatibleAccessories": [
-      "Heavy-Duty DC Interconnect Cable Included",
-      "2U Rackmount Rail Kit Included"
-    ],
+    "compatibleAccessories": [],
     "requiredLicenses": "None",
     "compatibleUps": [
       "SU3000RT",
       "SU3000LCD2UHV"
+    ],
+    "includedAccessories": [
+      "Heavy-Duty DC Interconnect Cable Included",
+      "2U Rackmount Rail Kit Included"
     ]
   },
   {
@@ -2710,10 +2756,7 @@ const UPS_PDU_DATABASE = [
       "Adds up to 85 min runtime at 1000W load per pack",
       "2U rack/tower convertible chassis"
     ],
-    "compatibleAccessories": [
-      "Heavy-Duty DC Interconnect Cable Included",
-      "2U Rackmount Rail Kit Included"
-    ],
+    "compatibleAccessories": [],
     "requiredLicenses": "None",
     "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS X SMX3000RMLV2UNC - Datasheet.pdf",
     "image": "assets/images/products/apc_smx3000rmlv2unc.webp",
@@ -2724,6 +2767,10 @@ const UPS_PDU_DATABASE = [
     "compatibleWith": [
       "SMX3000RMLV2UNC",
       "SMX3000RMHV2U-US"
+    ],
+    "includedAccessories": [
+      "Heavy-Duty DC Interconnect Cable Included",
+      "2U Rackmount Rail Kit Included"
     ]
   },
   {
@@ -2751,10 +2798,7 @@ const UPS_PDU_DATABASE = [
       "Hot-swappable dual battery cartridge modules within 3U frame",
       "Designed for high-density 5kVA / 6kVA datacenter deployments"
     ],
-    "compatibleAccessories": [
-      "Heavy-Duty DC Interconnect Cable Included",
-      "3U Rackmount Rail Kit Included"
-    ],
+    "compatibleAccessories": [],
     "requiredLicenses": "None",
     "compatibleUps": [
       "SURT5000XLI",
@@ -2763,6 +2807,10 @@ const UPS_PDU_DATABASE = [
     "compatibleWith": [
       "SURT5000XLI",
       "SURT5000RMXLT"
+    ],
+    "includedAccessories": [
+      "Heavy-Duty DC Interconnect Cable Included",
+      "3U Rackmount Rail Kit Included"
     ]
   },
   {
@@ -2792,10 +2840,7 @@ const UPS_PDU_DATABASE = [
       "Up to 4 EBMs can be connected for hours of extended runtime",
       "2U rackmount with included rail kits"
     ],
-    "compatibleAccessories": [
-      "Heavy-Duty DC Interconnect Cable Included",
-      "2U Rackmount Rail Kit Included"
-    ],
+    "compatibleAccessories": [],
     "requiredLicenses": "None",
     "compatibleUps": [
       "5PX1500RTG2",
@@ -2806,6 +2851,10 @@ const UPS_PDU_DATABASE = [
       "5PX1500RTG2",
       "5PX1500RTNG2",
       "5PX2000RTNG2"
+    ],
+    "includedAccessories": [
+      "Heavy-Duty DC Interconnect Cable Included",
+      "2U Rackmount Rail Kit Included"
     ]
   },
   {
@@ -2838,13 +2887,14 @@ const UPS_PDU_DATABASE = [
       "Hot-swappable daisy-chain support up to 4 EBMs with 4-post rail kit included",
       "5-year full replacement factory warranty"
     ],
-    "compatibleAccessories": [
-      "Heavy-Duty DC Interconnect Cable Included",
-      "2U Rackmount Rail Kit Included"
-    ],
+    "compatibleAccessories": [],
     "requiredLicenses": "None",
     "compatibleUps": [
       "9PX3000GRT-L"
+    ],
+    "includedAccessories": [
+      "Heavy-Duty DC Interconnect Cable Included",
+      "2U Rackmount Rail Kit Included"
     ]
   },
   {
@@ -2878,13 +2928,15 @@ const UPS_PDU_DATABASE = [
       "2U rackmount with included 4-post rail kit"
     ],
     "compatibleAccessories": [
-      "Heavy-Duty DC Interconnect Cable Included",
-      "2U Rackmount Rail Kit Included",
-      "RK2PC (2-Post Rail Kit)"
+      "RK2PC"
     ],
     "requiredLicenses": "None",
     "compatibleUps": [
       "5PX3000RTNG2"
+    ],
+    "includedAccessories": [
+      "Heavy-Duty DC Interconnect Cable Included",
+      "2U Rackmount Rail Kit Included"
     ]
   },
   {
@@ -2918,13 +2970,15 @@ const UPS_PDU_DATABASE = [
       "2U rackmount / tower versatile chassis with 4-post rail kit included"
     ],
     "compatibleAccessories": [
-      "Heavy-Duty DC Interconnect Cable Included",
-      "2U Rackmount Rail Kit Included",
-      "RK2PC (2-Post Rail Kit)"
+      "RK2PC"
     ],
     "requiredLicenses": "None",
     "compatibleUps": [
       "9PX1500RT"
+    ],
+    "includedAccessories": [
+      "Heavy-Duty DC Interconnect Cable Included",
+      "2U Rackmount Rail Kit Included"
     ]
   },
   {
@@ -2959,14 +3013,16 @@ const UPS_PDU_DATABASE = [
       "2U rackmount / tower installation with 4-post rail kit included"
     ],
     "compatibleAccessories": [
-      "Heavy-Duty DC Interconnect Cable Included",
-      "2U Rackmount Rail Kit Included",
-      "RK2PC (2-Post Rail Kit)"
+      "RK2PC"
     ],
     "requiredLicenses": "None",
     "compatibleUps": [
       "9PX2000RT",
       "9PX3000RT"
+    ],
+    "includedAccessories": [
+      "Heavy-Duty DC Interconnect Cable Included",
+      "2U Rackmount Rail Kit Included"
     ]
   },
   {
@@ -3014,8 +3070,8 @@ const UPS_PDU_DATABASE = [
     "depthInches": 4.25,
     "weightLbs": 5,
     "compatibleAccessories": [
-      "AP9335T (Temperature Sensor)",
-      "Toolless Horizontal Mounting Brackets"
+      "AP9335T",
+      "AP9335TH"
     ],
     "requiredLicenses": "None (Embedded Network Management Card)",
     "description": "1U switched rack power distribution unit (PDU) with 8 individually controllable NEMA 5-15R outlets. Enables remote power cycling, rebooting of locked switches, and outlet sequencing.",
@@ -3025,7 +3081,10 @@ const UPS_PDU_DATABASE = [
       "Network-manageable via HTTPS Web GUI, SNMP v1/v2c/v3, and SSH/CLI",
       "1U horizontal rackmount steel chassis (4.25\" depth) with user-defined power-up sequencing"
     ],
-    "acOutletsCount": 8
+    "acOutletsCount": 8,
+    "includedAccessories": [
+      "Toolless Horizontal Mounting Brackets"
+    ]
   },
   {
     "id": "apc-ap7902b",
@@ -3071,8 +3130,8 @@ const UPS_PDU_DATABASE = [
     "depthInches": 10,
     "weightLbs": 15.1,
     "compatibleAccessories": [
-      "AP9335T (Temperature Probe)",
-      "Locking Power Cords"
+      "AP9335T",
+      "AP9335TH"
     ],
     "requiredLicenses": "None (Embedded NMC)",
     "description": "2U high-capacity 30A 120V switched rack PDU delivering 2.88kW to 16 individually controlled NEMA 5-20R outlets. Ideal for dense PoE switch stacks and multi-server racks.",
@@ -3082,7 +3141,10 @@ const UPS_PDU_DATABASE = [
       "Dual 20A branch circuit breakers for overload protection",
       "Remote individual outlet power cycling and user-defined power-up sequencing"
     ],
-    "acOutletsCount": 16
+    "acOutletsCount": 16,
+    "includedAccessories": [
+      "Locking Power Cords"
+    ]
   },
   {
     "id": "apc-ap7911a",
@@ -3128,8 +3190,8 @@ const UPS_PDU_DATABASE = [
     "depthInches": 10,
     "weightLbs": 15.1,
     "compatibleAccessories": [
-      "AP9335T (Temperature Probe)",
-      "Locking IEC Power Cords"
+      "AP9335T",
+      "AP9335TH"
     ],
     "requiredLicenses": "None (Embedded NMC)",
     "description": "2U 208V 30A switched rack PDU with 16 individually controllable IEC 60320 C13 outlets, NEMA L6-30P locking input (4.99kW continuous capacity), and dual-bank digital LED load meter.",
@@ -3139,7 +3201,10 @@ const UPS_PDU_DATABASE = [
       "Local digital LED current meter + remote outlet rebooting via SNMPv3 and HTTPS",
       "User-configurable power sequencing prevents inrush breaker trips"
     ],
-    "acOutletsCount": 16
+    "acOutletsCount": 16,
+    "includedAccessories": [
+      "Locking IEC Power Cords"
+    ]
   },
   {
     "id": "apc-ap8841",
@@ -3189,9 +3254,7 @@ const UPS_PDU_DATABASE = [
     "depthInches": 1.73,
     "weightLbs": 15.08,
     "compatibleAccessories": [
-      "AP9335TH (Temp & Humidity Sensor)",
-      "Locking IEC Power Cords",
-      "Toolless Mounting Pegs"
+      "AP9335TH"
     ],
     "requiredLicenses": "None",
     "description": "Zero-U vertical metered 2G rack PDU providing real-time remote monitoring of connected loads with user-defined alarms to warn of potential circuit overloads.",
@@ -3203,7 +3266,11 @@ const UPS_PDU_DATABASE = [
     ],
     "datasheetPath": "Datasheets/Infrastructure/APC/APC AP8841 Rack PDU 2G - Datasheet.pdf",
     "image": "assets/images/products/apc_ap8841.webp",
-    "acOutletsCount": 42
+    "acOutletsCount": 42,
+    "includedAccessories": [
+      "Locking IEC Power Cords",
+      "Toolless Mounting Pegs"
+    ]
   },
   {
     "id": "apc-ap8941",
@@ -3254,9 +3321,7 @@ const UPS_PDU_DATABASE = [
     "depthInches": 1.73,
     "weightLbs": 17,
     "compatibleAccessories": [
-      "AP9335TH (Temp/Humidity Sensor)",
-      "Locking IEC Power Cords",
-      "Toolless Mounting Pegs"
+      "AP9335TH"
     ],
     "requiredLicenses": "None",
     "description": "Zero-U switched 2G rack PDU with 24 individually controllable locking outlets. Enables remote power sequencing, energy metering, and power shedding for high-density enterprise racks.",
@@ -3266,7 +3331,11 @@ const UPS_PDU_DATABASE = [
       "Per-outlet power state memory preserves state after power disruptions",
       "Integrated environmental monitoring port for optional temperature/humidity probes"
     ],
-    "acOutletsCount": 24
+    "acOutletsCount": 24,
+    "includedAccessories": [
+      "Locking IEC Power Cords",
+      "Toolless Mounting Pegs"
+    ]
   },
   {
     "id": "apc-ap8832",
@@ -3311,8 +3380,8 @@ const UPS_PDU_DATABASE = [
     "depthInches": 1.73,
     "weightLbs": 15.4,
     "compatibleAccessories": [
-      "AP9335T (Temperature Probe)",
-      "Toolless Mounting Pegs"
+      "AP9335T",
+      "AP9335TH"
     ],
     "requiredLicenses": "None",
     "description": "Zero-U vertical metered 30A 120V PDU with 24 NEMA 5-20R outlets and digital Amperage display. Prevents circuit overload with real-time aggregate load monitoring.",
@@ -3322,7 +3391,10 @@ const UPS_PDU_DATABASE = [
       "Two 20A branch circuit breakers with independent status monitoring",
       "Real-time local and remote network load monitoring"
     ],
-    "acOutletsCount": 24
+    "acOutletsCount": 24,
+    "includedAccessories": [
+      "Toolless Mounting Pegs"
+    ]
   },
   {
     "id": "apc-ap9562",
@@ -3362,9 +3434,7 @@ const UPS_PDU_DATABASE = [
     "cordLengthFt": 12,
     "depthInches": 1.76,
     "weightLbs": 4.5,
-    "compatibleAccessories": [
-      "1U Rackmount Brackets Included"
-    ],
+    "compatibleAccessories": [],
     "requiredLicenses": "None",
     "description": "1U basic horizontal rack power distribution unit with 10 NEMA 5-15R outlets. Cost-effective reliable power strip for patch panels, transceivers, and access switches.",
     "keyFeatures": [
@@ -3372,7 +3442,10 @@ const UPS_PDU_DATABASE = [
       "120V 15A (1.44kW NEC continuous) capacity with attached 12ft NEMA 5-15P cord",
       "1U horizontal 19-inch rackmount brackets included"
     ],
-    "acOutletsCount": 10
+    "acOutletsCount": 10,
+    "includedAccessories": [
+      "1U Rackmount Brackets Included"
+    ]
   },
   {
     "id": "apc-ap7752",
@@ -3416,10 +3489,7 @@ const UPS_PDU_DATABASE = [
     "cordLengthFt": 8,
     "depthInches": 9.3,
     "weightLbs": 10.65,
-    "compatibleAccessories": [
-      "Dual L5-20P 8ft Input Cords Attached",
-      "1U Rackmount Brackets Included"
-    ],
+    "compatibleAccessories": [],
     "requiredLicenses": "None",
     "description": "1U Automatic Transfer Switch (ATS) providing redundant power failover for single-corded network switches and servers from two independent AC power sources.",
     "keyFeatures": [
@@ -3430,7 +3500,11 @@ const UPS_PDU_DATABASE = [
     ],
     "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7752 ATS - Datasheet.pdf",
     "image": "assets/images/products/apc_ap7752.webp",
-    "acOutletsCount": 10
+    "acOutletsCount": 10,
+    "includedAccessories": [
+      "Dual L5-20P 8ft Input Cords Attached",
+      "1U Rackmount Brackets Included"
+    ]
   },
   {
     "id": "apc-ap7753",
@@ -3474,10 +3548,7 @@ const UPS_PDU_DATABASE = [
     "cordLengthFt": 8,
     "depthInches": 9.8,
     "weightLbs": 15.3,
-    "compatibleAccessories": [
-      "Dual L5-30P 8ft Input Cords Attached",
-      "2U Rackmount Brackets Included"
-    ],
+    "compatibleAccessories": [],
     "requiredLicenses": "None",
     "description": "2U 120V 30A Automatic Transfer Switch (ATS) PDU providing sub-10ms redundant power failover across 16 NEMA 5-20R outlets (dual 20A breaker banks) from dual independent NEMA L5-30P A/B feeds.",
     "keyFeatures": [
@@ -3486,7 +3557,11 @@ const UPS_PDU_DATABASE = [
       "Built-in network management via HTTPS, SNMPv1/v3, and SSH with digital current display"
     ],
     "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7752 ATS - Datasheet.pdf",
-    "acOutletsCount": 16
+    "acOutletsCount": 16,
+    "includedAccessories": [
+      "Dual L5-30P 8ft Input Cords Attached",
+      "2U Rackmount Brackets Included"
+    ]
   },
   {
     "id": "tripplite-pdumh15net",
@@ -3532,8 +3607,7 @@ const UPS_PDU_DATABASE = [
     ],
     "cordLengthFt": 12,
     "compatibleAccessories": [
-      "ENVIROSENSE (Temp/Humidity Sensor)",
-      "Cord Retention Brackets"
+      "E2MT"
     ],
     "requiredLicenses": "None",
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite PDUMH15NET - Tech Specs.pdf",
@@ -3545,7 +3619,10 @@ const UPS_PDU_DATABASE = [
       "Two-digit digital LED meter displays real-time current load in Amps",
       "12-foot attached input cord with standard 5-15P plug"
     ],
-    "acOutletsCount": 8
+    "acOutletsCount": 8,
+    "includedAccessories": [
+      "Cord Retention Brackets"
+    ]
   },
   {
     "id": "tripplite-pdumh20net2",
@@ -3591,8 +3668,7 @@ const UPS_PDU_DATABASE = [
     ],
     "cordLengthFt": 12,
     "compatibleAccessories": [
-      "ENVIROSENSE (Temp/Humidity Sensor)",
-      "Plug Retention Sleeves"
+      "E2MT"
     ],
     "requiredLicenses": "None",
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite PDUMH20NET2 - Tech Specs.pdf",
@@ -3604,7 +3680,10 @@ const UPS_PDU_DATABASE = [
       "Digital ammeter confirms power draw to prevent circuit breaker trips",
       "Network card provides automated rebooting, alerts, and remote outlet access"
     ],
-    "acOutletsCount": 8
+    "acOutletsCount": 8,
+    "includedAccessories": [
+      "Plug Retention Sleeves"
+    ]
   },
   {
     "id": "tripplite-pdumh30hvnet",
@@ -3654,8 +3733,7 @@ const UPS_PDU_DATABASE = [
     ],
     "cordLengthFt": 10,
     "compatibleAccessories": [
-      "ENVIROSENSE (Temp/Humidity Sensor)",
-      "Locking IEC Power Cords"
+      "E2MT"
     ],
     "requiredLicenses": "None",
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite PDUMH30HVNET - Tech Specs.pdf",
@@ -3667,7 +3745,10 @@ const UPS_PDU_DATABASE = [
       "Dual 20A circuit breakers each protect an isolated bank of 10 outlets",
       "Network interface allows individual outlet scheduling and event logging"
     ],
-    "acOutletsCount": 20
+    "acOutletsCount": 20,
+    "includedAccessories": [
+      "Locking IEC Power Cords"
+    ]
   },
   {
     "id": "tripplite-pdumv20hv",
@@ -3711,10 +3792,7 @@ const UPS_PDU_DATABASE = [
     "hasDisplay": true,
     "managementProtocols": [],
     "cordLengthFt": 10,
-    "compatibleAccessories": [
-      "Toolless Button Mount Kit",
-      "Cord Retention Brackets"
-    ],
+    "compatibleAccessories": [],
     "requiredLicenses": "None",
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite PDUMV20HV - Tech Specs.pdf",
     "image": "assets/images/products/tripplite_pdumv20hv.webp",
@@ -3725,7 +3803,11 @@ const UPS_PDU_DATABASE = [
       "208/240V 20A input via 10ft cord with NEMA L6-20P locking plug (3.33kW @ 208V)",
       "Dual digital LED ammeters report real-time current draw per bank locally"
     ],
-    "acOutletsCount": 38
+    "acOutletsCount": 38,
+    "includedAccessories": [
+      "Toolless Button Mount Kit",
+      "Cord Retention Brackets"
+    ]
   },
   {
     "id": "tripplite-pdumv20net",
@@ -3770,8 +3852,7 @@ const UPS_PDU_DATABASE = [
     ],
     "cordLengthFt": 10,
     "compatibleAccessories": [
-      "ENVIROSENSE (Temp/Humidity Sensor)",
-      "Zero-U Mounting Buttons"
+      "E2MT"
     ],
     "requiredLicenses": "None",
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite PDUMV20NET - Tech Specs.pdf",
@@ -3783,7 +3864,10 @@ const UPS_PDU_DATABASE = [
       "Attached 10ft cord with L5-20P locking plug and 5-20P straight blade adapter",
       "Digital ammeter display provides continuous local current monitoring"
     ],
-    "acOutletsCount": 24
+    "acOutletsCount": 24,
+    "includedAccessories": [
+      "Zero-U Mounting Buttons"
+    ]
   },
   {
     "id": "tripplite-pdu1215",
@@ -3823,10 +3907,7 @@ const UPS_PDU_DATABASE = [
     "hasDisplay": false,
     "managementProtocols": [],
     "cordLengthFt": 15,
-    "compatibleAccessories": [
-      "15-ft Heavy Duty Cord Included",
-      "1U Rackmount Brackets"
-    ],
+    "compatibleAccessories": [],
     "requiredLicenses": "None",
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite PDU1215 - Tech Specs.pdf",
     "image": "assets/images/products/tripplite_pdu1215.webp",
@@ -3837,7 +3918,11 @@ const UPS_PDU_DATABASE = [
       "All-metal rugged 1U reversible housing supports front or rear facing mounting",
       "Unfiltered electrical pass-through without surge suppression for UPS compatibility"
     ],
-    "acOutletsCount": 13
+    "acOutletsCount": 13,
+    "includedAccessories": [
+      "15-ft Heavy Duty Cord Included",
+      "1U Rackmount Brackets"
+    ]
   },
   {
     "id": "tripplite-pdu1220",
@@ -3877,10 +3962,7 @@ const UPS_PDU_DATABASE = [
     "hasDisplay": false,
     "managementProtocols": [],
     "cordLengthFt": 15,
-    "compatibleAccessories": [
-      "15-ft Heavy Duty Cord Included",
-      "1U Rackmount Brackets"
-    ],
+    "compatibleAccessories": [],
     "requiredLicenses": "None",
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite PDU1220 - Tech Specs.pdf",
     "image": "assets/images/products/tripplite_pdu1220.webp",
@@ -3891,7 +3973,11 @@ const UPS_PDU_DATABASE = [
       "Rugged all-metal reversible 1U enclosure",
       "Pure electrical pass-through without surge components for clean UPS pairing"
     ],
-    "acOutletsCount": 13
+    "acOutletsCount": 13,
+    "includedAccessories": [
+      "15-ft Heavy Duty Cord Included",
+      "1U Rackmount Brackets"
+    ]
   },
   {
     "id": "cyberpower-pdu20sw8rnet",
@@ -3937,8 +4023,7 @@ const UPS_PDU_DATABASE = [
     "depthInches": 4.4,
     "weightLbs": 5.1,
     "compatibleAccessories": [
-      "ENVIROSENSOR (Environmental Sensor)",
-      "Cord Retention Brackets"
+      "E2MT"
     ],
     "requiredLicenses": "None",
     "description": "1U switched PDU providing network-grade power distribution with 8 individually manageable NEMA 5-20R outlets and dual-digit load ammeter.",
@@ -3950,7 +4035,10 @@ const UPS_PDU_DATABASE = [
     ],
     "datasheetPath": "Datasheets/Infrastructure/CyberPower/CyberPower Switched PDU Series - Datasheet.pdf",
     "image": "assets/images/products/cyberpower_pdu20sw8rnet.webp",
-    "acOutletsCount": 8
+    "acOutletsCount": 8,
+    "includedAccessories": [
+      "Cord Retention Brackets"
+    ]
   },
   {
     "id": "cyberpower-pdu30svt24f",
@@ -3996,8 +4084,7 @@ const UPS_PDU_DATABASE = [
     "depthInches": 2.2,
     "weightLbs": 13.5,
     "compatibleAccessories": [
-      "ENVIROSENSOR",
-      "Zero-U Mounting Pegs"
+      "E2MT"
     ],
     "requiredLicenses": "None",
     "description": "Zero-U vertical 30A 120V switched rack PDU with 24 NEMA 5-20R outlets, remote individual outlet switching, and real-time current metering.",
@@ -4008,7 +4095,10 @@ const UPS_PDU_DATABASE = [
       "Remote outlet rebooting and power event notifications via SNMP"
     ],
     "datasheetPath": "Datasheets/Infrastructure/CyberPower/CyberPower Switched PDU Series - Datasheet.pdf",
-    "acOutletsCount": 24
+    "acOutletsCount": 24,
+    "includedAccessories": [
+      "Zero-U Mounting Pegs"
+    ]
   },
   {
     "id": "unifi-usp-pdu-hd",
@@ -4052,8 +4142,7 @@ const UPS_PDU_DATABASE = [
     "depthInches": 2.2,
     "weightLbs": 13.9,
     "compatibleAccessories": [
-      "UniFi SmartPower Interconnect Cable",
-      "Toolless Zero-U Mounting Clips"
+      "USP-Cable"
     ],
     "requiredLicenses": "None",
     "description": "Zero-U vertical 30A 100-125VAC high-density switched & metered PDU (NEMA L5-30P input, 24A NEC derated / 2.88–3.0kW continuous) featuring 24 individually switched AC outlets across two banks, 4x USB-C ports (20W total), 3x GbE + 1x 10/100 RJ45 ports, and a 1.3\" touchscreen.",
@@ -4066,7 +4155,10 @@ const UPS_PDU_DATABASE = [
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Power Distribution Hi-Density - Tech Specs.pdf",
     "image": "assets/images/products/unifi_usp_pdu_hd.webp",
     "acOutletsCount": 24,
-    "usbOutletsCount": 4
+    "usbOutletsCount": 4,
+    "includedAccessories": [
+      "Toolless Zero-U Mounting Clips"
+    ]
   },
   {
     "id": "unifi-usp-pdu-pro",
@@ -4110,8 +4202,7 @@ const UPS_PDU_DATABASE = [
     "depthInches": 4.2,
     "weightLbs": 8.2,
     "compatibleAccessories": [
-      "UniFi SmartPower Interconnect Cable",
-      "2U Rackmount Brackets"
+      "USP-Cable"
     ],
     "requiredLicenses": "None",
     "description": "2U shallow-depth (4.2\") 16-outlet SmartPower PDU with 16 individually switched NEMA 5-15R AC outlets (1,440W NEC continuous / 1,875W max at 125VAC 15A), 4x USB-C auxiliary ports (5VDC 2A per port, 20W total), 3x GbE + 1x 10/100 RJ45 ports, and a 1.3\" touchscreen.",
@@ -4124,7 +4215,10 @@ const UPS_PDU_DATABASE = [
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Power Distribution Pro - Tech Specs.pdf",
     "image": "assets/images/products/unifi_usp_pdu_pro.webp",
     "acOutletsCount": 16,
-    "usbOutletsCount": 4
+    "usbOutletsCount": 4,
+    "includedAccessories": [
+      "2U Rackmount Brackets"
+    ]
   },
   {
     "id": "eaton-ema004",
@@ -4175,9 +4269,9 @@ const UPS_PDU_DATABASE = [
       "IPv6"
     ],
     "compatibleAccessories": [
-      "EMPDT1H1C2 (Temp/Humidity Probe)",
-      "IPM-OPTIMIZE-1Y (Software License)",
-      "IPM-MANAGE-1Y (Software License)"
+      "EMPDT1H1C2",
+      "IPM-OPTIMIZE-1Y",
+      "IPM-MANAGE-1Y"
     ],
     "phase": "Single Phase",
     "datasheetPath": "Datasheets/Infrastructure/Eaton/Eaton EMA004 - Tech Specs.pdf",
@@ -4234,8 +4328,8 @@ const UPS_PDU_DATABASE = [
       "IPv6"
     ],
     "compatibleAccessories": [
-      "EMPDT1H1C2 (Temp/Humidity Probe)",
-      "IPM-MANAGE-1Y (Software License)"
+      "EMPDT1H1C2",
+      "IPM-MANAGE-1Y"
     ],
     "phase": "Single Phase",
     "datasheetPath": "Datasheets/Infrastructure/Eaton/Eaton EMI001 - Tech Specs.pdf",
@@ -4340,8 +4434,8 @@ const UPS_PDU_DATABASE = [
       "Modbus-TCP"
     ],
     "compatibleAccessories": [
-      "NETWORK-M2 (Gigabit Network Card)",
-      "EMPDT1H1C2 (Temp/Humidity Probe)"
+      "NETWORK-M2",
+      "EMPDT1H1C2"
     ],
     "phase": "Single Phase",
     "datasheetPath": "Datasheets/Infrastructure/Eaton/Eaton EATS115 - Tech Specs.pdf",
@@ -4397,8 +4491,8 @@ const UPS_PDU_DATABASE = [
       "Modbus-TCP"
     ],
     "compatibleAccessories": [
-      "NETWORK-M2 (Gigabit Network Card)",
-      "EMPDT1H1C2 (Temp/Humidity Probe)"
+      "NETWORK-M2",
+      "EMPDT1H1C2"
     ],
     "phase": "Single Phase",
     "datasheetPath": "Datasheets/Infrastructure/Eaton/Eaton EATS120 - Tech Specs.pdf",
@@ -6865,6 +6959,28 @@ const UPS_PDU_DATABASE = [
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG2023 Datasheet D24314-02.pdf",
     "image": "assets/images/products/amgpsu_i48_p60.webp"
+  },
+  {
+    "id": "apc-ap9335t",
+    "sku": "AP9335T",
+    "model": "APC Temperature Sensor Probe (Universal Environmental Port)",
+    "name": "APC Temperature Sensor Probe",
+    "vendor": "APC",
+    "category": "environmental_sensor",
+    "type": "environmental_probe",
+    "mounting": "0U / Rack Clip",
+    "rackUnits": 0,
+    "msrp": 95,
+    "weightLbs": 0.3,
+    "depthInches": 1,
+    "description": "Universal RJ45 temperature monitoring probe for APC Network Management Cards (AP9631 / AP9641) and Switched/Metered Rack PDUs (AP79xx / AP88xx / AP89xx).",
+    "keyFeatures": [
+      "Plug-and-play RJ45 sensor port connection to APC NMC2/NMC3 and Rack PDUs",
+      "Real-time rack intake/exhaust thermal telemetry via SNMPv3 and HTTPS",
+      "13-ft (3.9m) sensor lead with rack-rail mounting clips"
+    ],
+    "datasheetPath": "Datasheets/Infrastructure/APC/APC AP9335TH - Tech Specs.pdf",
+    "image": "assets/images/products/apc_ap9335th.webp"
   }
 ];
 

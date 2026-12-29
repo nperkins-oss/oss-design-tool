@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.11.0-beta.18] - 2026-12-29
+
+### Part-to-Accessory, Module, PSU, Mount, License & EBP Linking Validation Pass
+- **Switch, Firewall & Interconnect Accessory/Module Pairings (`data/networking/*.js`, `data/data_assets.js`)**:
+  - Replaced `C9300-NM-*` modules and `PWR-C1-*-P-M` PSUs across all 7 Meraki `MS390` switches with genuine Meraki `MA-MOD-4X10G / 8X10G / 2X40G / BLANK` modules and `MA-PWR-350WAC / 715WAC / 1100WAC` PSUs per the official Cisco Meraki MS390 datasheet, and replaced `C9300-NM-BLANK` on all 16 Cisco `C9350` models with `C9350-NM-BLANK`.
+  - Fixed cross-vendor AMG DIN PSUs on Allied Telesis `AT-IE340-12GP` and `AT-IE340-12GT` (`AT-PWR05` / Mean Well `NDR`), replaced the dead `modularSledSku` key on `AT-SBx908GEN3` with a complete `modularUplink` bay (`AT-XEM3-12XTm / 12YS / 8CQ / 2DQ`) and `AT-SBxPWRSYS2` PSUs, and corrected `AT-x550-18XSQ` from `dualPsu: true` to single fixed internal PSU (`dualPsu: false`) with optional `AT-RKMT-J15` 1U rack kit per `ati-x550series-ds.pdf`.
+  - Populated exact redundant PSU, fan, mount, and feature-license SKUs across all remaining `dualPsu` switches and firewalls (`MS410/425/450` -> `MA-PWR-250WAC` & `MA-FAN-16K`; `MS130-8X/12X/130R` -> `MA-PWR-150WAC-ADP / 300WAC-ADP / 300W-INDADP` & `MA-WMNTBR-PWR-ADP`; `MS225/250` -> `MA-MNT-MID-1` & `MA-RCKMNT`; `ICX7150-48ZP` -> `RPS20-E`; `ICX8200-48PF2/48ZP2/24XP2/48NP2` -> `RPS23-E / RPS24-E` & `ICX8200-PREM-LIC`; `ICX7850` -> `RPS19-E/I`, `ICX-FAN12-E` & `ICX7850-PREM-LIC`; `ICX7250` -> `ICX7250-PREM-LIC`; `AT-x980` -> `AT-PWRSYS4-10 / AT-PWRSYS5-10`; `AT-x950 / x560` -> `AT-PWR600-AC` & `AT-RKMT-SL01`; `AT-x530DP` -> `AT-PWR1200 / AT-PWR800`; `AT-x930-28GTX` -> `AT-PWR150-AC / AT-PWR250-AC`; `EX4100-F/H-12` & `EX2300-C-12` -> `JUNIPER-S-EX-A / P`; `UDW` -> `UACC-PSU-UDW`; `UCG-Industrial` -> `UACC-UCG-Industrial-RM`; `SRX300/320` -> `SRX300-RMK0`; `MX67/85/105` & `AR3050S/4050S` UTM licenses; `AMG750` cellular antennas), and tagged factory-dual-PSU chassis (`USW-WAN`, `EFG`, `UXG-Enterprise`, `EF-Core`, `MX105/250/450`, `SRX345/380/1500/4100/4200/4600`, `AT-IE340-18GP`, `AMG*-RP*`) with `dualPsusIncluded: true`.
+- **UPS/EBP Bidirectional Parity, Clean Accessory SKUs & Indexed Server Options (`data/infrastructure/*.js`, `data/registry.js`)**:
+  - Normalized 69 UPS, EBP, and PDU records in `UPS_PDU_DATABASE`: resolved bidirectional 72V Tripp Lite EBP compatibility (`BP72VRM2U` & `BP72V18-2US` on `SU3000RT` & `SU3000LCD2UHV`), removed false external battery references on non-XL `SMART3000RM2U` and VRLA `UPS-2U-Pro`, added `AP9335T` temperature probe, converted all `compatibleAccessories` entries to exact resolvable catalog SKUs (`AP9641`, `WEBCARDLXE`, `E2MT`, `NETWORK-M2`, `EMPDT1H1C2`, `RK2PC`, `PDUB15/20`, `MBP3000`, `USP-RPS`, `USP-Cable`, etc.), and moved box-included hardware notes into `includedAccessories`.
+  - Linked `AMG810-1F-PD` Stratum-1 NTP server to `AMGANT-G1-ODA5-4 / ODA2.5` GNSS timing antennas, and indexed all 28 unique Streamvault (`SV-*` / `SVR-*` / `SVW-*`) and Milestone Husky (`HEMS-*` / `HIVO-*`) server/workstation option SKUs into `CatalogRegistry.compute_storage.accessories`.
+- **BOM Configurator Model-Scoped Mount Filtering, License Unification & CI Invariants (`js/tools/bom_configurator.js`, `js/tools/bom.js`, `scripts/verify_app.js`)**:
+  - Enforced `compatibleModels`, `compatibleSeries`, and `1U+` vs `0U` form-factor guardrails in `getCompatibleMountsForBomItem()` and the general accessory picker so model-specific mounts (`UACC-Pro-Max-16-RM`, `UACC-UCG-Industrial-RM`, `RM-FR-T10`, `USW-Flex-Utility`, `UACC-Flex-DIN`, `MA-WMNTBR-PWR-ADP`, `SRX300-RMK0`, `AT-RKMT-J15`) never bleed onto incompatible chassis of the same vendor.
+  - Unified singular `featureLicense.supportedLicenses` and plural `featureLicenses` across `bom.js` and `#bomItemAccessoriesModal` (surfacing feature licenses on all 64+ licensed switches and firewalls), preserved `dualPsusIncluded` 2-feed rack power (`$0` extra PSU cost), added a **Verified Part-Specific Options & Compatible Accessories** quick-add section across UPS, Server, Firewall, and Wireless items, enforced `guardWriteAccess()` on all configurator mutations, and added permanent Section `5E-10` part-linking CI checks in `scripts/verify_app.js`.
+
+---
+
 ## [0.11.0-beta.17] - 2026-12-29
 
 ### Manufacturer-Datasheet-Backed Catalog Data Validation Pass (All 18 Databases / 1,690+ Parts)

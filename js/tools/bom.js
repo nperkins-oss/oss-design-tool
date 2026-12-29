@@ -453,8 +453,15 @@ function enrichBOMItemFromCatalog(item) {
     if (!item.stackPowerLongSku && catItem.stackPowerLongSku) item.stackPowerLongSku = catItem.stackPowerLongSku;
     if (!item.fanSku && catItem.fanSku) item.fanSku = catItem.fanSku;
     if (!item.compatibleAccessories && Array.isArray(catItem.compatibleAccessories)) item.compatibleAccessories = [...catItem.compatibleAccessories];
-    if (!item.featureLicenses && Array.isArray(catItem.featureLicenses)) item.featureLicenses = [...catItem.featureLicenses];
+    const catFeatLics = Array.isArray(catItem.featureLicenses) && catItem.featureLicenses.length > 0
+      ? catItem.featureLicenses
+      : (Array.isArray(catItem.featureLicense?.supportedLicenses) ? catItem.featureLicense.supportedLicenses : null);
+    if ((!item.featureLicenses || item.featureLicenses.length === 0) && catFeatLics) item.featureLicenses = [...catFeatLics];
     if (!item.compatibleMounts && Array.isArray(catItem.compatibleMounts)) item.compatibleMounts = [...catItem.compatibleMounts];
+    if (item.dualPsusIncluded === undefined && catItem.dualPsusIncluded !== undefined) {
+      item.dualPsusIncluded = Boolean(catItem.dualPsusIncluded);
+      if (item.dualPsusIncluded) item.hasRedundantPsu = true;
+    }
 
 
     // 7. Mounting & Form Factor Flag
@@ -1086,7 +1093,8 @@ function applyBomItemPsuConfig(instanceId, opts = {}) {
   item.primaryPsuSku = primarySku;
   item.secondaryPsuSku = (!secondarySku || secondarySku === "none") ? null : secondarySku;
   item.tertiaryPsuSku = (!tertiarySku || tertiarySku === "none") ? null : tertiarySku;
-  item.hasRedundantPsu = Boolean(item.secondaryPsuSku);
+  if (cat.dualPsusIncluded) item.dualPsusIncluded = true;
+  item.hasRedundantPsu = Boolean(item.secondaryPsuSku || item.dualPsusIncluded);
   if (item.hasRedundantPsu) item.dualPsu = true;
 
   // Remove previous managed PSU & C21 high-amp power cord rows for this parent
@@ -1290,6 +1298,7 @@ function addToProjectBOM(id, targetLocation = null, batchCount = 1, skipConfirm 
     mounting: sw.mounting || "",
     fanless: !!sw.fanless,
     dualPsu: !!sw.dualPsu,
+    dualPsusIncluded: !!sw.dualPsusIncluded,
     psuSku: sw.psuSku || null,
     defaultPsuSku: sw.defaultPsuSku || null,
     maxPsuBays: sw.maxPsuBays || (sw.dualPsu ? 2 : 1),
@@ -1300,8 +1309,11 @@ function addToProjectBOM(id, targetLocation = null, batchCount = 1, skipConfirm 
     stackPowerLongSku: sw.stackPowerLongSku || null,
     fanSku: sw.fanSku || null,
     uplinkModuleStackPolicy: "first_last",
+    compatibleMounts: Array.isArray(sw.compatibleMounts) ? [...sw.compatibleMounts] : [],
     compatibleAccessories: Array.isArray(sw.compatibleAccessories) ? [...sw.compatibleAccessories] : [],
-    featureLicenses: Array.isArray(sw.featureLicenses) ? [...sw.featureLicenses] : [],
+    featureLicenses: Array.isArray(sw.featureLicenses) && sw.featureLicenses.length > 0
+      ? [...sw.featureLicenses]
+      : (Array.isArray(sw.featureLicense?.supportedLicenses) ? [...sw.featureLicense.supportedLicenses] : []),
     switchingCapacity: sw.switchingCapacity || null,
     throughputMpps: sw.throughputMpps || null,
     packetBufferMb: sw.packetBufferMb || null,
@@ -2406,6 +2418,16 @@ function addFirewallToBOM(sku, targetLocation = null, batchCount = 1, skipConfir
     uplinkTargetId: null,
     powerSource: fw.powerSource || "internal_psu",
     dualPsu: !!fw.dualPsu,
+    dualPsusIncluded: !!fw.dualPsusIncluded,
+    hasRedundantPsu: !!fw.dualPsusIncluded,
+    psuSku: fw.psuSku || null,
+    supportedPrimaryPsus: Array.isArray(fw.supportedPrimaryPsus) ? [...fw.supportedPrimaryPsus] : null,
+    supportedSecondaryPsus: Array.isArray(fw.supportedSecondaryPsus) ? [...fw.supportedSecondaryPsus] : null,
+    compatibleMounts: Array.isArray(fw.compatibleMounts) ? [...fw.compatibleMounts] : [],
+    compatibleAccessories: Array.isArray(fw.compatibleAccessories) ? [...fw.compatibleAccessories] : [],
+    featureLicenses: Array.isArray(fw.featureLicenses) && fw.featureLicenses.length > 0
+      ? [...fw.featureLicenses]
+      : (Array.isArray(fw.featureLicense?.supportedLicenses) ? [...fw.featureLicense.supportedLicenses] : []),
     statefulThroughput: fw.statefulThroughput || "",
     threatThroughput: fw.threatThroughput || "",
     vpnThroughput: fw.vpnThroughput || ""

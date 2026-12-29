@@ -66,6 +66,12 @@ const JUNIPER_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 12,
       "sfp_plus_10g": 2
+    },
+    "featureLicense": {
+      "hasOptions": true,
+      "supportedLicenses": [
+        "JUNIPER-S-EX-A"
+      ]
     }
   },
   {
@@ -133,6 +139,12 @@ const JUNIPER_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 12,
       "sfp_plus_10g": 2
+    },
+    "featureLicense": {
+      "hasOptions": true,
+      "supportedLicenses": [
+        "JUNIPER-S-EX-A"
+      ]
     }
   },
   {
@@ -868,6 +880,13 @@ const JUNIPER_SWITCHES = [
       "rj45_1g": 12,
       "rj45_10g": 2,
       "sfp_plus_10g": 4
+    },
+    "featureLicense": {
+      "hasOptions": true,
+      "supportedLicenses": [
+        "JUNIPER-S-EX-A",
+        "JUNIPER-S-EX-P"
+      ]
     }
   },
   {
@@ -936,6 +955,13 @@ const JUNIPER_SWITCHES = [
       "rj45_1g": 12,
       "rj45_10g": 2,
       "sfp_plus_10g": 4
+    },
+    "featureLicense": {
+      "hasOptions": true,
+      "supportedLicenses": [
+        "JUNIPER-S-EX-A",
+        "JUNIPER-S-EX-P"
+      ]
     }
   },
   {
@@ -1683,6 +1709,13 @@ const JUNIPER_SWITCHES = [
       "rj45_2_5g": 4,
       "rj45_1g": 8,
       "sfp_plus_10g": 4
+    },
+    "featureLicense": {
+      "hasOptions": true,
+      "supportedLicenses": [
+        "JUNIPER-S-EX-A",
+        "JUNIPER-S-EX-P"
+      ]
     }
   },
   {
@@ -1756,7 +1789,14 @@ const JUNIPER_SWITCHES = [
       "rj45_1g": 8,
       "sfp_plus_10g": 4
     },
-    "maxPoeBudget": 360
+    "maxPoeBudget": 360,
+    "featureLicense": {
+      "hasOptions": true,
+      "supportedLicenses": [
+        "JUNIPER-S-EX-A",
+        "JUNIPER-S-EX-P"
+      ]
+    }
   },
   {
     "id": "juniper-ex4100-h-24mp",
@@ -3574,7 +3614,7 @@ const JUNIPER_SWITCHES = [
       "qsfp28_100g": 32
     }
   }
-];
+];;
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { JUNIPER_SWITCHES };

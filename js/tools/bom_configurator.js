@@ -47,6 +47,7 @@ function getAllCatalogAccessoriesPool() {
       vendor: rec.vendor || "Generic",
       compatibleVendors: Array.isArray(rec.compatibleVendors) ? rec.compatibleVendors : (rec.vendor ? [rec.vendor] : []),
       compatibleSeries: Array.isArray(rec.compatibleSeries) ? rec.compatibleSeries : [],
+      compatibleModels: Array.isArray(rec.compatibleModels) ? rec.compatibleModels : [],
       role: rec.role || fallbackRole || rec.subcategory || "Accessory",
       category: rec.category || "Accessory",
       msrp: Number(rec.msrp) || 0,
@@ -58,7 +59,7 @@ function getAllCatalogAccessoriesPool() {
   };
 
   if (typeof POWER_SUPPLY_CATALOG !== "undefined") {
-    Object.values(POWER_SUPPLY_CATALOG).forEach(r => addRec(r, r.category === "Cooling & Fans" ? "Cooling & Fans" : (r.category === "Power Cord" ? "Power Cord" : (r.category === "Stacking & Power" ? "Stacking & Power" : "Power Supply"))));
+    Object.values(POWER_SUPPLY_CATALOG).forEach(r => addRec(r, r.category === "Cooling & Fans" || r.category === "fan_module" ? "Cooling & Fans" : (r.category === "Power Cord" || r.category === "power_cord" ? "Power Cord" : (r.category === "Stacking & Power" ? "Stacking & Power" : "Power Supply"))));
   }
   if (typeof MOUNTING_CATALOG !== "undefined") {
     Object.values(MOUNTING_CATALOG).forEach(r => addRec(r, "Mounting Hardware"));
@@ -69,8 +70,33 @@ function getAllCatalogAccessoriesPool() {
   if (typeof FEATURE_LICENSE_CATALOG !== "undefined") {
     Object.values(FEATURE_LICENSE_CATALOG).forEach(r => addRec(r, "Feature License"));
   }
-  if (typeof CatalogRegistry !== "undefined" && CatalogRegistry.networking && Array.isArray(CatalogRegistry.networking.accessories)) {
-    CatalogRegistry.networking.accessories.forEach(r => addRec(r, r.subcategory || "Accessory"));
+  if (typeof WIRELESS_ACCESSORY_CATALOG !== "undefined") {
+    Object.values(WIRELESS_ACCESSORY_CATALOG).forEach(r => addRec(r, r.category === "mounting" ? "Mounting Bracket" : (r.category === "surge_protector" ? "Surge Protection" : (r.category === "antenna" ? "Antenna Assembly" : "PoE Injector"))));
+  }
+  if (typeof WIRELESS_LICENSE_CATALOG !== "undefined") {
+    Object.values(WIRELESS_LICENSE_CATALOG).forEach(r => addRec(r, "Feature License"));
+  }
+  if (typeof CatalogRegistry !== "undefined") {
+    if (CatalogRegistry.networking && Array.isArray(CatalogRegistry.networking.accessories)) {
+      CatalogRegistry.networking.accessories.forEach(r => addRec(r, r.subcategory || "Accessory"));
+    }
+    if (CatalogRegistry.compute_storage && Array.isArray(CatalogRegistry.compute_storage.accessories)) {
+      CatalogRegistry.compute_storage.accessories.forEach(r => addRec(r, r.role || r.category || "Server Option"));
+    }
+    if (CatalogRegistry.infrastructure && Array.isArray(CatalogRegistry.infrastructure.accessories)) {
+      CatalogRegistry.infrastructure.accessories.forEach(r => {
+        if (!r) return;
+        // Include EBPs, NMC cards, environmental probes, bypass PDUs, rail kits, injectors, converters, power cords (exclude full primary racks & primary UPS hosts)
+        if (r.type === "equipment_rack" || (r.type === "ups" && !r.isEbp)) return;
+        const fallbackRole = (r.isEbp || r.type === "ebp") ? "External Battery Pack"
+          : (r.type === "network_card" || r.category === "network_card") ? "Network Mgmt Card"
+          : (r.type === "environmental_probe" || r.category === "environmental_sensor") ? "Environmental Probe"
+          : (r.type === "power_cord" || r.category === "power_cords" || r.category === "power_cable") ? "Power Cord"
+          : (r.isPdu || r.type === "pdu") ? "Rackmount PDU"
+          : (r.role || "Infrastructure Accessory");
+        addRec(r, fallbackRole);
+      });
+    }
   }
   if (typeof CABLING_CATALOG !== "undefined") {
     (CABLING_CATALOG.patchPanels || []).forEach(r => addRec(r, "Structured Cabling"));
@@ -85,7 +111,11 @@ function getAllCatalogAccessoriesPool() {
 
 function getCompatibleMountsForBomItem(item, catItem) {
   const vendor = (item.vendor || catItem?.vendor || "").toLowerCase();
-  const skuUpper = (item.sku || item.id || "").toUpperCase();
+  const skuUpper = String(item.sku || catItem?.sku || item.id || "").toUpperCase();
+  const itemRackU = Number(catItem?.rackUnits ?? item.rackUnits ?? 0);
+  const itemDepth = Number(catItem?.depthInches ?? item.depthInches ?? 0);
+  const isCompact0U = itemRackU === 0;
+  const isDinNative = Boolean(catItem?.isDinMounted || item.isDinMounted || /din/i.test(catItem?.mounting || item.mounting || ""));
   const mounts = [];
   const seen = new Set();
 
@@ -102,9 +132,18 @@ function getCompatibleMountsForBomItem(item, catItem) {
     });
   };
 
-  const explicitList = catItem?.compatibleMounts || item?.compatibleMounts || [];
+  const explicitList = [
+    ...(catItem?.compatibleMounts || []),
+    ...(item?.compatibleMounts || []),
+    catItem?.mountSku,
+    item?.mountSku,
+    catItem?.precisionMountSku,
+    item?.precisionMountSku
+  ].filter(Boolean);
+
   explicitList.forEach(mSku => {
     const m = (typeof MOUNTING_CATALOG !== "undefined" && MOUNTING_CATALOG[mSku]) ||
+      (typeof WIRELESS_ACCESSORY_CATALOG !== "undefined" && WIRELESS_ACCESSORY_CATALOG[mSku]) ||
       (typeof POWER_SUPPLY_CATALOG !== "undefined" && POWER_SUPPLY_CATALOG[mSku]) ||
       (typeof CatalogRegistry !== "undefined" && CatalogRegistry.get(mSku));
     if (m) pushMount(mSku, m);
@@ -112,23 +151,42 @@ function getCompatibleMountsForBomItem(item, catItem) {
 
   if (typeof MOUNTING_CATALOG !== "undefined") {
     Object.entries(MOUNTING_CATALOG).forEach(([mSku, m]) => {
+      if (seen.has(mSku)) return;
       const mVendor = (m.vendor || "").toLowerCase();
       const compatVendors = (m.compatibleVendors || []).map(v => v.toLowerCase());
-      const compatModels = (m.compatibleModels || []).map(x => x.toUpperCase());
-      if (compatModels.includes(skuUpper) || mVendor === vendor || compatVendors.includes(vendor) || mVendor === "generic" || mVendor === "panduit") {
-        pushMount(mSku, m);
-      }
-    });
-  }
+      const compatModels = (m.compatibleModels || []).map(x => String(x).toUpperCase());
+      const compatSeries = (m.compatibleSeries || []).map(x => String(x).toUpperCase());
 
-  if (typeof POWER_SUPPLY_CATALOG !== "undefined") {
-    Object.entries(POWER_SUPPLY_CATALOG).forEach(([mSku, m]) => {
-      const cat = (m.category || "").toLowerCase();
-      if (!cat.includes("mount") && !/KIT|MNT|RM|RACK|RAIL|DIN/i.test(mSku)) return;
-      if (/STAK|STACK|SPWR|PWR|FAN|CAB/i.test(mSku) && !/WMNTBR/i.test(mSku)) return;
-      const mVendor = (m.vendor || "").toLowerCase();
-      const compatVendors = (m.compatibleVendors || []).map(v => v.toLowerCase());
-      if (mVendor === vendor || compatVendors.includes(vendor)) {
+      // 1. Strict model lock: if mount specifies compatibleModels, ONLY offer to those exact models!
+      if (compatModels.length > 0) {
+        if (compatModels.some(cm => skuUpper === cm || skuUpper === `${cm}-HW`)) {
+          pushMount(mSku, m);
+        }
+        return;
+      }
+
+      // 2. Strict series lock: if mount specifies compatibleSeries, ONLY offer to those series!
+      if (compatSeries.length > 0) {
+        if (compatSeries.some(cs => skuUpper.startsWith(cs) || skuUpper.includes(cs))) {
+          pushMount(mSku, m);
+        }
+        return;
+      }
+
+      // 3. Form-factor & chassis-depth guardrails for vendor/generic mounts without explicit model locks
+      const mType = String(m.type || "").toLowerCase();
+      if (mType === "sliding_rails" && (isCompact0U || (itemDepth > 0 && itemDepth < 13.5))) {
+        // 4-post sliding rails require a full-width, >=13.5" deep chassis (unless explicitly listed in compatibleMounts above)
+        return;
+      }
+      if (!isCompact0U && !isDinNative) {
+        // Standard 1U+ 19" rackmount equipment should NOT be offered 0U compact DIN clips, desktop table stands, wall adapters, or compact pole enclosures
+        if (mType === "din_rail_mount" || mType === "desktop_stand" || mType === "outdoor_enclosure" || mType === "enclosure_mount" || mType === "magnetic_mount" || mType === "wall_bracket" || mType === "chassis") {
+          return;
+        }
+      }
+
+      if (mVendor === vendor || compatVendors.includes(vendor) || (isCompact0U && (mVendor.includes("generic") || mVendor === "panduit"))) {
         pushMount(mSku, m);
       }
     });
@@ -192,6 +250,7 @@ function handleBomModalPsuChange(instanceId) {
 }
 
 function setBomItemMount(instanceId, mountSku) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify mounting hardware")) return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item) return;
 
@@ -208,6 +267,7 @@ function setBomItemMount(instanceId, mountSku) {
 
   if (mountSku && mountSku !== "included" && mountSku !== "none" && mountSku !== "3rd_party_enclosure") {
     const m = (typeof MOUNTING_CATALOG !== "undefined" && MOUNTING_CATALOG[mountSku]) ||
+      (typeof WIRELESS_ACCESSORY_CATALOG !== "undefined" && WIRELESS_ACCESSORY_CATALOG[mountSku]) ||
       (typeof POWER_SUPPLY_CATALOG !== "undefined" && POWER_SUPPLY_CATALOG[mountSku]) ||
       (typeof CatalogRegistry !== "undefined" && CatalogRegistry.get(mountSku));
     if (m) {
@@ -240,6 +300,7 @@ function setBomItemMount(instanceId, mountSku) {
 }
 
 function setBomUplinkStackPolicy(instanceId, policy) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify stack uplink policy")) return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item) return;
   item.uplinkModuleStackPolicy = (policy === "all") ? "all" : "first_last";
@@ -261,6 +322,7 @@ function setBomUplinkStackPolicy(instanceId, policy) {
 }
 
 function toggleBomStackBlankPlates(instanceId, enabled) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify stack blank cover plates")) return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item) return;
   item.includeStackBlankPlates = !!enabled;
@@ -270,6 +332,7 @@ function toggleBomStackBlankPlates(instanceId, enabled) {
 }
 
 function setBomItemStackPowerOptions(instanceId, opts = {}) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify StackPower configuration")) return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item) return;
   if (opts.enabled !== undefined) item.stackPowerEnabled = !!opts.enabled;
@@ -281,6 +344,7 @@ function setBomItemStackPowerOptions(instanceId, opts = {}) {
 }
 
 function setBomItemPatchPanelOptions(instanceId, layoutMode, panelSku) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify patch panel configuration")) return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item) return;
   if (panelSku !== undefined) {
@@ -308,6 +372,7 @@ function setBomItemPatchPanelOptions(instanceId, layoutMode, panelSku) {
 }
 
 function setBomItem24PortOffsetOptions(instanceId, side, patchMode) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify 24-port offset configuration")) return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item) return;
   if (side !== undefined) {
@@ -326,6 +391,7 @@ function setBomItem24PortOffsetOptions(instanceId, side, patchMode) {
 }
 
 function toggleBomItemCableManagerBetween(instanceId, enabled) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify horizontal cable manager")) return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item) return;
   item.cableManagerBetween = !!enabled;
@@ -340,6 +406,7 @@ function toggleBomItemCableManagerBetween(instanceId, enabled) {
 }
 
 function toggleBomItemSpareFan(instanceId, enabled) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify spare cooling fan")) return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item) return;
   const catItem = lookupCatalogRecordForBomItem(item);
@@ -373,11 +440,14 @@ function toggleBomItemSpareFan(instanceId, enabled) {
 }
 
 function toggleBomItemFeatureLicense(instanceId, licSku, enabled) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify feature license")) return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item || !licSku) return;
   projectBOM = projectBOM.filter(i => !(i.parentInstanceId === instanceId && i.role === "Feature License" && (i.sku === licSku || i.id === licSku)));
-  if (enabled && typeof FEATURE_LICENSE_CATALOG !== "undefined" && FEATURE_LICENSE_CATALOG[licSku]) {
-    const lic = FEATURE_LICENSE_CATALOG[licSku];
+  const lic = (typeof FEATURE_LICENSE_CATALOG !== "undefined" && FEATURE_LICENSE_CATALOG[licSku]) ||
+    (typeof WIRELESS_LICENSE_CATALOG !== "undefined" && WIRELESS_LICENSE_CATALOG[licSku]) ||
+    null;
+  if (enabled && lic) {
     projectBOM.push({
       instanceId: `lic-${licSku}-${instanceId}`,
       parentInstanceId: instanceId,
@@ -400,6 +470,7 @@ function toggleBomItemFeatureLicense(instanceId, licSku, enabled) {
 }
 
 function setBomItemMgmtTerm(instanceId, term) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify management subscription")) return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item) return;
   if (!term || term === "none") {
@@ -415,10 +486,27 @@ function setBomItemMgmtTerm(instanceId, term) {
 }
 
 function addAccessoryToBomItem(instanceId, accSku, qtyToAdd = 1) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Add accessory to BOM item")) return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item || !accSku) return;
   const pool = getAllCatalogAccessoriesPool();
-  const acc = pool.find(a => a.sku === accSku || a.id === accSku);
+  let acc = pool.find(a => a.sku === accSku || a.id === accSku);
+  if (!acc && typeof CatalogRegistry !== "undefined" && typeof CatalogRegistry.get === "function") {
+    const regRec = CatalogRegistry.get(accSku);
+    if (regRec) {
+      acc = {
+        sku: regRec.sku || regRec.id,
+        name: regRec.name || regRec.model || accSku,
+        role: regRec.role || regRec.category || "Accessory",
+        category: regRec.category || "Accessory",
+        vendor: regRec.vendor || item.vendor || "Generic",
+        msrp: Number(regRec.msrp) || 0,
+        rackUnits: Number(regRec.rackUnits) || 0,
+        weightLbs: Number(regRec.weightLbs) || 0,
+        depthInches: Number(regRec.depthInches) || 0
+      };
+    }
+  }
   if (!acc) return;
 
   const qty = Math.max(1, parseInt(qtyToAdd, 10) || 1);
@@ -455,6 +543,7 @@ function addAccessoryToBomItem(instanceId, accSku, qtyToAdd = 1) {
 }
 
 function changeBomChildAccessoryQty(childInstanceId, delta) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify accessory quantity")) return;
   const ch = projectBOM.find(i => i.instanceId === childInstanceId);
   if (!ch) return;
   const nextQty = (parseInt(ch.qty, 10) || 1) + delta;
@@ -468,6 +557,7 @@ function changeBomChildAccessoryQty(childInstanceId, delta) {
 }
 
 function removeBomChildAccessory(childInstanceId) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Remove BOM accessory")) return;
   const ch = projectBOM.find(i => i.instanceId === childInstanceId);
   if (!ch) return;
   const parent = ch.parentInstanceId ? projectBOM.find(p => p.instanceId === ch.parentInstanceId) : null;
@@ -536,14 +626,17 @@ function renderBomItemAccessoriesModalContent() {
   const attachedSled = children.find(ch => ch.role === "Uplink Module");
 
   // PSU Options
+  const isFactoryDualIncluded = Boolean(catItem?.dualPsusIncluded || item?.dualPsusIncluded);
   const primaryPsuSkus = Array.isArray(catItem?.supportedPrimaryPsus) && catItem.supportedPrimaryPsus.length > 0
     ? catItem.supportedPrimaryPsus
     : (catItem?.defaultPsuSku ? [catItem.defaultPsuSku] : (catItem?.needsExternalPsu && catItem?.psuSku ? [catItem.psuSku] : []));
-  const secondaryPsuSkus = Array.isArray(catItem?.supportedSecondaryPsus) && catItem.supportedSecondaryPsus.length > 0
-    ? catItem.supportedSecondaryPsus
-    : (catItem?.dualPsu && catItem?.psuSku ? [catItem.psuSku] : []);
-  const maxPsuBays = Number(catItem?.maxPsuBays || item?.maxPsuBays || (secondaryPsuSkus.length > 0 ? 2 : 1));
-  const hasPsuSection = primaryPsuSkus.length > 0 || secondaryPsuSkus.length > 0;
+  const secondaryPsuSkus = isFactoryDualIncluded
+    ? []
+    : (Array.isArray(catItem?.supportedSecondaryPsus) && catItem.supportedSecondaryPsus.length > 0
+      ? catItem.supportedSecondaryPsus
+      : (catItem?.dualPsu && catItem?.psuSku ? [catItem.psuSku] : []));
+  const maxPsuBays = Number(catItem?.maxPsuBays || item?.maxPsuBays || ((secondaryPsuSkus.length > 0 || isFactoryDualIncluded) ? 2 : 1));
+  const hasPsuSection = primaryPsuSkus.length > 0 || secondaryPsuSkus.length > 0 || isFactoryDualIncluded;
 
   const activePrimarySku = item.primaryPsuSku || catItem?.defaultPsuSku || primaryPsuSkus[0] || "included";
   const attachedPsu2 = children.find(ch => ch.instanceId === `psu2-${item.instanceId}`);
@@ -566,22 +659,60 @@ function renderBomItemAccessoriesModalContent() {
   const currentPatchLayout = item.standardPod ? "standard_pod" : (item.patchPanelBetween ? "between_stack" : "none");
   const currentPatchSku = item.patchPanelSku || "auto";
 
-  // Fan & Licenses
-  const fanSku = item.fanSku || catItem?.fanSku || ((catItem?.compatibleAccessories || item.compatibleAccessories || []).find(s => /FAN/i.test(s))) || null;
+  // Fan & Licenses (supports both plural featureLicenses[] and singular featureLicense.supportedLicenses[])
+  const fanSku = item.fanSku || catItem?.fanSku || ((catItem?.compatibleAccessories || item.compatibleAccessories || []).find(s => typeof s === "string" && /FAN/i.test(s))) || null;
   const hasSpareFan = children.some(ch => ch.role === "Cooling & Fans");
-  const featureLicSkus = Array.isArray(catItem?.featureLicenses) ? catItem.featureLicenses : [];
+  const rawFeatLics = [
+    ...(Array.isArray(catItem?.featureLicenses) ? catItem.featureLicenses : []),
+    ...(Array.isArray(catItem?.featureLicense?.supportedLicenses) ? catItem.featureLicense.supportedLicenses : []),
+    ...(Array.isArray(item?.featureLicenses) ? item.featureLicenses : []),
+    ...(catItem?.licenseSku ? [catItem.licenseSku] : [])
+  ].filter(Boolean);
+  const featureLicSkus = Array.from(new Set(rawFeatLics));
   const hasCloudMgmt = (item.vendor === "Cisco" || item.vendor === "Meraki") && typeof MGMT_SUBSCRIPTION_CATALOG !== "undefined" && MGMT_SUBSCRIPTION_CATALOG[item.vendor];
   const attachedMgmt = children.find(ch => ch.role === "Mgmt License");
 
-  // Additional Accessory Picker Pool
+  // Additional Accessory Picker Pool & Part-Specific Verified Accessories
   const allPool = getAllCatalogAccessoriesPool();
+  const poolBySku = new Map(allPool.map(a => [a.sku, a]));
+  const partLinkedSkus = [];
+  const pushLinkedSku = (s) => {
+    if (!s) return;
+    const skuStr = typeof s === "object" ? s.sku : String(s).trim();
+    if (!skuStr || partLinkedSkus.includes(skuStr)) return;
+    partLinkedSkus.push(skuStr);
+  };
+  if (catItem?.ebpModel && catItem.ebpModel !== "None") pushLinkedSku(catItem.ebpModel);
+  (catItem?.compatibleEbpModels || []).forEach(pushLinkedSku);
+  (catItem?.compatibleAccessories || item?.compatibleAccessories || []).forEach(pushLinkedSku);
+  if (catItem?.injectorSku) pushLinkedSku(catItem.injectorSku);
+  if (catItem?.surgeSku) pushLinkedSku(catItem.surgeSku);
+  (catItem?.antennaOptions || []).forEach(pushLinkedSku);
+  const verifiedPartAccessories = partLinkedSkus
+    .map(sku => poolBySku.get(sku) || (typeof CatalogRegistry !== "undefined" && CatalogRegistry.get?.(sku)))
+    .filter(a => a && a.sku !== fanSku);
+
   const itemVendorLower = (item.vendor || "").toLowerCase();
+  const itemSkuUpper = String(item.sku || catItem?.sku || item.id || "").toUpperCase();
   const filteredPool = allPool.filter(acc => {
-    if (!bomAccPickerShowAllVendors && itemVendorLower) {
-      const vMatch = acc.vendor.toLowerCase() === itemVendorLower ||
-        acc.compatibleVendors.some(v => v.toLowerCase() === itemVendorLower) ||
-        acc.vendor === "Panduit" || acc.vendor === "Generic";
-      if (!vMatch) return false;
+    // Enforce model/series constraints even inside the general accessory dropdown unless user searching all vendors explicitly
+    if (!bomAccPickerShowAllVendors) {
+      if (Array.isArray(acc.compatibleModels) && acc.compatibleModels.length > 0) {
+        if (!acc.compatibleModels.some(cm => String(cm).toUpperCase() === itemSkuUpper || `${String(cm).toUpperCase()}-HW` === itemSkuUpper)) {
+          return false;
+        }
+      }
+      if (Array.isArray(acc.compatibleSeries) && acc.compatibleSeries.length > 0) {
+        if (!acc.compatibleSeries.some(cs => itemSkuUpper.includes(String(cs).toUpperCase()))) {
+          return false;
+        }
+      }
+      if (itemVendorLower) {
+        const vMatch = acc.vendor.toLowerCase() === itemVendorLower ||
+          acc.compatibleVendors.some(v => v.toLowerCase() === itemVendorLower) ||
+          acc.vendor === "Panduit" || acc.vendor === "Generic";
+        if (!vMatch) return false;
+      }
     }
     if (bomAccPickerSearch) {
       const q = bomAccPickerSearch.toLowerCase();
@@ -652,6 +783,16 @@ function renderBomItemAccessoriesModalContent() {
                       return `<option value="${escapeHTML(pSku)}" ${activePrimarySku === pSku ? 'selected' : ''}>${escapeHTML(wTag + pSku)} (${priceTag})</option>`;
                     }).join('')}
                   </select>
+                </div>
+              ` : ''}
+
+              ${isFactoryDualIncluded ? `
+                <div class="md:col-span-2 p-2.5 rounded-lg bg-emerald-950/35 border border-emerald-700/50 flex items-center justify-between gap-2">
+                  <span class="text-emerald-200 font-semibold flex items-center gap-1.5">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+                    <span>Dual Redundant Power Supplies Factory-Included in Chassis (Feed A + Feed B Ready)</span>
+                  </span>
+                  <span class="font-mono text-emerald-400 font-bold text-[11px] shrink-0">Included ($0)</span>
                 </div>
               ` : ''}
 
@@ -897,7 +1038,9 @@ function renderBomItemAccessoriesModalContent() {
             ${featureLicSkus.length > 0 ? `
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                 ${featureLicSkus.map(lSku => {
-                  const lic = (typeof FEATURE_LICENSE_CATALOG !== "undefined") ? FEATURE_LICENSE_CATALOG[lSku] : null;
+                  const lic = (typeof FEATURE_LICENSE_CATALOG !== "undefined" && FEATURE_LICENSE_CATALOG[lSku]) ||
+                    (typeof WIRELESS_LICENSE_CATALOG !== "undefined" && WIRELESS_LICENSE_CATALOG[lSku]) ||
+                    null;
                   if (!lic) return '';
                   const isAttached = children.some(ch => ch.role === "Feature License" && (ch.sku === lSku || ch.id === lSku));
                   return `
@@ -912,6 +1055,39 @@ function renderBomItemAccessoriesModalContent() {
                 }).join('')}
               </div>
             ` : ''}
+          </div>
+        ` : ''}
+
+        ${verifiedPartAccessories.length > 0 ? `
+          <!-- 4B. Verified Part-Specific Options & Accessories -->
+          <div class="p-3.5 rounded-xl bg-slate-950/75 border border-cyan-800/50 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i>
+                <span class="font-bold text-white text-xs">Verified Part-Specific Options &amp; Compatible Accessories (${verifiedPartAccessories.length})</span>
+              </div>
+              <span class="text-[10px] font-mono text-cyan-300">Matched to ${escapeHTML(item.sku)}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${verifiedPartAccessories.map(vAcc => {
+                const attachedAcc = children.find(ch => ch.sku === vAcc.sku || ch.id === vAcc.sku);
+                return `
+                  <div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-900 border ${attachedAcc ? 'border-emerald-600/60 bg-emerald-950/20' : 'border-slate-800'} text-slate-200">
+                    <div class="min-w-0">
+                      <div class="font-semibold text-[11px] text-white truncate" title="${escapeHTML(vAcc.name || vAcc.model)}">${escapeHTML(vAcc.name || vAcc.model)}</div>
+                      <div class="text-[10px] font-mono text-slate-400">${escapeHTML(vAcc.sku)} &bull; <span class="text-emerald-400">+$${(Number(vAcc.msrp) || 0).toLocaleString()}</span></div>
+                    </div>
+                    <button
+                      type="button"
+                      onclick="addAccessoryToBomItem('${item.instanceId}', '${escapeJSAttr(vAcc.sku)}', 1)"
+                      class="px-2.5 py-1 rounded-md ${attachedAcc ? 'bg-emerald-700 hover:bg-emerald-600' : 'bg-cyan-700 hover:bg-cyan-600'} text-white font-bold text-[10px] shrink-0 cursor-pointer transition-colors"
+                    >
+                      ${attachedAcc ? `+1 (${attachedAcc.qty}x)` : '+ Add'}
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
           </div>
         ` : ''}
 

@@ -101,7 +101,7 @@ const UNIFI_SWITCHES = [
     "maxPowerWatts": 340,
     "heatBtuPerHour": 1160,
     "rackUnits": 1,
-    "weightLbs": 22.0,
+    "weightLbs": 22,
     "depthInches": 19.5,
     "shallowDepth": false,
     "fanless": false,
@@ -301,7 +301,7 @@ const UNIFI_SWITCHES = [
     "maxPowerWatts": 36,
     "heatBtuPerHour": 102,
     "rackUnits": 1,
-    "weightLbs": 6.0,
+    "weightLbs": 6,
     "depthInches": 4.7,
     "shallowDepth": true,
     "fanless": true,
@@ -374,7 +374,6 @@ const UNIFI_SWITCHES = [
     "mounting": "19\" Rackmount (1U Full-Depth)",
     "stacking": true,
     "dualPsu": true,
-    "psuSku": "UACC-PSU-12V-550W",
     "msrp": 2999,
     "maxBackboneSpeed": "100G",
     "switchingCapacity": "2.2 Tbps",
@@ -1011,7 +1010,7 @@ const UNIFI_SWITCHES = [
     ],
     "keyFeatures": [
       "16x 2.5GbE + 32x 10GbE RJ45 data ports + 4x 25G SFP28 uplinks",
-      "High-density copper server & workstation connectivity with Etherlighting\u2122",
+      "High-density copper server & workstation connectivity with Etherlighting™",
       "Layer 3 routing & SmartPower RPS redundancy"
     ],
     "vendor": "UniFi",
@@ -1155,7 +1154,7 @@ const UNIFI_SWITCHES = [
     ],
     "keyFeatures": [
       "8x 2.5GbE + 16x 10GbE RJ45 data ports + 2x 25G SFP28 uplinks",
-      "Layer 3 switching, Etherlighting\u2122 & 1.3\" color touchscreen",
+      "Layer 3 switching, Etherlighting™ & 1.3\" color touchscreen",
       "Redundant SmartPower DC backup support"
     ],
     "vendor": "UniFi",
@@ -1442,7 +1441,7 @@ const UNIFI_SWITCHES = [
       "USP-Cable"
     ],
     "keyFeatures": [
-      "16x 2.5GbE + 32x 1GbE data ports with Etherlighting\u2122 port illumination",
+      "16x 2.5GbE + 32x 1GbE data ports with Etherlighting™ port illumination",
       "4x 10G SFP+ optical uplinks",
       "Non-PoE high-throughput workstation switch with Layer 3 routing"
     ],
@@ -1586,7 +1585,7 @@ const UNIFI_SWITCHES = [
       "USP-Cable"
     ],
     "keyFeatures": [
-      "8x 2.5GbE + 16x 1GbE data ports with Etherlighting\u2122 illumination",
+      "8x 2.5GbE + 16x 1GbE data ports with Etherlighting™ illumination",
       "2x 10G SFP+ uplinks & Layer 3 switching",
       "SmartPower RPS DC backup connection"
     ],
@@ -1726,7 +1725,7 @@ const UNIFI_SWITCHES = [
       "UACC-Pro-Max-16-RM"
     ],
     "keyFeatures": [
-      "4x 2.5GbE + 12x 1GbE data ports with Etherlighting\u2122",
+      "4x 2.5GbE + 12x 1GbE data ports with Etherlighting™",
       "2x 10G SFP+ uplinks",
       "Silent fanless operation ideal for branch security offices"
     ],
@@ -1870,7 +1869,7 @@ const UNIFI_SWITCHES = [
     ],
     "keyFeatures": [
       "22x 2.5GbE + 2x 10GbE data ports with 4x 10G SFP+ uplinks",
-      "Etherlighting\u2122 status illumination & Layer 3 routing",
+      "Etherlighting™ status illumination & Layer 3 routing",
       "SmartPower RPS DC failover support"
     ],
     "vendor": "UniFi",
@@ -1989,7 +1988,7 @@ const UNIFI_SWITCHES = [
     "maxPowerWatts": 60,
     "heatBtuPerHour": 204.7,
     "rackUnits": 1,
-    "weightLbs": 9.0,
+    "weightLbs": 9,
     "depthInches": 11.2,
     "shallowDepth": false,
     "fanless": false,
@@ -3431,7 +3430,8 @@ const UNIFI_SWITCHES = [
     "acousticNoiseDb": 0,
     "operatingTempMinC": -5,
     "operatingTempMaxC": 40,
-    "compatibleAccessories": []
+    "compatibleAccessories": [],
+    "dualPsusIncluded": true
   },
   {
     "id": "unifi-usw-wan-rj45",
@@ -3492,9 +3492,9 @@ const UNIFI_SWITCHES = [
     "acousticNoiseDb": 0,
     "operatingTempMinC": -5,
     "operatingTempMaxC": 40,
-    "compatibleAccessories": []
-  }
-,
+    "compatibleAccessories": [],
+    "dualPsusIncluded": true
+  },
   {
     "id": "unifi-udb-switch",
     "model": "UniFi Device Bridge Switch",

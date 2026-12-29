@@ -26,6 +26,8 @@ const MODULAR_UPLINK_CATALOG = {
   "C9350-NM-2C": { sku: "C9350-NM-2C", name: "Cisco C9350 2x 40G/100G QSFP28 Network Module", vendor: "Cisco", speed: "100G", ports: 2, connector: "QSFP28", mediaType: "qsfp28_100g", msrp: 4500, datasheetPath: "Datasheets/Network/Cisco/c9350-series-smart-switches-ds.pdf", image: "assets/images/products/cisco-c9350-nm-2c.webp" },
   "C9350-NM-8Y": { sku: "C9350-NM-8Y", name: "Cisco C9350 8x 1G/10G/25G SFP28 Network Module", vendor: "Cisco", speed: "25G", ports: 8, connector: "SFP28", mediaType: "sfp28_25g", msrp: 3300, datasheetPath: "Datasheets/Network/Cisco/c9350-series-smart-switches-ds.pdf", image: "assets/images/products/cisco-c9350-nm-8y.webp" },
   "C9350-NM-8M": { sku: "C9350-NM-8M", name: "Cisco C9350 8x 10G Multigigabit (100M/1G/2.5G/5G/10G) RJ-45 Network Module", vendor: "Cisco", speed: "10G", ports: 8, connector: "RJ-45", mediaType: "rj45_10g", isCopperUplink: true, msrp: 2600, datasheetPath: "Datasheets/Network/Cisco/c9350-series-smart-switches-ds.pdf", image: "assets/images/products/cisco-c9350-nm-8m.webp" },
+  "C9350-NM-BLANK": { sku: "C9350-NM-BLANK=", name: "Cisco Catalyst 9350 Network Module Blank Cover Plate", vendor: "Cisco", speed: "N/A", ports: 0, msrp: 45, datasheetPath: "Datasheets/Network/Cisco/c9350-series-smart-switches-ds.pdf", image: "assets/images/products/unifi_uacc_rack_panel_ocd.webp" },
+  "MA-MOD-BLANK": { sku: "MA-MOD-BLANK", name: "Meraki MS390 Modular Uplink Blank Cover Plate", vendor: "Meraki", compatibleVendors: ["Meraki", "Cisco"], speed: "N/A", ports: 0, msrp: 35, datasheetPath: "Datasheets/Network/Cisco/Cisco Meraki MS390 Datasheet.pdf", image: "assets/images/products/unifi_uacc_rack_panel_ocd.webp" },
   "C9300-NM-BLANK": { sku: "C9300-NM-BLANK=", name: "Cisco Catalyst 9300 Network Module Blank Cover Plate", vendor: "Cisco", speed: "N/A", ports: 0, msrp: 45, image: "assets/images/products/unifi_uacc_rack_panel_ocd.webp" },
   "MA-MOD-4X10G": { sku: "MA-MOD-4X10G", name: "Meraki 4x 10G SFP+ Modular Uplink Card (MS390)", vendor: "Meraki", compatibleVendors: ["Meraki", "Cisco"], speed: "10G", ports: 4, msrp: 1200, image: "assets/images/products/ruckus_icx_4x10gf.webp" },
   "MA-MOD-8X10G": { sku: "MA-MOD-8X10G", name: "Meraki 8x 10G SFP+ Modular Uplink Card (MS390)", vendor: "Meraki", compatibleVendors: ["Meraki", "Cisco"], speed: "10G", ports: 8, msrp: 2400, image: "assets/images/products/ruckus_icx_4x10gf.webp" },
@@ -68,6 +70,7 @@ window.MODULAR_UPLINK_CATALOG = MODULAR_UPLINK_CATALOG;
 // ==========================================
 const FEATURE_LICENSE_CATALOG = {
   // Ruckus ICX FastIron Feature Licenses
+  "ICX8200-PREM-LIC": { sku: "ICX8200-PREM-LIC", name: "Ruckus ICX 8200 Layer 3 Premium Software License (OSPF, BGP, VRF)", vendor: "Ruckus", msrp: 1650, category: "switch_feature" },
   "ICX7850-PREM-LIC": { sku: "ICX7850-PREM-LIC", name: "Ruckus ICX 7850 Layer 3 Premium License (BGP, VRF-Lite)", vendor: "Ruckus", msrp: 4500, category: "switch_feature" },
   "ICX7650-PREM-LIC": { sku: "ICX7650-PREM-LIC", name: "Ruckus ICX 7650 Advanced L3 License (OSPF, BGP, VRF, PIM)", vendor: "Ruckus", msrp: 2800, category: "switch_feature" },
   "ICX7550-PREM-LIC": { sku: "ICX7550-PREM-LIC", name: "Ruckus ICX 7550 Layer 3 Premium License (full BGP4, VRF-Lite, IPv6)", vendor: "Ruckus", msrp: 2400, category: "switch_feature" },
@@ -494,6 +497,8 @@ const POWER_SUPPLY_CATALOG = {
         datasheetPath: "Datasheets/Network/Ruckus/RUCKUS ICX 7550 Switch Data Sheet.pdf",
         image: "assets/images/products/ruckus_rps_ac.webp"
     },
+  "RPS20-E": { sku: "RPS20-E", name: "Ruckus 920W AC Redundant PoE Power Supply Exhaust (ICX 7150-48ZP)", vendor: "Ruckus", msrp: 795, category: "internal_psu", wattage: 920, poeBudgetContribution: 740, weightLbs: 2.4, datasheetPath: "Datasheets/Network/Ruckus/RUCKUS ICX 7150 Switch Data Sheet.pdf", image: "assets/images/products/ruckus_rps_poe.webp" },
+  "RPS24-E": { sku: "RPS24-E", name: "Ruckus 1200W AC Redundant PoE++ Power Supply Exhaust (ICX 8200-24XP2 / 48NP2)", vendor: "Ruckus", msrp: 950, category: "internal_psu", wattage: 1200, poeBudgetContribution: 950, weightLbs: 2.6, datasheetPath: "Datasheets/Network/Ruckus/RUCKUS ICX 8200 Data Sheet.pdf", image: "assets/images/products/ruckus_rps_poe.webp" },
   "RPS23-E": { sku: "RPS23-E", name: "Ruckus 1000W AC Redundant PSU (ICX 7650 / 8200)", vendor: "Ruckus", msrp: 850, category: "internal_psu", wattage: 1000, poeBudgetContribution: 740, weightLbs: 2.5,
         datasheetPath: "Datasheets/Network/Ruckus/RUCKUS ICX 8200 Data Sheet.pdf",
         image: "assets/images/products/ruckus_rps_poe.webp"
@@ -756,6 +761,7 @@ const POWER_SUPPLY_CATALOG = {
         datasheetPath: "Datasheets/Network/Ubiquiti/UniFi Hot-Swappable Power Supply 550W - Tech Specs.pdf",
         image: "assets/images/products/unifi_uacc_psu_12v_550w.webp"
     },
+  "UACC-PSU-UDW": { sku: "UACC-PSU-UDW", name: "UniFi Dream Wall 550W Hot-Swappable Redundant Power Module", vendor: "UniFi", msrp: 149, category: "internal_psu", wattage: 550, poeBudgetContribution: 0, weightLbs: 1.65, datasheetPath: "Datasheets/Network/Ubiquiti/UniFi Dream Wall - Tech Specs - Accessories.pdf", image: "assets/images/products/unifi_uacc_psu_12v_550w.webp" },
   "UACC-PSU-12V-150W": { sku: "UACC-PSU-12V-150W", name: "UniFi 150W 12V Hot-Swappable AC Power Supply Module", vendor: "UniFi", msrp: 99, category: "internal_psu", wattage: 150, poeBudgetContribution: 0, weightLbs: 1.62,
         datasheetPath: "Datasheets/Network/Ubiquiti/UniFi Hot-Swappable Power Supply 150W - Tech Specs.pdf",
         image: "assets/images/products/unifi_uacc_psu_12v_150w.webp"
@@ -804,6 +810,8 @@ const POWER_SUPPLY_CATALOG = {
     datasheetPath: "Datasheets/Network/Cisco/nb-06-cat9300-swit-ser-cte-en.pdf",
     image: "assets/images/products/unifi_usp_cable.webp"
   },
+  "AT-PWRSYS5-10": {"sku":"AT-PWRSYS5-10","name":"Allied Telesis 1600W Hot-Swap AC System Power Supply (x980-32DQ)","vendor":"Allied Telesis","msrp":1650,"category":"internal_psu","wattage":1600,"poeBudgetContribution":0,"weightLbs":3.2,"datasheetPath":"Datasheets/Network/Allied Telesis/ati-x980-series-ds.pdf","image":"assets/images/products/ruckus_rps_ac.webp"},
+  "AT-PWRSYS4-10": {"sku":"AT-PWRSYS4-10","name":"Allied Telesis 800W Hot-Swap AC System Power Supply (x980-32CQ)","vendor":"Allied Telesis","msrp":1150,"category":"internal_psu","wattage":800,"poeBudgetContribution":0,"weightLbs":2.8,"datasheetPath":"Datasheets/Network/Allied Telesis/ati-x980-series-ds.pdf","image":"assets/images/products/ruckus_rps_ac.webp"},
   "AT-SBxPWRSYS2": {"sku":"AT-SBxPWRSYS2","name":"Allied Telesis 1200W Hot-Swappable AC System Power Supply (SBx908 GEN3)","vendor":"Allied Telesis","msrp":1650,"category":"internal_psu","wattage":1200,"poeBudgetContribution":0,"weightLbs":4.18,"datasheetPath":"Datasheets/Network/Allied Telesis/ati-sbx908gen3-ds.pdf","image":"assets/images/products/ruckus_rps_ac.webp"},
   "AMG2004A": {"sku":"AMG2004A","name":"AMG 30W 15VDC Industrial DIN Rail Power Supply (-40°C to +70°C, AMG9000 Series)","vendor":"AMG","msrp":135,"category":"din_psu","wattage":30,"poeBudgetContribution":0,"weightLbs":0.65,"depthInches":4.0,"datasheetPath":"Datasheets/Network/AMG/AMG2004A Datasheet D24343-01.pdf","image":"assets/images/products/amgpsu_i12_p24a.webp"},
   "AMG2012": {"sku":"AMG2012","name":"AMG 240W 48-56VDC Industrial DIN Rail PoE Power Supply (-40°C to +70°C, AMG9000 Series)","vendor":"AMG","msrp":285,"category":"din_psu","wattage":240,"poeBudgetContribution":240,"weightLbs":1.85,"depthInches":4.5,"datasheetPath":"Datasheets/Network/AMG/AMG2012 Datasheet D24244-03.pdf","image":"assets/images/products/amgpsu_i48_p240.webp"},
@@ -954,6 +962,7 @@ const MOUNTING_CATALOG = {
     },
   "UACC-Flex-DIN": {
     sku: "UACC-Flex-DIN",
+    compatibleModels: ["USW-Flex"],
     depthInches: 1.2,
     name: "UniFi Switch Flex DIN Rail Mount Bracket",
     vendor: "UniFi",
@@ -981,6 +990,7 @@ const MOUNTING_CATALOG = {
     },
   "UACC-Pro-Max-16-RM": {
     sku: "UACC-Pro-Max-16-RM",
+    compatibleModels: ["USW-Pro-Max-16", "USW-Pro-Max-16-PoE"],
     name: "UniFi Pro Max 16 Rack Mount Kit",
     vendor: "UniFi",
     msrp: 29, image: "assets/images/products/unifi_uacc_pro_max_16_rm.webp",
@@ -993,6 +1003,7 @@ const MOUNTING_CATALOG = {
   },
   "UACC-UCG-Industrial-RM": {
     sku: "UACC-UCG-Industrial-RM",
+    compatibleModels: ["UCG-Industrial"],
     name: "UniFi Cloud Gateway Industrial 1U Rack Mount Kit",
     vendor: "UniFi",
     msrp: 39,
@@ -1005,8 +1016,54 @@ const MOUNTING_CATALOG = {
         datasheetPath: "Datasheets/Network/Ubiquiti/UniFi Cloud Gateway Industrial - Tech Specs.pdf",
         image: "assets/images/products/unifi_uacc_pro_max_16_rm.webp"
     },
+  "SRX300-RMK0": {
+    sku: "SRX300-RMK0",
+    name: "Juniper SRX300 / SRX320 1U 19-Inch Rack Mount Kit",
+    vendor: "Juniper",
+    compatibleModels: ["SRX300", "SRX320"],
+    msrp: 95,
+    category: "mounting",
+    type: "rack_kit",
+    rackUnits: 1,
+    weightLbs: 2.1,
+    depthInches: 7.5,
+    description: "Official Juniper 1U 19-inch rackmount adapter shelf and power brick tray for SRX300 and SRX320 gateways",
+    datasheetPath: "Datasheets/Network/Juniper/srx300-hardware-guide.pdf",
+    image: "assets/images/products/unifi_uacc_pro_max_16_rm.webp"
+  },
+  "AT-RKMT-J15": {
+    sku: "AT-RKMT-J15",
+    name: "Allied Telesis 19\" 1U Side-by-Side Compact Switch Rack Mount Kit",
+    vendor: "Allied Telesis",
+    compatibleModels: ["AT-x550-18XSQ", "AT-x550-18XTQ", "AT-x530L-10GHXm", "AT-x530L-18GHXm", "AT-AR2050V-10"],
+    msrp: 95,
+    category: "mounting",
+    type: "rack_kit",
+    rackUnits: 1,
+    weightLbs: 2.4,
+    depthInches: 8.5,
+    description: "19-inch 1U equipment rack mount kit for Allied Telesis compact switches and branch routers",
+    datasheetPath: "Datasheets/Network/Allied Telesis/ati-x550series-ds.pdf",
+    image: "assets/images/products/unifi_uacc_pro_max_16_rm.webp"
+  },
+  "AT-RKMT-SL01": {
+    sku: "AT-RKMT-SL01",
+    name: "Allied Telesis Adjustable 4-Post Sliding Rack Mount Kit (x530 / x930 / x950)",
+    vendor: "Allied Telesis",
+    compatibleSeries: ["AT-X530", "AT-X560", "AT-X930", "AT-X950"],
+    msrp: 125,
+    category: "mounting",
+    type: "sliding_rails",
+    rackUnits: 1,
+    weightLbs: 3.6,
+    depthInches: 18.0,
+    description: "Adjustable 4-post sliding rack mount rail kit for Allied Telesis x530, x560, x930, and x950 1U switches",
+    datasheetPath: "Datasheets/Network/Allied Telesis/ati-x950series-ds.pdf",
+    image: "assets/images/products/unifi_uacc_rack_rails_slide.webp"
+  },
   "RM-FR-T10": {
     sku: "RM-FR-T10",
+    compatibleModels: ["FG-60F", "FG-80F", "FWF-60F"],
     name: "Rackmount.IT 1U Front-Port Rack Mount Kit for FortiGate 60F/80F",
     vendor: "Fortinet",
     msrp: 149,
@@ -1021,6 +1078,7 @@ const MOUNTING_CATALOG = {
     },
   "USW-Flex-Utility": {
     sku: "USW-Flex-Utility",
+    compatibleModels: ["USW-Flex"],
     name: "UniFi Switch Flex Outdoor Weatherproof Enclosure",
     vendor: "UniFi",
     msrp: 58,
@@ -1034,6 +1092,7 @@ const MOUNTING_CATALOG = {
     },
   "UACC-Flex-Utility-Pro": {
     sku: "UACC-Flex-Utility-Pro",
+    compatibleModels: ["USW-Flex-2.5G-8-PoE", "USW-Flex-2.5G-8", "USW-Ultra", "USW-Ultra-60W", "USW-Ultra-210W"],
     name: "UniFi Flex Utility Pro Outdoor Enclosure",
     vendor: "UniFi",
     msrp: 99,
@@ -1060,6 +1119,7 @@ const MOUNTING_CATALOG = {
     },
   "UACC-Ultra-WM": {
     sku: "UACC-Ultra-WM",
+    compatibleModels: ["USW-Ultra", "USW-Ultra-60W", "USW-Ultra-210W"],
     depthInches: 1.2,
     name: "UniFi Ultra Magnetic / Wall Mount Kit",
     vendor: "UniFi",
@@ -1185,6 +1245,7 @@ const MOUNTING_CATALOG = {
   },
   "MA-MNT-MID-1": {
     sku: "MA-MNT-MID-1",
+    compatibleSeries: ["MS225", "MS250"],
     name: "Meraki Mid-Mount Shallow Rack Mounting Bracket Kit (MS225 / MS250)",
     vendor: "Meraki",
     compatibleVendors: ["Meraki", "Cisco"],
@@ -1200,6 +1261,7 @@ const MOUNTING_CATALOG = {
   },
   "MA-RCKMNT": {
     sku: "MA-RCKMNT",
+    compatibleSeries: ["MS225", "MS250"],
     name: "Meraki 19\" Standard Rack Mount Ears Kit (MS225 / MS250)",
     vendor: "Meraki",
     compatibleVendors: ["Meraki", "Cisco"],
@@ -1215,6 +1277,7 @@ const MOUNTING_CATALOG = {
   },
   "MA-WMNTBR-PWR-ADP": {
     sku: "MA-WMNTBR-PWR-ADP",
+    compatibleModels: ["MS130-8X-HW", "MS130-12X-HW", "MS120-8FP-HW"],
     name: "Meraki Steel Wall Mount Bracket for External 150W/300W Power Adapter",
     vendor: "Meraki",
     compatibleVendors: ["Meraki", "Cisco"],

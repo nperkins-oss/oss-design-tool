@@ -4,9 +4,6 @@
 // =========================================================================
 
 const CISCO_SWITCHES = [
-  // ==========================================
-  // 1. MULTIGIGABIT & HIGH-DENSITY UPOE+ (90W) ACCESS SWITCHES
-  // ==========================================
   {
     "id": "cisco-c9350-48hx",
     "vendor": "Cisco",
@@ -113,7 +110,7 @@ const CISCO_SWITCHES = [
         "C9350-NM-8L",
         "C9350-NM-2C",
         "C9350-NM-8M",
-        "C9300-NM-BLANK"
+        "C9350-NM-BLANK"
       ]
     },
     "keyFeatures": [
@@ -235,7 +232,7 @@ const CISCO_SWITCHES = [
         "C9350-NM-8Y",
         "C9350-NM-2C",
         "C9350-NM-8M",
-        "C9300-NM-BLANK"
+        "C9350-NM-BLANK"
       ]
     },
     "keyFeatures": [
@@ -358,7 +355,7 @@ const CISCO_SWITCHES = [
         "C9350-NM-8Y",
         "C9350-NM-2C",
         "C9350-NM-8M",
-        "C9300-NM-BLANK"
+        "C9350-NM-BLANK"
       ]
     },
     "keyFeatures": [
@@ -472,7 +469,7 @@ const CISCO_SWITCHES = [
         "C9350-NM-8L",
         "C9350-NM-2C",
         "C9350-NM-8M",
-        "C9300-NM-BLANK"
+        "C9350-NM-BLANK"
       ]
     },
     "keyFeatures": [
@@ -594,7 +591,7 @@ const CISCO_SWITCHES = [
         "C9350-NM-8Y",
         "C9350-NM-2C",
         "C9350-NM-8M",
-        "C9300-NM-BLANK"
+        "C9350-NM-BLANK"
       ]
     },
     "keyFeatures": [
@@ -715,7 +712,7 @@ const CISCO_SWITCHES = [
         "C9350-NM-8Y",
         "C9350-NM-2C",
         "C9350-NM-8M",
-        "C9300-NM-BLANK"
+        "C9350-NM-BLANK"
       ]
     },
     "keyFeatures": [
@@ -732,9 +729,6 @@ const CISCO_SWITCHES = [
       "sfp28_25g": 8
     }
   },
-  // ==========================================
-  // 2. 1G GIGABIT UPOE (60W), POE+ (30W) & DATA ACCESS SWITCHES
-  // ==========================================
   {
     "id": "cisco-c9350-48u",
     "vendor": "Cisco",
@@ -838,7 +832,7 @@ const CISCO_SWITCHES = [
         "C9350-NM-8Y",
         "C9350-NM-2C",
         "C9350-NM-8M",
-        "C9300-NM-BLANK"
+        "C9350-NM-BLANK"
       ]
     },
     "keyFeatures": [
@@ -958,7 +952,7 @@ const CISCO_SWITCHES = [
         "C9350-NM-8Y",
         "C9350-NM-2C",
         "C9350-NM-8M",
-        "C9300-NM-BLANK"
+        "C9350-NM-BLANK"
       ]
     },
     "keyFeatures": [
@@ -1075,7 +1069,7 @@ const CISCO_SWITCHES = [
         "C9350-NM-8Y",
         "C9350-NM-2C",
         "C9350-NM-8M",
-        "C9300-NM-BLANK"
+        "C9350-NM-BLANK"
       ]
     },
     "keyFeatures": [
@@ -1192,7 +1186,7 @@ const CISCO_SWITCHES = [
         "C9350-NM-8Y",
         "C9350-NM-2C",
         "C9350-NM-8M",
-        "C9300-NM-BLANK"
+        "C9350-NM-BLANK"
       ]
     },
     "keyFeatures": [
@@ -1303,7 +1297,7 @@ const CISCO_SWITCHES = [
         "C9350-NM-8Y",
         "C9350-NM-2C",
         "C9350-NM-8M",
-        "C9300-NM-BLANK"
+        "C9350-NM-BLANK"
       ]
     },
     "keyFeatures": [
@@ -1414,7 +1408,7 @@ const CISCO_SWITCHES = [
         "C9350-NM-8Y",
         "C9350-NM-2C",
         "C9350-NM-8M",
-        "C9300-NM-BLANK"
+        "C9350-NM-BLANK"
       ]
     },
     "keyFeatures": [
@@ -1431,9 +1425,6 @@ const CISCO_SWITCHES = [
       "sfp28_25g": 8
     }
   },
-  // ==========================================
-  // 3. FIBER AGGREGATION & DISTRIBUTION SMART SWITCHES (25G SFP28 & 1G SFP)
-  // ==========================================
   {
     "id": "cisco-c9350-24y",
     "vendor": "Cisco",
@@ -1530,7 +1521,7 @@ const CISCO_SWITCHES = [
         "C9350-NM-2C",
         "C9350-NM-8Y",
         "C9350-NM-8M",
-        "C9300-NM-BLANK"
+        "C9350-NM-BLANK"
       ]
     },
     "keyFeatures": [
@@ -1641,7 +1632,7 @@ const CISCO_SWITCHES = [
         "C9350-NM-2C",
         "C9350-NM-8Y",
         "C9350-NM-8M",
-        "C9300-NM-BLANK"
+        "C9350-NM-BLANK"
       ]
     },
     "keyFeatures": [
@@ -1752,7 +1743,7 @@ const CISCO_SWITCHES = [
         "C9350-NM-8Y",
         "C9350-NM-2C",
         "C9350-NM-8M",
-        "C9300-NM-BLANK"
+        "C9350-NM-BLANK"
       ]
     },
     "keyFeatures": [
@@ -1863,7 +1854,7 @@ const CISCO_SWITCHES = [
         "C9350-NM-8Y",
         "C9350-NM-2C",
         "C9350-NM-8M",
-        "C9300-NM-BLANK"
+        "C9350-NM-BLANK"
       ]
     },
     "keyFeatures": [

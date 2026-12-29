@@ -765,6 +765,95 @@ vm.runInContext(`
       assert(cItem.image === idAsset.image, 'Inline image on ' + cid + ' mismatches CATALOG_ASSETS');
     }
   }
+
+  // 5E-10. Part-to-Accessory, Module, PSU, Mount, License & EBP Linking Integrity + Configurator Filtering
+  // (a) Switches: zero cross-vendor PSUs, 100% dualPsu coverage, series-locked modules & feature licenses
+  CatalogRegistry.networking.switches.forEach(sw => {
+    const swVendor = String(sw.vendor || '').toLowerCase();
+    const psuList = [...(sw.supportedPrimaryPsus || []), ...(sw.supportedSecondaryPsus || []), sw.defaultPsuSku, sw.psuSku].filter(Boolean);
+    psuList.forEach(pSku => {
+      const pObj = POWER_SUPPLY_CATALOG[pSku] || CatalogRegistry.get(pSku);
+      assert(Boolean(pObj), 'Switch ' + sw.sku + ' PSU ' + pSku + ' missing');
+      const pVendor = String(pObj.vendor || '').toLowerCase();
+      const vendorOk = pVendor === swVendor || (swVendor === 'meraki' && pVendor === 'cisco') || (swVendor === 'cisco' && pVendor === 'meraki') || pVendor === 'generic' || pVendor === 'mean well';
+      assert(vendorOk, 'Cross-vendor PSU ' + pSku + ' (' + pObj.vendor + ') linked to ' + sw.vendor + ' switch ' + sw.sku);
+    });
+    if (sw.dualPsu && !sw.dualPsusIncluded) {
+      const hasSecPsu = Boolean(sw.psuSku) || (Array.isArray(sw.supportedSecondaryPsus) && sw.supportedSecondaryPsus.length > 0);
+      assert(hasSecPsu, 'Dual-PSU switch ' + sw.sku + ' must specify dualPsusIncluded=true or supportedSecondaryPsus/psuSku');
+    }
+    if (/^MS390-/i.test(sw.sku)) {
+      assert((sw.modularUplink?.supportedModules || []).every(m => /^MA-MOD-/i.test(m)), 'Meraki ' + sw.sku + ' must only link MA-MOD-* modules');
+      assert(psuList.every(p => /^MA-PWR-/i.test(p)), 'Meraki ' + sw.sku + ' must only link MA-PWR-* PSUs');
+    }
+    if (/^C9350-/i.test(sw.sku)) {
+      assert((sw.modularUplink?.supportedModules || []).every(m => /^C9350-NM-/i.test(m)), 'Cisco ' + sw.sku + ' must only link C9350-NM-* modules');
+    }
+    const swFeatLics = [...(sw.featureLicenses || []), ...(sw.featureLicense?.supportedLicenses || [])];
+    swFeatLics.forEach(lSku => {
+      assert(Boolean(FEATURE_LICENSE_CATALOG[lSku]), 'Switch ' + sw.sku + ' feature license ' + lSku + ' missing from FEATURE_LICENSE_CATALOG');
+    });
+  });
+
+  // (b) Firewalls: 100% dualPsu coverage & valid accessory/mount/license links
+  CatalogRegistry.networking.firewalls.forEach(fw => {
+    if (fw.dualPsu && !fw.dualPsusIncluded) {
+      const hasFwPsu = Boolean(fw.psuSku) || (Array.isArray(fw.supportedSecondaryPsus) && fw.supportedSecondaryPsus.length > 0);
+      assert(hasFwPsu, 'Dual-PSU firewall ' + fw.sku + ' must specify dualPsusIncluded=true or supportedSecondaryPsus/psuSku');
+    }
+    [...(fw.compatibleAccessories || []), ...(fw.compatibleMounts || []), ...(fw.featureLicenses || []), fw.mountSku, fw.psuSku].filter(Boolean).forEach(aSku => {
+      assert(Boolean(CatalogRegistry.get(aSku) || POWER_SUPPLY_CATALOG[aSku] || MOUNTING_CATALOG[aSku] || FEATURE_LICENSE_CATALOG[aSku]), 'Firewall ' + fw.sku + ' references missing accessory ' + aSku);
+    });
+  });
+
+  // (c) UPS/PDU compatibleAccessories 100% SKU resolution & bidirectional UPS <-> EBP parity
+  UPS_PDU_DATABASE.forEach(u => {
+    (u.compatibleAccessories || []).forEach(aSku => {
+      assert(Boolean(CatalogRegistry.get(aSku) || POWER_SUPPLY_CATALOG[aSku]), 'UPS/PDU ' + u.sku + ' compatibleAccessory "' + aSku + '" must resolve to an exact catalog SKU');
+    });
+    if (u.isEbp || u.type === 'ebp') {
+      (u.compatibleUps || []).forEach(tSku => {
+        const tUps = UPS_PDU_DATABASE.find(x => x.sku === tSku || x.id === tSku);
+        assert(Boolean(tUps), 'EBP ' + u.sku + ' references missing compatibleUps ' + tSku);
+        const matchesBack = tUps.ebpModel === u.sku || (Array.isArray(tUps.compatibleEbpModels) && tUps.compatibleEbpModels.includes(u.sku));
+        assert(matchesBack, 'Bidirectional EBP mismatch: ' + u.sku + ' lists ' + tSku + ' (ebpModel=' + tUps.ebpModel + ')');
+      });
+    } else if (u.ebpModel && u.ebpModel !== 'None') {
+      const ebpObj = UPS_PDU_DATABASE.find(x => x.sku === u.ebpModel || x.id === u.ebpModel);
+      assert(Boolean(ebpObj) && Array.isArray(ebpObj.compatibleUps) && ebpObj.compatibleUps.includes(u.sku), 'UPS ' + u.sku + ' ebpModel ' + u.ebpModel + ' must reciprocally list ' + u.sku + ' in compatibleUps');
+    }
+  });
+
+  // (d) Server & Workstation inline compatibleAccessories 100% indexed in CatalogRegistry
+  [...CatalogRegistry.compute_storage.servers, ...CatalogRegistry.compute_storage.workstations].forEach(srv => {
+    (srv.compatibleAccessories || []).forEach(acc => {
+      const accSku = typeof acc === 'object' ? acc.sku : acc;
+      assert(Boolean(CatalogRegistry.get(accSku)), 'Server/Workstation ' + srv.sku + ' accessory "' + accSku + '" must be indexed in CatalogRegistry');
+    });
+  });
+
+  // (e) Configurator Model-Scoped Mount Filtering, Feature License Unification & Factory Dual-PSU Behavior
+  const pmax48 = CatalogRegistry.getSwitch('USW-Pro-Max-48-PoE');
+  const pmax16 = CatalogRegistry.getSwitch('USW-Pro-Max-16-PoE');
+  const ucgInd = CatalogRegistry.get('UCG-Industrial');
+  if (pmax48 && pmax16 && ucgInd) {
+    const m48 = getCompatibleMountsForBomItem(pmax48, pmax48).map(m => m.sku);
+    const m16 = getCompatibleMountsForBomItem(pmax16, pmax16).map(m => m.sku);
+    const mUcg = getCompatibleMountsForBomItem(ucgInd, ucgInd).map(m => m.sku);
+    assert(!m48.includes('UACC-Pro-Max-16-RM') && !m48.includes('USW-Flex-Utility') && !m48.includes('UACC-Flex-DIN'), '1U 48-port switch must NOT be offered 16-port desktop or USW-Flex mounts (got ' + m48.join(',') + ')');
+    assert(m16.includes('UACC-Pro-Max-16-RM') && !m16.includes('UACC-Rack-Rails-Slide'), 'USW-Pro-Max-16-PoE must offer UACC-Pro-Max-16-RM and exclude 4-post sliding server rails');
+    assert(mUcg.includes('UACC-UCG-Industrial-RM'), 'UCG-Industrial must offer UACC-UCG-Industrial-RM');
+  }
+
+  addToProjectBOM('at-x530-52gpx', 'IDF-1 • Rack-1', 1, true);
+  const atBomSw = projectBOM.find(i => !i.parentInstanceId && i.sku === 'AT-x530-52GPX');
+  assert(atBomSw && Array.isArray(atBomSw.featureLicenses) && atBomSw.featureLicenses.includes('AT-FL-X530-01'), 'Singular featureLicense.supportedLicenses must unify into BOM item featureLicenses[]');
+  toggleBomItemFeatureLicense(atBomSw.instanceId, 'AT-FL-X530-01', true);
+  assert(projectBOM.some(ch => ch.parentInstanceId === atBomSw.instanceId && ch.sku === 'AT-FL-X530-01'), 'toggleBomItemFeatureLicense must attach AT-FL-X530-01 child row');
+
+  addToProjectBOM('unifi-usw-wan', 'MDF • Rack-1', 1, true);
+  const wanBomSw = projectBOM.find(i => !i.parentInstanceId && i.sku === 'USW-WAN');
+  assert(wanBomSw && wanBomSw.dualPsusIncluded === true && wanBomSw.hasRedundantPsu === true && getDevicePsuSpecs(wanBomSw).psusPerChassis === 2, 'Factory-dual-PSU switch USW-WAN must preserve dualPsusIncluded and 2 active PSU feeds');
 `, ctx);
 
 // 5F. Live Changelog Parser, Unread Version Badge Dot & What's New Modal Verification

@@ -570,7 +570,18 @@ const RUCKUS_SWITCHES = [
       "rj45_1g": 32,
       "sfp_plus_10g": 8
     },
-    "maxPoeBudget": 1480
+    "maxPoeBudget": 1480,
+    "psuSku": "RPS20-E",
+    "defaultPsuSku": "RPS20-E",
+    "supportedPrimaryPsus": [
+      "RPS20-E"
+    ],
+    "supportedSecondaryPsus": [
+      "RPS20-E"
+    ],
+    "compatibleMounts": [
+      "XBR-R000295"
+    ]
   },
   {
     "id": "ruckus-icx7450-24",
@@ -2302,6 +2313,22 @@ const RUCKUS_SWITCHES = [
     "psuSku": "RPS19-E",
     "portsBreakdown": {
       "qsfp28_100g": 32
+    },
+    "supportedPrimaryPsus": [
+      "RPS19-E",
+      "RPS19-I"
+    ],
+    "supportedSecondaryPsus": [
+      "RPS19-E",
+      "RPS19-I"
+    ],
+    "fanSku": "ICX-FAN12-E",
+    "featureLicense": {
+      "hasOptions": true,
+      "supportedLicenses": [
+        "ICX7850-PREM-LIC",
+        "ICX-MACSEC-LIC"
+      ]
     }
   },
   {
@@ -2371,6 +2398,22 @@ const RUCKUS_SWITCHES = [
     "portsBreakdown": {
       "sfp28_25g": 48,
       "qsfp28_100g": 8
+    },
+    "supportedPrimaryPsus": [
+      "RPS19-E",
+      "RPS19-I"
+    ],
+    "supportedSecondaryPsus": [
+      "RPS19-E",
+      "RPS19-I"
+    ],
+    "fanSku": "ICX-FAN12-E",
+    "featureLicense": {
+      "hasOptions": true,
+      "supportedLicenses": [
+        "ICX7850-PREM-LIC",
+        "ICX-MACSEC-LIC"
+      ]
     }
   },
   {
@@ -2440,6 +2483,22 @@ const RUCKUS_SWITCHES = [
     "portsBreakdown": {
       "sfp_plus_10g": 48,
       "qsfp28_100g": 8
+    },
+    "supportedPrimaryPsus": [
+      "RPS19-E",
+      "RPS19-I"
+    ],
+    "supportedSecondaryPsus": [
+      "RPS19-E",
+      "RPS19-I"
+    ],
+    "fanSku": "ICX-FAN12-E",
+    "featureLicense": {
+      "hasOptions": true,
+      "supportedLicenses": [
+        "ICX7850-PREM-LIC",
+        "ICX-MACSEC-LIC"
+      ]
     }
   },
   {
@@ -2509,6 +2568,22 @@ const RUCKUS_SWITCHES = [
     "portsBreakdown": {
       "rj45_10g": 48,
       "qsfp28_100g": 8
+    },
+    "supportedPrimaryPsus": [
+      "RPS19-E",
+      "RPS19-I"
+    ],
+    "supportedSecondaryPsus": [
+      "RPS19-E",
+      "RPS19-I"
+    ],
+    "fanSku": "ICX-FAN12-E",
+    "featureLicense": {
+      "hasOptions": true,
+      "supportedLicenses": [
+        "ICX7850-PREM-LIC",
+        "ICX-MACSEC-LIC"
+      ]
     }
   },
   {
@@ -3146,7 +3221,24 @@ const RUCKUS_SWITCHES = [
       "rj45_1g": 48,
       "sfp28_25g": 4
     },
-    "maxPoeBudget": 1480
+    "maxPoeBudget": 1480,
+    "psuSku": "RPS23-E",
+    "defaultPsuSku": "RPS23-E",
+    "supportedPrimaryPsus": [
+      "RPS23-E"
+    ],
+    "supportedSecondaryPsus": [
+      "RPS23-E"
+    ],
+    "compatibleMounts": [
+      "XBR-R000295"
+    ],
+    "featureLicense": {
+      "hasOptions": true,
+      "supportedLicenses": [
+        "ICX8200-PREM-LIC"
+      ]
+    }
   },
   {
     "id": "ruckus-icx8200-48zp2",
@@ -3220,7 +3312,24 @@ const RUCKUS_SWITCHES = [
       "rj45_2_5g": 16,
       "sfp28_25g": 4
     },
-    "maxPoeBudget": 1480
+    "maxPoeBudget": 1480,
+    "psuSku": "RPS23-E",
+    "defaultPsuSku": "RPS23-E",
+    "supportedPrimaryPsus": [
+      "RPS23-E"
+    ],
+    "supportedSecondaryPsus": [
+      "RPS23-E"
+    ],
+    "compatibleMounts": [
+      "XBR-R000295"
+    ],
+    "featureLicense": {
+      "hasOptions": true,
+      "supportedLicenses": [
+        "ICX8200-PREM-LIC"
+      ]
+    }
   },
   {
     "id": "ruckus-icx8200-24xp2",
@@ -3294,7 +3403,26 @@ const RUCKUS_SWITCHES = [
       "rj45_2_5g": 16,
       "sfp28_25g": 6
     },
-    "maxPoeBudget": 1900
+    "maxPoeBudget": 1900,
+    "psuSku": "RPS24-E",
+    "defaultPsuSku": "RPS24-E",
+    "supportedPrimaryPsus": [
+      "RPS24-E",
+      "RPS23-E"
+    ],
+    "supportedSecondaryPsus": [
+      "RPS24-E",
+      "RPS23-E"
+    ],
+    "compatibleMounts": [
+      "XBR-R000295"
+    ],
+    "featureLicense": {
+      "hasOptions": true,
+      "supportedLicenses": [
+        "ICX8200-PREM-LIC"
+      ]
+    }
   },
   {
     "id": "ruckus-icx8200-48np2",
@@ -3368,7 +3496,26 @@ const RUCKUS_SWITCHES = [
       "rj45_5g": 40,
       "sfp28_25g": 8
     },
-    "maxPoeBudget": 1900
+    "maxPoeBudget": 1900,
+    "psuSku": "RPS24-E",
+    "defaultPsuSku": "RPS24-E",
+    "supportedPrimaryPsus": [
+      "RPS24-E",
+      "RPS23-E"
+    ],
+    "supportedSecondaryPsus": [
+      "RPS24-E",
+      "RPS23-E"
+    ],
+    "compatibleMounts": [
+      "XBR-R000295"
+    ],
+    "featureLicense": {
+      "hasOptions": true,
+      "supportedLicenses": [
+        "ICX8200-PREM-LIC"
+      ]
+    }
   },
   {
     "id": "ruckus-icx8200-24f",

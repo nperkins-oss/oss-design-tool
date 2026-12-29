@@ -2,6 +2,20 @@
 // Unified mapping for NetSelect Enterprise
 
 const CATALOG_ASSETS = {
+  "AP9335T": {"datasheetPath":"Datasheets/Infrastructure/APC/APC AP9335TH - Tech Specs.pdf","image":"assets/images/products/apc_ap9335th.webp"},
+  "apc-ap9335t": {"datasheetPath":"Datasheets/Infrastructure/APC/APC AP9335TH - Tech Specs.pdf","image":"assets/images/products/apc_ap9335th.webp"},
+  "C9350-NM-BLANK": {"datasheetPath":"Datasheets/Network/Cisco/c9350-series-smart-switches-ds.pdf","image":"assets/images/products/unifi_uacc_rack_panel_ocd.webp"},
+  "C9350-NM-BLANK=": {"datasheetPath":"Datasheets/Network/Cisco/c9350-series-smart-switches-ds.pdf","image":"assets/images/products/unifi_uacc_rack_panel_ocd.webp"},
+  "MA-MOD-BLANK": {"datasheetPath":"Datasheets/Network/Cisco/Cisco Meraki MS390 Datasheet.pdf","image":"assets/images/products/unifi_uacc_rack_panel_ocd.webp"},
+  "ICX8200-PREM-LIC": {"datasheetPath":"Datasheets/Network/Ruckus/RUCKUS ICX 8200 Data Sheet.pdf","image":""},
+  "RPS20-E": {"datasheetPath":"Datasheets/Network/Ruckus/RUCKUS ICX 7150 Switch Data Sheet.pdf","image":"assets/images/products/ruckus_rps_poe.webp"},
+  "RPS24-E": {"datasheetPath":"Datasheets/Network/Ruckus/RUCKUS ICX 8200 Data Sheet.pdf","image":"assets/images/products/ruckus_rps_poe.webp"},
+  "AT-PWRSYS5-10": {"datasheetPath":"Datasheets/Network/Allied Telesis/ati-x980-series-ds.pdf","image":"assets/images/products/ruckus_rps_ac.webp"},
+  "AT-PWRSYS4-10": {"datasheetPath":"Datasheets/Network/Allied Telesis/ati-x980-series-ds.pdf","image":"assets/images/products/ruckus_rps_ac.webp"},
+  "UACC-PSU-UDW": {"datasheetPath":"Datasheets/Network/Ubiquiti/UniFi Dream Wall - Tech Specs - Accessories.pdf","image":"assets/images/products/unifi_uacc_psu_12v_550w.webp"},
+  "SRX300-RMK0": {"datasheetPath":"Datasheets/Network/Juniper/srx300-hardware-guide.pdf","image":"assets/images/products/unifi_uacc_pro_max_16_rm.webp"},
+  "AT-RKMT-J15": {"datasheetPath":"Datasheets/Network/Allied Telesis/ati-x550series-ds.pdf","image":"assets/images/products/unifi_uacc_pro_max_16_rm.webp"},
+  "AT-RKMT-SL01": {"datasheetPath":"Datasheets/Network/Allied Telesis/ati-x950series-ds.pdf","image":"assets/images/products/unifi_uacc_rack_rails_slide.webp"},
     "02131-001": {
         "datasheetPath": "Datasheets/Physical Security/Axis/Axis Q3538-LVE - Datasheet.pdf",
         "image": "assets/images/products/axis_q3538_lve.webp"

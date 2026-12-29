@@ -28,7 +28,8 @@ const CatalogRegistry = {
   compute_storage: {
     servers: [],
     storageDrives: [],
-    workstations: []
+    workstations: [],
+    accessories: []
   },
   infrastructure: {
     racks: [],
@@ -294,6 +295,38 @@ const CatalogRegistry = {
     );
     this.compute_storage.servers = typeof SERVERS_DATABASE !== "undefined" ? SERVERS_DATABASE : [];
     this.compute_storage.workstations = typeof WORKSTATIONS_DATABASE !== "undefined" ? WORKSTATIONS_DATABASE : [];
+    this.compute_storage.accessories = [];
+    const computeAccMap = new Map();
+    [...this.compute_storage.servers, ...this.compute_storage.workstations].forEach(srv => {
+      if (!srv || !Array.isArray(srv.compatibleAccessories)) return;
+      const parentSku = srv.sku || srv.id;
+      srv.compatibleAccessories.forEach(acc => {
+        if (!acc || typeof acc !== "object" || !acc.sku) return;
+        const existing = computeAccMap.get(acc.sku);
+        if (existing) {
+          if (parentSku && !existing.compatibleModels.includes(parentSku)) {
+            existing.compatibleModels.push(parentSku);
+          }
+          return;
+        }
+        const normAcc = {
+          id: acc.id || acc.sku,
+          sku: acc.sku,
+          name: acc.name || acc.model || acc.sku,
+          model: acc.model || acc.name || acc.sku,
+          vendor: acc.vendor || srv.vendor || "Generic",
+          category: acc.category || "Server Option",
+          role: acc.role || acc.category || "Server Option",
+          msrp: Number(acc.msrp) || 0,
+          rackUnits: Number(acc.rackUnits) || 0,
+          weightLbs: Number(acc.weightLbs) || 0,
+          depthInches: Number(acc.depthInches) || 0,
+          compatibleModels: parentSku ? [parentSku] : []
+        };
+        computeAccMap.set(acc.sku, normAcc);
+        this.compute_storage.accessories.push(normAcc);
+      });
+    });
     if (typeof SOFTWARE_DATABASE !== "undefined") {
       this.software.vms = Array.isArray(SOFTWARE_DATABASE.vms) ? SOFTWARE_DATABASE.vms : [];
       this.software.os = Array.isArray(SOFTWARE_DATABASE.os) ? SOFTWARE_DATABASE.os : [];
@@ -315,6 +348,7 @@ const CatalogRegistry = {
       ...this.physical_security.accessControl,
       ...this.compute_storage.servers,
       ...this.compute_storage.workstations,
+      ...(this.compute_storage.accessories || []),
       ...(this.software.vms || []),
       ...(this.software.os || []),
       ...(this.software.access || [])

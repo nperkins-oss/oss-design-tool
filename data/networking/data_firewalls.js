@@ -5,9 +5,6 @@
 // =========================================================================
 
 const FIREWALL_DATABASE = [
-  // ==========================================
-  // UBIQUITI UNIFI GATEWAYS & CLOUD CONSOLES
-  // ==========================================
   {
     "vendor": "UniFi",
     "model": "UniFi Enterprise Fortress Gateway (EFG)",
@@ -51,7 +48,12 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 25,
     "ngfwThroughputGbps": 12.5,
     "threatProtectionGbps": 12.5,
-    "ipsecVpnThroughputGbps": 8
+    "ipsecVpnThroughputGbps": 8,
+    "dualPsusIncluded": true,
+    "compatibleAccessories": [
+      "UACC-Rack-Rails-Slide",
+      "UACC-PSU-12V-150W"
+    ]
   },
   {
     "vendor": "UniFi",
@@ -94,7 +96,12 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 23.5,
     "ngfwThroughputGbps": 12.5,
     "threatProtectionGbps": 12.5,
-    "ipsecVpnThroughputGbps": 8
+    "ipsecVpnThroughputGbps": 8,
+    "dualPsusIncluded": true,
+    "compatibleAccessories": [
+      "UACC-Rack-Rails-Slide",
+      "UACC-PSU-12V-150W"
+    ]
   },
   {
     "vendor": "UniFi",
@@ -364,7 +371,10 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 2.5,
     "ngfwThroughputGbps": 2.3,
     "threatProtectionGbps": 2.3,
-    "ipsecVpnThroughputGbps": 1
+    "ipsecVpnThroughputGbps": 1,
+    "compatibleMounts": [
+      "UACC-Rack-Shelf-SD"
+    ]
   },
   {
     "vendor": "UniFi",
@@ -408,9 +418,11 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 1,
     "ngfwThroughputGbps": 1,
     "threatProtectionGbps": 1,
-    "ipsecVpnThroughputGbps": 0.8
+    "ipsecVpnThroughputGbps": 0.8,
+    "compatibleMounts": [
+      "UACC-Rack-Shelf-SD"
+    ]
   },
-
   {
     "vendor": "UniFi",
     "model": "UniFi Enterprise Firewall Core",
@@ -462,7 +474,8 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 100,
     "ngfwThroughputGbps": 79,
     "threatProtectionGbps": 79,
-    "ipsecVpnThroughputGbps": 25
+    "ipsecVpnThroughputGbps": 25,
+    "dualPsusIncluded": true
   },
   {
     "vendor": "UniFi",
@@ -512,7 +525,10 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 10,
     "ngfwThroughputGbps": 5,
     "threatProtectionGbps": 5,
-    "ipsecVpnThroughputGbps": 3.5
+    "ipsecVpnThroughputGbps": 3.5,
+    "compatibleMounts": [
+      "UACC-Rack-Shelf-SD"
+    ]
   },
   {
     "vendor": "UniFi",
@@ -568,7 +584,14 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 10,
     "ngfwThroughputGbps": 5,
     "threatProtectionGbps": 5,
-    "ipsecVpnThroughputGbps": 3.5
+    "ipsecVpnThroughputGbps": 3.5,
+    "compatibleMounts": [
+      "UACC-UCG-Industrial-RM"
+    ],
+    "supportedSecondaryPsus": [
+      "NDR-120-48",
+      "NDR-240-48"
+    ]
   },
   {
     "vendor": "UniFi",
@@ -665,12 +688,12 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 3.5,
     "ngfwThroughputGbps": 3.5,
     "threatProtectionGbps": 3.5,
-    "ipsecVpnThroughputGbps": 2.5
+    "ipsecVpnThroughputGbps": 2.5,
+    "psuSku": "UACC-PSU-UDW",
+    "supportedSecondaryPsus": [
+      "UACC-PSU-UDW"
+    ]
   },
-
-  // ==========================================
-  // CISCO MERAKI MX & TELEWORKER SECURITY
-  // ==========================================
   {
     "vendor": "Meraki",
     "model": "Meraki MX450 Campus Firewall",
@@ -713,7 +736,12 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 10,
     "ngfwThroughputGbps": 5,
     "threatProtectionGbps": 5,
-    "ipsecVpnThroughputGbps": 6.5
+    "ipsecVpnThroughputGbps": 6.5,
+    "dualPsusIncluded": true,
+    "psuSku": "MA-PWR-250WAC",
+    "compatibleAccessories": [
+      "MA-PWR-250WAC"
+    ]
   },
   {
     "vendor": "Meraki",
@@ -757,7 +785,12 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 4,
     "ngfwThroughputGbps": 2,
     "threatProtectionGbps": 2,
-    "ipsecVpnThroughputGbps": 2
+    "ipsecVpnThroughputGbps": 2,
+    "dualPsusIncluded": true,
+    "psuSku": "MA-PWR-250WAC",
+    "compatibleAccessories": [
+      "MA-PWR-250WAC"
+    ]
   },
   {
     "vendor": "Meraki",
@@ -804,7 +837,11 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 5,
     "ngfwThroughputGbps": 2,
     "threatProtectionGbps": 2,
-    "ipsecVpnThroughputGbps": 3.5
+    "ipsecVpnThroughputGbps": 3.5,
+    "dualPsusIncluded": true,
+    "featureLicenses": [
+      "LIC-MX105-SEC-1YR"
+    ]
   },
   {
     "vendor": "Meraki",
@@ -891,7 +928,10 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 1,
     "ngfwThroughputGbps": 0.5,
     "threatProtectionGbps": 0.5,
-    "ipsecVpnThroughputGbps": 1
+    "ipsecVpnThroughputGbps": 1,
+    "featureLicenses": [
+      "LIC-MX85-SEC-1YR"
+    ]
   },
   {
     "vendor": "Meraki",
@@ -1072,7 +1112,10 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 0.7,
     "ngfwThroughputGbps": 0.3,
     "threatProtectionGbps": 0.3,
-    "ipsecVpnThroughputGbps": 0.4
+    "ipsecVpnThroughputGbps": 0.4,
+    "featureLicenses": [
+      "LIC-MX67-SEC-1YR"
+    ]
   },
   {
     "vendor": "Meraki",
@@ -1119,10 +1162,6 @@ const FIREWALL_DATABASE = [
     "threatProtectionGbps": 0.2,
     "ipsecVpnThroughputGbps": 0.25
   },
-
-  // ==========================================
-  // ALLIED TELESIS AR-SERIES SECURE ROUTERS
-  // ==========================================
   {
     "vendor": "Allied Telesis",
     "model": "Allied Telesis AR4050S Secure Enterprise Router",
@@ -1164,7 +1203,10 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 0.5,
     "ngfwThroughputGbps": 0.25,
     "threatProtectionGbps": 0.25,
-    "ipsecVpnThroughputGbps": 0.25
+    "ipsecVpnThroughputGbps": 0.25,
+    "featureLicenses": [
+      "AT-FL-AR4-UTM-1YR"
+    ]
   },
   {
     "vendor": "Allied Telesis",
@@ -1208,7 +1250,10 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 1.9,
     "ngfwThroughputGbps": 0.75,
     "threatProtectionGbps": 0.75,
-    "ipsecVpnThroughputGbps": 1
+    "ipsecVpnThroughputGbps": 1,
+    "featureLicenses": [
+      "AT-FL-AR4-UTM-1YR"
+    ]
   },
   {
     "vendor": "Allied Telesis",
@@ -1251,7 +1296,10 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 0.25,
     "ngfwThroughputGbps": 0.1,
     "threatProtectionGbps": 0.1,
-    "ipsecVpnThroughputGbps": 0.1
+    "ipsecVpnThroughputGbps": 0.1,
+    "featureLicenses": [
+      "AT-FL-AR3-UTM-1YR"
+    ]
   },
   {
     "vendor": "Allied Telesis",
@@ -1293,12 +1341,11 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 0.1,
     "ngfwThroughputGbps": 0.05,
     "threatProtectionGbps": 0.05,
-    "ipsecVpnThroughputGbps": 0.05
+    "ipsecVpnThroughputGbps": 0.05,
+    "compatibleMounts": [
+      "AT-RKMT-J15"
+    ]
   },
-
-  // ==========================================
-  // AMG SYSTEMS INDUSTRIAL & SPECIALTY
-  // ==========================================
   {
     "id": "amg-750-1g-4gat-104-p120",
     "vendor": "AMG",
@@ -1348,12 +1395,20 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 0.15,
     "ngfwThroughputGbps": 0.1,
     "threatProtectionGbps": 0.1,
-    "ipsecVpnThroughputGbps": 0.1
+    "ipsecVpnThroughputGbps": 0.1,
+    "psuSku": "AMGPSU-I48-P145",
+    "supportedPrimaryPsus": [
+      "AMGPSU-I48-P145",
+      "AMGPSU-I48-P240A"
+    ],
+    "compatibleAccessories": [
+      "AMGANT-C2-ODA4-1W",
+      "AMGANT-C2W2-ODA4-1W",
+      "AMGMNT-ANT-01",
+      "AMG2031",
+      "AMG2035"
+    ]
   },
-
-  // ==========================================
-  // JUNIPER NETWORKS SRX SERIES SECURITY GATEWAYS
-  // ==========================================
   {
     "id": "juniper-srx300",
     "vendor": "Juniper",
@@ -1399,7 +1454,10 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 5,
     "ngfwThroughputGbps": 0.3,
     "threatProtectionGbps": 0.3,
-    "ipsecVpnThroughputGbps": 0.25
+    "ipsecVpnThroughputGbps": 0.25,
+    "compatibleMounts": [
+      "SRX300-RMK0"
+    ]
   },
   {
     "id": "juniper-srx320",
@@ -1446,7 +1504,10 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 5,
     "ngfwThroughputGbps": 0.3,
     "threatProtectionGbps": 0.3,
-    "ipsecVpnThroughputGbps": 0.3
+    "ipsecVpnThroughputGbps": 0.3,
+    "compatibleMounts": [
+      "SRX300-RMK0"
+    ]
   },
   {
     "id": "juniper-srx340",
@@ -1540,7 +1601,8 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 5,
     "ngfwThroughputGbps": 0.8,
     "threatProtectionGbps": 0.8,
-    "ipsecVpnThroughputGbps": 0.6
+    "ipsecVpnThroughputGbps": 0.6,
+    "dualPsusIncluded": true
   },
   {
     "id": "juniper-srx380",
@@ -1591,7 +1653,8 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 20,
     "ngfwThroughputGbps": 1.4,
     "threatProtectionGbps": 1.4,
-    "ipsecVpnThroughputGbps": 1.2
+    "ipsecVpnThroughputGbps": 1.2,
+    "dualPsusIncluded": true
   },
   {
     "id": "juniper-srx1500",
@@ -1639,7 +1702,12 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 9,
     "ngfwThroughputGbps": 3,
     "threatProtectionGbps": 3,
-    "ipsecVpnThroughputGbps": 2.3
+    "ipsecVpnThroughputGbps": 2.3,
+    "dualPsusIncluded": true,
+    "compatibleAccessories": [
+      "JPSU-650-AC-AFO",
+      "JPSU-650-AC-AFI"
+    ]
   },
   {
     "id": "juniper-srx4100",
@@ -1685,7 +1753,12 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 38,
     "ngfwThroughputGbps": 10,
     "threatProtectionGbps": 10,
-    "ipsecVpnThroughputGbps": 9
+    "ipsecVpnThroughputGbps": 9,
+    "dualPsusIncluded": true,
+    "compatibleAccessories": [
+      "JPSU-650-AC-AFO",
+      "JPSU-650-AC-AFI"
+    ]
   },
   {
     "id": "juniper-srx4200",
@@ -1731,7 +1804,12 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 40,
     "ngfwThroughputGbps": 12,
     "threatProtectionGbps": 12,
-    "ipsecVpnThroughputGbps": 12
+    "ipsecVpnThroughputGbps": 12,
+    "dualPsusIncluded": true,
+    "compatibleAccessories": [
+      "JPSU-650-AC-AFO",
+      "JPSU-650-AC-AFI"
+    ]
   },
   {
     "id": "juniper-srx4600",
@@ -1778,8 +1856,13 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 75,
     "ngfwThroughputGbps": 20,
     "threatProtectionGbps": 20,
-    "ipsecVpnThroughputGbps": 16
-  },
+    "ipsecVpnThroughputGbps": 16,
+    "dualPsusIncluded": true,
+    "compatibleAccessories": [
+      "JPSU-850-AC-AFO",
+      "JPSU-850-AC-AFI"
+    ]
+  },
   {
     "id": "unifi-u5g-max-outdoor",
     "vendor": "UniFi",

@@ -1482,7 +1482,12 @@ const MEDIA_POE_DATABASE = [
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG810 Series Datasheet D35159-01.pdf",
     "image": "assets/images/products/amg-816-1f-rp-ad.webp",
-    "maxPowerWatts": 5
+    "maxPowerWatts": 5,
+    "compatibleAccessories": [
+      "AMGANT-G1-ODA5-4",
+      "AMGANT-G1-ODA2.5",
+      "AMGMNT-ANT-01"
+    ]
   },
   {
     "id": "amg-fib-3cc-s1a",

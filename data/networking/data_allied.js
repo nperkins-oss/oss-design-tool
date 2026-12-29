@@ -70,7 +70,15 @@ const ALLIED_SWITCHES = [
     ],
     "portsBreakdown": {
       "qsfp28_100g": 32
-    }
+    },
+    "psuSku": "AT-PWRSYS4-10",
+    "defaultPsuSku": "AT-PWRSYS4-10",
+    "supportedPrimaryPsus": [
+      "AT-PWRSYS4-10"
+    ],
+    "supportedSecondaryPsus": [
+      "AT-PWRSYS4-10"
+    ]
   },
   {
     "id": "at-x980-32dq",
@@ -137,7 +145,15 @@ const ALLIED_SWITCHES = [
     ],
     "portsBreakdown": {
       "qsfp28_100g": 32
-    }
+    },
+    "psuSku": "AT-PWRSYS5-10",
+    "defaultPsuSku": "AT-PWRSYS5-10",
+    "supportedPrimaryPsus": [
+      "AT-PWRSYS5-10"
+    ],
+    "supportedSecondaryPsus": [
+      "AT-PWRSYS5-10"
+    ]
   },
   {
     "id": "at-x950-28xtqm",
@@ -205,7 +221,18 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "rj45_10g": 24,
       "qsfp28_100g": 4
-    }
+    },
+    "psuSku": "AT-PWR600-AC",
+    "defaultPsuSku": "AT-PWR600-AC",
+    "supportedPrimaryPsus": [
+      "AT-PWR600-AC"
+    ],
+    "supportedSecondaryPsus": [
+      "AT-PWR600-AC"
+    ],
+    "compatibleMounts": [
+      "AT-RKMT-SL01"
+    ]
   },
   {
     "id": "at-x950-28xsq",
@@ -273,7 +300,18 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "sfp_plus_10g": 24,
       "qsfp28_100g": 4
-    }
+    },
+    "psuSku": "AT-PWR600-AC",
+    "defaultPsuSku": "AT-PWR600-AC",
+    "supportedPrimaryPsus": [
+      "AT-PWR600-AC"
+    ],
+    "supportedSecondaryPsus": [
+      "AT-PWR600-AC"
+    ],
+    "compatibleMounts": [
+      "AT-RKMT-SL01"
+    ]
   },
   {
     "id": "at-x950-52xtqm",
@@ -341,7 +379,18 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "rj45_10g": 48,
       "qsfp28_100g": 4
-    }
+    },
+    "psuSku": "AT-PWR600-AC",
+    "defaultPsuSku": "AT-PWR600-AC",
+    "supportedPrimaryPsus": [
+      "AT-PWR600-AC"
+    ],
+    "supportedSecondaryPsus": [
+      "AT-PWR600-AC"
+    ],
+    "compatibleMounts": [
+      "AT-RKMT-SL01"
+    ]
   },
   {
     "id": "at-x950-52xsq",
@@ -409,7 +458,18 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "sfp_plus_10g": 48,
       "qsfp28_100g": 4
-    }
+    },
+    "psuSku": "AT-PWR600-AC",
+    "defaultPsuSku": "AT-PWR600-AC",
+    "supportedPrimaryPsus": [
+      "AT-PWR600-AC"
+    ],
+    "supportedSecondaryPsus": [
+      "AT-PWR600-AC"
+    ],
+    "compatibleMounts": [
+      "AT-RKMT-SL01"
+    ]
   },
   {
     "id": "at-x930-28gpx",
@@ -538,7 +598,20 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_plus_10g": 4
-    }
+    },
+    "psuSku": "AT-PWR150-AC",
+    "defaultPsuSku": "AT-PWR150-AC",
+    "supportedPrimaryPsus": [
+      "AT-PWR150-AC",
+      "AT-PWR250-AC"
+    ],
+    "supportedSecondaryPsus": [
+      "AT-PWR150-AC",
+      "AT-PWR250-AC"
+    ],
+    "compatibleMounts": [
+      "AT-RKMT-SL01"
+    ]
   },
   {
     "id": "at-x930-28gstx",
@@ -793,7 +866,18 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "sfp28_25g": 24,
       "qsfp28_100g": 4
-    }
+    },
+    "psuSku": "AT-PWR600-AC",
+    "defaultPsuSku": "AT-PWR600-AC",
+    "supportedPrimaryPsus": [
+      "AT-PWR600-AC"
+    ],
+    "supportedSecondaryPsus": [
+      "AT-PWR600-AC"
+    ],
+    "compatibleMounts": [
+      "AT-RKMT-SL01"
+    ]
   },
   {
     "id": "at-x550-18xsq",
@@ -831,7 +915,7 @@ const ALLIED_SWITCHES = [
     "isDinMounted": false,
     "mounting": "19\" Rackmount (1U)",
     "stacking": true,
-    "dualPsu": true,
+    "dualPsu": false,
     "evpnVxlan": true,
     "taa": true,
     "msrp": 7200,
@@ -849,13 +933,16 @@ const ALLIED_SWITCHES = [
       "16x 10G SFP+ fiber aggregation ports",
       "2x 40G QSFP+ core uplinks & VCStack support",
       "Active Fiber Monitoring (AFM) protection on fiber ports",
-      "Dual hot-swap redundant power supplies"
+      "High-efficiency internal AC power supply with low acoustic footprint"
     ],
     "stackCableSku": "AT-SP10TW1",
     "portsBreakdown": {
       "sfp_plus_10g": 16,
       "qsfp_plus_40g": 2
-    }
+    },
+    "compatibleMounts": [
+      "AT-RKMT-J15"
+    ]
   },
   {
     "id": "at-x530-28gpx",
@@ -1130,7 +1217,28 @@ const ALLIED_SWITCHES = [
       "rj45_10g": 4,
       "sfp_plus_10g": 4
     },
-    "poeStandard": "802.3bt"
+    "poeStandard": "802.3bt",
+    "psuSku": "AT-PWR1200",
+    "defaultPsuSku": "AT-PWR1200",
+    "supportedPrimaryPsus": [
+      "AT-PWR1200",
+      "AT-PWR800"
+    ],
+    "supportedSecondaryPsus": [
+      "AT-PWR1200",
+      "AT-PWR800"
+    ],
+    "compatibleMounts": [
+      "AT-RKMT-SL01"
+    ],
+    "featureLicense": {
+      "hasOptions": true,
+      "supportedLicenses": [
+        "AT-FL-X530-CPOE",
+        "AT-FL-X530-01",
+        "AT-FL-AMF-NODE"
+      ]
+    }
   },
   {
     "id": "at-x530-52gpx",
@@ -1405,7 +1513,28 @@ const ALLIED_SWITCHES = [
       "rj45_10g": 8,
       "sfp_plus_10g": 4
     },
-    "poeStandard": "802.3bt"
+    "poeStandard": "802.3bt",
+    "psuSku": "AT-PWR1200",
+    "defaultPsuSku": "AT-PWR1200",
+    "supportedPrimaryPsus": [
+      "AT-PWR1200",
+      "AT-PWR800"
+    ],
+    "supportedSecondaryPsus": [
+      "AT-PWR1200",
+      "AT-PWR800"
+    ],
+    "compatibleMounts": [
+      "AT-RKMT-SL01"
+    ],
+    "featureLicense": {
+      "hasOptions": true,
+      "supportedLicenses": [
+        "AT-FL-X530-CPOE",
+        "AT-FL-X530-01",
+        "AT-FL-AMF-NODE"
+      ]
+    }
   },
   {
     "id": "at-x530-28spxx",
@@ -1641,7 +1770,7 @@ const ALLIED_SWITCHES = [
     "maxPowerWatts": 45,
     "rackUnits": 1,
     "weightLbs": 8.4,
-    "depthInches": 12.0,
+    "depthInches": 12,
     "shallowDepth": true,
     "fanless": false,
     "acousticNoiseDb": 36,
@@ -2712,7 +2841,7 @@ const ALLIED_SWITCHES = [
     "mounting": "DIN Rail / Wall Mount",
     "stacking": false,
     "dualPsu": true,
-    "psuSku": "AMGPSU-I48-P240A",
+    "psuSku": "AT-PWR05",
     "needsExternalPsu": true,
     "evpnVxlan": false,
     "taa": true,
@@ -2743,7 +2872,15 @@ const ALLIED_SWITCHES = [
       "rj45_1g": 8,
       "sfp_1g": 4
     },
-    "poeStandard": "802.3at"
+    "poeStandard": "802.3at",
+    "supportedPrimaryPsus": [
+      "AT-PWR05",
+      "NDR-240-48"
+    ],
+    "supportedSecondaryPsus": [
+      "AT-PWR05",
+      "NDR-240-48"
+    ]
   },
   {
     "id": "at-ie340-12gt",
@@ -2801,10 +2938,25 @@ const ALLIED_SWITCHES = [
       "Dual redundant DC inputs (12-48VDC)",
       "Continuous alarm relay contacts for enclosure monitoring"
     ],
-    "psuSku": "AMGPSU-I12-P24A",
+    "psuSku": "AT-PWR05",
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_1g": 4
+    },
+    "supportedPrimaryPsus": [
+      "AT-PWR05",
+      "NDR-120-48"
+    ],
+    "supportedSecondaryPsus": [
+      "AT-PWR05",
+      "NDR-120-48"
+    ],
+    "featureLicense": {
+      "hasOptions": true,
+      "supportedLicenses": [
+        "AT-FL-IE340-01",
+        "AT-FL-AMF-NODE"
+      ]
     }
   },
   {
@@ -2941,7 +3093,15 @@ const ALLIED_SWITCHES = [
       "rj45_1g": 16,
       "sfp_1g": 2
     },
-    "poeStandard": "802.3at"
+    "poeStandard": "802.3at",
+    "dualPsusIncluded": true,
+    "featureLicense": {
+      "hasOptions": true,
+      "supportedLicenses": [
+        "AT-FL-IE340-01",
+        "AT-FL-AMF-NODE"
+      ]
+    }
   },
   {
     "id": "at-ie220-6ghx",
@@ -3008,7 +3168,14 @@ const ALLIED_SWITCHES = [
       "rj45_1g": 4,
       "sfp_plus_10g": 2
     },
-    "poeStandard": "802.3bt"
+    "poeStandard": "802.3bt",
+    "featureLicense": {
+      "hasOptions": true,
+      "supportedLicenses": [
+        "AT-IE220-FL01",
+        "AT-FL-AMF-NODE"
+      ]
+    }
   },
   {
     "id": "at-ie220-10ghx",
@@ -3075,7 +3242,14 @@ const ALLIED_SWITCHES = [
       "rj45_1g": 8,
       "sfp_plus_10g": 2
     },
-    "poeStandard": "802.3bt"
+    "poeStandard": "802.3bt",
+    "featureLicense": {
+      "hasOptions": true,
+      "supportedLicenses": [
+        "AT-IE220-FL01",
+        "AT-FL-AMF-NODE"
+      ]
+    }
   },
   {
     "id": "at-ie560-12gsx",
@@ -3197,8 +3371,7 @@ const ALLIED_SWITCHES = [
       "rj45_5g": 8,
       "sfp_plus_10g": 4
     }
-  }
-,
+  },
   {
     "id": "at-gs970emx-10",
     "vendor": "Allied Telesis",
@@ -3506,7 +3679,6 @@ const ALLIED_SWITCHES = [
     "stackCableSku": "AT-QSFP28-1CU",
     "dualPsu": true,
     "psuSku": "AT-SBxPWRSYS2",
-    "modularSledSku": "AT-XEM3-12YS",
     "evpnVxlan": true,
     "taa": true,
     "ndaa": true,
@@ -3532,7 +3704,24 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "sfp28_25g": 48,
       "qsfp28_100g": 16
-    }
+    },
+    "modularUplink": {
+      "hasSlot": true,
+      "defaultModuleSku": "AT-XEM3-12YS",
+      "supportedModules": [
+        "AT-XEM3-12XTm",
+        "AT-XEM3-12YS",
+        "AT-XEM3-8CQ",
+        "AT-XEM3-2DQ"
+      ]
+    },
+    "defaultPsuSku": "AT-SBxPWRSYS2",
+    "supportedPrimaryPsus": [
+      "AT-SBxPWRSYS2"
+    ],
+    "supportedSecondaryPsus": [
+      "AT-SBxPWRSYS2"
+    ]
   }
 ];
 
