@@ -5,8 +5,8 @@
 // =========================================================================
 
 // Version & Build Information (Single Source of Truth — synced via scripts/bump_version.py)
-const APP_VERSION = "0.11.0-beta.16";
-const BUILD_NUMBER = "2026.12.28.1644";
+const APP_VERSION = "0.11.0-beta.17";
+const BUILD_NUMBER = "2026.12.29.0832";
 const SCHEMA_VERSION = "2.2.0";
 
 function getAppEnvironment() {

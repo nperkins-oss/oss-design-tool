@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.11.0-beta.17] - 2026-12-29
+
+### Manufacturer-Datasheet-Backed Catalog Data Validation Pass (All 18 Databases / 1,690+ Parts)
+- **Enterprise Networking Switches, Firewalls, Wireless & Interconnects (`data/networking/*.js`)**:
+  - Cross-checked all **378 switches** (`Cisco`, `Meraki`, `Juniper`, `Ruckus`, `UniFi`, `AMG`, `Allied Telesis`) against local manufacturer PDF datasheets: aligned `ports === sum(portsBreakdown)` across 100% of models (eliminating modular-sled port cannibalization on C9350, C9300-M, C9300X-M, MS355, MS390, EX4100/4300/4400, and ICX 7450/7550/7650), fixed copper-vs-optical `portsBreakdown` on `AMG510-24G-4XS` and `AT-x950-28XTQM`, separated default 1-PSU `poeBudget` & `maxPowerWatts` from multi-PSU `maxPoeBudget`, calibrated mGig (`2.5G`/`5G`/`10G`) port splits, switching fabrics, `shallowDepth` flags, and reclassified `AMG510` 1U rack models as Commercial AC (`0–50°C`).
+  - Validated all **42 firewalls** and **27 wireless radios**: fixed `EF-Core` (18P), `UCG-Fiber` (7P, 30W PoE+), `UCG-Industrial` (6P, 270W PoE+++), `UDW` (20P), `UDM-Pro/SE/Pro-Max` (11P), Meraki `MX` port counts, and `AMG750`/`SRX380` PoE budgets; reclassified 60 GHz Ubiquiti `Wave-AP`/`Wave-Pro`/`Wave-Nano` from `802.3at` to `48V Passive PoE` (`poe_injector`) and paired `UBB-XG` with `U-POE++` (60W).
+  - Deduplicated `OPTICS_LIST` (`MA-CBL-40G-1M`, `JNP-100G-DAC-1M`), added all **35** missing `OPTICS_CATALOG` matrix SKUs (`125/125` cells resolved), and added missing referenced PSU/stacking SKUs (`UACC-Adapter-AC-210W`, `USP-Cable`, `AT-PWR100-AC`, `AT-PWR1200`, `AT-QSFP-DD-1CU`, `AT-StackXG`, `AMG2004A/2012/2013/2019`).
+- **Physical Security, Servers, Workstations & VMS Software (`data/physical_security/*.js`, `data/compute_storage/data_servers.js`)**:
+  - Corrected `Hanwha XNV-8081Z` (`5MP` non-IR `802.3af` `5.47W/12.3W` PTRZ dome), calibrated datasheet wattages/optics on `Axis P3265-LVE`, `Axis Q3538-LVE`, `Bosch NDV-5704-AL`, and `Hanwha PNM-9322VQP`, ingested `Hanwha XNP-9250R` (4K 25× `802.3bt` PTZ) & `Axis Q1656-DLE` (4MP Radar-Video Fusion), and resolved 100% of `GENERIC_CAMERA_TYPES.recommendedUpgradeSkus`.
+  - Corrected `Mercury LP1502` (`12–24VDC` external DC w/ `4x Form-C` dry relays) and `Axis A1001` (`802.3af` `12.95W`, 12VDC), calibrated mA/Watt draws on `HES 9600`, `HES 1006`, and `HID Signo 40`, and removed false `doorCapacity: 1` from peripheral readers/locks/contacts.
+  - Aligned `BCD104-E` Dual Xeon specs, fixed `Supermicro 6049P-E1CR24H` LGA3647 CPU (`2x Xeon Gold 5220R`), fixed Streamvault `W×D×H` depths & `SV-7041EX-R6S` RAID-1 usable TB (`0.48 TB`), updated Husky `XA 50R` 12-bay & `XA 20T` Linux RAM (`64 GB`), calibrated all 8 workstations, and removed 3 duplicate `GSC-GAP-RSA-*` rows.
+- **Infrastructure, Power, Racks, Media/PoE, Cabling & CI Catalog Invariants (`data/infrastructure/*.js`, `data/data_assets.js`, `scripts/verify_app.js`)**:
+  - Added numeric `msrp` baselines to all 11 fiber trunks & UniFi optical patch cables; rewrote `USP-PDU-HD` (`30A L5-30P`, `2,880W`, `24x 5-15/20R`), `UPS-2U-Pro` (`1,920VA/1,920W`, `5-20P`, `8x 5-20R`), and `APC AP7753` ATS (`2U 30A 120V Dual L5-30P`, `16x 5-20R`); removed invalid EBP claims from `APC SMT` UPSs; upgraded 20A `C20–C19` cords to `12 AWG`; corrected `AMG140-1GR` (PoE+ Copper Extender), `AMG155-1GAT-P30` (Injector), `AMG150-1G-S60-PD` (Splitter), `AMG2015-DR`/`AMG2031` (Card Rack Chassis), and `Hoffman A242008LP` (`NEMA 12/13 / IP65`); purged cross-model copy-pasted PDFs/photos from `CATALOG_ASSETS`; and added permanent CI catalog schema/physics/reference assertions in `scripts/verify_app.js`.
+
+---
+
 ## [0.11.0-beta.16] - 2026-12-28
 
 ### Platform-Wide Engineering Math, Logic & Cross-Tool Consistency Hardening

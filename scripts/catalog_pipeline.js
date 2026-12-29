@@ -279,7 +279,11 @@ const IGNORED_OLD_OR_GUIDE_PDF_BASENAMES = new Set([
   'qfx5220-hardware-guide.pdf',
   'UniFi Accessories -  Power -- Tech Specs.pdf',
   'UniFi Accessories - Racks - Tech Specs.pdf',
-  'UniFi Accessories - Tech Specs.pdf'
+  'UniFi Accessories - Tech Specs.pdf',
+  'RSA.pdf',
+  'UniFi 100G Long-Range Direct Attach Cable - Tech Specs.pdf',
+  'UniFi OS1 Simplex LC UPC Fiber Patch Cable - Tech Specs.pdf',
+  'UniFi 60W AC Power Adapter - Tech Specs.pdf'
 ]);
 
 function isIgnoredGuideOrDuplicatePdf(relPdfPath) {

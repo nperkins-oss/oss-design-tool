@@ -5,8 +5,8 @@ const UPS_PDU_DATABASE = [
   {
     "id": "unifi-ups-2u-pro",
     "sku": "UPS-2U-Pro",
-    "model": "UniFi UPS 2U Pro (1500VA Online Double-Conversion)",
-    "name": "UniFi UPS 2U Pro (1500VA Online Double-Conversion)",
+    "model": "UniFi UPS 2U Pro (1920VA/1920W Line-Interactive Pure Sine Wave)",
+    "name": "UniFi UPS 2U Pro (1920VA/1920W 2U Rackmount)",
     "vendor": "UniFi",
     "category": "ups",
     "type": "ups",
@@ -15,19 +15,19 @@ const UPS_PDU_DATABASE = [
     "mounting": "Rack (2U)",
     "rackUnits": 2,
     "msrp": 899,
-    "va": 1500,
-    "powerWatts": 1350,
-    "maxCapacityWatts": 1350,
-    "baseWatts": 45,
+    "va": 1920,
+    "powerWatts": 1920,
+    "maxCapacityWatts": 1920,
+    "baseWatts": 35,
     "inputVoltage": 120,
     "outputVoltage": 120,
-    "inputCircuitAmps": 15,
-    "inputConnector": "5-15P",
-    "receptacles": "8x NEMA 5-15R",
+    "inputCircuitAmps": 20,
+    "inputConnector": "5-20P",
+    "receptacles": "8x NEMA 5-20R (4x Surge + Battery / 4x Surge, Manageable)",
     "outletsCount": 8,
     "receptacleBreakdown": [
       {
-        "type": "NEMA 5-15R",
+        "type": "NEMA 5-20R",
         "count": 8
       }
     ],
@@ -44,25 +44,27 @@ const UPS_PDU_DATABASE = [
       "2U Four-Post Rack Rails"
     ],
     "requiredLicenses": "None (Included UniFi OS)",
-    "internalRuntimeFullLoad": 5.5,
-    "internalRuntimeHalfLoad": 16,
+    "internalRuntimeFullLoad": 9,
+    "internalRuntimeHalfLoad": 22,
     "ebpModel": "None",
     "ebpRackHeight": 0,
     "ebpRuntimeFullLoad": 0,
     "ebpRuntimeHalfLoad": 0,
-    "topology": "Online Double-Conversion Pure Sine Wave",
-    "depthInches": 24.8,
-    "weightLbs": 48.5,
-    "description": "2U enterprise online double-conversion UPS featuring LiFePO4 battery technology for long cycle life and zero transfer time power protection.",
+    "topology": "Line-Interactive Pure Sine Wave",
+    "depthInches": 19.7,
+    "weightLbs": 70.5,
+    "description": "2U rackmount 1,920VA / 1,920W unity-power-factor Line-Interactive Pure Sine Wave UPS (6ms transfer) with 8 NEMA 5-20R outlets, hot-swappable 72V 10Ah battery pack, 1.3\" touchscreen, and native UniFi Network management.",
     "keyFeatures": [
-      "1500VA / 1350W pure sine wave online double-conversion topology",
-      "Zero transfer time (0 ms) seamless utility-to-battery protection",
-      "High-density Lithium Iron Phosphate (LiFePO4) battery chemistry",
-      "Native UniFi Network integration with automatic graceful shutdown",
-      "8x NEMA 5-15R battery-backed output receptacles"
+      "1,920VA / 1,920W Unity Power Factor (1.0 PF) Line-Interactive Pure Sine Wave output (6ms transfer)",
+      "NEMA 5-20P 20A 120V input with 8x NEMA 5-20R outlets",
+      "Hot-swappable 72V 10Ah VRLA battery delivering 22 min @ half load (960W) and 9 min @ full load (1,920W)",
+      "1.3\" color LCM touchscreen and native GbE UniFi Network adoption for graceful server/UNVR shutdown"
     ],
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi UPS 2U Pro - Tech Specs.pdf",
-    "image": "assets/images/products/unifi_ups_2u_pro.webp"
+    "image": "assets/images/products/unifi_ups_2u_pro.webp",
+    "plugType": "NEMA 5-20P (120V 20A)",
+    "acOutletsCount": 8,
+    "portCount": 8
   },
   {
     "id": "unifi-usw-mission-critical",
@@ -80,21 +82,17 @@ const UPS_PDU_DATABASE = [
     "va": 368,
     "powerWatts": 120,
     "maxCapacityWatts": 120,
-    "baseWatts": 20,
+    "baseWatts": 50,
     "inputVoltage": 120,
     "outputVoltage": 120,
     "inputCircuitAmps": 15,
     "inputConnector": "5-15P",
-    "receptacles": "2x NEMA 5-15R, 4x PoE++ (802.3bt)",
-    "outletsCount": 6,
+    "receptacles": "2x NEMA 5-15R (Battery-Backed AC) + 4x PoE++ / 4x PoE+ RJ45",
+    "outletsCount": 2,
     "receptacleBreakdown": [
       {
         "type": "NEMA 5-15R",
         "count": 2
-      },
-      {
-        "type": "PoE++ 802.3bt (60W)",
-        "count": 4
       }
     ],
     "phase": "Single Phase",
@@ -114,17 +112,19 @@ const UPS_PDU_DATABASE = [
     "ebpRuntimeFullLoad": 0,
     "ebpRuntimeHalfLoad": 0,
     "topology": "Line-Interactive with DC Battery Backup",
-    "depthInches": 13.8,
-    "weightLbs": 18.2,
-    "description": "1U rack-mountable uninterruptible power supply switch with 368Wh internal battery, 4x PoE++ outputs, and 2x 120V AC backup outlets.",
+    "depthInches": 18.9,
+    "weightLbs": 19.9,
+    "description": "1U mission-critical PoE switch and uninterruptible Li-Ion battery backup appliance (368Wh internal lithium-ion battery + external 48VDC battery bank terminals) featuring 9x GbE RJ45 ports (4x 60W PoE++, 4x 32W PoE+, 120W total PoE) and 2x battery-backed 120V NEMA 5-15R AC outlets.",
     "keyFeatures": [
-      "Internal 368Wh lithium-ion backup battery",
-      "4x 802.3bt PoE++ output ports (up to 60W per port) to keep critical cameras running",
-      "4x Gigabit Ethernet data ports and 2x 120V AC backup outlets",
-      "Keeps core router, switches, and security cameras online through power outages"
+      "Integrated 368Wh Lithium-Ion internal battery + external 48VDC lead-acid expansion input",
+      "2x 120VAC NEMA 5-15R battery-backed outlets for ISP modems and ONTs",
+      "9x GbE RJ45 ports: 4x 802.3bt PoE++ (60W) + 4x 802.3at PoE+ (32W), 120W total PoE budget",
+      "1.3\" touchscreen LCM with native UniFi Network single-pane monitoring (18.9\" depth, 19.9 lbs)"
     ],
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi UPS PoE Switch - Tech Specs.pdf",
-    "image": "assets/images/products/unifi_usw_mission_critical.webp"
+    "image": "assets/images/products/unifi_usw_mission_critical.webp",
+    "acOutletsCount": 2,
+    "portCount": 9
   },
   {
     "id": "unifi-usp-rps",
@@ -140,17 +140,17 @@ const UPS_PDU_DATABASE = [
     "mounting": "Rack (1U)",
     "rackUnits": 1,
     "msrp": 399,
-    "description": "1U redundant power supply capable of backing up internal power failures on up to 6 UniFi switches and gateways simultaneously.",
-    "baseWatts": 25,
+    "description": "1U proprietary DC redundant power system delivering up to 950W total DC backup power (52VDC @ 600W + 11.5VDC @ 350W; 995W max AC input) across 6 SmartPower ports for UniFi switches, gateways, and UNVR Pro.",
+    "baseWatts": 45,
     "powerWatts": 950,
     "heatBtuPerHour": 85,
     "keyFeatures": [
-      "6x proprietary SmartPower DC output ports",
-      "Zero interruption failover if an attached switch's internal PSU fails",
-      "Supplies up to 950W of total DC power",
-      "1.3-inch color touchscreen LCM management display"
+      "950W total DC failover budget (52VDC @ 11.54A 600W + 11.5VDC @ 30.44A 350W)",
+      "6x UniFi SmartPower DC ports protect up to 6 rackmount UniFi devices simultaneously",
+      "1.3\" color LCM touchscreen with real-time per-device wattage telemetry"
     ],
-    "image": "assets/images/products/unifi_usp_rps.webp"
+    "image": "assets/images/products/unifi_usp_rps.webp",
+    "maxCapacityWatts": 950
   },
   {
     "id": "unifi-usp-cable",
@@ -177,8 +177,8 @@ const UPS_PDU_DATABASE = [
     "id": "unifi-uacc-psu-54v-1200w",
     "sku": "UACC-PSU-54V-1200W",
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Hot-Swappable Power Supply 1200W - Tech Specs.pdf",
-    "depthInches": 8.5,
-    "weightLbs": 2.9,
+    "depthInches": 7.3,
+    "weightLbs": 1.65,
     "model": "UniFi Hot-Swappable Power Module (1,200W 54V)",
     "name": "UniFi Hot-Swappable Power Module (1,200W 54V)",
     "vendor": "UniFi",
@@ -200,8 +200,8 @@ const UPS_PDU_DATABASE = [
     "id": "unifi-uacc-psu-54v-600w",
     "sku": "UACC-PSU-54V-600W",
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Hot-Swappable Power Supply 600W - Tech Specs.pdf",
-    "depthInches": 7.8,
-    "weightLbs": 2.4,
+    "depthInches": 7.3,
+    "weightLbs": 1.65,
     "model": "UniFi Hot-Swappable Power Module (600W 54V)",
     "name": "UniFi Hot-Swappable Power Module (600W 54V)",
     "vendor": "UniFi",
@@ -222,8 +222,8 @@ const UPS_PDU_DATABASE = [
     "id": "unifi-uacc-psu-12v-550w",
     "sku": "UACC-PSU-12V-550W",
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Hot-Swappable Power Supply 550W - Tech Specs.pdf",
-    "depthInches": 7.5,
-    "weightLbs": 2.2,
+    "depthInches": 7.3,
+    "weightLbs": 1.6,
     "model": "UniFi Hot-Swappable Power Module (550W 12V)",
     "name": "UniFi Hot-Swappable Power Module (550W 12V)",
     "vendor": "UniFi",
@@ -241,7 +241,7 @@ const UPS_PDU_DATABASE = [
     "sku": "UACC-PSU-12V-150W",
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Hot-Swappable Power Supply 150W - Tech Specs.pdf",
     "depthInches": 7.3,
-    "weightLbs": 1.8,
+    "weightLbs": 1.6,
     "model": "UniFi Hot-Swappable Power Module (150W 12V)",
     "name": "UniFi Hot-Swappable Power Module (150W 12V)",
     "vendor": "UniFi",
@@ -258,8 +258,8 @@ const UPS_PDU_DATABASE = [
     "id": "unifi-uacc-adapter-210w",
     "sku": "UACC-Adapter-210W",
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi 210W AC Power Adapter - Tech Specs.pdf",
-    "depthInches": 6.8,
-    "weightLbs": 1.6,
+    "depthInches": 7.5,
+    "weightLbs": 2.6,
     "model": "UniFi 210W AC Power Adapter for USW-Ultra",
     "name": "UniFi 210W AC Power Adapter for USW-Ultra",
     "vendor": "UniFi",
@@ -275,9 +275,8 @@ const UPS_PDU_DATABASE = [
   {
     "id": "unifi-uacc-adapter-60w",
     "sku": "UACC-Adapter-60W",
-    "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi 60W AC Power Adapter - Tech Specs.pdf",
-    "depthInches": 4.5,
-    "weightLbs": 0.65,
+    "depthInches": 4.7,
+    "weightLbs": 0.45,
     "model": "UniFi 60W AC Power Adapter for USW-Ultra",
     "name": "UniFi 60W AC Power Adapter for USW-Ultra",
     "vendor": "UniFi",
@@ -285,7 +284,7 @@ const UPS_PDU_DATABASE = [
     "type": "power_supply",
     "mounting": "Desktop / Wall",
     "msrp": 39,
-    "description": "External 60W AC to 54V DC desktop power supply brick, providing a 52W PoE budget on USW-Ultra.",
+    "description": "Compact 54VDC 1.11A (60W) external AC/DC power adapter for compatible UniFi compact desktop PoE switches (USW-Ultra-60W / USW-Flex-Utility replacement).",
     "baseWatts": 0,
     "powerWatts": 60,
     "image": "assets/images/products/unifi_uacc_adapter_60w.webp"
@@ -340,15 +339,15 @@ const UPS_PDU_DATABASE = [
     "id": "apc-smx3000rmlv2unc",
     "sku": "SMX3000RMLV2UNC",
     "compatibleEbpSku": "SMX120RMBP2U",
-    "model": "APC Smart-UPS X 3000VA Rack/Tower with Network Card (4U)",
-    "name": "APC Smart-UPS X 3000VA Rack/Tower with Network Card (4U)",
+    "model": "APC Smart-UPS X 3000VA Rack/Tower 120V w/ Network Card (2U)",
+    "name": "APC Smart-UPS X 3000VA Rack/Tower 120V w/ Network Card (2U)",
     "vendor": "APC",
     "category": "ups",
     "type": "ups",
     "isEbp": false,
     "isPdu": false,
-    "mounting": "Rack (4U)",
-    "rackUnits": 4,
+    "mounting": "Rack (2U)",
+    "rackUnits": 2,
     "msrp": 1999,
     "va": 3000,
     "powerWatts": 2700,
@@ -358,7 +357,7 @@ const UPS_PDU_DATABASE = [
     "outputVoltage": 120,
     "inputCircuitAmps": 30,
     "inputConnector": "L5-30P",
-    "receptacles": "6x NEMA 5-15/20R, 1x NEMA L5-30R",
+    "receptacles": "3x NEMA 5-15R, 3x NEMA 5-20R, 1x NEMA L5-30R",
     "internalRuntimeFullLoad": 6.3,
     "internalRuntimeHalfLoad": 18,
     "ebpModel": "SMX120RMBP2U",
@@ -366,21 +365,25 @@ const UPS_PDU_DATABASE = [
     "ebpRuntimeFullLoad": 35,
     "ebpRuntimeHalfLoad": 78,
     "topology": "Line-Interactive Pure Sine Wave",
-    "depthInches": 26.3,
+    "depthInches": 26.26,
     "weightLbs": 84.8,
-    "description": "High-capacity 3000VA enterprise UPS with pre-installed Network Management Card for central MDF headends and multi-NVR racks.",
+    "description": "2U rack/tower convertible 3000VA / 2700W 120V enterprise UPS with pre-installed Network Management Card and external SMX120RMBP2U battery pack scalability for MDF headends and multi-NVR racks.",
     "keyFeatures": [
-      "3000VA / 2700W high-density pure sine wave output",
-      "Pre-installed AP9641 Gigabit Network Management Card",
-      "Scalable runtime via external battery packs (SMX120RMBP2U)",
-      "Internal Battery Runtime: 18 min @ 50% load, 6.3 min @ 100% load"
+      "3000VA / 2700W pure sine wave output in a compact 2U rack/tower chassis (L5-30P input)",
+      "7 outlets: 3x NEMA 5-15R + 3x NEMA 5-20R + 1x NEMA L5-30R across 3 switched outlet groups",
+      "Pre-installed APC Network Management Card with environmental monitoring support",
+      "Scalable extended runtime via external 2U battery packs (SMX120RMBP2U); internal 18 min @ 50%, 6.3 min @ 100%"
     ],
     "outletsCount": 7,
     "plugType": "NEMA L5-30P Twist-Lock (120V 30A)",
     "receptacleBreakdown": [
       {
-        "type": "NEMA 5-15/20R",
-        "count": 6
+        "type": "NEMA 5-15R",
+        "count": 3
+      },
+      {
+        "type": "NEMA 5-20R",
+        "count": 3
       },
       {
         "type": "NEMA L5-30R",
@@ -403,7 +406,8 @@ const UPS_PDU_DATABASE = [
     "requiredLicenses": "None",
     "phase": "Single Phase",
     "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS X SMX3000RMLV2UNC - Datasheet.pdf",
-    "image": "assets/images/products/apc_smx3000rmlv2unc.webp"
+    "image": "assets/images/products/apc_smx3000rmlv2unc.webp",
+    "acOutletsCount": 7
   },
   {
     "id": "apc-smt1500rm2uc",
@@ -462,9 +466,7 @@ const UPS_PDU_DATABASE = [
       "2U Rail Kit Included"
     ],
     "requiredLicenses": "None",
-    "phase": "Single Phase",
-    "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS SMT3000RM2U - Datasheet.pdf",
-    "image": "assets/images/products/apc_smt3000rm2u.webp"
+    "phase": "Single Phase"
   },
   {
     "id": "tripplite-su5000rt",
@@ -473,16 +475,16 @@ const UPS_PDU_DATABASE = [
     "runtimeHalfLoadMin": 13,
     "runtimeFullLoadMin": 5,
     "compatibleEbpSku": "BP192V12-3U",
-    "receptacles": "8x IEC C13, 2x IEC C19",
-    "model": "Tripp Lite SU5000RT (5000VA/4500W Rack (3U))",
-    "name": "Tripp Lite SU5000RT (5000VA/4500W Rack (3U))",
+    "receptacles": "2x NEMA L6-30R, 2x NEMA L6-20R, 12x NEMA 5-15/20R",
+    "model": "Tripp Lite SU5000RT4U (5000VA/4500W 208/120V Online Rack 4U)",
+    "name": "Tripp Lite SU5000RT (5000VA/4500W 208/120V Online Rack (4U))",
     "vendor": "Tripp Lite",
     "category": "ups",
     "type": "ups",
     "isEbp": false,
     "isPdu": false,
-    "mounting": "Rack (3U)",
-    "rackUnits": 3,
+    "mounting": "Rack (4U)",
+    "rackUnits": 4,
     "msrp": 2899,
     "va": 5000,
     "powerWatts": 4500,
@@ -496,40 +498,44 @@ const UPS_PDU_DATABASE = [
     "internalRuntimeHalfLoad": 13,
     "ebpModel": "BP192V12-3U",
     "ebpRackHeight": 3,
-    "ebpRuntimeFullLoad": 89,
-    "ebpRuntimeHalfLoad": 195.8,
+    "ebpRuntimeFullLoad": 23,
+    "ebpRuntimeHalfLoad": 58,
     "topology": "Online Double-Conversion (0ms)",
     "depthInches": 26,
     "weightLbs": 143,
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite SU5000RT - Tech Specs.pdf",
     "image": "assets/images/products/tripplite_su5000rt.webp",
-    "description": "Rack (3U) Online Double-Conversion (0ms) UPS providing 5000VA / 4500W of reliable battery backup and continuous power conditioning for enterprise network racks and security servers. Supports scalable runtime via BP192V12-3U external battery packs.",
+    "description": "4U Online Double-Conversion (0ms) UPS (2U power module + 2U step-down transformer) delivering simultaneous 208V and 120V output (5000VA / 4500W) with 16 receptacles, pre-installed WEBCARDLX, and BP192V12-3U scalability.",
     "keyFeatures": [
-      "5000VA / 4500W Rated Capacity (Online Double-Conversion (0ms))",
-      "208/240V L6-30P input; 8x IEC C13 + 2x IEC C19 outlets",
-      "Internal Battery Runtime: 27.0 min @ 50% load, 11.0 min @ 100% load",
-      "Extended Runtime: Compatible with BP192V12-3U (3U) battery module (+89.0 min @ full load)",
-      "Zero transfer time (0ms) protects sensitive mission-critical NVR servers and core switches"
+      "5000VA / 4500W Rated Capacity (Online Double-Conversion 0ms, 4U w/ Step-Down Transformer)",
+      "NEMA L6-30P 208/240V input; 2x L6-30R + 2x L6-20R (208V) + 12x NEMA 5-15/20R (120V) outlets",
+      "Internal Battery Runtime: 13.0 min @ 50% load (2250W), 5.0 min @ 100% load (4500W)",
+      "Extended Runtime: Compatible with BP192V12-3U (3U) battery pack (+45 min @ half / +18 min @ full load)",
+      "Pre-installed WEBCARDLX HTML5 Web/SNMP network management interface"
     ],
-    "outletsCount": 10,
-    "portCount": 10,
+    "outletsCount": 16,
+    "portCount": 16,
     "plugType": "NEMA L6-30P Twist-Lock (208V/240V 30A)",
     "receptacleBreakdown": [
       {
-        "type": "IEC C13",
-        "count": 8
+        "type": "NEMA L6-30R",
+        "count": 2
       },
       {
-        "type": "IEC C19",
+        "type": "NEMA L6-20R",
         "count": 2
+      },
+      {
+        "type": "NEMA 5-15/20R",
+        "count": 12
       }
     ],
-    "networkType": "Network Management Card Slot (WEBCARDLXE Optional)",
+    "networkType": "Pre-installed WEBCARDLX HTML5 Gigabit Interface",
     "managementProtocols": [
-      "SNMP v1/v3",
-      "HTTPS Web GUI",
-      "Modbus",
-      "USB/Serial"
+      "SNMP v1/v2c/v3",
+      "HTML5 HTTPS Web GUI",
+      "SSH",
+      "Modbus-TCP"
     ],
     "compatibleAccessories": [
       "BP192V12-3U (External Battery Pack)",
@@ -537,7 +543,8 @@ const UPS_PDU_DATABASE = [
       "ENVIROSENSE (Temp/Humidity)"
     ],
     "requiredLicenses": "None",
-    "phase": "Single Phase"
+    "phase": "Single Phase",
+    "acOutletsCount": 16
   },
   {
     "id": "tripplite-su6000rt",
@@ -546,7 +553,7 @@ const UPS_PDU_DATABASE = [
     "runtimeHalfLoadMin": 9.5,
     "runtimeFullLoadMin": 3.5,
     "compatibleEbpSku": "BP192V12-3U",
-    "receptacles": "8x IEC C13, 2x IEC C19",
+    "receptacles": "2x NEMA L6-30R, 4x NEMA L6-20R",
     "model": "Tripp Lite SU6000RT (6000VA/5400W Rack (4U))",
     "name": "Tripp Lite SU6000RT (6000VA/5400W Rack (4U))",
     "vendor": "Tripp Lite",
@@ -569,8 +576,8 @@ const UPS_PDU_DATABASE = [
     "internalRuntimeHalfLoad": 9.5,
     "ebpModel": "BP192V12-3U",
     "ebpRackHeight": 3,
-    "ebpRuntimeFullLoad": 73,
-    "ebpRuntimeHalfLoad": 160.60000000000002,
+    "ebpRuntimeFullLoad": 18.5,
+    "ebpRuntimeHalfLoad": 47.5,
     "topology": "Online Double-Conversion (0ms)",
     "depthInches": 26,
     "weightLbs": 143,
@@ -578,38 +585,39 @@ const UPS_PDU_DATABASE = [
     "image": "assets/images/products/tripplite_su6000rt.webp",
     "description": "Rack (4U) Online Double-Conversion (0ms) UPS providing 6000VA / 5400W of reliable battery backup and continuous power conditioning for enterprise network racks and security servers. Supports scalable runtime via BP192V12-3U external battery packs.",
     "keyFeatures": [
-      "6000VA / 5400W Rated Capacity (Online Double-Conversion (0ms))",
-      "208/240V L6-30P input; 8x IEC C13 + 2x IEC C19 outlets",
-      "Internal Battery Runtime: 20.0 min @ 50% load, 8.0 min @ 100% load",
-      "Extended Runtime: Compatible with BP192V12-3U (3U) battery module (+73.0 min @ full load)",
-      "Zero transfer time (0ms) protects sensitive mission-critical NVR servers and core switches"
+      "6000VA / 5400W Rated Capacity (Online Double-Conversion 0ms, 4U High-Voltage 208/240V)",
+      "Hardwire / L6-30P 208/240V input; 2x NEMA L6-30R + 4x NEMA L6-20R high-voltage outlets",
+      "Internal Battery Runtime: 9.5 min @ 50% load (2700W), 3.5 min @ 100% load (5400W)",
+      "Extended Runtime: Compatible with BP192V12-3U (3U) battery pack (+38 min @ half / +15 min @ full load)",
+      "Pre-installed WEBCARDLX HTML5 network management card"
     ],
-    "outletsCount": 10,
-    "portCount": 10,
+    "outletsCount": 6,
+    "portCount": 6,
     "plugType": "NEMA L6-30P Twist-Lock (208V/240V 30A)",
     "receptacleBreakdown": [
       {
-        "type": "IEC C13",
-        "count": 8
+        "type": "NEMA L6-30R",
+        "count": 2
       },
       {
-        "type": "IEC C19",
-        "count": 2
+        "type": "NEMA L6-20R",
+        "count": 4
       }
     ],
-    "networkType": "Network Management Card Slot (WEBCARDLXE Optional)",
+    "networkType": "Pre-installed WEBCARDLX HTML5 Interface",
     "managementProtocols": [
-      "SNMP v1/v3",
-      "HTTPS Web GUI",
-      "Modbus",
-      "USB/Serial"
+      "SNMP v1/v2c/v3",
+      "HTML5 HTTPS Web GUI",
+      "SSH",
+      "Modbus-TCP"
     ],
     "compatibleAccessories": [
       "BP192V12-3U (External Battery Pack)",
       "WEBCARDLXE (Network Card)"
     ],
     "requiredLicenses": "None",
-    "phase": "Single Phase"
+    "phase": "Single Phase",
+    "acOutletsCount": 6
   },
   {
     "id": "tripplite-smart1500lcd",
@@ -648,10 +656,10 @@ const UPS_PDU_DATABASE = [
     "image": "assets/images/products/tripplite_smart1500lcd.webp",
     "description": "Rack (2U) Line-Interactive Pure Sine Wave UPS providing 1500VA / 900W of reliable battery backup and continuous power conditioning for enterprise network racks and security servers.",
     "keyFeatures": [
-      "1500VA / 900W Rated Capacity (Line-Interactive Pure Sine Wave)",
-      "Input: 120V AC (5-15P) • Output: 120V AC (5-15R (8))",
-      "Internal Battery Runtime: 12.0 min @ 50% load, 4.0 min @ 100% load",
-      "Automatic Voltage Regulation (AVR) corrects brownouts and surges without draining battery"
+      "1500VA / 900W Rated Capacity (Line-Interactive AVR, 2U Rack/Tower)",
+      "NEMA 5-15P input (10ft cord); 8x NEMA 5-15R battery-backed & surge-protected outlets",
+      "Internal Battery Runtime: 11.8 min @ 50% load (450W), 3.5 min @ 100% load (900W)",
+      "Interactive front-panel LCD reports voltage, load, and battery status"
     ],
     "outletsCount": 8,
     "plugType": "NEMA 5-15P (120V 15A)",
@@ -679,7 +687,6 @@ const UPS_PDU_DATABASE = [
     "sku": "SMART2200RM2U",
     "runtimeHalfLoadMin": 12,
     "runtimeFullLoadMin": 4.5,
-    "compatibleEbpSku": null,
     "model": "Tripp Lite SMART2200RM2U (2200VA/1920W Rack (2U))",
     "name": "Tripp Lite SMART2200RM2U (2200VA/1920W Rack (2U))",
     "vendor": "Tripp Lite",
@@ -697,8 +704,8 @@ const UPS_PDU_DATABASE = [
     "inputVoltage": 120,
     "outputVoltage": 120,
     "inputCircuitAmps": 20,
-    "inputConnector": "L5-20P",
-    "receptacles": "8x NEMA 5-15/20R",
+    "inputConnector": "5-20P",
+    "receptacles": "4x NEMA 5-15R, 4x NEMA 5-20R",
     "internalRuntimeFullLoad": 4.5,
     "internalRuntimeHalfLoad": 12,
     "ebpModel": "None",
@@ -712,17 +719,21 @@ const UPS_PDU_DATABASE = [
     "image": "assets/images/products/tripplite_smart2200rm2u.webp",
     "description": "Rack (2U) Line-Interactive Pure Sine Wave UPS providing 2200VA / 1920W of reliable battery backup and continuous power conditioning for enterprise network racks and security servers.",
     "keyFeatures": [
-      "2200VA / 1920W Rated Capacity (Line-Interactive Pure Sine Wave)",
-      "Input: 120V AC (L5-20P) • Output: 120V AC (8x NEMA 5-15/20R)",
-      "Internal Battery Runtime: 20.0 min @ 50% load, 8.0 min @ 100% load",
-      "Automatic Voltage Regulation (AVR) corrects brownouts and surges without draining battery"
+      "2200VA / 1920W Rated Capacity (Line-Interactive Pure Sine Wave, 2U)",
+      "NEMA 5-20P input (10ft cord); 4x NEMA 5-15R + 4x NEMA 5-20R outlets (3 switched load banks)",
+      "Internal Battery Runtime: 12.0 min @ 50% load (960W), 4.5 min @ 100% load (1920W)",
+      "Expansion slot for optional WEBCARDLXE HTML5 Gigabit network card"
     ],
     "outletsCount": 8,
-    "plugType": "NEMA L5-20P Twist-Lock (with 5-20P Adapter)",
+    "plugType": "NEMA 5-20P (120V 20A)",
     "receptacleBreakdown": [
       {
-        "type": "NEMA 5-15/20R",
-        "count": 8
+        "type": "NEMA 5-15R",
+        "count": 4
+      },
+      {
+        "type": "NEMA 5-20R",
+        "count": 4
       }
     ],
     "isNetworked": true,
@@ -737,7 +748,8 @@ const UPS_PDU_DATABASE = [
       "4-Post Rail Kit Included"
     ],
     "requiredLicenses": "None",
-    "phase": "Single Phase"
+    "phase": "Single Phase",
+    "acOutletsCount": 8
   },
   {
     "id": "tripplite-smart1000rm2un",
@@ -776,10 +788,10 @@ const UPS_PDU_DATABASE = [
     "image": "assets/images/products/tripplite_smart1000rm2un.webp",
     "description": "Rack (2U) Line-Interactive Pure Sine Wave UPS providing 1000VA / 600W of reliable battery backup and continuous power conditioning for enterprise network racks and security servers.",
     "keyFeatures": [
-      "1000VA / 600W Rated Capacity (Line-Interactive Pure Sine Wave)",
-      "Input: 120V AC (5-15P) • Output: 120V AC (8x NEMA 5-15R)",
-      "Internal Battery Runtime: 25.0 min @ 50% load, 10.0 min @ 100% load",
-      "Automatic Voltage Regulation (AVR) corrects brownouts and surges without draining battery"
+      "1000VA / 800W Line-Interactive Sine Wave UPS in shallow 2U chassis (pre-installed WEBCARDLX)",
+      "NEMA 5-15P input; 8x NEMA 5-15R outlets with individual load bank rebooting",
+      "Internal Battery Runtime: 18.0 min @ 50% load (400W), 7.0 min @ 100% load (800W)",
+      "Automatic Voltage Regulation (AVR) corrects brownouts without battery drain"
     ],
     "outletsCount": 8,
     "plugType": "NEMA 5-15P (120V 15A)",
@@ -840,10 +852,10 @@ const UPS_PDU_DATABASE = [
     "image": "assets/images/products/tripplite_smart3000rm2u.webp",
     "description": "Rack (2U) Line-Interactive Pure Sine Wave UPS providing 3000VA / 2700W of reliable battery backup and continuous power conditioning for enterprise network racks and security servers.",
     "keyFeatures": [
-      "3000VA / 2700W Rated Capacity (Line-Interactive Pure Sine Wave)",
-      "L5-30P input; 8x 5-15/20R + 1x L5-30R outlets",
-      "Internal Battery Runtime: 20.0 min @ 50% load, 8.0 min @ 100% load",
-      "Automatic Voltage Regulation (AVR) corrects brownouts and surges without draining battery"
+      "3000VA / 2250W Rated Capacity (Line-Interactive Pure Sine Wave, 2U)",
+      "NEMA L5-30P input (10ft cord); 8x NEMA 5-15/20R + 1x NEMA L5-30R = 9 outlets",
+      "Internal Battery Runtime: 10.0 min @ 50% load (1125W), 3.5 min @ 100% load (2250W)",
+      "Optional WEBCARDLXE network management slot for SNMPv3 & HTML5 web control"
     ],
     "outletsCount": 9,
     "plugType": "NEMA L5-30P Twist-Lock (120V 30A)",
@@ -876,8 +888,8 @@ const UPS_PDU_DATABASE = [
     "sku": "OMNIVSX1500",
     "runtimeHalfLoadMin": 11.5,
     "runtimeFullLoadMin": 4.5,
-    "model": "Tripp Lite OMNIVSX1500 (1500VA/900W Tower)",
-    "name": "Tripp Lite OMNIVSX1500 (1500VA/900W Tower)",
+    "model": "Tripp Lite OMNIVSX1500 (1500VA/940W AVR Tower UPS)",
+    "name": "Tripp Lite OMNIVSX1500 (1500VA/940W Line-Interactive Tower)",
     "vendor": "Tripp Lite",
     "category": "ups",
     "type": "ups",
@@ -892,10 +904,10 @@ const UPS_PDU_DATABASE = [
     "baseWatts": 27,
     "inputVoltage": 120,
     "outputVoltage": 120,
-    "inputCircuitAmps": 10,
+    "inputCircuitAmps": 15,
     "inputConnector": "5-15P",
-    "receptacles": "8x 5-15R (6 Battery, 2 Surge)",
-    "internalRuntimeFullLoad": 4.5,
+    "receptacles": "8x NEMA 5-15R (6 Battery/Surge + 2 Surge-Only)",
+    "internalRuntimeFullLoad": 4,
     "internalRuntimeHalfLoad": 11.5,
     "ebpModel": "None",
     "ebpRackHeight": 0,
@@ -906,19 +918,23 @@ const UPS_PDU_DATABASE = [
     "weightLbs": 29.8,
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite OMNIVSX1500 - Tech Specs.pdf",
     "image": "assets/images/products/tripplite_omnivsx1500.webp",
-    "description": "Tower Line-Interactive Pure Sine Wave UPS providing 1500VA / 900W of reliable battery backup and continuous power conditioning for enterprise network racks and security servers.",
+    "description": "Compact 1500VA / 940W Line-Interactive AVR tower UPS with touchscreen LCD and 8 NEMA 5-15R outlets (6 battery+surge, 2 surge-only) for security operator workstations and guard-shack displays.",
     "keyFeatures": [
-      "1500VA / 900W Rated Capacity (Line-Interactive Pure Sine Wave)",
-      "Input: 120V AC (5-15P) • Output: 120V AC (8x 5-15R: 6 Battery, 2 Surge)",
-      "Internal Battery Runtime: 13.0 min @ 50% load, 5.0 min @ 100% load",
-      "Automatic Voltage Regulation (AVR) corrects brownouts and surges without draining battery"
+      "1500VA / 940W Line-Interactive AVR capacity on standard 120V 15A NEMA 5-15P circuit",
+      "8x NEMA 5-15R outlets (6 battery backup & surge + 2 surge-only)",
+      "Internal Battery Runtime: 11.5 min @ 50% load (470W), 4.0 min @ 100% load (940W)",
+      "Front LCD status screen and USB HID graceful workstation shutdown port"
     ],
     "outletsCount": 8,
     "plugType": "NEMA 5-15P (120V 15A)",
     "receptacleBreakdown": [
       {
-        "type": "IEC C13",
-        "count": 8
+        "type": "NEMA 5-15R",
+        "count": 6
+      },
+      {
+        "type": "NEMA 5-15R (Surge Only)",
+        "count": 2
       }
     ],
     "isNetworked": false,
@@ -927,35 +943,36 @@ const UPS_PDU_DATABASE = [
       "HID USB"
     ],
     "compatibleAccessories": [
-      "USB Cable Included"
+      "USB HID Shutdown Cable Included"
     ],
     "requiredLicenses": "None",
-    "phase": "Single Phase"
+    "phase": "Single Phase",
+    "acOutletsCount": 8
   },
   {
     "id": "tripplite-avrx550ua",
     "sku": "AVRX550UA",
     "runtimeHalfLoadMin": 9,
     "runtimeFullLoadMin": 3,
-    "model": "Tripp Lite AVRX550UA (550VA/330W Tower)",
-    "name": "Tripp Lite AVRX550UA (550VA/330W Tower)",
+    "model": "Tripp Lite AVRX550UA (550VA/300W Ultra-Compact AVR Desktop/Wall UPS)",
+    "name": "Tripp Lite AVRX550UA (550VA/300W AVR Desktop/Wall-Mount UPS)",
     "vendor": "Tripp Lite",
     "category": "ups",
     "type": "ups",
     "isEbp": false,
     "isPdu": false,
-    "mounting": "Tower",
+    "mounting": "Desktop / Wall-Mount",
     "rackUnits": 0,
     "msrp": 189,
     "va": 550,
-    "powerWatts": 330,
-    "maxCapacityWatts": 330,
+    "powerWatts": 300,
+    "maxCapacityWatts": 300,
     "baseWatts": 10,
     "inputVoltage": 120,
     "outputVoltage": 120,
-    "inputCircuitAmps": 10,
+    "inputCircuitAmps": 15,
     "inputConnector": "5-15P",
-    "receptacles": "8x 5-15R (4 Battery, 4 Surge)",
+    "receptacles": "8x NEMA 5-15R (4 Battery/Surge + 4 Surge-Only)",
     "internalRuntimeFullLoad": 3,
     "internalRuntimeHalfLoad": 9,
     "ebpModel": "None",
@@ -967,18 +984,22 @@ const UPS_PDU_DATABASE = [
     "weightLbs": 9.7,
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite AVRX550UA - Tech Specs.pdf",
     "image": "assets/images/products/tripplite_avrx550ua.webp",
-    "description": "Tower Line-Interactive Pure Sine Wave UPS providing 550VA / 330W of reliable battery backup and continuous power conditioning for enterprise network racks and security servers.",
+    "description": "Ultra-compact 550VA / 300W Line-Interactive AVR desktop/wall-mount UPS with 8 NEMA 5-15R outlets (4 battery+surge, 4 surge-only) for point-of-sale terminals, access control power supplies, and edge kiosks.",
     "keyFeatures": [
-      "550VA / 330W Rated Capacity (Line-Interactive Pure Sine Wave)",
-      "Input: 120V AC (5-15P) • Output: 120V AC (8x 5-15R: 4 Battery, 4 Surge)",
-      "Internal Battery Runtime: 10.0 min @ 50% load, 3.0 min @ 100% load",
-      "Automatic Voltage Regulation (AVR) corrects brownouts and surges without draining battery"
+      "550VA / 300W Line-Interactive AVR protection on standard 120V 15A NEMA 5-15P circuit",
+      "8x NEMA 5-15R outlets (4 battery backup & surge + 4 surge-only)",
+      "Internal Battery Runtime: 9.0 min @ 50% load (150W), 3.0 min @ 100% load (300W)",
+      "Keyhole mounting slots for structured wiring cans or wall backboards"
     ],
     "outletsCount": 8,
-    "plugType": "NEMA 5-15P (120V 15A)",
+    "plugType": "NEMA 5-15P Right-Angle (120V 15A)",
     "receptacleBreakdown": [
       {
-        "type": "IEC C13",
+        "type": "NEMA 5-15R",
+        "count": 4
+      },
+      {
+        "type": "NEMA 5-15R (Surge Only)",
         "count": 4
       }
     ],
@@ -988,24 +1009,25 @@ const UPS_PDU_DATABASE = [
       "HID USB"
     ],
     "compatibleAccessories": [
-      "C13 to C14 Jumpers Included"
+      "USB HID Cable Included"
     ],
     "requiredLicenses": "None",
-    "phase": "Single Phase"
+    "phase": "Single Phase",
+    "acOutletsCount": 8
   },
   {
     "id": "tripplite-avrx750ua",
     "sku": "AVRX750UA",
     "runtimeHalfLoadMin": 8.6,
     "runtimeFullLoadMin": 3,
-    "model": "Tripp Lite AVRX750UA (750VA/450W Tower)",
-    "name": "Tripp Lite AVRX750UA (750VA/450W Tower)",
+    "model": "Tripp Lite AVRX750UA (750VA/450W Ultra-Compact AVR Desktop/Wall UPS)",
+    "name": "Tripp Lite AVRX750UA (750VA/450W AVR Desktop/Wall-Mount UPS)",
     "vendor": "Tripp Lite",
     "category": "ups",
     "type": "ups",
     "isEbp": false,
     "isPdu": false,
-    "mounting": "Tower",
+    "mounting": "Desktop / Wall-Mount",
     "rackUnits": 0,
     "msrp": 229,
     "va": 750,
@@ -1014,10 +1036,10 @@ const UPS_PDU_DATABASE = [
     "baseWatts": 14,
     "inputVoltage": 120,
     "outputVoltage": 120,
-    "inputCircuitAmps": 10,
+    "inputCircuitAmps": 15,
     "inputConnector": "5-15P",
-    "receptacles": "8x 5-15R (4 Battery, 4 Surge)",
-    "internalRuntimeFullLoad": 3,
+    "receptacles": "8x NEMA 5-15R (4 Battery/Surge + 4 Surge-Only)",
+    "internalRuntimeFullLoad": 2.5,
     "internalRuntimeHalfLoad": 8.6,
     "ebpModel": "None",
     "ebpRackHeight": 0,
@@ -1028,19 +1050,23 @@ const UPS_PDU_DATABASE = [
     "weightLbs": 11.2,
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite AVRX750UA - Tech Specs.pdf",
     "image": "assets/images/products/tripplite_avrx750ua.webp",
-    "description": "Tower Line-Interactive Pure Sine Wave UPS providing 750VA / 450W of reliable battery backup and continuous power conditioning for enterprise network racks and security servers.",
+    "description": "Ultra-compact 750VA / 450W Line-Interactive AVR desktop/wall-mount UPS with 8 NEMA 5-15R outlets (4 battery+surge, 4 surge-only) for small security workstations, mini-NVRs, and edge switches.",
     "keyFeatures": [
-      "750VA / 450W Rated Capacity (Line-Interactive Pure Sine Wave)",
-      "Input: 120V AC (5-15P) • Output: 120V AC (8x 5-15R: 4 Battery, 4 Surge)",
-      "Internal Battery Runtime: 12.0 min @ 50% load, 4.0 min @ 100% load",
-      "Automatic Voltage Regulation (AVR) corrects brownouts and surges without draining battery"
+      "750VA / 450W Line-Interactive AVR capacity on standard 120V 15A NEMA 5-15P circuit",
+      "8x NEMA 5-15R outlets (4 battery backup & surge + 4 surge-only)",
+      "Internal Battery Runtime: 8.6 min @ 50% load (225W), 2.5 min @ 100% load (450W)",
+      "Wall-mountable keyhole tabs and USB HID graceful shutdown port"
     ],
     "outletsCount": 8,
-    "plugType": "NEMA 5-15P (120V 15A)",
+    "plugType": "NEMA 5-15P Right-Angle (120V 15A)",
     "receptacleBreakdown": [
       {
-        "type": "IEC C13",
-        "count": 6
+        "type": "NEMA 5-15R",
+        "count": 4
+      },
+      {
+        "type": "NEMA 5-15R (Surge Only)",
+        "count": 4
       }
     ],
     "isNetworked": false,
@@ -1049,10 +1075,11 @@ const UPS_PDU_DATABASE = [
       "HID USB"
     ],
     "compatibleAccessories": [
-      "C13 to C14 Jumpers Included"
+      "USB HID Cable Included"
     ],
     "requiredLicenses": "None",
-    "phase": "Single Phase"
+    "phase": "Single Phase",
+    "acOutletsCount": 8
   },
   {
     "id": "tripplite-su1500rt",
@@ -1060,8 +1087,8 @@ const UPS_PDU_DATABASE = [
     "runtimeHalfLoadMin": 14,
     "runtimeFullLoadMin": 4.2,
     "compatibleEbpSku": "BP48V24-2U",
-    "model": "Tripp Lite SU1500RT (1500VA/1350W Rack (3U))",
-    "name": "Tripp Lite SU1500RT (1500VA/1350W Rack (3U))",
+    "model": "Tripp Lite SU1500RTXLCD2U (1500VA/1350W Online Rack (2U))",
+    "name": "Tripp Lite SU1500RT (1500VA/1350W Online Rack (2U))",
     "vendor": "Tripp Lite",
     "category": "ups",
     "type": "ups",
@@ -1090,13 +1117,12 @@ const UPS_PDU_DATABASE = [
     "weightLbs": 45,
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite SU1500RT - Tech Specs.pdf",
     "image": "assets/images/products/tripplite_su1500rt.webp",
-    "description": "Rack (3U) Online Double-Conversion (0ms) UPS providing 1500VA / 1350W of reliable battery backup and continuous power conditioning for enterprise network racks and security servers. Supports scalable runtime via BP48V24-2U external battery packs.",
+    "description": "2U Online Double-Conversion (0ms) UPS providing 1500VA / 1350W (0.9 PF) of pure sine wave power with 6x NEMA 5-15R outlets and scalable runtime via BP48V24-2U external battery packs.",
     "keyFeatures": [
-      "1500VA / 1350W Rated Capacity (Online Double-Conversion (0ms))",
-      "5-15P input; 6x 5-15R outlets",
-      "Internal Battery Runtime: 34.0 min @ 50% load, 14.0 min @ 100% load",
-      "Extended Runtime: Compatible with BP48V24-2U (2U) battery module (+99.0 min @ full load)",
-      "Zero transfer time (0ms) protects sensitive mission-critical NVR servers and core switches"
+      "1500VA / 1350W Rated Capacity (Online Double-Conversion 0ms, 2U Rack/Tower)",
+      "NEMA 5-15P input (10ft cord); 6x NEMA 5-15R outlets across 2 switched load banks",
+      "Internal Battery Runtime: 14.0 min @ 50% load (675W), 4.2 min @ 100% load (1350W)",
+      "Extended Runtime: Compatible with BP48V24-2U (2U) 48VDC battery pack"
     ],
     "outletsCount": 6,
     "plugType": "NEMA 5-15P (120V 15A)",
@@ -1137,13 +1163,13 @@ const UPS_PDU_DATABASE = [
     "rackUnits": 2,
     "msrp": 1299,
     "va": 2200,
-    "powerWatts": 1920,
-    "maxCapacityWatts": 1920,
+    "powerWatts": 1980,
+    "maxCapacityWatts": 1980,
     "baseWatts": 59,
     "inputVoltage": 120,
     "outputVoltage": 120,
     "inputCircuitAmps": 20,
-    "inputConnector": "L5-20P",
+    "inputConnector": "5-20P",
     "receptacles": "6x NEMA 5-15/20R, 1x NEMA L5-20R",
     "internalRuntimeFullLoad": 4,
     "internalRuntimeHalfLoad": 12,
@@ -1156,16 +1182,15 @@ const UPS_PDU_DATABASE = [
     "weightLbs": 55,
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite SU2200RT - Tech Specs.pdf",
     "image": "assets/images/products/tripplite_su2200rt.webp",
-    "description": "Rack (2U) Online Double-Conversion (0ms) UPS providing 2200VA / 1920W of reliable battery backup and continuous power conditioning for enterprise network racks and security servers. Supports scalable runtime via BP72VRM2U external battery packs.",
+    "description": "2U Online Double-Conversion (0ms) UPS providing 2200VA / 1980W (0.9 PF) via NEMA 5-20P input with 6x NEMA 5-15/20R and 1x NEMA L5-20R outlets plus scalable runtime via BP72VRM2U battery packs.",
     "keyFeatures": [
-      "2200VA / 1920W Rated Capacity (Online Double-Conversion (0ms))",
-      "5-20P input; 6x 5-15/20R + 1x L5-20R outlets",
-      "Internal Battery Runtime: 29.0 min @ 50% load, 12.0 min @ 100% load",
-      "Extended Runtime: Compatible with BP72VRM2U (2U) battery module (+82.0 min @ full load)",
-      "Zero transfer time (0ms) protects sensitive mission-critical NVR servers and core switches"
+      "2200VA / 1980W Rated Capacity (Online Double-Conversion 0ms, 2U)",
+      "NEMA 5-20P input (10ft cord); 6x NEMA 5-15/20R + 1x NEMA L5-20R = 7 outlets",
+      "Internal Battery Runtime: 12.0 min @ 50% load (990W), 4.0 min @ 100% load (1980W)",
+      "Extended Runtime: Compatible with BP72VRM2U (2U) 72VDC battery pack"
     ],
     "outletsCount": 7,
-    "plugType": "NEMA L5-20P Twist-Lock (120V 20A)",
+    "plugType": "NEMA 5-20P (120V 20A)",
     "receptacleBreakdown": [
       {
         "type": "NEMA 5-15/20R",
@@ -1184,8 +1209,9 @@ const UPS_PDU_DATABASE = [
       "USB/Serial"
     ],
     "compatibleAccessories": [
-      "BP48V24-2U (Battery Pack)",
-      "WEBCARDLXE"
+      "BP72VRM2U (72V External Battery Pack)",
+      "WEBCARDLXE (HTML5 Network Card)",
+      "4-Post Rail Kit Included"
     ],
     "requiredLicenses": "None",
     "phase": "Single Phase"
@@ -1196,15 +1222,15 @@ const UPS_PDU_DATABASE = [
     "runtimeHalfLoadMin": 11,
     "runtimeFullLoadMin": 3.5,
     "compatibleEbpSku": "BP72VRM2U",
-    "model": "Tripp Lite SU3000RT (3000VA/2700W Rack (3U))",
-    "name": "Tripp Lite SU3000RT (3000VA/2700W Rack (3U))",
+    "model": "Tripp Lite SU3000RTXLCD2U (3000VA/2700W Online Rack (2U))",
+    "name": "Tripp Lite SU3000RT (3000VA/2700W Online Rack (2U))",
     "vendor": "Tripp Lite",
     "category": "ups",
     "type": "ups",
     "isEbp": false,
     "isPdu": false,
-    "mounting": "Rack (3U)",
-    "rackUnits": 3,
+    "mounting": "Rack (2U)",
+    "rackUnits": 2,
     "msrp": 1699,
     "va": 3000,
     "powerWatts": 2700,
@@ -1226,13 +1252,12 @@ const UPS_PDU_DATABASE = [
     "weightLbs": 72,
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite SU3000RT - Tech Specs.pdf",
     "image": "assets/images/products/tripplite_su3000rt.webp",
-    "description": "Rack (3U) Online Double-Conversion (0ms) UPS providing 3000VA / 2700W of reliable battery backup and continuous power conditioning for enterprise network racks and security servers. Supports scalable runtime via BP72VRM2U external battery packs.",
+    "description": "2U Online Double-Conversion (0ms) UPS providing 3000VA / 2700W (0.9 PF) on a 120V 30A L5-30P circuit with 8x NEMA 5-15/20R and 1x NEMA L5-30R outlets plus BP72VRM2U battery expansion.",
     "keyFeatures": [
-      "3000VA / 2700W Rated Capacity (Online Double-Conversion (0ms))",
-      "L5-30P input; 6x 5-15/20R + 1x L5-30R outlets",
-      "Internal Battery Runtime: 25.0 min @ 50% load, 10.0 min @ 100% load",
-      "Extended Runtime: Compatible with BP72VRM2U (2U) battery module (+68.0 min @ full load)",
-      "Zero transfer time (0ms) protects sensitive mission-critical NVR servers and core switches"
+      "3000VA / 2700W Rated Capacity (Online Double-Conversion 0ms, 2U Rack/Tower)",
+      "NEMA L5-30P input (10ft cord); 8x NEMA 5-15/20R + 1x NEMA L5-30R = 9 outlets",
+      "Internal Battery Runtime: 11.0 min @ 50% load (1350W), 3.5 min @ 100% load (2700W)",
+      "Extended Runtime: Compatible with BP72VRM2U / BP72V18-2US (2U) 72VDC battery packs"
     ],
     "outletsCount": 7,
     "plugType": "NEMA L5-30P Twist-Lock (120V 30A)",
@@ -1265,24 +1290,24 @@ const UPS_PDU_DATABASE = [
     "sku": "SURT5000XLI",
     "compatibleEbpSku": "SURT192XLBP",
     "receptacles": "8x IEC C13, 2x IEC C19",
-    "model": "APC SURT5000XLI (5000VA/4000W Rack (5U))",
-    "name": "APC SURT5000XLI (5000VA/4000W Rack (5U))",
+    "model": "APC Smart-UPS RT 5000VA 230V Online Rack/Tower (3U)",
+    "name": "APC SURT5000XLI (5000VA/3500W Online Rack/Tower 3U)",
     "vendor": "APC",
     "category": "ups",
     "type": "ups",
     "isEbp": false,
     "isPdu": false,
-    "mounting": "Rack (5U)",
-    "rackUnits": 5,
+    "mounting": "Rack (3U)",
+    "rackUnits": 3,
     "msrp": 3299,
     "va": 5000,
-    "powerWatts": 4000,
-    "maxCapacityWatts": 4000,
+    "powerWatts": 3500,
+    "maxCapacityWatts": 3500,
     "baseWatts": 120,
-    "inputVoltage": 240,
-    "outputVoltage": 240,
+    "inputVoltage": 230,
+    "outputVoltage": 230,
     "inputCircuitAmps": 30,
-    "inputConnector": "Hardwire or L6-30P*",
+    "inputConnector": "Hardwire 3-Wire (1PH+N+G)",
     "internalRuntimeFullLoad": 10,
     "internalRuntimeHalfLoad": 28,
     "ebpModel": "SURT192XLBP",
@@ -1292,16 +1317,15 @@ const UPS_PDU_DATABASE = [
     "topology": "Online Double-Conversion (0ms)",
     "depthInches": 26,
     "weightLbs": 120.2,
-    "description": "Rack (5U) Online Double-Conversion (0ms) UPS providing 5000VA / 4000W of reliable battery backup and continuous power conditioning for enterprise network racks and security servers. Supports scalable runtime via SURT192XLBP external battery packs.",
+    "description": "3U Online Double-Conversion (0ms) UPS providing 5000VA / 3500W of continuous conditioned power (230V) with 8x IEC C13 and 2x IEC C19 outlets, pre-installed NMC, and scalable runtime via SURT192XLBP battery packs.",
     "keyFeatures": [
-      "5000VA / 4000W Rated Capacity (Online Double-Conversion (0ms))",
-      "Input: 240V AC (Hardwire) • Output: 240V AC (8x C13, 2x C19)",
+      "5000VA / 3500W Rated Capacity (Online Double-Conversion 0ms transfer, 3U chassis)",
+      "Input: 230V AC Hardwire • Output: 230V AC (8x IEC C13, 2x IEC C19)",
       "Internal Battery Runtime: 28.0 min @ 50% load, 10.0 min @ 100% load",
-      "Extended Runtime: Compatible with SURT192XLBP (3U) battery module (+85.0 min @ full load)",
-      "Zero transfer time (0ms) protects sensitive mission-critical NVR servers and core switches"
+      "Extended Runtime: Compatible with SURT192XLBP (3U) battery module"
     ],
     "outletsCount": 10,
-    "plugType": "Hardwire or L6-30P (230V/240V 30A)",
+    "plugType": "Hardwire 3-Wire (230V 30A)",
     "receptacleBreakdown": [
       {
         "type": "IEC C13",
@@ -1331,25 +1355,25 @@ const UPS_PDU_DATABASE = [
     "id": "apc-surt5000rmxlt",
     "sku": "SURT5000RMXLT",
     "compatibleEbpSku": "SURT192XLBP",
-    "model": "APC SURT5000RMXLT (5000VA/4000W Rack (6U))",
-    "name": "APC SURT5000RMXLT (5000VA/4000W Rack (6U))",
+    "model": "APC Smart-UPS RT 5000VA 208V Online Rackmount (3U)",
+    "name": "APC SURT5000RMXLT (5000VA/3500W 208V Online Rack 3U)",
     "vendor": "APC",
     "category": "ups",
     "type": "ups",
     "isEbp": false,
     "isPdu": false,
-    "mounting": "Rack (6U)",
-    "rackUnits": 6,
+    "mounting": "Rack (3U)",
+    "rackUnits": 3,
     "msrp": 3499,
     "va": 5000,
-    "powerWatts": 4000,
-    "maxCapacityWatts": 4000,
+    "powerWatts": 3500,
+    "maxCapacityWatts": 3500,
     "baseWatts": 120,
-    "inputVoltage": 240,
-    "outputVoltage": 240,
+    "inputVoltage": 208,
+    "outputVoltage": 208,
     "inputCircuitAmps": 30,
-    "inputConnector": "Hardwire or L6-30P*",
-    "receptacles": "8x IEC C13, 2x IEC C19, 1x NEMA L6-30R",
+    "inputConnector": "L6-30P",
+    "receptacles": "2x NEMA L6-20R, 2x NEMA L6-30R",
     "internalRuntimeFullLoad": 8,
     "internalRuntimeHalfLoad": 24,
     "ebpModel": "SURT192XLBP",
@@ -1359,28 +1383,23 @@ const UPS_PDU_DATABASE = [
     "topology": "Online Double-Conversion (0ms)",
     "depthInches": 26,
     "weightLbs": 120.2,
-    "description": "Rack (6U) Online Double-Conversion (0ms) UPS providing 5000VA / 4000W of reliable battery backup and continuous power conditioning for enterprise network racks and security servers. Supports scalable runtime via SURT192XLBP external battery packs.",
+    "description": "3U 208V Online Double-Conversion (0ms) UPS providing 5000VA / 3500W via NEMA L6-30P input with 2x NEMA L6-20R and 2x NEMA L6-30R high-voltage receptacles, pre-installed NMC, and SURT192XLBP scalability.",
     "keyFeatures": [
-      "5000VA / 4000W Rated Capacity (Online Double-Conversion (0ms))",
-      "Input: 240V AC (Hardwire or L6-30P*) • Output: 240V AC (C13 (8), C19 (2), L6-30R (1))",
+      "5000VA / 3500W Rated Capacity (208V Online Double-Conversion 0ms, 3U Rackmount)",
+      "Input: 208V AC NEMA L6-30P (10ft cord) • Output: 2x NEMA L6-20R + 2x NEMA L6-30R",
       "Internal Battery Runtime: 24.0 min @ 50% load, 8.0 min @ 100% load",
-      "Extended Runtime: Compatible with SURT192XLBP (3U) battery module (+78.0 min @ full load)",
-      "Zero transfer time (0ms) protects sensitive mission-critical NVR servers and core switches"
+      "Extended Runtime: Compatible with SURT192XLBP (3U) 192VDC external battery pack"
     ],
-    "outletsCount": 11,
-    "plugType": "NEMA L6-30P Twist-Lock (208V/240V 30A)",
+    "outletsCount": 4,
+    "plugType": "NEMA L6-30P Twist-Lock (208V 30A)",
     "receptacleBreakdown": [
       {
-        "type": "IEC C13",
-        "count": 8
-      },
-      {
-        "type": "IEC C19",
+        "type": "NEMA L6-20R",
         "count": 2
       },
       {
         "type": "NEMA L6-30R",
-        "count": 1
+        "count": 2
       }
     ],
     "isNetworked": true,
@@ -1396,7 +1415,8 @@ const UPS_PDU_DATABASE = [
       "Rail Kit Included"
     ],
     "requiredLicenses": "None",
-    "phase": "Single Phase"
+    "phase": "Single Phase",
+    "acOutletsCount": 4
   },
   {
     "id": "apc-smt750i",
@@ -1415,8 +1435,8 @@ const UPS_PDU_DATABASE = [
     "powerWatts": 500,
     "maxCapacityWatts": 500,
     "baseWatts": 15,
-    "inputVoltage": 240,
-    "outputVoltage": 240,
+    "inputVoltage": 230,
+    "outputVoltage": 230,
     "inputCircuitAmps": 10,
     "inputConnector": "C14",
     "receptacles": "6x IEC C13",
@@ -1444,19 +1464,17 @@ const UPS_PDU_DATABASE = [
         "count": 6
       }
     ],
-    "isNetworked": true,
-    "networkType": "APC SmartConnect Cloud Monitoring",
+    "isNetworked": false,
+    "networkType": "Optional SmartSlot Card (AP9641)",
     "managementProtocols": [
-      "SmartConnect Cloud",
-      "Optional NMC3"
+      "SNMP v1/v3 via Optional AP9641 NMC3",
+      "USB / Serial"
     ],
     "compatibleAccessories": [
       "AP9641 (Optional NMC3)"
     ],
     "requiredLicenses": "None",
-    "phase": "Single Phase",
-    "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS SMT3000RM2U - Datasheet.pdf",
-    "image": "assets/images/products/apc_smt3000rm2u.webp"
+    "phase": "Single Phase"
   },
   {
     "id": "apc-smt1500i",
@@ -1475,8 +1493,8 @@ const UPS_PDU_DATABASE = [
     "powerWatts": 1000,
     "maxCapacityWatts": 1000,
     "baseWatts": 30,
-    "inputVoltage": 240,
-    "outputVoltage": 240,
+    "inputVoltage": 230,
+    "outputVoltage": 230,
     "inputCircuitAmps": 10,
     "inputConnector": "C14",
     "receptacles": "8x IEC C13",
@@ -1504,25 +1522,22 @@ const UPS_PDU_DATABASE = [
         "count": 8
       }
     ],
-    "isNetworked": true,
-    "networkType": "APC SmartConnect Cloud Monitoring",
+    "isNetworked": false,
+    "networkType": "Optional SmartSlot Card (AP9641)",
     "managementProtocols": [
-      "SmartConnect Cloud",
-      "Optional NMC3"
+      "SNMP v1/v3 via Optional AP9641 NMC3",
+      "USB / Serial"
     ],
     "compatibleAccessories": [
       "AP9641 (Optional NMC3)"
     ],
     "requiredLicenses": "None",
-    "phase": "Single Phase",
-    "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS SMT3000RM2U - Datasheet.pdf",
-    "image": "assets/images/products/apc_smt3000rm2u.webp"
+    "phase": "Single Phase"
   },
   {
     "id": "apc-smt2200rm2u",
     "sku": "SMT2200RM2U",
-    "compatibleEbpSku": "SMX120RMBP2U",
-    "receptacles": "8x NEMA 5-15/20R, 1x NEMA L5-20R",
+    "receptacles": "6x NEMA 5-15R, 2x NEMA 5-20R",
     "model": "APC SMT2200RM2U (2200VA/1920W Rack (2U))",
     "name": "APC SMT2200RM2U (2200VA/1920W Rack (2U))",
     "vendor": "APC",
@@ -1540,35 +1555,34 @@ const UPS_PDU_DATABASE = [
     "inputVoltage": 120,
     "outputVoltage": 120,
     "inputCircuitAmps": 20,
-    "inputConnector": "L5-20P",
-    "internalRuntimeFullLoad": 10,
-    "internalRuntimeHalfLoad": 28,
-    "ebpModel": "SMX120RMBP2U",
-    "ebpRackHeight": 2,
-    "ebpRuntimeFullLoad": 85,
-    "ebpRuntimeHalfLoad": 187.00000000000003,
+    "inputConnector": "5-20P",
+    "internalRuntimeFullLoad": 5,
+    "internalRuntimeHalfLoad": 15.6,
+    "ebpModel": "None",
+    "ebpRackHeight": 0,
+    "ebpRuntimeFullLoad": 0,
+    "ebpRuntimeHalfLoad": 0,
     "topology": "Line-Interactive Pure Sine Wave",
-    "depthInches": 26.9,
-    "weightLbs": 95.9,
-    "description": "Rack (2U) Line-Interactive Pure Sine Wave UPS providing 2200VA / 1920W of reliable battery backup and continuous power conditioning for enterprise network racks and security servers. Supports scalable runtime via SMX120RMBP2U external battery packs.",
+    "depthInches": 26.89,
+    "weightLbs": 112.2,
+    "description": "2U rackmount Line-Interactive Pure Sine Wave UPS providing 2200VA (1920VA NEC derated) / 1920W on a 120V 20A circuit with 6x NEMA 5-15R and 2x NEMA 5-20R outlets and SmartSlot expansion.",
     "keyFeatures": [
-      "2200VA / 1920W Rated Capacity (Line-Interactive Pure Sine Wave)",
-      "L5-20P input; 8x 5-15/20R + 1x L5-20R outlets",
-      "Internal Battery Runtime: 28.0 min @ 50% load, 10.0 min @ 100% load",
-      "Extended Runtime: Compatible with SMX120RMBP2U (2U) battery module (+85.0 min @ full load)",
+      "2200VA / 1920W Rated Capacity (Line-Interactive Pure Sine Wave, 2U Rackmount)",
+      "NEMA 5-20P input (8ft cord); 6x NEMA 5-15R + 2x NEMA 5-20R outlets",
+      "Internal VRLA Battery Runtime (RBC43): 15.6 min @ 50% load, 5.0 min @ 100% load",
       "Automatic Voltage Regulation (AVR) corrects brownouts and surges without draining battery"
     ],
-    "outletsCount": 9,
-    "portCount": 9,
-    "plugType": "NEMA L5-20P Twist-Lock (120V 20A)",
+    "outletsCount": 8,
+    "portCount": 8,
+    "plugType": "NEMA 5-20P (120V 20A)",
     "receptacleBreakdown": [
       {
-        "type": "NEMA 5-15/20R",
-        "count": 8
+        "type": "NEMA 5-15R",
+        "count": 6
       },
       {
-        "type": "NEMA L5-20R",
-        "count": 1
+        "type": "NEMA 5-20R",
+        "count": 2
       }
     ],
     "isNetworked": true,
@@ -1583,14 +1597,12 @@ const UPS_PDU_DATABASE = [
     ],
     "requiredLicenses": "None",
     "phase": "Single Phase",
-    "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS SMT3000RM2U - Datasheet.pdf",
-    "image": "assets/images/products/apc_smt3000rm2u.webp"
+    "acOutletsCount": 8
   },
   {
     "id": "apc-smt3000rm2u",
     "sku": "SMT3000RM2U",
-    "compatibleEbpSku": "SMX120RMBP2U",
-    "receptacles": "8x NEMA 5-15/20R, 1x NEMA L5-30R",
+    "receptacles": "6x NEMA 5-15R, 2x NEMA 5-20R",
     "model": "APC SMT3000RM2U (3000VA/2700W Rack (2U))",
     "name": "APC SMT3000RM2U (3000VA/2700W Rack (2U))",
     "vendor": "APC",
@@ -1601,7 +1613,7 @@ const UPS_PDU_DATABASE = [
     "mounting": "Rack (2U)",
     "rackUnits": 2,
     "msrp": 1699,
-    "va": 3000,
+    "va": 2880,
     "powerWatts": 2700,
     "maxCapacityWatts": 2700,
     "baseWatts": 81,
@@ -1609,33 +1621,32 @@ const UPS_PDU_DATABASE = [
     "outputVoltage": 120,
     "inputCircuitAmps": 30,
     "inputConnector": "L5-30P",
-    "internalRuntimeFullLoad": 9,
-    "internalRuntimeHalfLoad": 26,
-    "ebpModel": "SMX120RMBP2U",
-    "ebpRackHeight": 2,
-    "ebpRuntimeFullLoad": 78,
-    "ebpRuntimeHalfLoad": 171.60000000000002,
+    "internalRuntimeFullLoad": 3.2,
+    "internalRuntimeHalfLoad": 11.5,
+    "ebpModel": "None",
+    "ebpRackHeight": 0,
+    "ebpRuntimeFullLoad": 0,
+    "ebpRuntimeHalfLoad": 0,
     "topology": "Line-Interactive Pure Sine Wave",
-    "depthInches": 26.9,
+    "depthInches": 26.89,
     "weightLbs": 95.9,
-    "description": "Rack (2U) Line-Interactive Pure Sine Wave UPS providing 3000VA / 2700W of reliable battery backup and continuous power conditioning for enterprise network racks and security servers. Supports scalable runtime via SMX120RMBP2U external battery packs.",
+    "description": "2U rackmount Line-Interactive Pure Sine Wave UPS delivering 2880VA (3000VA class, NEC 80% rated on 30A 120V) / 2700W with 6x NEMA 5-15R and 2x NEMA 5-20R outlets, SmartSlot expansion, and AVR power conditioning.",
     "keyFeatures": [
-      "3000VA / 2700W Rated Capacity (Line-Interactive Pure Sine Wave)",
-      "L5-30P input; 6x 5-15R + 2x 5-20R + 1x L5-30R outlets",
-      "Internal Battery Runtime: 26.0 min @ 50% load, 9.0 min @ 100% load",
-      "Extended Runtime: Compatible with SMX120RMBP2U (2U) battery module (+78.0 min @ full load)",
-      "Automatic Voltage Regulation (AVR) corrects brownouts and surges without draining battery"
+      "2880VA (3000VA class) / 2700W Line-Interactive Pure Sine Wave output (NEMA L5-30P 8ft cord)",
+      "8 total AC outlets: 6x NEMA 5-15R + 2x NEMA 5-20R (includes 1 switched outlet group)",
+      "Internal VRLA battery (RBC43): 11.5 min @ 50% load (1350W), 3.2 min @ 100% load (2700W)",
+      "Automatic Voltage Regulation (AVR) + SmartConnect port & SmartSlot for optional AP9641 NMC3"
     ],
-    "outletsCount": 9,
+    "outletsCount": 8,
     "plugType": "NEMA L5-30P Twist-Lock (120V 30A)",
     "receptacleBreakdown": [
       {
-        "type": "NEMA 5-15/20R",
-        "count": 8
+        "type": "NEMA 5-15R",
+        "count": 6
       },
       {
-        "type": "NEMA L5-30R",
-        "count": 1
+        "type": "NEMA 5-20R",
+        "count": 2
       }
     ],
     "isNetworked": true,
@@ -1651,7 +1662,8 @@ const UPS_PDU_DATABASE = [
     "requiredLicenses": "None",
     "phase": "Single Phase",
     "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS SMT3000RM2U - Datasheet.pdf",
-    "image": "assets/images/products/apc_smt3000rm2u.webp"
+    "image": "assets/images/products/apc_smt3000rm2u.webp",
+    "acOutletsCount": 8
   },
   {
     "id": "tripplite-su3000lcd2uhv",
@@ -1679,11 +1691,11 @@ const UPS_PDU_DATABASE = [
     "inputCircuitAmps": 20,
     "inputConnector": "L6-20P",
     "internalRuntimeFullLoad": 3.5,
-    "internalRuntimeHalfLoad": 11.5,
+    "internalRuntimeHalfLoad": 11,
     "ebpModel": "BP72V18-2US",
     "ebpRackHeight": 2,
-    "ebpRuntimeFullLoad": 19,
-    "ebpRuntimeHalfLoad": 50,
+    "ebpRuntimeFullLoad": 17.5,
+    "ebpRuntimeHalfLoad": 46,
     "topology": "Online Double-Conversion (0ms)",
     "depthInches": 24.2,
     "weightLbs": 72,
@@ -1691,11 +1703,10 @@ const UPS_PDU_DATABASE = [
     "image": "assets/images/products/tripplite_su3000lcd2uhv.webp",
     "description": "Rack (2U) Online Double-Conversion (0ms) UPS providing 3000VA / 2700W of reliable battery backup and continuous power conditioning for enterprise network racks and security servers. Supports scalable runtime via BP72V18-2US external battery packs.",
     "keyFeatures": [
-      "3000VA / 2700W Rated Capacity (Online Double-Conversion (0ms))",
-      "208/240V L6-20P input; 8x NEMA 6-15/20R + 1x NEMA L6-30R outlets",
-      "Internal Battery Runtime: 13.5 min @ 50% load, 5.0 min @ 100% load",
-      "Extended Runtime: Compatible with BP72V18-2US (2U) battery module (+19.0 min @ full load)",
-      "Zero transfer time (0ms) protects sensitive mission-critical NVR servers and core switches"
+      "3000VA / 2700W High-Voltage 208/240V Online Double-Conversion (0ms) in 2U",
+      "NEMA L6-20P input; 8x IEC C13 + 2x IEC C19 = 10 high-voltage outlets",
+      "Internal Battery Runtime: 11.0 min @ 50% load (1350W), 3.5 min @ 100% load (2700W)",
+      "Extended Runtime: Compatible with BP72V18-2US (2U) battery pack (+35 min @ half / +14 min @ full load)"
     ],
     "outletsCount": 9,
     "plugType": "NEMA L6-20P Twist-Lock (208V/240V 20A)",
@@ -1730,7 +1741,7 @@ const UPS_PDU_DATABASE = [
     "runtimeHalfLoadMin": 13,
     "runtimeFullLoadMin": 5,
     "compatibleEbpSku": "BP192V12-3U",
-    "receptacles": "12x NEMA 5-15/20R, 2x NEMA L6-30R",
+    "receptacles": "1x NEMA L6-30R, 2x NEMA L6-20R, 12x NEMA 5-15/20R",
     "model": "Tripp Lite SU5000RTF (5000VA/4500W Rack (6U))",
     "name": "Tripp Lite SU5000RTF (5000VA/4500W Rack (6U))",
     "vendor": "Tripp Lite",
@@ -1753,8 +1764,8 @@ const UPS_PDU_DATABASE = [
     "internalRuntimeHalfLoad": 13,
     "ebpModel": "BP192V12-3U",
     "ebpRackHeight": 3,
-    "ebpRuntimeFullLoad": 82,
-    "ebpRuntimeHalfLoad": 180.4,
+    "ebpRuntimeFullLoad": 23,
+    "ebpRuntimeHalfLoad": 58,
     "topology": "Online Double-Conversion (0ms)",
     "depthInches": 26,
     "weightLbs": 143,
@@ -1762,23 +1773,27 @@ const UPS_PDU_DATABASE = [
     "image": "assets/images/products/tripplite_su5000rtf.webp",
     "description": "Rack (6U) Online Double-Conversion (0ms) UPS providing 5000VA / 4500W of reliable battery backup and continuous power conditioning for enterprise network racks and security servers. Supports scalable runtime via BP192V12-3U external battery packs.",
     "keyFeatures": [
-      "5000VA / 4500W Rated Capacity (Online Double-Conversion (0ms))",
-      "208/240V L6-30P input; 2x L6-30R + 12x 5-15/20R outlets",
-      "Internal Battery Runtime: 25.0 min @ 50% load, 10.0 min @ 100% load",
-      "Extended Runtime: Compatible with BP192V12-3U (3U) battery module (+82.0 min @ full load)",
+      "5000VA / 4500W Rated Capacity (Online Double-Conversion 0ms, 5U Integrated Dual-Voltage)",
+      "NEMA L6-30P input; 1x L6-30R + 2x L6-20R (208V) + 12x NEMA 5-15/20R (120V) = 15 outlets",
+      "Internal Battery Runtime: 13.0 min @ 50% load (2250W), 5.0 min @ 100% load (4500W)",
+      "Extended Runtime: Compatible with BP192V12-3U (3U) battery module (+45 min @ half / +18 min @ full load)",
       "Zero transfer time (0ms) protects sensitive mission-critical NVR servers and core switches"
     ],
-    "outletsCount": 14,
-    "portCount": 14,
+    "outletsCount": 15,
+    "portCount": 15,
     "plugType": "NEMA L6-30P Twist-Lock (208V/240V 30A)",
     "receptacleBreakdown": [
       {
-        "type": "NEMA 5-15/20R",
-        "count": 12
+        "type": "NEMA L6-30R",
+        "count": 1
       },
       {
-        "type": "NEMA L6-30R",
+        "type": "NEMA L6-20R",
         "count": 2
+      },
+      {
+        "type": "NEMA 5-15/20R",
+        "count": 12
       }
     ],
     "networkType": "Pre-installed WEBCARDLXE Network Interface",
@@ -1793,7 +1808,8 @@ const UPS_PDU_DATABASE = [
       "Rail Kits Included"
     ],
     "requiredLicenses": "None",
-    "phase": "Single Phase"
+    "phase": "Single Phase",
+    "acOutletsCount": 15
   },
   {
     "id": "apc-smx3000rmhv2u-us",
@@ -1814,26 +1830,26 @@ const UPS_PDU_DATABASE = [
     "powerWatts": 2700,
     "maxCapacityWatts": 2700,
     "baseWatts": 81,
-    "inputVoltage": 240,
-    "outputVoltage": 240,
+    "inputVoltage": 208,
+    "outputVoltage": 208,
     "inputCircuitAmps": 20,
     "inputConnector": "C20",
-    "internalRuntimeFullLoad": 10,
-    "internalRuntimeHalfLoad": 25,
+    "internalRuntimeFullLoad": 6.3,
+    "internalRuntimeHalfLoad": 18,
     "ebpModel": "SMX120RMBP2U",
     "ebpRackHeight": 2,
-    "ebpRuntimeFullLoad": 78,
-    "ebpRuntimeHalfLoad": 171.60000000000002,
+    "ebpRuntimeFullLoad": 35,
+    "ebpRuntimeHalfLoad": 78,
     "topology": "Line-Interactive Pure Sine Wave",
     "depthInches": 26.3,
     "weightLbs": 84.8,
     "description": "Rack (2U) Line-Interactive Pure Sine Wave UPS providing 3000VA / 2700W of reliable battery backup and continuous power conditioning for enterprise network racks and security servers. Supports scalable runtime via SMX120RMBP2U external battery packs.",
     "keyFeatures": [
-      "3000VA / 2700W Rated Capacity (Line-Interactive Pure Sine Wave)",
-      "208/240V C20 input; 8x C13 + 2x C19 outlets",
-      "Internal Battery Runtime: 25.0 min @ 50% load, 10.0 min @ 100% load",
-      "Extended Runtime: Compatible with SMX120RMBP2U (2U) battery module (+78.0 min @ full load)",
-      "Automatic Voltage Regulation (AVR) corrects brownouts and surges without draining battery"
+      "3000VA / 2700W Rated Capacity (208V/240V High-Voltage Line-Interactive Pure Sine Wave, 2U)",
+      "IEC C20 20A input (L6-20P cord); 8x IEC C13 + 2x IEC C19 outlets across 3 controllable outlet groups",
+      "Internal Battery Runtime: 18.0 min @ 50% load, 6.3 min @ 100% load",
+      "Extended Runtime: Compatible with SMX120RMBP2U (2U) external battery packs (+28.7 min @ full load)",
+      "SmartSlot expansion bay for optional AP9641 Gigabit Network Management Card 3"
     ],
     "outletsCount": 10,
     "portCount": 10,
@@ -1848,11 +1864,11 @@ const UPS_PDU_DATABASE = [
         "count": 2
       }
     ],
-    "isNetworked": true,
-    "networkType": "APC SmartConnect Cloud Monitoring + SmartSlot",
+    "isNetworked": false,
+    "networkType": "Optional SmartSlot Card (AP9641)",
     "managementProtocols": [
-      "SmartConnect Cloud",
-      "Optional NMC3"
+      "SNMP v1/v3 via Optional AP9641 NMC3",
+      "USB / Serial"
     ],
     "compatibleAccessories": [
       "SMX120RMBP2U (Battery Pack)",
@@ -1880,8 +1896,8 @@ const UPS_PDU_DATABASE = [
     "rackUnits": 2,
     "msrp": 1499,
     "va": 2000,
-    "powerWatts": 1920,
-    "maxCapacityWatts": 1920,
+    "powerWatts": 1950,
+    "maxCapacityWatts": 1950,
     "baseWatts": 58,
     "inputVoltage": 120,
     "outputVoltage": 120,
@@ -1889,7 +1905,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "5-20P",
     "receptacles": "6x NEMA 5-20R, 1x NEMA L5-20R",
     "internalRuntimeFullLoad": 4.5,
-    "internalRuntimeHalfLoad": 13.5,
+    "internalRuntimeHalfLoad": 14,
     "ebpModel": "5PXEBM48RTG2",
     "ebpRackHeight": 2,
     "ebpRuntimeFullLoad": 84,
@@ -1899,13 +1915,12 @@ const UPS_PDU_DATABASE = [
     "weightLbs": 60.6,
     "datasheetPath": "Datasheets/Infrastructure/Eaton/Eaton 5PX2000RTNG2 - Tech Specs.pdf",
     "image": "assets/images/products/eaton_5px2000rtng2.webp",
-    "description": "Rack (2U) Line-Interactive Pure Sine Wave UPS providing 2000VA / 1920W of reliable battery backup and continuous power conditioning for enterprise network racks and security servers. Supports scalable runtime via 5PXEBM48RTG2 external battery packs.",
+    "description": "2U Line-Interactive Pure Sine Wave UPS delivering 1950VA / 1950W (1.0 Unity PF) with pre-installed UL 2900-1 cybersecurity-certified Gigabit NETWORK-M2 card and 5PXEBM48RTG2 extended battery scalability.",
     "keyFeatures": [
-      "2000VA / 1920W Rated Capacity (Line-Interactive Pure Sine Wave)",
-      "Input: 120V AC (5-20P) • Output: 120V AC (5-20R (6), L5-20R (1))",
-      "Internal Battery Runtime: 23.0 min @ 50% load, 9.0 min @ 100% load",
-      "Extended Runtime: Compatible with 5PXEBM48RTG2 (2U) battery module (+84.0 min @ full load)",
-      "Automatic Voltage Regulation (AVR) corrects brownouts and surges without draining battery"
+      "1950VA / 1950W Unity Power Factor (1.0 PF) w/ Pre-Installed NETWORK-M2 Card (2U)",
+      "NEMA 5-20P input (L5-20P adapter); 6x NEMA 5-20R + 1x NEMA L5-20R = 7 outlets",
+      "Internal Battery Runtime: 14.0 min @ 50% load (975W), 4.5 min @ 100% load (1950W)",
+      "Extended Runtime: Supports up to 4x 5PXEBM48RTG2 (2U) 48VDC battery modules"
     ],
     "outletsCount": 7,
     "plugType": "NEMA 5-20P (120V 20A)",
@@ -1973,11 +1988,10 @@ const UPS_PDU_DATABASE = [
     "image": "assets/images/products/eaton_9px3000grt_l.webp",
     "description": "Rack (2U) Online Double-Conversion (0ms) UPS providing 3000VA / 2700W of reliable battery backup and continuous power conditioning for enterprise network racks and security servers. Supports scalable runtime via 9PXEBM72RT-L external battery packs.",
     "keyFeatures": [
-      "3000VA / 2700W Rated Capacity (Online Double-Conversion (0ms))",
-      "208V/240V IEC C20 input; 8x IEC C13 + 2x IEC C19 outlets",
-      "Internal Battery Runtime: 30.0 min @ 50% load, 13.0 min @ 100% load",
-      "Extended Runtime: Compatible with 9PXEBM72RT-L (1U) battery module (+50.0 min @ full load)",
-      "Zero transfer time (0ms) protects sensitive mission-critical NVR servers and core switches"
+      "3000VA / 2700W Global 208/240V Online Double-Conversion Lithium-Ion (LiFePO4) UPS (2U)",
+      "8-10 year LiFePO4 battery service life with 5-year full factory replacement warranty",
+      "Internal Lithium Battery Runtime: 14.5 min @ 50% load (1350W), 5.5 min @ 100% load (2700W)",
+      "Scalable up to 4x 9PXEBM72RT-L (2U) Lithium-Ion extended battery modules"
     ],
     "outletsCount": 10,
     "plugType": "IEC C20 (208V/240V 16A)",
@@ -2045,11 +2059,10 @@ const UPS_PDU_DATABASE = [
     "image": "assets/images/products/tripplite_smart2200rmxl2u.webp",
     "description": "Rack (2U) Line-Interactive Pure Sine Wave UPS providing 2200VA / 1920W of reliable battery backup and continuous power conditioning for enterprise network racks and security servers. Supports scalable runtime via BP48V24-2U external battery packs.",
     "keyFeatures": [
-      "2200VA / 1920W Rated Capacity (Line-Interactive Pure Sine Wave)",
-      "Input: 120V AC (5-20P) • Output: 120V AC (4x 5-15R, 4x 5-20R)",
-      "Internal Battery Runtime: 12.0 min @ 50% load, 4.5 min @ 100% load",
-      "Extended Runtime: Compatible with BP48V24-2U (2U) battery module (+35.0 min @ full load)",
-      "Automatic Voltage Regulation (AVR) corrects brownouts and surges without draining battery"
+      "2200VA / 1920W Line-Interactive Sine Wave Extended-Run UPS (2U)",
+      "NEMA 5-20P input (10ft cord); 4x NEMA 5-15R + 4x NEMA 5-20R = 8 outlets",
+      "Internal Battery Runtime: 12.0 min @ 50% load (960W), 4.5 min @ 100% load (1920W)",
+      "Extended Runtime: Compatible with BP48V24-2U (2U) 48VDC external battery packs"
     ],
     "outletsCount": 8,
     "plugType": "NEMA 5-20P (120V 20A)",
@@ -2110,15 +2123,13 @@ const UPS_PDU_DATABASE = [
     "ebpRuntimeHalfLoad": 145,
     "topology": "Line-Interactive Pure Sine Wave",
     "depthInches": 17.6,
-    "weightLbs": 43.2,
+    "weightLbs": 42.8,
     "description": "Enterprise 2U line-interactive pure sine wave UPS delivering 1500VA / 1440W of conditioned backup power for server racks, PoE switches, and security appliances. Features ABM+ battery management and Gigabit network card slot.",
     "keyFeatures": [
-      "1500VA / 1440W Rated Capacity (0.96 Power Factor, Pure Sine Wave)",
-      "Input: 120V AC (NEMA 5-15P, 10 ft cord) • Output: 120V AC (8x NEMA 5-15R)",
-      "2 Managed Outlet Groups for load shedding and remote reboot",
-      "Internal Battery: 12.0 min @ 50% load, 4.5 min @ 100% load",
-      "Scalable Runtime: Supports up to 4x 5PXEBM48RTG2 external battery modules",
-      "Energy Star 2.0 certified with up to 98% efficiency in high-efficiency mode"
+      "1440VA / 1440W Unity Power Factor (1.0 PF) Line-Interactive Pure Sine Wave (2U)",
+      "NEMA 5-15P input; 8x NEMA 5-15R outlets (2 metered & switched load segments)",
+      "Internal Battery Runtime: 14.5 min @ 50% load (720W), 4.8 min @ 100% load (1440W)",
+      "Scalable up to 4x 5PXEBM48RTG2 (2U) battery modules with Eaton ABM+ charging"
     ],
     "outletsCount": 8,
     "portCount": 8,
@@ -2182,15 +2193,13 @@ const UPS_PDU_DATABASE = [
     "ebpRuntimeHalfLoad": 145,
     "topology": "Line-Interactive Pure Sine Wave",
     "depthInches": 17.6,
-    "weightLbs": 43.2,
+    "weightLbs": 43,
     "description": "Enterprise 2U line-interactive UPS with pre-installed Eaton Gigabit Network Card (Network-M2). Delivers 1500VA / 1440W with full cybersecure remote management, ABM+ battery charging, and dual switched outlet banks.",
     "keyFeatures": [
-      "1500VA / 1440W Rated Capacity (0.96 Power Factor, Pure Sine Wave)",
-      "Pre-installed Gigabit Network Card (NETWORK-M2, UL 2900-1 / IEC 62443-4-2 cybersecurity)",
-      "Input: 120V AC (NEMA 5-15P, 10 ft cord) • Output: 120V AC (8x NEMA 5-15R)",
-      "Internal Battery: 12.0 min @ 50% load, 4.5 min @ 100% load",
-      "Scalable Runtime: Supports up to 4x 5PXEBM48RTG2 external battery modules",
-      "Remote reboot and load shedding across 2 programmable outlet groups"
+      "1440VA / 1440W Unity Power Factor (1.0 PF) w/ Pre-Installed Gigabit NETWORK-M2 Card (2U)",
+      "NEMA 5-15P input; 8x NEMA 5-15R outlets with load-segment metering & remote reboot",
+      "Internal Battery Runtime: 14.5 min @ 50% load (720W), 4.8 min @ 100% load (1440W)",
+      "Scalable up to 4x 5PXEBM48RTG2 (2U) extended battery modules"
     ],
     "outletsCount": 8,
     "portCount": 8,
@@ -2238,8 +2247,8 @@ const UPS_PDU_DATABASE = [
     "rackUnits": 2,
     "msrp": 2199,
     "va": 3000,
-    "powerWatts": 2880,
-    "maxCapacityWatts": 2880,
+    "powerWatts": 3000,
+    "maxCapacityWatts": 3000,
     "baseWatts": 65,
     "inputVoltage": 120,
     "outputVoltage": 120,
@@ -2255,14 +2264,12 @@ const UPS_PDU_DATABASE = [
     "topology": "Line-Interactive Pure Sine Wave",
     "depthInches": 23.8,
     "weightLbs": 61.7,
-    "description": "High-density 2U line-interactive UPS delivering 3000VA / 2880W (120V NEC continuous) with pre-installed Gigabit Network Card (Network-M2). NEMA L5-30P input plug with 6x 5-20R and 1x L5-30R receptacles.",
+    "description": "2U Line-Interactive Pure Sine Wave UPS delivering full 3000VA / 3000W (1.0 Unity PF) with pre-installed Gigabit NETWORK-M2 card, NEMA L5-30P input, 7 outlets, and 5PXEBM72RTG2 scalability.",
     "keyFeatures": [
-      "3000VA / 2880W Rated Capacity (Pure Sine Wave, 120V 30A NEC Continuous)",
-      "Pre-installed Gigabit Network Card (NETWORK-M2) with HTTPS, SNMPv3, REST API",
-      "Input: 120V AC (NEMA L5-30P, 10 ft cord) • Output: 120V AC (6x 5-20R, 1x L5-30R)",
-      "Internal Battery: 10.0 min @ 50% load, 3.5 min @ 100% load",
-      "Scalable Runtime: Supports up to 4x 5PXEBM72RTG2 external battery modules",
-      "Energy Star 2.0 certified with interactive front LCD status panel"
+      "3000VA / 3000W Unity Power Factor (1.0 PF) w/ Pre-Installed Gigabit NETWORK-M2 Card (2U)",
+      "NEMA L5-30P input; 6x NEMA 5-20R + 1x NEMA L5-30R = 7 outlets",
+      "Internal Battery Runtime: 11.5 min @ 50% load, 3.8 min @ 100% load",
+      "Extended Runtime: Supports up to 4x 5PXEBM72RTG2 (2U) 72VDC battery modules"
     ],
     "outletsCount": 7,
     "portCount": 7,
@@ -2286,11 +2293,9 @@ const UPS_PDU_DATABASE = [
       "MQTT"
     ],
     "compatibleAccessories": [
-      "5PXEBM48RTG2 (Battery Pack)",
+      "5PXEBM72RTG2 (72V External Battery Module)",
       "EMPDT1H1C2 (Temp/Humidity Probe)",
-      "MBP3000 (Maintenance Bypass PDU)",
-      "RK2PC (2-Post Rail Kit)",
-      "IPM-OPTIMIZE-1Y (Software License)"
+      "RK2PC (2-Post Rail Kit)"
     ],
     "requiredLicenses": "None",
     "phase": "Single Phase",
@@ -2322,8 +2327,8 @@ const UPS_PDU_DATABASE = [
     "inputCircuitAmps": 15,
     "inputConnector": "5-15P",
     "receptacles": "8x NEMA 5-15R",
-    "internalRuntimeFullLoad": 4.5,
-    "internalRuntimeHalfLoad": 11.5,
+    "internalRuntimeFullLoad": 5.5,
+    "internalRuntimeHalfLoad": 15,
     "ebpModel": "9PXEBM48RT",
     "ebpRackHeight": 2,
     "ebpRuntimeFullLoad": 58,
@@ -2333,12 +2338,10 @@ const UPS_PDU_DATABASE = [
     "weightLbs": 42.5,
     "description": "Enterprise-grade 2U true online double-conversion UPS delivering zero transfer time (0 ms) and continuous power conditioning for sensitive server, storage, and networking infrastructure. 1500VA / 1350W (0.9 PF).",
     "keyFeatures": [
-      "1500VA / 1350W Rated Capacity (Online Double-Conversion, 0 ms transfer time)",
-      "Continuous clean sine wave power isolated from utility sags, spikes, harmonics",
-      "Input: 120V AC (NEMA 5-15P, 6 ft cord) • Output: 120V AC (8x NEMA 5-15R)",
-      "Internal Battery: 11.5 min @ 50% load, 4.5 min @ 100% load",
-      "2 Programmable load segments for load shedding and critical asset protection",
-      "Graphical LCD display rotating for rack or tower configuration"
+      "1500VA / 1350W (0.9 PF) Online Double-Conversion (0ms) UPS in 2U Rack/Tower",
+      "NEMA 5-15P input; 8x NEMA 5-15R outlets across controllable load segments",
+      "Internal Battery Runtime: 15.0 min @ 50% load (675W), 5.5 min @ 100% load (1350W)",
+      "Scalable up to 4x 9PXEBM48RT (2U) 48VDC extended battery modules"
     ],
     "outletsCount": 8,
     "portCount": 8,
@@ -2393,7 +2396,7 @@ const UPS_PDU_DATABASE = [
     "inputCircuitAmps": 20,
     "inputConnector": "5-20P",
     "receptacles": "6x NEMA 5-20R, 1x NEMA L5-20R",
-    "internalRuntimeFullLoad": 4.8,
+    "internalRuntimeFullLoad": 5,
     "internalRuntimeHalfLoad": 14.5,
     "ebpModel": "9PXEBM72RT",
     "ebpRackHeight": 2,
@@ -2404,12 +2407,10 @@ const UPS_PDU_DATABASE = [
     "weightLbs": 60.4,
     "description": "Enterprise 2U true online double-conversion UPS delivering 2000VA / 1800W with zero transfer time. Features NEMA 5-20P input with 6x 5-20R and 1x L5-20R twist-lock receptacles. ABM battery charging technology extends service life by 50%.",
     "keyFeatures": [
-      "2000VA / 1800W Rated Capacity (Online Double-Conversion, 0 ms transfer time)",
-      "Input: 120V AC (NEMA 5-20P, 6 ft cord) • Output: 120V AC (6x 5-20R, 1x L5-20R)",
-      "Internal Battery: 12.5 min @ 50% load, 4.8 min @ 100% load",
-      "Scalable Runtime: Supports up to 4x 9PXEBM72RT external battery modules",
-      "Active Power Factor Correction and automatic static bypass",
-      "Rotating multi-language LCD interface with power consumption metering"
+      "2000VA / 1800W (0.9 PF) Online Double-Conversion (0ms) UPS in 2U Rack/Tower",
+      "NEMA 5-20P input; 6x NEMA 5-20R + 1x NEMA L5-20R = 7 outlets",
+      "Internal Battery Runtime: 14.5 min @ 50% load (900W), 5.0 min @ 100% load (1800W)",
+      "Scalable up to 4x 9PXEBM72RT (2U) 72VDC extended battery modules"
     ],
     "outletsCount": 7,
     "portCount": 7,
@@ -2468,8 +2469,8 @@ const UPS_PDU_DATABASE = [
     "inputCircuitAmps": 30,
     "inputConnector": "L5-30P",
     "receptacles": "6x NEMA 5-20R, 1x NEMA L5-30R",
-    "internalRuntimeFullLoad": 3.8,
-    "internalRuntimeHalfLoad": 10.2,
+    "internalRuntimeFullLoad": 3.5,
+    "internalRuntimeHalfLoad": 11,
     "ebpModel": "9PXEBM72RT",
     "ebpRackHeight": 2,
     "ebpRuntimeFullLoad": 42,
@@ -2479,12 +2480,10 @@ const UPS_PDU_DATABASE = [
     "weightLbs": 60.4,
     "description": "High-performance 2U true online double-conversion UPS delivering 3000VA / 2700W with zero transfer time. Features NEMA L5-30P locking plug, 6x 5-20R and 1x L5-30R receptacles, and energy-efficient 93% online efficiency rating.",
     "keyFeatures": [
-      "3000VA / 2700W Rated Capacity (Online Double-Conversion, 0 ms transfer time)",
-      "Input: 120V AC (NEMA L5-30P, 6 ft cord) • Output: 120V AC (6x 5-20R, 1x L5-30R)",
-      "Internal Battery: 10.2 min @ 50% load, 3.8 min @ 100% load",
-      "Scalable Runtime: Supports up to 4x 9PXEBM72RT external battery modules",
-      "Integrated automatic bypass switch and maintenance bypass port",
-      "Energy Star certified with Advanced Battery Management (ABM)"
+      "3000VA / 2700W (0.9 PF) Online Double-Conversion (0ms) UPS in 2U Rack/Tower",
+      "NEMA L5-30P input (10ft cord); 6x NEMA 5-20R + 1x NEMA L5-30R = 7 outlets",
+      "Internal Battery Runtime: 11.0 min @ 50% load (1350W), 3.5 min @ 100% load (2700W)",
+      "Scalable up to 4x 9PXEBM72RT (2U) 72VDC extended battery modules"
     ],
     "outletsCount": 7,
     "portCount": 7,
@@ -2554,7 +2553,12 @@ const UPS_PDU_DATABASE = [
       "Heavy-Duty DC Interconnect Cable Included",
       "3U Rackmount Rail Kit Included"
     ],
-    "requiredLicenses": "None"
+    "requiredLicenses": "None",
+    "compatibleUps": [
+      "SU5000RT",
+      "SU5000RTF",
+      "SU6000RT"
+    ]
   },
   {
     "id": "tripplite-bp72vrm2u",
@@ -2581,7 +2585,7 @@ const UPS_PDU_DATABASE = [
     "weightLbs": 70.5,
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite BP72VRM2U - Tech Specs.pdf",
     "image": "assets/images/products/tripplite_bp72vrm2u.webp",
-    "description": "2U external battery pack for Tripp Lite SMART2200RMXL2U expandable UPS. Multi-pack daisy-chaining support.",
+    "description": "2U 72VDC rack/tower external battery pack extending backup runtime for Tripp Lite SmartOnline 2200VA and 3000VA UPS systems (SU2200RT, SU3000RT, SU3000LCD2UHV) with multi-pack daisy-chaining.",
     "keyFeatures": [
       "72V DC internal battery system",
       "Plug-and-play polarized DC connector attaches directly to rear UPS port",
@@ -2592,7 +2596,12 @@ const UPS_PDU_DATABASE = [
       "Heavy-Duty DC Interconnect Cable Included",
       "2U Rackmount Rail Kit Included"
     ],
-    "requiredLicenses": "None"
+    "requiredLicenses": "None",
+    "compatibleUps": [
+      "SU2200RT",
+      "SU3000RT",
+      "SU3000LCD2UHV"
+    ]
   },
   {
     "id": "tripplite-bp48v24-2u",
@@ -2618,7 +2627,7 @@ const UPS_PDU_DATABASE = [
     "weightLbs": 67,
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite BP48V24-2U - Tech Specs.pdf",
     "image": "assets/images/products/tripplite_bp48v24_2u.webp",
-    "description": "2U 48VDC external battery pack engineered for Tripp Lite SU1500RT, SU2200RT, and SU3000RT online UPS units.",
+    "description": "2U 48VDC external battery pack engineered for Tripp Lite SMART2200RMXL2U and SU1500RT (SU1500RTXLCD2U) expandable 48V UPS systems with multi-pack daisy-chain support.",
     "keyFeatures": [
       "48V DC bus architecture with heavy-duty fused DC connection",
       "Adds up to 99 min full-load backup runtime per battery pack",
@@ -2629,7 +2638,11 @@ const UPS_PDU_DATABASE = [
       "Heavy-Duty DC Interconnect Cable Included",
       "2U Rackmount Rail Kit Included"
     ],
-    "requiredLicenses": "None"
+    "requiredLicenses": "None",
+    "compatibleUps": [
+      "SMART2200RMXL2U",
+      "SU1500RT"
+    ]
   },
   {
     "id": "tripplite-bp72v18-2us",
@@ -2648,6 +2661,7 @@ const UPS_PDU_DATABASE = [
     "powerWatts": 0,
     "dcVoltage": 72,
     "compatibleWith": [
+      "SU3000RT",
       "SU3000LCD2UHV"
     ],
     "depthInches": 24.8,
@@ -2665,7 +2679,11 @@ const UPS_PDU_DATABASE = [
       "Heavy-Duty DC Interconnect Cable Included",
       "2U Rackmount Rail Kit Included"
     ],
-    "requiredLicenses": "None"
+    "requiredLicenses": "None",
+    "compatibleUps": [
+      "SU3000RT",
+      "SU3000LCD2UHV"
+    ]
   },
   {
     "id": "apc-smx120rmbp2u",
@@ -2698,7 +2716,15 @@ const UPS_PDU_DATABASE = [
     ],
     "requiredLicenses": "None",
     "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS X SMX3000RMLV2UNC - Datasheet.pdf",
-    "image": "assets/images/products/apc_smx3000rmlv2unc.webp"
+    "image": "assets/images/products/apc_smx3000rmlv2unc.webp",
+    "compatibleUps": [
+      "SMX3000RMLV2UNC",
+      "SMX3000RMHV2U-US"
+    ],
+    "compatibleWith": [
+      "SMX3000RMLV2UNC",
+      "SMX3000RMHV2U-US"
+    ]
   },
   {
     "id": "apc-surt192xlbp",
@@ -2729,7 +2755,15 @@ const UPS_PDU_DATABASE = [
       "Heavy-Duty DC Interconnect Cable Included",
       "3U Rackmount Rail Kit Included"
     ],
-    "requiredLicenses": "None"
+    "requiredLicenses": "None",
+    "compatibleUps": [
+      "SURT5000XLI",
+      "SURT5000RMXLT"
+    ],
+    "compatibleWith": [
+      "SURT5000XLI",
+      "SURT5000RMXLT"
+    ]
   },
   {
     "id": "eaton-5pxebm48rtg2",
@@ -2751,7 +2785,7 @@ const UPS_PDU_DATABASE = [
     "weightLbs": 65.7,
     "datasheetPath": "Datasheets/Infrastructure/Eaton/Eaton 5PXEBM48RTG2 - Tech Specs.pdf",
     "image": "assets/images/products/eaton_5pxebm48rtg2.webp",
-    "description": "2U extended battery module for Eaton 5PX Gen2 2000VA UPS. Features ABM+ battery management technology for 50% longer battery life.",
+    "description": "2U 48VDC extended battery module for Eaton 5PX Gen2 1500VA and 2000VA UPS systems (5PX1500RTG2, 5PX1500RTNG2, 5PX2000RTNG2). Connect up to 4 modules with ABM+ battery management.",
     "keyFeatures": [
       "48V DC bus with Advanced Battery Management (ABM+) 3-stage charging",
       "Automatic detection via UPS control panel",
@@ -2762,13 +2796,23 @@ const UPS_PDU_DATABASE = [
       "Heavy-Duty DC Interconnect Cable Included",
       "2U Rackmount Rail Kit Included"
     ],
-    "requiredLicenses": "None"
+    "requiredLicenses": "None",
+    "compatibleUps": [
+      "5PX1500RTG2",
+      "5PX1500RTNG2",
+      "5PX2000RTNG2"
+    ],
+    "compatibleWith": [
+      "5PX1500RTG2",
+      "5PX1500RTNG2",
+      "5PX2000RTNG2"
+    ]
   },
   {
     "id": "eaton-9pxebm72rt-l",
     "sku": "9PXEBM72RT-L",
-    "model": "Eaton 9PX 72V Extended Battery Module (2U)",
-    "name": "Eaton 9PX 72V Extended Battery Module (2U)",
+    "model": "Eaton 9PX 72V Lithium-Ion (LiFePO4) Extended Battery Module (2U)",
+    "name": "Eaton 9PX 72V Lithium-Ion Extended Battery Module (2U)",
     "vendor": "Eaton",
     "category": "ups",
     "type": "ebp",
@@ -2787,18 +2831,21 @@ const UPS_PDU_DATABASE = [
     "weightLbs": 45,
     "datasheetPath": "Datasheets/Infrastructure/Eaton/Eaton 9PXEBM72RT-L - Tech Specs.pdf",
     "image": "assets/images/products/eaton_9pxebm72rt_l.webp",
-    "description": "2U 72V extended battery module for Eaton 9PX 3000VA online UPS. Provides extended outage protection for mission-critical core IT.",
+    "description": "2U 72VDC Lithium-Iron Phosphate (LiFePO4) extended battery module for Eaton 9PX 3000VA Lithium-Ion UPS (9PX3000GRT-L). 45 lb lightweight design with 8-10 year service life and 5-year warranty.",
     "keyFeatures": [
-      "72V DC bus architecture with high-rate discharge cells",
-      "Adds up to 50 min runtime at full 2700W load",
-      "Eaton ABM technology doubles service life compared to float chargers",
-      "2U rackmount / tower versatile installation"
+      "72V DC Lithium-Iron Phosphate (LiFePO4) battery architecture with integrated BMS",
+      "50% lighter (45 lbs) and 2x-3x longer lifespan (8-10 years) than sealed lead-acid EBMs",
+      "Hot-swappable daisy-chain support up to 4 EBMs with 4-post rail kit included",
+      "5-year full replacement factory warranty"
     ],
     "compatibleAccessories": [
       "Heavy-Duty DC Interconnect Cable Included",
       "2U Rackmount Rail Kit Included"
     ],
-    "requiredLicenses": "None"
+    "requiredLicenses": "None",
+    "compatibleUps": [
+      "9PX3000GRT-L"
+    ]
   },
   {
     "id": "eaton-5pxebm72rtg2",
@@ -2835,7 +2882,10 @@ const UPS_PDU_DATABASE = [
       "2U Rackmount Rail Kit Included",
       "RK2PC (2-Post Rail Kit)"
     ],
-    "requiredLicenses": "None"
+    "requiredLicenses": "None",
+    "compatibleUps": [
+      "5PX3000RTNG2"
+    ]
   },
   {
     "id": "eaton-9pxebm48rt",
@@ -2872,7 +2922,10 @@ const UPS_PDU_DATABASE = [
       "2U Rackmount Rail Kit Included",
       "RK2PC (2-Post Rail Kit)"
     ],
-    "requiredLicenses": "None"
+    "requiredLicenses": "None",
+    "compatibleUps": [
+      "9PX1500RT"
+    ]
   },
   {
     "id": "eaton-9pxebm72rt",
@@ -2910,7 +2963,11 @@ const UPS_PDU_DATABASE = [
       "2U Rackmount Rail Kit Included",
       "RK2PC (2-Post Rail Kit)"
     ],
-    "requiredLicenses": "None"
+    "requiredLicenses": "None",
+    "compatibleUps": [
+      "9PX2000RT",
+      "9PX3000RT"
+    ]
   },
   {
     "id": "apc-ap7900b",
@@ -2945,7 +3002,7 @@ const UPS_PDU_DATABASE = [
     "pduType": "Switched (Individual Outlet Control)",
     "networkType": "Switched (Individual Outlet Control)",
     "isNetworked": true,
-    "hasDisplay": false,
+    "hasDisplay": true,
     "managementProtocols": [
       "SNMP v1/v2c/v3",
       "HTTPS Web GUI",
@@ -2963,14 +3020,12 @@ const UPS_PDU_DATABASE = [
     "requiredLicenses": "None (Embedded Network Management Card)",
     "description": "1U switched rack power distribution unit (PDU) with 8 individually controllable NEMA 5-15R outlets. Enables remote power cycling, rebooting of locked switches, and outlet sequencing.",
     "keyFeatures": [
-      "8x NEMA 5-15R individually switched and metered outlets",
-      "120V 15A input via attached 12ft 5-15P cord (1.44kW rated capacity)",
-      "Network-manageable via Web GUI, SNMP v3, and Telnet/SSH",
-      "1U horizontal rackmount or zero-U vertical toolless bracket",
-      "Remote individual outlet power cycling and user-defined power-up sequencing"
+      "8x NEMA 5-15R individually switched outlets with local digital LED current meter",
+      "120V 15A input via attached 12ft NEMA 5-15P cord (1.44kW continuous NEC capacity)",
+      "Network-manageable via HTTPS Web GUI, SNMP v1/v2c/v3, and SSH/CLI",
+      "1U horizontal rackmount steel chassis (4.25\" depth) with user-defined power-up sequencing"
     ],
-    "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7920B Rack PDU - Datasheet.pdf",
-    "image": "assets/images/products/apc_ap7920b.webp"
+    "acOutletsCount": 8
   },
   {
     "id": "apc-ap7902b",
@@ -3005,7 +3060,7 @@ const UPS_PDU_DATABASE = [
     "pduType": "Switched (Individual Outlet Control)",
     "networkType": "Switched (Individual Outlet Control)",
     "isNetworked": true,
-    "hasDisplay": false,
+    "hasDisplay": true,
     "managementProtocols": [
       "SNMP v1/v2c/v3",
       "HTTPS Web GUI",
@@ -3013,8 +3068,8 @@ const UPS_PDU_DATABASE = [
       "CLI"
     ],
     "cordLengthFt": 10,
-    "depthInches": 4.5,
-    "weightLbs": 12,
+    "depthInches": 10,
+    "weightLbs": 15.1,
     "compatibleAccessories": [
       "AP9335T (Temperature Probe)",
       "Locking Power Cords"
@@ -3027,14 +3082,13 @@ const UPS_PDU_DATABASE = [
       "Dual 20A branch circuit breakers for overload protection",
       "Remote individual outlet power cycling and user-defined power-up sequencing"
     ],
-    "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7920B Rack PDU - Datasheet.pdf",
-    "image": "assets/images/products/apc_ap7920b.webp"
+    "acOutletsCount": 16
   },
   {
     "id": "apc-ap7911a",
     "sku": "AP7911A",
-    "model": "APC Switched Rack PDU, 2U, 30A, 208V (16) C13 & (4) C19",
-    "name": "APC Switched Rack PDU, 2U, 30A, 208V (16) C13 & (4) C19",
+    "model": "APC Switched Rack PDU, 2U, 30A, 208V (16) C13",
+    "name": "APC Switched Rack PDU, 2U, 30A, 208V (16) C13",
     "vendor": "APC",
     "category": "pdus",
     "type": "pdu",
@@ -3050,24 +3104,20 @@ const UPS_PDU_DATABASE = [
     "maxCapacityWatts": 4992,
     "inputConnector": "L6-30P",
     "plugType": "NEMA L6-30P Twist-Lock (208V 30A)",
-    "receptacles": "16x IEC C13, 4x IEC C19",
-    "outletsCount": 20,
-    "portCount": 20,
+    "receptacles": "16x IEC C13",
+    "outletsCount": 16,
+    "portCount": 16,
     "receptacleBreakdown": [
       {
         "type": "IEC C13",
         "count": 16
-      },
-      {
-        "type": "IEC C19",
-        "count": 4
       }
     ],
     "phase": "Single Phase",
     "pduType": "Switched (Individual Outlet Control)",
     "networkType": "Switched (Individual Outlet Control)",
     "isNetworked": true,
-    "hasDisplay": false,
+    "hasDisplay": true,
     "managementProtocols": [
       "SNMP v1/v2c/v3",
       "HTTPS Web GUI",
@@ -3075,22 +3125,21 @@ const UPS_PDU_DATABASE = [
       "CLI"
     ],
     "cordLengthFt": 10,
-    "depthInches": 4.5,
-    "weightLbs": 14,
+    "depthInches": 10,
+    "weightLbs": 15.1,
     "compatibleAccessories": [
       "AP9335T (Temperature Probe)",
       "Locking IEC Power Cords"
     ],
     "requiredLicenses": "None (Embedded NMC)",
-    "description": "2U 208V 30A switched rack PDU with 16x C13 and 4x C19 outlets. Delivers 5.0kW of high-voltage distribution with individual outlet switching and power monitoring.",
+    "description": "2U 208V 30A switched rack PDU with 16 individually controllable IEC 60320 C13 outlets, NEMA L6-30P locking input (4.99kW continuous capacity), and dual-bank digital LED load meter.",
     "keyFeatures": [
-      "16x IEC 320 C13 + 4x IEC 320 C19 switched outlets",
-      "208V 30A locking L6-30P plug delivers high electrical efficiency",
-      "Independent outlet load management to prevent circuit breaker tripping",
-      "Remote outlet rebooting over SNMP and secure web interface"
+      "16x IEC 60320 C13 individually switched outlets across dual 20A breaker banks",
+      "208V 30A locking NEMA L6-30P input cord (4,992W continuous derated capacity)",
+      "Local digital LED current meter + remote outlet rebooting via SNMPv3 and HTTPS",
+      "User-configurable power sequencing prevents inrush breaker trips"
     ],
-    "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7920B Rack PDU - Datasheet.pdf",
-    "image": "assets/images/products/apc_ap7920b.webp"
+    "acOutletsCount": 16
   },
   {
     "id": "apc-ap8841",
@@ -3138,7 +3187,7 @@ const UPS_PDU_DATABASE = [
     ],
     "cordLengthFt": 10,
     "depthInches": 1.73,
-    "weightLbs": 12.5,
+    "weightLbs": 15.08,
     "compatibleAccessories": [
       "AP9335TH (Temp & Humidity Sensor)",
       "Locking IEC Power Cords",
@@ -3153,7 +3202,8 @@ const UPS_PDU_DATABASE = [
       "Gigabit Ethernet network management with user-configurable alarm thresholds"
     ],
     "datasheetPath": "Datasheets/Infrastructure/APC/APC AP8841 Rack PDU 2G - Datasheet.pdf",
-    "image": "assets/images/products/apc_ap8841.webp"
+    "image": "assets/images/products/apc_ap8841.webp",
+    "acOutletsCount": 42
   },
   {
     "id": "apc-ap8941",
@@ -3201,8 +3251,8 @@ const UPS_PDU_DATABASE = [
       "RADIUS/LDAP"
     ],
     "cordLengthFt": 10,
-    "depthInches": 1.81,
-    "weightLbs": 14.8,
+    "depthInches": 1.73,
+    "weightLbs": 17,
     "compatibleAccessories": [
       "AP9335TH (Temp/Humidity Sensor)",
       "Locking IEC Power Cords",
@@ -3216,8 +3266,7 @@ const UPS_PDU_DATABASE = [
       "Per-outlet power state memory preserves state after power disruptions",
       "Integrated environmental monitoring port for optional temperature/humidity probes"
     ],
-    "datasheetPath": "Datasheets/Infrastructure/APC/APC AP8841 Rack PDU 2G - Datasheet.pdf",
-    "image": "assets/images/products/apc_ap8841.webp"
+    "acOutletsCount": 24
   },
   {
     "id": "apc-ap8832",
@@ -3260,7 +3309,7 @@ const UPS_PDU_DATABASE = [
     ],
     "cordLengthFt": 10,
     "depthInches": 1.73,
-    "weightLbs": 12,
+    "weightLbs": 15.4,
     "compatibleAccessories": [
       "AP9335T (Temperature Probe)",
       "Toolless Mounting Pegs"
@@ -3273,8 +3322,7 @@ const UPS_PDU_DATABASE = [
       "Two 20A branch circuit breakers with independent status monitoring",
       "Real-time local and remote network load monitoring"
     ],
-    "datasheetPath": "Datasheets/Infrastructure/APC/APC AP8841 Rack PDU 2G - Datasheet.pdf",
-    "image": "assets/images/products/apc_ap8841.webp"
+    "acOutletsCount": 24
   },
   {
     "id": "apc-ap9562",
@@ -3312,27 +3360,25 @@ const UPS_PDU_DATABASE = [
     "hasDisplay": false,
     "managementProtocols": [],
     "cordLengthFt": 12,
-    "depthInches": 1.75,
-    "weightLbs": 5.5,
+    "depthInches": 1.76,
+    "weightLbs": 4.5,
     "compatibleAccessories": [
       "1U Rackmount Brackets Included"
     ],
     "requiredLicenses": "None",
     "description": "1U basic horizontal rack power distribution unit with 10 NEMA 5-15R outlets. Cost-effective reliable power strip for patch panels, transceivers, and access switches.",
     "keyFeatures": [
-      "10x NEMA 5-15R rear-facing standard AC outlets",
-      "120V 15A capacity with attached 12ft 5-15P power cord",
-      "1U horizontal rackmount or zero-U vertical toolless bracket",
-      "Resettable 15A circuit breaker prevents rack power overdraw"
+      "10x NEMA 5-15R rear-facing AC outlets in a low-profile 1U (1.76\" depth) steel strip",
+      "120V 15A (1.44kW NEC continuous) capacity with attached 12ft NEMA 5-15P cord",
+      "1U horizontal 19-inch rackmount brackets included"
     ],
-    "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7920B Rack PDU - Datasheet.pdf",
-    "image": "assets/images/products/apc_ap7920b.webp"
+    "acOutletsCount": 10
   },
   {
     "id": "apc-ap7752",
     "sku": "AP7752",
-    "model": "APC Rack ATS, 1U, 20A, 120V (10) 5-20R, Dual 5-20P Inputs",
-    "name": "APC Rack ATS, 1U, 20A, 120V (10) 5-20R, Dual 5-20P Inputs",
+    "model": "APC Rack ATS, 1U, 20A, 120V (10) 5-20R, Dual L5-20P Inputs",
+    "name": "APC Rack ATS, 1U, 20A, 120V (10) 5-20R, Dual L5-20P Inputs",
     "vendor": "APC",
     "category": "pdus",
     "type": "pdu",
@@ -3346,8 +3392,8 @@ const UPS_PDU_DATABASE = [
     "inputCircuitAmps": 20,
     "powerWatts": 1920,
     "maxCapacityWatts": 1920,
-    "inputConnector": "Dual NEMA 5-20P (A+B Feeds)",
-    "plugType": "Dual NEMA 5-20P (120V 20A)",
+    "inputConnector": "Dual L5-20P",
+    "plugType": "Dual NEMA L5-20P Twist-Lock (120V 20A)",
     "receptacles": "10x NEMA 5-20R",
     "outletsCount": 10,
     "portCount": 10,
@@ -3369,53 +3415,50 @@ const UPS_PDU_DATABASE = [
     ],
     "cordLengthFt": 8,
     "depthInches": 9.3,
-    "weightLbs": 10.4,
+    "weightLbs": 10.65,
     "compatibleAccessories": [
-      "Dual 5-20P Input Cords Included",
-      "AP9335T Temp Probe"
+      "Dual L5-20P 8ft Input Cords Attached",
+      "1U Rackmount Brackets Included"
     ],
     "requiredLicenses": "None",
     "description": "1U Automatic Transfer Switch (ATS) providing redundant power failover for single-corded network switches and servers from two independent AC power sources.",
     "keyFeatures": [
-      "10x NEMA 5-20R outlets with fast seamless transfer time (< 10 ms)",
-      "Dual independent 120V 20A inputs for utility / UPS redundant A/B feed failover",
-      "Network manageable with real-time current display and source selection",
-      "Eliminates downtime for single-corded core edge switches and NVR appliances"
+      "10x NEMA 5-20R outlets with seamless <10ms automatic source transfer",
+      "Dual independent 120V 20A NEMA L5-20P locking input cords for A/B UPS failover",
+      "Built-in network management (Web/SNMP/SSH) with real-time digital current display",
+      "Eliminates single-corded power downtime for edge switches and NVR appliances"
     ],
     "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7752 ATS - Datasheet.pdf",
-    "image": "assets/images/products/apc_ap7752.webp"
+    "image": "assets/images/products/apc_ap7752.webp",
+    "acOutletsCount": 10
   },
   {
     "id": "apc-ap7753",
     "sku": "AP7753",
-    "model": "APC Rack ATS, 1U, 20A, 208V (8) C13 & (1) C19, Dual L6-20P Inputs",
-    "name": "APC Rack ATS, 1U, 20A, 208V (8) C13 & (1) C19, Dual L6-20P Inputs",
+    "model": "APC Rack ATS, 2U, 30A, 120V (16) 5-20R, Dual L5-30P Inputs",
+    "name": "APC Rack ATS, 2U, 30A, 120V (16) 5-20R, Dual L5-30P Inputs",
     "vendor": "APC",
     "category": "pdus",
     "type": "pdu",
     "isEbp": false,
     "isPdu": true,
-    "mounting": "Rack (1U)",
-    "rackUnits": 1,
+    "mounting": "Rack (2U)",
+    "rackUnits": 2,
     "msrp": 1249,
-    "inputVoltage": 208,
-    "outputVoltage": 208,
-    "inputCircuitAmps": 20,
-    "powerWatts": 3328,
-    "maxCapacityWatts": 3328,
-    "inputConnector": "Dual NEMA L6-20P (A+B Feeds)",
-    "plugType": "Dual NEMA L6-20P Twist-Lock (208V 20A)",
-    "receptacles": "8x IEC C13, 1x IEC C19",
-    "outletsCount": 9,
-    "portCount": 9,
+    "inputVoltage": 120,
+    "outputVoltage": 120,
+    "inputCircuitAmps": 30,
+    "powerWatts": 2880,
+    "maxCapacityWatts": 2880,
+    "inputConnector": "Dual L5-30P",
+    "plugType": "Dual NEMA L5-30P Twist-Lock (120V 30A)",
+    "receptacles": "16x NEMA 5-20R",
+    "outletsCount": 16,
+    "portCount": 16,
     "receptacleBreakdown": [
       {
-        "type": "IEC C13",
-        "count": 8
-      },
-      {
-        "type": "IEC C19",
-        "count": 1
+        "type": "NEMA 5-20R",
+        "count": 16
       }
     ],
     "phase": "Single Phase",
@@ -3429,27 +3472,26 @@ const UPS_PDU_DATABASE = [
       "SSH/Telnet"
     ],
     "cordLengthFt": 8,
-    "depthInches": 9.3,
-    "weightLbs": 11,
+    "depthInches": 9.8,
+    "weightLbs": 15.3,
     "compatibleAccessories": [
-      "Dual L6-20P Input Cords Included",
-      "AP9335T Temp Probe"
+      "Dual L5-30P 8ft Input Cords Attached",
+      "2U Rackmount Brackets Included"
     ],
     "requiredLicenses": "None",
-    "description": "1U 208V high-voltage ATS PDU providing sub-10ms automatic power transfer between dual redundant L6-20P utility and UPS feeds.",
+    "description": "2U 120V 30A Automatic Transfer Switch (ATS) PDU providing sub-10ms redundant power failover across 16 NEMA 5-20R outlets (dual 20A breaker banks) from dual independent NEMA L5-30P A/B feeds.",
     "keyFeatures": [
-      "9 output receptacles: 8x IEC C13 and 1x IEC C19",
-      "Seamless < 10ms transfer time between dual primary and secondary 208V inputs",
-      "Remote management via SNMP and HTTPS with customizable alarm notifications",
-      "Digital ammeter display showing real-time aggregate current load"
+      "16x NEMA 5-20R outlets protected by dual 20A branch circuit breakers (2.88kW continuous)",
+      "Dual independent 120V 30A NEMA L5-30P twist-lock input cords with <10ms seamless transfer",
+      "Built-in network management via HTTPS, SNMPv1/v3, and SSH with digital current display"
     ],
     "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7752 ATS - Datasheet.pdf",
-    "image": "assets/images/products/apc_ap7752.webp"
+    "acOutletsCount": 16
   },
   {
     "id": "tripplite-pdumh15net",
     "sku": "PDUMH15NET",
-    "weightLbs": 5.2,
+    "weightLbs": 6.2,
     "depthInches": 4.5,
     "model": "Tripp Lite Single-Phase Switched PDU, 1U, 15A, 120V (8) 5-15R",
     "name": "Tripp Lite Single-Phase Switched PDU, 1U, 15A, 120V (8) 5-15R",
@@ -3502,13 +3544,14 @@ const UPS_PDU_DATABASE = [
       "Integrated HTML5 LX Platform network card with SNMP v3 support",
       "Two-digit digital LED meter displays real-time current load in Amps",
       "12-foot attached input cord with standard 5-15P plug"
-    ]
+    ],
+    "acOutletsCount": 8
   },
   {
     "id": "tripplite-pdumh20net2",
     "sku": "PDUMH20NET2",
-    "weightLbs": 5.4,
-    "depthInches": 4.5,
+    "weightLbs": 8.5,
+    "depthInches": 8.5,
     "model": "Tripp Lite Single-Phase Switched PDU, 1U, 20A, 120V (8) 5-15/20R",
     "name": "Tripp Lite Single-Phase Switched PDU, 1U, 20A, 120V (8) 5-15/20R",
     "vendor": "Tripp Lite",
@@ -3560,13 +3603,14 @@ const UPS_PDU_DATABASE = [
       "20A continuous capacity with locking L5-20P plug and 5-20P adapter",
       "Digital ammeter confirms power draw to prevent circuit breaker trips",
       "Network card provides automated rebooting, alerts, and remote outlet access"
-    ]
+    ],
+    "acOutletsCount": 8
   },
   {
     "id": "tripplite-pdumh30hvnet",
     "sku": "PDUMH30HVNET",
     "weightLbs": 13.2,
-    "depthInches": 4.5,
+    "depthInches": 11.9,
     "receptacles": "16x IEC C13, 4x IEC C19",
     "model": "Tripp Lite Single-Phase Switched PDU, 2U, 30A, 208/240V (16) C13 & (4) C19",
     "name": "Tripp Lite Single-Phase Switched PDU, 2U, 30A, 208/240V (16) C13 & (4) C19",
@@ -3622,13 +3666,14 @@ const UPS_PDU_DATABASE = [
       "30A locking L6-30P input plug with heavy-duty 10-foot cord",
       "Dual 20A circuit breakers each protect an isolated bank of 10 outlets",
       "Network interface allows individual outlet scheduling and event logging"
-    ]
+    ],
+    "acOutletsCount": 20
   },
   {
     "id": "tripplite-pdumv20hv",
     "sku": "PDUMV20HV",
-    "weightLbs": 11.5,
-    "depthInches": 2.2,
+    "weightLbs": 12.8,
+    "depthInches": 2.05,
     "model": "Tripp Lite Metered PDU, Zero-U Vertical, 20A, 208/240V (32) C13 & (6) C19",
     "name": "Tripp Lite Metered PDU, Zero-U Vertical, 20A, 208/240V (32) C13 & (6) C19",
     "vendor": "Tripp Lite",
@@ -3661,13 +3706,10 @@ const UPS_PDU_DATABASE = [
     ],
     "phase": "Single Phase",
     "pduType": "Metered (Aggregate Current)",
-    "networkType": "Metered (Aggregate Current)",
-    "isNetworked": true,
+    "networkType": "Local Dual-Bank Digital LED Ammeters (Non-Networked)",
+    "isNetworked": false,
     "hasDisplay": true,
-    "managementProtocols": [
-      "SNMP v1/v3",
-      "HTTPS Web GUI"
-    ],
+    "managementProtocols": [],
     "cordLengthFt": 10,
     "compatibleAccessories": [
       "Toolless Button Mount Kit",
@@ -3676,19 +3718,20 @@ const UPS_PDU_DATABASE = [
     "requiredLicenses": "None",
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite PDUMV20HV - Tech Specs.pdf",
     "image": "assets/images/products/tripplite_pdumv20hv.webp",
-    "description": "Zero-U vertical metered PDU with 38 outlets (32x C13, 6x C19) and 3.3-3.8kW capacity. Features digital load meter to prevent circuit overload in 42U cabinets.",
+    "description": "Zero-U 70-inch vertical local-metered PDU with 38 outlets (32x IEC C13, 6x IEC C19), 208/240V 20A L6-20P input (3.33kW continuous), and dual digital LED load meters for Bank 1 & Bank 2.",
     "keyFeatures": [
-      "38 total outlets: 32x IEC C13 + 6x IEC C19 with cord retention brackets",
-      "Zero-U 63.75-inch vertical profile fits standard server rack cable channels",
-      "208/240V 20A input via 10ft cord with NEMA L6-20P locking plug",
-      "Two-digit LED display reports real-time power draw in Amps"
-    ]
+      "38 total outlets: 32x IEC C13 + 6x IEC C19 across two 20A circuit-breaker banks",
+      "Zero-U 70.0-inch extruded aluminum vertical chassis with toolless mounting buttons",
+      "208/240V 20A input via 10ft cord with NEMA L6-20P locking plug (3.33kW @ 208V)",
+      "Dual digital LED ammeters report real-time current draw per bank locally"
+    ],
+    "acOutletsCount": 38
   },
   {
     "id": "tripplite-pdumv20net",
     "sku": "PDUMV20NET",
-    "weightLbs": 12.8,
-    "depthInches": 2.2,
+    "weightLbs": 15,
+    "depthInches": 2.05,
     "model": "Tripp Lite Switched PDU, Zero-U Vertical, 20A, 120V (24) 5-15/20R",
     "name": "Tripp Lite Switched PDU, Zero-U Vertical, 20A, 120V (24) 5-15/20R",
     "vendor": "Tripp Lite",
@@ -3739,13 +3782,14 @@ const UPS_PDU_DATABASE = [
       "Zero-U 70-inch vertical form factor provides high outlet density for 42U racks",
       "Attached 10ft cord with L5-20P locking plug and 5-20P straight blade adapter",
       "Digital ammeter display provides continuous local current monitoring"
-    ]
+    ],
+    "acOutletsCount": 24
   },
   {
     "id": "tripplite-pdu1215",
     "sku": "PDU1215",
     "weightLbs": 4.6,
-    "depthInches": 4.5,
+    "depthInches": 4.25,
     "model": "Tripp Lite Basic Rack PDU, 1U, 15A, 120V (13) 5-15R, 15ft Cord",
     "name": "Tripp Lite Basic Rack PDU, 1U, 15A, 120V (13) 5-15R, 15ft Cord",
     "vendor": "Tripp Lite",
@@ -3792,13 +3836,14 @@ const UPS_PDU_DATABASE = [
       "Extra-long 15-foot attached power cord with standard 5-15P plug",
       "All-metal rugged 1U reversible housing supports front or rear facing mounting",
       "Unfiltered electrical pass-through without surge suppression for UPS compatibility"
-    ]
+    ],
+    "acOutletsCount": 13
   },
   {
     "id": "tripplite-pdu1220",
     "sku": "PDU1220",
-    "weightLbs": 4.8,
-    "depthInches": 4.5,
+    "weightLbs": 5.1,
+    "depthInches": 4.25,
     "model": "Tripp Lite Basic Rack PDU, 1U, 20A, 120V (13) 5-15/20R, 15ft Cord",
     "name": "Tripp Lite Basic Rack PDU, 1U, 20A, 120V (13) 5-15/20R, 15ft Cord",
     "vendor": "Tripp Lite",
@@ -3845,7 +3890,8 @@ const UPS_PDU_DATABASE = [
       "20A continuous load rating with 15ft heavy-duty 12 AWG power cord",
       "Rugged all-metal reversible 1U enclosure",
       "Pure electrical pass-through without surge components for clean UPS pairing"
-    ]
+    ],
+    "acOutletsCount": 13
   },
   {
     "id": "cyberpower-pdu20sw8rnet",
@@ -3903,7 +3949,8 @@ const UPS_PDU_DATABASE = [
       "12ft power cord with L5-20P twist-lock plug and 5-20P straight blade adapter"
     ],
     "datasheetPath": "Datasheets/Infrastructure/CyberPower/CyberPower Switched PDU Series - Datasheet.pdf",
-    "image": "assets/images/products/cyberpower_pdu20sw8rnet.webp"
+    "image": "assets/images/products/cyberpower_pdu20sw8rnet.webp",
+    "acOutletsCount": 8
   },
   {
     "id": "cyberpower-pdu30svt24f",
@@ -3961,13 +4008,13 @@ const UPS_PDU_DATABASE = [
       "Remote outlet rebooting and power event notifications via SNMP"
     ],
     "datasheetPath": "Datasheets/Infrastructure/CyberPower/CyberPower Switched PDU Series - Datasheet.pdf",
-    "image": "assets/images/products/cyberpower_pdu20sw8rnet.webp"
+    "acOutletsCount": 24
   },
   {
     "id": "unifi-usp-pdu-hd",
     "sku": "USP-PDU-HD",
-    "model": "Ubiquiti UniFi SmartPower PDU HD (0U, 28 Outlets, Dual Feed)",
-    "name": "Ubiquiti UniFi SmartPower PDU HD (0U, 28 Outlets, Dual Feed)",
+    "model": "Ubiquiti UniFi SmartPower PDU Hi-Density (0U, 30A 120V L5-30P, 24x 5-15/20R)",
+    "name": "Ubiquiti UniFi SmartPower PDU Hi-Density (0U, 30A L5-30P, 24 Outlets)",
     "vendor": "UniFi",
     "category": "pdus",
     "type": "pdu",
@@ -3978,26 +4025,18 @@ const UPS_PDU_DATABASE = [
     "msrp": 799,
     "inputVoltage": 120,
     "outputVoltage": 120,
-    "inputCircuitAmps": 20,
-    "powerWatts": 1920,
-    "maxCapacityWatts": 1920,
-    "inputConnector": "Dual NEMA 5-15P / 5-20P Inputs",
-    "plugType": "Dual NEMA 5-15P / 5-20P Inputs (A+B Transfer)",
-    "receptacles": "20x IEC C13, 4x IEC C19, 4x NEMA 5-15R",
-    "outletsCount": 28,
-    "portCount": 28,
+    "inputCircuitAmps": 30,
+    "powerWatts": 2880,
+    "maxCapacityWatts": 3000,
+    "inputConnector": "L5-30P",
+    "plugType": "NEMA L5-30P Twist-Lock (120V/125V 30A)",
+    "receptacles": "24x NEMA 5-15/20R (4x USB-C Auxiliary)",
+    "outletsCount": 24,
+    "portCount": 24,
     "receptacleBreakdown": [
       {
-        "type": "IEC C13",
-        "count": 20
-      },
-      {
-        "type": "IEC C19",
-        "count": 4
-      },
-      {
-        "type": "NEMA 5-15R",
-        "count": 4
+        "type": "NEMA 5-15/20R",
+        "count": 24
       }
     ],
     "phase": "Single Phase",
@@ -4010,22 +4049,24 @@ const UPS_PDU_DATABASE = [
       "SSH"
     ],
     "cordLengthFt": 8,
-    "depthInches": 2.5,
-    "weightLbs": 16.5,
+    "depthInches": 2.2,
+    "weightLbs": 13.9,
     "compatibleAccessories": [
       "UniFi SmartPower Interconnect Cable",
       "Toolless Zero-U Mounting Clips"
     ],
     "requiredLicenses": "None",
-    "description": "0U enterprise dual-feed PDU with 28 individual AC power outlets and a 4.3-inch color touchscreen. Delivers high-density power distribution and automated outlet-level energy monitoring.",
+    "description": "Zero-U vertical 30A 100-125VAC high-density switched & metered PDU (NEMA L5-30P input, 24A NEC derated / 2.88–3.0kW continuous) featuring 24 individually switched AC outlets across two banks, 4x USB-C ports (20W total), 3x GbE + 1x 10/100 RJ45 ports, and a 1.3\" touchscreen.",
     "keyFeatures": [
-      "28 individual AC outlets: 20x C13 + 4x C19 + 4x NEMA 5-15R",
-      "Dual redundant AC power inputs with seamless automatic source transfer",
-      "4.3-inch touchscreen for local diagnostics, voltage, and per-outlet control",
-      "Integrated with UniFi Network application for remote power scheduling and reboot"
+      "24x individually switched & metered AC power control outlets across 2 load banks (Bank 1 & Bank 2)",
+      "100-125VAC 30A NEMA L5-30P locking input (24A NEC continuous derated: 2,880W @ 120V / 3,000W @ 125V)",
+      "4x USB-C auxiliary ports (5VDC 2A per port, 20W max total) + 1.3\" LCM touchscreen",
+      "58.5\" x 2.17\" x 2.2\" Zero-U SGCC steel vertical chassis (13.9 lbs) with native UniFi Network integration"
     ],
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Power Distribution Hi-Density - Tech Specs.pdf",
-    "image": "assets/images/products/unifi_usp_pdu_hd.webp"
+    "image": "assets/images/products/unifi_usp_pdu_hd.webp",
+    "acOutletsCount": 24,
+    "usbOutletsCount": 4
   },
   {
     "id": "unifi-usp-pdu-pro",
@@ -4044,20 +4085,16 @@ const UPS_PDU_DATABASE = [
     "outputVoltage": 120,
     "inputCircuitAmps": 15,
     "powerWatts": 1440,
-    "maxCapacityWatts": 1800,
+    "maxCapacityWatts": 1875,
     "inputConnector": "5-15P",
     "plugType": "NEMA 5-15P (120V 15A)",
-    "receptacles": "16x NEMA 5-15R, 4x USB-C",
+    "receptacles": "16x NEMA 5-15R (4x USB-C Auxiliary)",
     "outletsCount": 16,
     "portCount": 16,
     "receptacleBreakdown": [
       {
         "type": "NEMA 5-15R",
         "count": 16
-      },
-      {
-        "type": "USB-C PD (20W)",
-        "count": 4
       }
     ],
     "phase": "Single Phase",
@@ -4070,22 +4107,24 @@ const UPS_PDU_DATABASE = [
       "SSH"
     ],
     "cordLengthFt": 6,
-    "depthInches": 8.5,
-    "weightLbs": 11.2,
+    "depthInches": 4.2,
+    "weightLbs": 8.2,
     "compatibleAccessories": [
       "UniFi SmartPower Interconnect Cable",
       "2U Rackmount Brackets"
     ],
     "requiredLicenses": "None",
-    "description": "2U 16-outlet smart power distribution unit with 4 integrated USB-C ports (up to 20W each) and a 1.3-inch LCM display. Rated 1,440W continuous NEC 80% load (1,800W peak) on a 120V 15A circuit.",
+    "description": "2U shallow-depth (4.2\") 16-outlet SmartPower PDU with 16 individually switched NEMA 5-15R AC outlets (1,440W NEC continuous / 1,875W max at 125VAC 15A), 4x USB-C auxiliary ports (5VDC 2A per port, 20W total), 3x GbE + 1x 10/100 RJ45 ports, and a 1.3\" touchscreen.",
     "keyFeatures": [
-      "16x individually controlled NEMA 5-15R AC power outlets (1,440W continuous NEC / 1,800W peak)",
-      "4x USB-C PD power ports for console cables and peripheral devices",
-      "Automatic internet outage recovery: cycles power on ISP modem upon ping drop",
-      "UniFi Network application integration with energy usage analytics"
+      "16x individually switched & metered NEMA 5-15R AC outlets (1,440W NEC continuous / 1,875W max)",
+      "4x USB-C auxiliary power ports (5VDC 2A max per port, 20W total budget)",
+      "Virtual router redundancy & automatic ISP modem power-cycle on WAN ping drop",
+      "Shallow 4.2\" depth (8.2 lbs w/ rack ears) with 1.3\" color LCM touchscreen"
     ],
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Power Distribution Pro - Tech Specs.pdf",
-    "image": "assets/images/products/unifi_usp_pdu_pro.webp"
+    "image": "assets/images/products/unifi_usp_pdu_pro.webp",
+    "acOutletsCount": 16,
+    "usbOutletsCount": 4
   },
   {
     "id": "eaton-ema004",
@@ -4108,28 +4147,22 @@ const UPS_PDU_DATABASE = [
     "inputVoltage": 120,
     "outputVoltage": 120,
     "inputCircuitAmps": 20,
-    "inputConnector": "L5-20P",
-    "receptacles": "20x NEMA 5-20R, 4x NEMA L5-20R",
+    "inputConnector": "5-20P",
+    "receptacles": "24x NEMA 5-20R",
     "description": "High-density 0U vertical managed PDU with individual outlet switching and ±1% billing-grade outlet power metering. Features hot-swappable network card with dual Gigabit Ethernet ports for daisy-chaining up to 8 ePDUs.",
     "keyFeatures": [
-      "1.92kW Capacity (120V 20A NEMA L5-20P input, 10 ft cord)",
-      "24 Outlets: 20x NEMA 5-20R + 4x NEMA L5-20R twist-lock",
-      "Outlet-level switching for remote reboot, sequencing, and access locking",
-      "±1% IEC Class 1 billing-grade metering per outlet and phase input",
-      "Hot-swappable eNMC network module with pixel LCD and dual GbE daisy chaining",
-      "Color-coded outlet sections matching circuit breakers for easy load balancing"
+      "1.92kW Continuous Capacity (120V 20A NEMA 5-20P input, 10 ft cord)",
+      "24x individually switched & metered NEMA 5-20R outlets",
+      "±1% ISO/IEC billing-grade metering at input phase, branch, and individual outlet",
+      "Hot-swappable eNMC network module with pixel LCD and daisy-chaining up to 8 ePDUs"
     ],
     "outletsCount": 24,
     "portCount": 24,
-    "plugType": "NEMA L5-20P Locking (120V 20A)",
+    "plugType": "NEMA 5-20P (120V 20A)",
     "receptacleBreakdown": [
       {
         "type": "NEMA 5-20R",
-        "count": 20
-      },
-      {
-        "type": "NEMA L5-20R",
-        "count": 4
+        "count": 24
       }
     ],
     "isNetworked": true,
@@ -4148,7 +4181,8 @@ const UPS_PDU_DATABASE = [
     ],
     "phase": "Single Phase",
     "datasheetPath": "Datasheets/Infrastructure/Eaton/Eaton EMA004 - Tech Specs.pdf",
-    "image": "assets/images/products/eaton_ema004.webp"
+    "image": "assets/images/products/eaton_ema004.webp",
+    "acOutletsCount": 24
   },
   {
     "id": "eaton-emi001",
@@ -4205,7 +4239,8 @@ const UPS_PDU_DATABASE = [
     ],
     "phase": "Single Phase",
     "datasheetPath": "Datasheets/Infrastructure/Eaton/Eaton EMI001 - Tech Specs.pdf",
-    "image": "assets/images/products/eaton_emi001.webp"
+    "image": "assets/images/products/eaton_emi001.webp",
+    "acOutletsCount": 24
   },
   {
     "id": "eaton-eba001",
@@ -4254,7 +4289,8 @@ const UPS_PDU_DATABASE = [
     "compatibleAccessories": [],
     "phase": "Single Phase",
     "datasheetPath": "Datasheets/Infrastructure/Eaton/Eaton EBA001 - Tech Specs.pdf",
-    "image": "assets/images/products/eaton_eba001.webp"
+    "image": "assets/images/products/eaton_eba001.webp",
+    "acOutletsCount": 24
   },
   {
     "id": "eaton-eats115",
@@ -4281,12 +4317,10 @@ const UPS_PDU_DATABASE = [
     "receptacles": "10x NEMA 5-15R",
     "description": "1U rackmount Automatic Transfer Switch (ATS) providing redundant A/B power feeds to single-corded network devices. Seamless <10ms transfer time between primary and secondary AC sources ensures zero dropped packets or server reboots.",
     "keyFeatures": [
-      "1.44kW Capacity (120V 15A dual NEMA 5-15P input cords, 9.8 ft length)",
-      "10 Outlets: 10x NEMA 5-15R receptacles",
-      "Break-before-make ultra-fast transfer time (<10 ms) across out-of-phase sources",
-      "Front-panel LED source indicators and manual source select button",
-      "Optional Network Card slot for remote SNMP/web monitoring of dual inputs",
-      "Compact 1U horizontal rackmount depth (9.8 inches)"
+      "1.44kW Continuous Capacity (120V 15A dual NEMA 5-15P A/B input cords)",
+      "10x NEMA 5-15R outlets with <10ms seamless break-before-make source transfer",
+      "Built-in network monitoring (HTTPS, SNMPv1/v3, SSH, Modbus-TCP) with ±1% input metering",
+      "Front-panel LCD/LED source status indicators in a compact 1U (9.8\" depth) chassis"
     ],
     "outletsCount": 10,
     "portCount": 10,
@@ -4297,11 +4331,13 @@ const UPS_PDU_DATABASE = [
         "count": 10
       }
     ],
-    "isNetworked": false,
-    "networkType": "Optional Network Management Card Slot",
+    "isNetworked": true,
+    "networkType": "Built-in Monitored Ethernet Management Interface",
     "managementProtocols": [
+      "HTTPS Web GUI",
       "SNMP v1/v3",
-      "HTTPS Web GUI"
+      "SSH",
+      "Modbus-TCP"
     ],
     "compatibleAccessories": [
       "NETWORK-M2 (Gigabit Network Card)",
@@ -4309,14 +4345,16 @@ const UPS_PDU_DATABASE = [
     ],
     "phase": "Single Phase",
     "datasheetPath": "Datasheets/Infrastructure/Eaton/Eaton EATS115 - Tech Specs.pdf",
-    "image": "assets/images/products/eaton_eats115.webp"
+    "image": "assets/images/products/eaton_eats115.webp",
+    "acOutletsCount": 10,
+    "hasDisplay": true
   },
   {
     "id": "eaton-eats120",
     "sku": "EATS120",
     "weightLbs": 10.2,
     "depthInches": 9.8,
-    "receptacles": "8x NEMA 5-20R, 2x NEMA L5-20R",
+    "receptacles": "10x NEMA 5-20R",
     "model": "Eaton eATS120 1U Rackmount Automatic Transfer Switch (120V 20A)",
     "name": "Eaton eATS120 1U Rackmount Automatic Transfer Switch (120V 20A)",
     "vendor": "Eaton",
@@ -4333,34 +4371,30 @@ const UPS_PDU_DATABASE = [
     "inputVoltage": 120,
     "outputVoltage": 120,
     "inputCircuitAmps": 20,
-    "inputConnector": "Dual 5-20P / L5-20P",
-    "description": "High-capacity 1U 20A Automatic Transfer Switch with dual redundant A/B input lines. Powers single-corded infrastructure equipment with rapid <10ms transfer time, 8x 5-20R and 2x L5-20R outlets.",
+    "inputConnector": "Dual 5-20P",
+    "description": "1U 20A Monitored Automatic Transfer Switch with dual redundant NEMA 5-20P A/B input cords, <10ms seamless transfer across 10x NEMA 5-20R outlets, ±1% input metering, and built-in network management.",
     "keyFeatures": [
-      "1.92kW Capacity (120V 20A dual NEMA 5-20P / L5-20P input cords, 9.8 ft length)",
-      "10 Outlets: 8x NEMA 5-20R + 2x NEMA L5-20R twist-lock receptacles",
-      "Ultra-fast seamless transfer (<10 ms) prevents hardware reset on source failure",
-      "Front-panel source status display and input voltage/current metering",
-      "Optional Gigabit Network card slot for real-time web/SNMP telemetry",
-      "1U rackmount chassis with included front and rear mounting hardware"
+      "1.92kW Continuous Capacity (120V 20A dual NEMA 5-20P A/B input cords)",
+      "10x NEMA 5-20R receptacles with ultra-fast <10ms break-before-make transfer",
+      "Built-in network monitoring (HTTPS, SNMPv1/v3, SSH, Modbus-TCP) and digital ammeter",
+      "1U rackmount chassis (9.8\" depth, 10.2 lbs) with mounting hardware included"
     ],
     "outletsCount": 10,
     "portCount": 10,
-    "plugType": "Dual NEMA 5-20P / L5-20P Inputs (120V 20A)",
+    "plugType": "Dual NEMA 5-20P Inputs (120V 20A)",
     "receptacleBreakdown": [
       {
         "type": "NEMA 5-20R",
-        "count": 8
-      },
-      {
-        "type": "NEMA L5-20R",
-        "count": 2
+        "count": 10
       }
     ],
-    "isNetworked": false,
-    "networkType": "Optional Network Management Card Slot",
+    "isNetworked": true,
+    "networkType": "Built-in Monitored Ethernet Management Interface",
     "managementProtocols": [
+      "HTTPS Web GUI",
       "SNMP v1/v3",
-      "HTTPS Web GUI"
+      "SSH",
+      "Modbus-TCP"
     ],
     "compatibleAccessories": [
       "NETWORK-M2 (Gigabit Network Card)",
@@ -4368,13 +4402,15 @@ const UPS_PDU_DATABASE = [
     ],
     "phase": "Single Phase",
     "datasheetPath": "Datasheets/Infrastructure/Eaton/Eaton EATS120 - Tech Specs.pdf",
-    "image": "assets/images/products/eaton_eats120.webp"
+    "image": "assets/images/products/eaton_eats120.webp",
+    "acOutletsCount": 10,
+    "hasDisplay": true
   },
   {
     "id": "pwr-c14-c13-1ft-blk",
     "sku": "P004-001",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.13,
     "model": "Tripp Lite 1ft IEC C14 to IEC C13 10A Jumper Cord (Black)",
     "name": "Tripp Lite 1ft IEC C14 to IEC C13 10A Jumper Cord (Black)",
     "vendor": "Tripp Lite",
@@ -4404,13 +4440,14 @@ const UPS_PDU_DATABASE = [
       "IEC-320-C14 male to IEC-320-C13 female connectors",
       "Rated 10A 100-250V AC",
       "UL and cUL certified"
-    ]
+    ],
+    "wireGauge": "18 AWG"
   },
   {
     "id": "pwr-c14-c13-2ft-blk",
     "sku": "P004-002",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.18,
     "model": "Tripp Lite 2ft IEC C14 to IEC C13 10A Jumper Cord (Black)",
     "name": "Tripp Lite 2ft IEC C14 to IEC C13 10A Jumper Cord (Black)",
     "vendor": "Tripp Lite",
@@ -4425,7 +4462,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C14",
     "outputConnector": "IEC C13",
     "lengthFt": 2,
-    "lengthMeters": 0.6,
+    "lengthMeters": 0.61,
     "color": "Black",
     "colorHex": "#1e293b",
     "gauge": "18 AWG",
@@ -4440,13 +4477,14 @@ const UPS_PDU_DATABASE = [
       "10A 100-250V continuous capacity",
       "Fully molded strain relief boots",
       "RoHS compliant"
-    ]
+    ],
+    "wireGauge": "18 AWG"
   },
   {
     "id": "pwr-c14-c13-3ft-blk",
     "sku": "P004-003",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.23,
     "model": "Tripp Lite 3ft IEC C14 to IEC C13 10A Jumper Cord (Black)",
     "name": "Tripp Lite 3ft IEC C14 to IEC C13 10A Jumper Cord (Black)",
     "vendor": "Tripp Lite",
@@ -4461,7 +4499,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C14",
     "outputConnector": "IEC C13",
     "lengthFt": 3,
-    "lengthMeters": 0.9,
+    "lengthMeters": 0.91,
     "color": "Black",
     "colorHex": "#1e293b",
     "gauge": "18 AWG",
@@ -4476,13 +4514,14 @@ const UPS_PDU_DATABASE = [
       "IEC C14 plug to IEC C13 connector",
       "10A 250V rating with 18 AWG conductors",
       "Lifetime product warranty"
-    ]
+    ],
+    "wireGauge": "18 AWG"
   },
   {
     "id": "pwr-c14-c13-6ft-blk",
     "sku": "P004-006",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.38,
     "model": "Tripp Lite 6ft IEC C14 to IEC C13 10A Jumper Cord (Black)",
     "name": "Tripp Lite 6ft IEC C14 to IEC C13 10A Jumper Cord (Black)",
     "vendor": "Tripp Lite",
@@ -4497,7 +4536,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C14",
     "outputConnector": "IEC C13",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "Black",
     "colorHex": "#1e293b",
     "gauge": "18 AWG",
@@ -4512,13 +4551,14 @@ const UPS_PDU_DATABASE = [
       "Rated for 10A continuous load at 100-250V AC",
       "Flexible SJT jacket with molded strain relief",
       "UL and cUL certified"
-    ]
+    ],
+    "wireGauge": "18 AWG"
   },
   {
     "id": "pwr-c14-c13-10ft-blk",
     "sku": "P004-010",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.58,
     "model": "Tripp Lite 10ft IEC C14 to IEC C13 10A Jumper Cord (Black)",
     "name": "Tripp Lite 10ft IEC C14 to IEC C13 10A Jumper Cord (Black)",
     "vendor": "Tripp Lite",
@@ -4533,7 +4573,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C14",
     "outputConnector": "IEC C13",
     "lengthFt": 10,
-    "lengthMeters": 3,
+    "lengthMeters": 3.05,
     "color": "Black",
     "colorHex": "#1e293b",
     "gauge": "18 AWG",
@@ -4548,13 +4588,14 @@ const UPS_PDU_DATABASE = [
       "IEC C14 to IEC C13 connectors",
       "10A 250V capacity",
       "Heavy-duty SJT jacket"
-    ]
+    ],
+    "wireGauge": "18 AWG"
   },
   {
     "id": "pwr-c14-c13-3ft-blu",
     "sku": "P004-003-BLU",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.23,
     "model": "Tripp Lite 3ft IEC C14 to IEC C13 10A Jumper Cord (Blue)",
     "name": "Tripp Lite 3ft IEC C14 to IEC C13 10A Jumper Cord (Blue)",
     "vendor": "Tripp Lite",
@@ -4569,7 +4610,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C14",
     "outputConnector": "IEC C13",
     "lengthFt": 3,
-    "lengthMeters": 0.9,
+    "lengthMeters": 0.91,
     "color": "Blue",
     "colorHex": "#2563eb",
     "gauge": "18 AWG",
@@ -4584,13 +4625,14 @@ const UPS_PDU_DATABASE = [
       "IEC C14 to IEC C13 connectors",
       "10A 100-250V rated with 18 AWG wire",
       "Prevents accidental unplugging of critical redundant feeds"
-    ]
+    ],
+    "wireGauge": "18 AWG"
   },
   {
     "id": "pwr-c14-c13-6ft-blu",
     "sku": "P004-006-BLU",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.38,
     "model": "Tripp Lite 6ft IEC C14 to IEC C13 10A Jumper Cord (Blue)",
     "name": "Tripp Lite 6ft IEC C14 to IEC C13 10A Jumper Cord (Blue)",
     "vendor": "Tripp Lite",
@@ -4605,7 +4647,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C14",
     "outputConnector": "IEC C13",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "Blue",
     "colorHex": "#2563eb",
     "gauge": "18 AWG",
@@ -4620,13 +4662,14 @@ const UPS_PDU_DATABASE = [
       "IEC C14 to IEC C13 connectors",
       "10A 100-250V rated with 18 AWG wire",
       "Prevents accidental unplugging of critical redundant feeds"
-    ]
+    ],
+    "wireGauge": "18 AWG"
   },
   {
     "id": "pwr-c14-c13-3ft-red",
     "sku": "P004-003-RED",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.23,
     "model": "Tripp Lite 3ft IEC C14 to IEC C13 10A Jumper Cord (Red)",
     "name": "Tripp Lite 3ft IEC C14 to IEC C13 10A Jumper Cord (Red)",
     "vendor": "Tripp Lite",
@@ -4641,7 +4684,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C14",
     "outputConnector": "IEC C13",
     "lengthFt": 3,
-    "lengthMeters": 0.9,
+    "lengthMeters": 0.91,
     "color": "Red",
     "colorHex": "#dc2626",
     "gauge": "18 AWG",
@@ -4656,13 +4699,14 @@ const UPS_PDU_DATABASE = [
       "IEC C14 to IEC C13 connectors",
       "10A 100-250V rated with 18 AWG wire",
       "Prevents accidental unplugging of critical redundant feeds"
-    ]
+    ],
+    "wireGauge": "18 AWG"
   },
   {
     "id": "pwr-c14-c13-6ft-red",
     "sku": "P004-006-RED",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.38,
     "model": "Tripp Lite 6ft IEC C14 to IEC C13 10A Jumper Cord (Red)",
     "name": "Tripp Lite 6ft IEC C14 to IEC C13 10A Jumper Cord (Red)",
     "vendor": "Tripp Lite",
@@ -4677,7 +4721,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C14",
     "outputConnector": "IEC C13",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "Red",
     "colorHex": "#dc2626",
     "gauge": "18 AWG",
@@ -4692,13 +4736,14 @@ const UPS_PDU_DATABASE = [
       "IEC C14 to IEC C13 connectors",
       "10A 100-250V rated with 18 AWG wire",
       "Prevents accidental unplugging of critical redundant feeds"
-    ]
+    ],
+    "wireGauge": "18 AWG"
   },
   {
     "id": "pwr-c14-c13-3ft-yel",
     "sku": "P004-003-YEL",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.23,
     "model": "Tripp Lite 3ft IEC C14 to IEC C13 10A Jumper Cord (Yellow)",
     "name": "Tripp Lite 3ft IEC C14 to IEC C13 10A Jumper Cord (Yellow)",
     "vendor": "Tripp Lite",
@@ -4713,7 +4758,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C14",
     "outputConnector": "IEC C13",
     "lengthFt": 3,
-    "lengthMeters": 0.9,
+    "lengthMeters": 0.91,
     "color": "Yellow",
     "colorHex": "#ca8a04",
     "gauge": "18 AWG",
@@ -4728,13 +4773,14 @@ const UPS_PDU_DATABASE = [
       "IEC C14 to IEC C13 connectors",
       "10A 100-250V rated with 18 AWG wire",
       "Prevents accidental unplugging of critical redundant feeds"
-    ]
+    ],
+    "wireGauge": "18 AWG"
   },
   {
     "id": "pwr-c14-c13-6ft-yel",
     "sku": "P004-006-YEL",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.38,
     "model": "Tripp Lite 6ft IEC C14 to IEC C13 10A Jumper Cord (Yellow)",
     "name": "Tripp Lite 6ft IEC C14 to IEC C13 10A Jumper Cord (Yellow)",
     "vendor": "Tripp Lite",
@@ -4749,7 +4795,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C14",
     "outputConnector": "IEC C13",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "Yellow",
     "colorHex": "#ca8a04",
     "gauge": "18 AWG",
@@ -4764,13 +4810,14 @@ const UPS_PDU_DATABASE = [
       "IEC C14 to IEC C13 connectors",
       "10A 100-250V rated with 18 AWG wire",
       "Prevents accidental unplugging of critical redundant feeds"
-    ]
+    ],
+    "wireGauge": "18 AWG"
   },
   {
     "id": "pwr-c14-c13-3ft-grn",
     "sku": "P004-003-GRN",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.23,
     "model": "Tripp Lite 3ft IEC C14 to IEC C13 10A Jumper Cord (Green)",
     "name": "Tripp Lite 3ft IEC C14 to IEC C13 10A Jumper Cord (Green)",
     "vendor": "Tripp Lite",
@@ -4785,7 +4832,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C14",
     "outputConnector": "IEC C13",
     "lengthFt": 3,
-    "lengthMeters": 0.9,
+    "lengthMeters": 0.91,
     "color": "Green",
     "colorHex": "#16a34a",
     "gauge": "18 AWG",
@@ -4800,13 +4847,14 @@ const UPS_PDU_DATABASE = [
       "IEC C14 to IEC C13 connectors",
       "10A 100-250V rated with 18 AWG wire",
       "Prevents accidental unplugging of critical redundant feeds"
-    ]
+    ],
+    "wireGauge": "18 AWG"
   },
   {
     "id": "pwr-c14-c13-6ft-grn",
     "sku": "P004-006-GRN",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.38,
     "model": "Tripp Lite 6ft IEC C14 to IEC C13 10A Jumper Cord (Green)",
     "name": "Tripp Lite 6ft IEC C14 to IEC C13 10A Jumper Cord (Green)",
     "vendor": "Tripp Lite",
@@ -4821,7 +4869,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C14",
     "outputConnector": "IEC C13",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "Green",
     "colorHex": "#16a34a",
     "gauge": "18 AWG",
@@ -4836,13 +4884,14 @@ const UPS_PDU_DATABASE = [
       "IEC C14 to IEC C13 connectors",
       "10A 100-250V rated with 18 AWG wire",
       "Prevents accidental unplugging of critical redundant feeds"
-    ]
+    ],
+    "wireGauge": "18 AWG"
   },
   {
     "id": "pwr-c14-c13-3ft-wht",
     "sku": "P004-003-WHT",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.23,
     "model": "Tripp Lite 3ft IEC C14 to IEC C13 10A Jumper Cord (White)",
     "name": "Tripp Lite 3ft IEC C14 to IEC C13 10A Jumper Cord (White)",
     "vendor": "Tripp Lite",
@@ -4857,7 +4906,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C14",
     "outputConnector": "IEC C13",
     "lengthFt": 3,
-    "lengthMeters": 0.9,
+    "lengthMeters": 0.91,
     "color": "White",
     "colorHex": "#f8fafc",
     "gauge": "18 AWG",
@@ -4872,13 +4921,14 @@ const UPS_PDU_DATABASE = [
       "IEC C14 to IEC C13 connectors",
       "10A 100-250V rated with 18 AWG wire",
       "Prevents accidental unplugging of critical redundant feeds"
-    ]
+    ],
+    "wireGauge": "18 AWG"
   },
   {
     "id": "pwr-c14-c13-6ft-wht",
     "sku": "P004-006-WHT",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.38,
     "model": "Tripp Lite 6ft IEC C14 to IEC C13 10A Jumper Cord (White)",
     "name": "Tripp Lite 6ft IEC C14 to IEC C13 10A Jumper Cord (White)",
     "vendor": "Tripp Lite",
@@ -4893,7 +4943,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C14",
     "outputConnector": "IEC C13",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "White",
     "colorHex": "#f8fafc",
     "gauge": "18 AWG",
@@ -4908,13 +4958,14 @@ const UPS_PDU_DATABASE = [
       "IEC C14 to IEC C13 connectors",
       "10A 100-250V rated with 18 AWG wire",
       "Prevents accidental unplugging of critical redundant feeds"
-    ]
+    ],
+    "wireGauge": "18 AWG"
   },
   {
     "id": "pwr-c14-c13-3ft-org",
     "sku": "P004-003-ORG",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.23,
     "model": "Tripp Lite 3ft IEC C14 to IEC C13 10A Jumper Cord (Orange)",
     "name": "Tripp Lite 3ft IEC C14 to IEC C13 10A Jumper Cord (Orange)",
     "vendor": "Tripp Lite",
@@ -4929,7 +4980,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C14",
     "outputConnector": "IEC C13",
     "lengthFt": 3,
-    "lengthMeters": 0.9,
+    "lengthMeters": 0.91,
     "color": "Orange",
     "colorHex": "#ea580c",
     "gauge": "18 AWG",
@@ -4944,13 +4995,14 @@ const UPS_PDU_DATABASE = [
       "IEC C14 to IEC C13 connectors",
       "10A 100-250V rated with 18 AWG wire",
       "Prevents accidental unplugging of critical redundant feeds"
-    ]
+    ],
+    "wireGauge": "18 AWG"
   },
   {
     "id": "pwr-c14-c13-6ft-org",
     "sku": "P004-006-ORG",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.38,
     "model": "Tripp Lite 6ft IEC C14 to IEC C13 10A Jumper Cord (Orange)",
     "name": "Tripp Lite 6ft IEC C14 to IEC C13 10A Jumper Cord (Orange)",
     "vendor": "Tripp Lite",
@@ -4965,7 +5017,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C14",
     "outputConnector": "IEC C13",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "Orange",
     "colorHex": "#ea580c",
     "gauge": "18 AWG",
@@ -4980,13 +5032,14 @@ const UPS_PDU_DATABASE = [
       "IEC C14 to IEC C13 connectors",
       "10A 100-250V rated with 18 AWG wire",
       "Prevents accidental unplugging of critical redundant feeds"
-    ]
+    ],
+    "wireGauge": "18 AWG"
   },
   {
     "id": "pwr-lock-c14-c13-3ft-blk",
     "sku": "PLC13-003-BLK",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.23,
     "model": "APC 3ft Locking IEC C14 to IEC C13 10A Jumper (Black)",
     "name": "APC 3ft Locking IEC C14 to IEC C13 10A Jumper (Black)",
     "vendor": "APC",
@@ -5001,7 +5054,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "Locking IEC C14",
     "outputConnector": "Locking IEC C13",
     "lengthFt": 3,
-    "lengthMeters": 0.9,
+    "lengthMeters": 0.91,
     "color": "Black",
     "colorHex": "#1e293b",
     "gauge": "17 AWG",
@@ -5017,14 +5070,13 @@ const UPS_PDU_DATABASE = [
       "10A 250V rated with heavy 17 AWG conductors",
       "Compatible with standard IEC inlets and APC locking PDUs"
     ],
-    "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
-    "image": "assets/images/products/apc_ap8841.webp"
+    "wireGauge": "17 AWG"
   },
   {
     "id": "pwr-lock-c14-c13-6ft-blk",
     "sku": "PLC13-006-BLK",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.38,
     "model": "APC 6ft Locking IEC C14 to IEC C13 10A Jumper (Black)",
     "name": "APC 6ft Locking IEC C14 to IEC C13 10A Jumper (Black)",
     "vendor": "APC",
@@ -5039,7 +5091,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "Locking IEC C14",
     "outputConnector": "Locking IEC C13",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "Black",
     "colorHex": "#1e293b",
     "gauge": "17 AWG",
@@ -5055,14 +5107,13 @@ const UPS_PDU_DATABASE = [
       "10A 250V rated with heavy 17 AWG conductors",
       "Compatible with standard IEC inlets and APC locking PDUs"
     ],
-    "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
-    "image": "assets/images/products/apc_ap8841.webp"
+    "wireGauge": "17 AWG"
   },
   {
     "id": "pwr-lock-c14-c13-3ft-blu",
     "sku": "PLC13-003-BLU",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.23,
     "model": "APC 3ft Locking IEC C14 to IEC C13 10A Jumper (Blue)",
     "name": "APC 3ft Locking IEC C14 to IEC C13 10A Jumper (Blue)",
     "vendor": "APC",
@@ -5077,7 +5128,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "Locking IEC C14",
     "outputConnector": "Locking IEC C13",
     "lengthFt": 3,
-    "lengthMeters": 0.9,
+    "lengthMeters": 0.91,
     "color": "Blue",
     "colorHex": "#2563eb",
     "gauge": "17 AWG",
@@ -5093,14 +5144,13 @@ const UPS_PDU_DATABASE = [
       "10A 250V rated with heavy 17 AWG conductors",
       "Compatible with standard IEC inlets and APC locking PDUs"
     ],
-    "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
-    "image": "assets/images/products/apc_ap8841.webp"
+    "wireGauge": "17 AWG"
   },
   {
     "id": "pwr-lock-c14-c13-6ft-blu",
     "sku": "PLC13-006-BLU",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.38,
     "model": "APC 6ft Locking IEC C14 to IEC C13 10A Jumper (Blue)",
     "name": "APC 6ft Locking IEC C14 to IEC C13 10A Jumper (Blue)",
     "vendor": "APC",
@@ -5115,7 +5165,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "Locking IEC C14",
     "outputConnector": "Locking IEC C13",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "Blue",
     "colorHex": "#2563eb",
     "gauge": "17 AWG",
@@ -5131,14 +5181,13 @@ const UPS_PDU_DATABASE = [
       "10A 250V rated with heavy 17 AWG conductors",
       "Compatible with standard IEC inlets and APC locking PDUs"
     ],
-    "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
-    "image": "assets/images/products/apc_ap8841.webp"
+    "wireGauge": "17 AWG"
   },
   {
     "id": "pwr-lock-c14-c13-3ft-red",
     "sku": "PLC13-003-RED",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.23,
     "model": "APC 3ft Locking IEC C14 to IEC C13 10A Jumper (Red)",
     "name": "APC 3ft Locking IEC C14 to IEC C13 10A Jumper (Red)",
     "vendor": "APC",
@@ -5153,7 +5202,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "Locking IEC C14",
     "outputConnector": "Locking IEC C13",
     "lengthFt": 3,
-    "lengthMeters": 0.9,
+    "lengthMeters": 0.91,
     "color": "Red",
     "colorHex": "#dc2626",
     "gauge": "17 AWG",
@@ -5169,14 +5218,13 @@ const UPS_PDU_DATABASE = [
       "10A 250V rated with heavy 17 AWG conductors",
       "Compatible with standard IEC inlets and APC locking PDUs"
     ],
-    "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
-    "image": "assets/images/products/apc_ap8841.webp"
+    "wireGauge": "17 AWG"
   },
   {
     "id": "pwr-lock-c14-c13-6ft-red",
     "sku": "PLC13-006-RED",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.38,
     "model": "APC 6ft Locking IEC C14 to IEC C13 10A Jumper (Red)",
     "name": "APC 6ft Locking IEC C14 to IEC C13 10A Jumper (Red)",
     "vendor": "APC",
@@ -5191,7 +5239,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "Locking IEC C14",
     "outputConnector": "Locking IEC C13",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "Red",
     "colorHex": "#dc2626",
     "gauge": "17 AWG",
@@ -5207,14 +5255,13 @@ const UPS_PDU_DATABASE = [
       "10A 250V rated with heavy 17 AWG conductors",
       "Compatible with standard IEC inlets and APC locking PDUs"
     ],
-    "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
-    "image": "assets/images/products/apc_ap8841.webp"
+    "wireGauge": "17 AWG"
   },
   {
     "id": "pwr-c14-c15-3ft-blk",
     "sku": "P018-003-BLK",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.32,
     "model": "Tripp Lite 3ft High-Temp IEC C14 to IEC C15 15A Power Cord (Black)",
     "name": "Tripp Lite 3ft High-Temp IEC C14 to IEC C15 15A Power Cord (Black)",
     "vendor": "Tripp Lite",
@@ -5229,7 +5276,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C14",
     "outputConnector": "IEC C15 (120°C)",
     "lengthFt": 3,
-    "lengthMeters": 0.9,
+    "lengthMeters": 0.91,
     "color": "Black",
     "colorHex": "#1e293b",
     "gauge": "14 AWG",
@@ -5244,13 +5291,14 @@ const UPS_PDU_DATABASE = [
       "15A 250V capacity with heavy-gauge 14 AWG copper wiring",
       "Black color-coded jacket for clean power distribution",
       "Required for Cisco Catalyst 9300/3850 and high-wattage PoE power supplies"
-    ]
+    ],
+    "wireGauge": "14 AWG"
   },
   {
     "id": "pwr-c14-c15-6ft-blk",
     "sku": "P018-006-BLK",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.56,
     "model": "Tripp Lite 6ft High-Temp IEC C14 to IEC C15 15A Power Cord (Black)",
     "name": "Tripp Lite 6ft High-Temp IEC C14 to IEC C15 15A Power Cord (Black)",
     "vendor": "Tripp Lite",
@@ -5265,7 +5313,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C14",
     "outputConnector": "IEC C15 (120°C)",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "Black",
     "colorHex": "#1e293b",
     "gauge": "14 AWG",
@@ -5280,13 +5328,14 @@ const UPS_PDU_DATABASE = [
       "15A 250V capacity with heavy-gauge 14 AWG copper wiring",
       "Black color-coded jacket for clean power distribution",
       "Required for Cisco Catalyst 9300/3850 and high-wattage PoE power supplies"
-    ]
+    ],
+    "wireGauge": "14 AWG"
   },
   {
     "id": "pwr-c14-c15-3ft-blu",
     "sku": "P018-003-BLU",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.32,
     "model": "Tripp Lite 3ft High-Temp IEC C14 to IEC C15 15A Power Cord (Blue)",
     "name": "Tripp Lite 3ft High-Temp IEC C14 to IEC C15 15A Power Cord (Blue)",
     "vendor": "Tripp Lite",
@@ -5301,7 +5350,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C14",
     "outputConnector": "IEC C15 (120°C)",
     "lengthFt": 3,
-    "lengthMeters": 0.9,
+    "lengthMeters": 0.91,
     "color": "Blue",
     "colorHex": "#2563eb",
     "gauge": "14 AWG",
@@ -5316,13 +5365,14 @@ const UPS_PDU_DATABASE = [
       "15A 250V capacity with heavy-gauge 14 AWG copper wiring",
       "Blue color-coded jacket for clean power distribution",
       "Required for Cisco Catalyst 9300/3850 and high-wattage PoE power supplies"
-    ]
+    ],
+    "wireGauge": "14 AWG"
   },
   {
     "id": "pwr-c14-c15-6ft-blu",
     "sku": "P018-006-BLU",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.56,
     "model": "Tripp Lite 6ft High-Temp IEC C14 to IEC C15 15A Power Cord (Blue)",
     "name": "Tripp Lite 6ft High-Temp IEC C14 to IEC C15 15A Power Cord (Blue)",
     "vendor": "Tripp Lite",
@@ -5337,7 +5387,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C14",
     "outputConnector": "IEC C15 (120°C)",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "Blue",
     "colorHex": "#2563eb",
     "gauge": "14 AWG",
@@ -5352,13 +5402,14 @@ const UPS_PDU_DATABASE = [
       "15A 250V capacity with heavy-gauge 14 AWG copper wiring",
       "Blue color-coded jacket for clean power distribution",
       "Required for Cisco Catalyst 9300/3850 and high-wattage PoE power supplies"
-    ]
+    ],
+    "wireGauge": "14 AWG"
   },
   {
     "id": "pwr-c14-c15-3ft-red",
     "sku": "P018-003-RED",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.32,
     "model": "Tripp Lite 3ft High-Temp IEC C14 to IEC C15 15A Power Cord (Red)",
     "name": "Tripp Lite 3ft High-Temp IEC C14 to IEC C15 15A Power Cord (Red)",
     "vendor": "Tripp Lite",
@@ -5373,7 +5424,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C14",
     "outputConnector": "IEC C15 (120°C)",
     "lengthFt": 3,
-    "lengthMeters": 0.9,
+    "lengthMeters": 0.91,
     "color": "Red",
     "colorHex": "#dc2626",
     "gauge": "14 AWG",
@@ -5388,13 +5439,14 @@ const UPS_PDU_DATABASE = [
       "15A 250V capacity with heavy-gauge 14 AWG copper wiring",
       "Red color-coded jacket for clean power distribution",
       "Required for Cisco Catalyst 9300/3850 and high-wattage PoE power supplies"
-    ]
+    ],
+    "wireGauge": "14 AWG"
   },
   {
     "id": "pwr-c14-c15-6ft-red",
     "sku": "P018-006-RED",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.56,
     "model": "Tripp Lite 6ft High-Temp IEC C14 to IEC C15 15A Power Cord (Red)",
     "name": "Tripp Lite 6ft High-Temp IEC C14 to IEC C15 15A Power Cord (Red)",
     "vendor": "Tripp Lite",
@@ -5409,7 +5461,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C14",
     "outputConnector": "IEC C15 (120°C)",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "Red",
     "colorHex": "#dc2626",
     "gauge": "14 AWG",
@@ -5424,15 +5476,16 @@ const UPS_PDU_DATABASE = [
       "15A 250V capacity with heavy-gauge 14 AWG copper wiring",
       "Red color-coded jacket for clean power distribution",
       "Required for Cisco Catalyst 9300/3850 and high-wattage PoE power supplies"
-    ]
+    ],
+    "wireGauge": "14 AWG"
   },
   {
     "id": "pwr-c20-c19-3ft-blk",
     "sku": "P092-003",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
-    "model": "Tripp Lite 3ft Heavy-Duty IEC C20 to IEC C19 15A Power Cord (Black)",
-    "name": "Tripp Lite 3ft Heavy-Duty IEC C20 to IEC C19 15A Power Cord (Black)",
+    "weightLbs": 0.41,
+    "model": "Tripp Lite 3ft Heavy-Duty IEC C20 to IEC C19 20A Power Cord (Black)",
+    "name": "Tripp Lite 3ft Heavy-Duty IEC C20 to IEC C19 20A Power Cord (Black)",
     "vendor": "Tripp Lite",
     "category": "power_cords",
     "type": "power_cord",
@@ -5445,30 +5498,31 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C20",
     "outputConnector": "IEC C19",
     "lengthFt": 3,
-    "lengthMeters": 0.9,
+    "lengthMeters": 0.91,
     "color": "Black",
     "colorHex": "#1e293b",
-    "gauge": "14 AWG",
-    "rating": "15A 100-250V",
+    "gauge": "12 AWG",
+    "rating": "20A 100-250V",
     "voltageRating": 250,
-    "currentAmps": 15,
+    "currentAmps": 20,
     "isLocking": false,
     "jacket": "SJT (Flexible PVC)",
-    "description": "3-foot heavy-duty 14 AWG power cord connecting high-capacity chassis switches, blade servers, and storage SAN arrays (C19) to high-voltage rack PDUs (C20).",
+    "description": "3-foot heavy-duty 12 AWG power cord connecting high-capacity chassis switches, blade servers, and storage SAN arrays (C19) to high-voltage rack PDUs (C20).",
     "keyFeatures": [
       "IEC C20 male plug to IEC C19 female connector",
-      "15A continuous current rating at up to 250V AC",
-      "Heavy 14 AWG wire ensures minimal resistance and cool operation",
+      "20A continuous current rating at up to 250V AC",
+      "Heavy 12 AWG wire ensures minimal resistance and cool operation",
       "UL and cUL approved"
-    ]
+    ],
+    "wireGauge": "12 AWG"
   },
   {
     "id": "pwr-c20-c19-6ft-blk",
     "sku": "P005-006",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
-    "model": "Tripp Lite 6ft Heavy-Duty IEC C20 to IEC C19 15A Power Cord (Black)",
-    "name": "Tripp Lite 6ft Heavy-Duty IEC C20 to IEC C19 15A Power Cord (Black)",
+    "weightLbs": 0.74,
+    "model": "Tripp Lite 6ft Heavy-Duty IEC C20 to IEC C19 20A Power Cord (Black)",
+    "name": "Tripp Lite 6ft Heavy-Duty IEC C20 to IEC C19 20A Power Cord (Black)",
     "vendor": "Tripp Lite",
     "category": "power_cords",
     "type": "power_cord",
@@ -5481,30 +5535,31 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C20",
     "outputConnector": "IEC C19",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "Black",
     "colorHex": "#1e293b",
-    "gauge": "14 AWG",
-    "rating": "15A 100-250V",
+    "gauge": "12 AWG",
+    "rating": "20A 100-250V",
     "voltageRating": 250,
-    "currentAmps": 15,
+    "currentAmps": 20,
     "isLocking": false,
     "jacket": "SJT (Flexible PVC)",
-    "description": "6-foot heavy-duty 14 AWG power cord connecting high-capacity chassis switches, blade servers, and storage SAN arrays (C19) to high-voltage rack PDUs (C20).",
+    "description": "6-foot heavy-duty 12 AWG power cord connecting high-capacity chassis switches, blade servers, and storage SAN arrays (C19) to high-voltage rack PDUs (C20).",
     "keyFeatures": [
       "IEC-320-C20 male to IEC-320-C19 female connectors",
-      "15A continuous current rating at up to 250V AC",
-      "Heavy gauge 14 AWG copper wire ensures low resistance and heat dissipation",
+      "20A continuous current rating at up to 250V AC",
+      "Heavy gauge 12 AWG copper wire ensures low resistance and heat dissipation",
       "Meets RoHS and TAA requirements"
-    ]
+    ],
+    "wireGauge": "12 AWG"
   },
   {
     "id": "pwr-c20-c19-10ft-blk",
     "sku": "P005-010",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
-    "model": "Tripp Lite 10ft Heavy-Duty IEC C20 to IEC C19 15A Power Cord (Black)",
-    "name": "Tripp Lite 10ft Heavy-Duty IEC C20 to IEC C19 15A Power Cord (Black)",
+    "weightLbs": 1.18,
+    "model": "Tripp Lite 10ft Heavy-Duty IEC C20 to IEC C19 20A Power Cord (Black)",
+    "name": "Tripp Lite 10ft Heavy-Duty IEC C20 to IEC C19 20A Power Cord (Black)",
     "vendor": "Tripp Lite",
     "category": "power_cords",
     "type": "power_cord",
@@ -5517,30 +5572,31 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C20",
     "outputConnector": "IEC C19",
     "lengthFt": 10,
-    "lengthMeters": 3,
+    "lengthMeters": 3.05,
     "color": "Black",
     "colorHex": "#1e293b",
-    "gauge": "14 AWG",
-    "rating": "15A 100-250V",
+    "gauge": "12 AWG",
+    "rating": "20A 100-250V",
     "voltageRating": 250,
-    "currentAmps": 15,
+    "currentAmps": 20,
     "isLocking": false,
     "jacket": "SJT (Flexible PVC)",
-    "description": "10-foot extended reach heavy-duty 14 AWG C20 to C19 power cord for tall cabinets or cross-rack high-power feeds.",
+    "description": "10-foot extended reach heavy-duty 12 AWG C20 to C19 power cord for tall cabinets or cross-rack high-power feeds.",
     "keyFeatures": [
       "10ft length for tall server racks and cross-enclosure power runs",
-      "15A 250V rated with 14 AWG conductors",
+      "20A 250V rated with 12 AWG conductors",
       "Heavy-duty molded connectors for server room durability",
       "UL listed"
-    ]
+    ],
+    "wireGauge": "12 AWG"
   },
   {
     "id": "pwr-c20-c19-6ft-blu",
     "sku": "P005-006-BLU",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
-    "model": "Tripp Lite 6ft Heavy-Duty IEC C20 to IEC C19 15A Power Cord (Blue)",
-    "name": "Tripp Lite 6ft Heavy-Duty IEC C20 to IEC C19 15A Power Cord (Blue)",
+    "weightLbs": 0.74,
+    "model": "Tripp Lite 6ft Heavy-Duty IEC C20 to IEC C19 20A Power Cord (Blue)",
+    "name": "Tripp Lite 6ft Heavy-Duty IEC C20 to IEC C19 20A Power Cord (Blue)",
     "vendor": "Tripp Lite",
     "category": "power_cords",
     "type": "power_cord",
@@ -5553,30 +5609,31 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C20",
     "outputConnector": "IEC C19",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "Blue",
     "colorHex": "#2563eb",
-    "gauge": "14 AWG",
-    "rating": "15A 100-250V",
+    "gauge": "12 AWG",
+    "rating": "20A 100-250V",
     "voltageRating": 250,
-    "currentAmps": 15,
+    "currentAmps": 20,
     "isLocking": false,
     "jacket": "SJT (Flexible PVC)",
-    "description": "6-foot blue heavy-duty 14 AWG C20 to C19 cord for primary A-Feed identification on blade servers and core switches.",
+    "description": "6-foot blue heavy-duty 12 AWG C20 to C19 cord for primary A-Feed identification on blade servers and core switches.",
     "keyFeatures": [
       "Blue jacket for immediate A-Feed visual circuit verification",
-      "15A 250V rating with 14 AWG wire",
+      "20A 250V rating with 12 AWG wire",
       "IEC C20 to IEC C19 high-current connectors",
       "Prevents accidental cross-connection"
-    ]
+    ],
+    "wireGauge": "12 AWG"
   },
   {
     "id": "pwr-c20-c19-6ft-red",
     "sku": "P005-006-RED",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
-    "model": "Tripp Lite 6ft Heavy-Duty IEC C20 to IEC C19 15A Power Cord (Red)",
-    "name": "Tripp Lite 6ft Heavy-Duty IEC C20 to IEC C19 15A Power Cord (Red)",
+    "weightLbs": 0.74,
+    "model": "Tripp Lite 6ft Heavy-Duty IEC C20 to IEC C19 20A Power Cord (Red)",
+    "name": "Tripp Lite 6ft Heavy-Duty IEC C20 to IEC C19 20A Power Cord (Red)",
     "vendor": "Tripp Lite",
     "category": "power_cords",
     "type": "power_cord",
@@ -5589,28 +5646,29 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C20",
     "outputConnector": "IEC C19",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "Red",
     "colorHex": "#dc2626",
-    "gauge": "14 AWG",
-    "rating": "15A 100-250V",
+    "gauge": "12 AWG",
+    "rating": "20A 100-250V",
     "voltageRating": 250,
-    "currentAmps": 15,
+    "currentAmps": 20,
     "isLocking": false,
     "jacket": "SJT (Flexible PVC)",
-    "description": "6-foot red heavy-duty 14 AWG C20 to C19 cord for secondary B-Feed redundant identification.",
+    "description": "6-foot red heavy-duty 12 AWG C20 to C19 cord for secondary B-Feed redundant identification.",
     "keyFeatures": [
       "Red jacket for immediate B-Feed visual circuit verification",
-      "15A 250V rating with 14 AWG wire",
+      "20A 250V rating with 12 AWG wire",
       "IEC C20 to IEC C19 high-current connectors",
       "Prevents accidental cross-connection"
-    ]
+    ],
+    "wireGauge": "12 AWG"
   },
   {
     "id": "pwr-lock-c20-c19-6ft-blk",
     "sku": "PLC19-006-BLK",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.74,
     "model": "APC 6ft Dual-Locking IEC C20 to IEC C19 16A Power Cord (Black)",
     "name": "APC 6ft Dual-Locking IEC C20 to IEC C19 16A Power Cord (Black)",
     "vendor": "APC",
@@ -5625,13 +5683,13 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "Locking IEC C20",
     "outputConnector": "Locking IEC C19",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "Black",
     "colorHex": "#1e293b",
-    "gauge": "14 AWG",
-    "rating": "16A 100-250V",
+    "gauge": "12 AWG",
+    "rating": "20A UL / 16A IEC 100-250V",
     "voltageRating": 250,
-    "currentAmps": 16,
+    "currentAmps": 20,
     "isLocking": true,
     "jacket": "SJT (Flexible PVC)",
     "description": "6-foot locking C20 to C19 power cord featuring positive locking tabs on both connectors to ensure continuous power to enterprise storage arrays and blade chassis.",
@@ -5641,14 +5699,13 @@ const UPS_PDU_DATABASE = [
       "Compatible with APC locking PDUs and standard IEC sockets",
       "Premium enterprise reliability"
     ],
-    "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
-    "image": "assets/images/products/apc_ap8841.webp"
+    "wireGauge": "12 AWG"
   },
   {
     "id": "pwr-c20-c13-6ft-blk",
     "sku": "P094-006",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.56,
     "model": "Tripp Lite 6ft IEC C20 to IEC C13 15A Power Adapter Cord (Black)",
     "name": "Tripp Lite 6ft IEC C20 to IEC C13 15A Power Adapter Cord (Black)",
     "vendor": "Tripp Lite",
@@ -5663,7 +5720,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "IEC C20",
     "outputConnector": "IEC C13",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "Black",
     "colorHex": "#1e293b",
     "gauge": "14 AWG",
@@ -5678,13 +5735,14 @@ const UPS_PDU_DATABASE = [
       "15A 250V capacity with heavy 14 AWG copper wire",
       "6ft (1.8m) standard length",
       "UL safety listed"
-    ]
+    ],
+    "wireGauge": "14 AWG"
   },
   {
     "id": "pwr-515p-c13-3ft-blk",
     "sku": "P006-003",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.23,
     "model": "Tripp Lite 3ft NEMA 5-15P to IEC C13 10A Power Cord (Black)",
     "name": "Tripp Lite 3ft NEMA 5-15P to IEC C13 10A Power Cord (Black)",
     "vendor": "Tripp Lite",
@@ -5699,7 +5757,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "NEMA 5-15P",
     "outputConnector": "IEC C13",
     "lengthFt": 3,
-    "lengthMeters": 0.9,
+    "lengthMeters": 0.91,
     "color": "Black",
     "colorHex": "#1e293b",
     "gauge": "18 AWG",
@@ -5714,13 +5772,14 @@ const UPS_PDU_DATABASE = [
       "NEMA 5-15P standard 3-prong wall plug to IEC C13 inlet",
       "10A 125V capacity with 18 AWG conductors",
       "Fully molded strain relief"
-    ]
+    ],
+    "wireGauge": "18 AWG"
   },
   {
     "id": "pwr-515p-c13-6ft-blk",
     "sku": "P006-006",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.38,
     "model": "Tripp Lite 6ft NEMA 5-15P to IEC C13 10A Power Cord (Black)",
     "name": "Tripp Lite 6ft NEMA 5-15P to IEC C13 10A Power Cord (Black)",
     "vendor": "Tripp Lite",
@@ -5735,7 +5794,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "NEMA 5-15P",
     "outputConnector": "IEC C13",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "Black",
     "colorHex": "#1e293b",
     "gauge": "18 AWG",
@@ -5750,13 +5809,14 @@ const UPS_PDU_DATABASE = [
       "10A 125V capacity with 18 AWG conductors",
       "Fully molded design for lifetime reliability",
       "UL and CSA safety approved"
-    ]
+    ],
+    "wireGauge": "18 AWG"
   },
   {
     "id": "pwr-515p-c13-10ft-blk",
     "sku": "P006-010",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.58,
     "model": "Tripp Lite 10ft NEMA 5-15P to IEC C13 10A Power Cord (Black)",
     "name": "Tripp Lite 10ft NEMA 5-15P to IEC C13 10A Power Cord (Black)",
     "vendor": "Tripp Lite",
@@ -5771,7 +5831,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "NEMA 5-15P",
     "outputConnector": "IEC C13",
     "lengthFt": 10,
-    "lengthMeters": 3,
+    "lengthMeters": 3.05,
     "color": "Black",
     "colorHex": "#1e293b",
     "gauge": "18 AWG",
@@ -5786,13 +5846,14 @@ const UPS_PDU_DATABASE = [
       "NEMA 5-15P to IEC C13 connectors",
       "10A 125V rating",
       "UL listed"
-    ]
+    ],
+    "wireGauge": "18 AWG"
   },
   {
     "id": "pwr-515p-c13-15ft-blk",
     "sku": "P006-015",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 1.28,
     "model": "Tripp Lite 15ft Heavy-Duty NEMA 5-15P to IEC C13 15A Power Cord (Black)",
     "name": "Tripp Lite 15ft Heavy-Duty NEMA 5-15P to IEC C13 15A Power Cord (Black)",
     "vendor": "Tripp Lite",
@@ -5807,7 +5868,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "NEMA 5-15P",
     "outputConnector": "IEC C13",
     "lengthFt": 15,
-    "lengthMeters": 4.6,
+    "lengthMeters": 4.57,
     "color": "Black",
     "colorHex": "#1e293b",
     "gauge": "14 AWG",
@@ -5822,13 +5883,14 @@ const UPS_PDU_DATABASE = [
       "Heavy 14 AWG conductors support full 15A continuous current",
       "NEMA 5-15P to IEC C13 connectors",
       "UL and CSA certified"
-    ]
+    ],
+    "wireGauge": "14 AWG"
   },
   {
     "id": "pwr-515p-c13-6ft-blu",
     "sku": "P006-006-BLU",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.38,
     "model": "Tripp Lite 6ft NEMA 5-15P to IEC C13 10A Power Cord (Blue)",
     "name": "Tripp Lite 6ft NEMA 5-15P to IEC C13 10A Power Cord (Blue)",
     "vendor": "Tripp Lite",
@@ -5843,7 +5905,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "NEMA 5-15P",
     "outputConnector": "IEC C13",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "Blue",
     "colorHex": "#2563eb",
     "gauge": "18 AWG",
@@ -5858,13 +5920,14 @@ const UPS_PDU_DATABASE = [
       "NEMA 5-15P to IEC C13",
       "10A 125V capacity",
       "Fully molded boots"
-    ]
+    ],
+    "wireGauge": "18 AWG"
   },
   {
     "id": "pwr-515p-c13-6ft-red",
     "sku": "P006-006-RED",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.38,
     "model": "Tripp Lite 6ft NEMA 5-15P to IEC C13 10A Power Cord (Red)",
     "name": "Tripp Lite 6ft NEMA 5-15P to IEC C13 10A Power Cord (Red)",
     "vendor": "Tripp Lite",
@@ -5879,7 +5942,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "NEMA 5-15P",
     "outputConnector": "IEC C13",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "Red",
     "colorHex": "#dc2626",
     "gauge": "18 AWG",
@@ -5894,13 +5957,14 @@ const UPS_PDU_DATABASE = [
       "NEMA 5-15P to IEC C13",
       "10A 125V capacity",
       "Fully molded boots"
-    ]
+    ],
+    "wireGauge": "18 AWG"
   },
   {
     "id": "pwr-520p-c19-6ft-blk",
     "sku": "P049-006",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.74,
     "model": "Tripp Lite 6ft Heavy-Duty NEMA 5-20P to IEC C19 20A Power Cord (Black)",
     "name": "Tripp Lite 6ft Heavy-Duty NEMA 5-20P to IEC C19 20A Power Cord (Black)",
     "vendor": "Tripp Lite",
@@ -5915,7 +5979,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "NEMA 5-20P",
     "outputConnector": "IEC C19",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "Black",
     "colorHex": "#1e293b",
     "gauge": "12 AWG",
@@ -5930,13 +5994,14 @@ const UPS_PDU_DATABASE = [
       "20A 125V continuous rating with heavy-gauge 12 AWG conductors",
       "Ensures minimal voltage drop under maximum server/switch load",
       "UL approved"
-    ]
+    ],
+    "wireGauge": "12 AWG"
   },
   {
     "id": "pwr-520p-c19-10ft-blk",
     "sku": "P049-010",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 1.18,
     "model": "Tripp Lite 10ft Heavy-Duty NEMA 5-20P to IEC C19 20A Power Cord (Black)",
     "name": "Tripp Lite 10ft Heavy-Duty NEMA 5-20P to IEC C19 20A Power Cord (Black)",
     "vendor": "Tripp Lite",
@@ -5951,7 +6016,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "NEMA 5-20P",
     "outputConnector": "IEC C19",
     "lengthFt": 10,
-    "lengthMeters": 3,
+    "lengthMeters": 3.05,
     "color": "Black",
     "colorHex": "#1e293b",
     "gauge": "12 AWG",
@@ -5966,13 +6031,14 @@ const UPS_PDU_DATABASE = [
       "Rated 20A 125V for high-current enterprise loads",
       "NEMA 5-20P to IEC C19",
       "UL listed"
-    ]
+    ],
+    "wireGauge": "12 AWG"
   },
   {
     "id": "pwr-515p-c15-6ft-blk",
     "sku": "P019-006",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.56,
     "model": "Tripp Lite 6ft High-Temp NEMA 5-15P to IEC C15 15A Power Cord (Black)",
     "name": "Tripp Lite 6ft High-Temp NEMA 5-15P to IEC C15 15A Power Cord (Black)",
     "vendor": "Tripp Lite",
@@ -5987,7 +6053,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "NEMA 5-15P",
     "outputConnector": "IEC C15 (120°C)",
     "lengthFt": 6,
-    "lengthMeters": 1.8,
+    "lengthMeters": 1.83,
     "color": "Black",
     "colorHex": "#1e293b",
     "gauge": "14 AWG",
@@ -6002,13 +6068,14 @@ const UPS_PDU_DATABASE = [
       "15A 125V capacity with heavy 14 AWG copper wire",
       "Standard NEMA 5-15P 3-prong wall plug",
       "UL certified"
-    ]
+    ],
+    "wireGauge": "14 AWG"
   },
   {
     "id": "pwr-l520p-c19-10ft-blk",
     "sku": "P040-010",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 1.18,
     "model": "Tripp Lite 10ft Locking NEMA L5-20P to IEC C19 20A Power Cord (Black)",
     "name": "Tripp Lite 10ft Locking NEMA L5-20P to IEC C19 20A Power Cord (Black)",
     "vendor": "Tripp Lite",
@@ -6023,7 +6090,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "NEMA L5-20P",
     "outputConnector": "IEC C19",
     "lengthFt": 10,
-    "lengthMeters": 3,
+    "lengthMeters": 3.05,
     "color": "Black",
     "colorHex": "#1e293b",
     "gauge": "12 AWG",
@@ -6038,13 +6105,14 @@ const UPS_PDU_DATABASE = [
       "IEC C19 connector for high-power enterprise equipment",
       "12 AWG heavy-duty conductors rated 20A 125V",
       "UL and cUL listed"
-    ]
+    ],
+    "wireGauge": "12 AWG"
   },
   {
     "id": "pwr-l530p-c19-10ft-blk",
     "sku": "P046-010",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 1.68,
     "model": "Tripp Lite 10ft Locking NEMA L5-30P to IEC C19 30A Power Cord (Black)",
     "name": "Tripp Lite 10ft Locking NEMA L5-30P to IEC C19 30A Power Cord (Black)",
     "vendor": "Tripp Lite",
@@ -6059,7 +6127,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "NEMA L5-30P",
     "outputConnector": "IEC C19",
     "lengthFt": 10,
-    "lengthMeters": 3,
+    "lengthMeters": 3.05,
     "color": "Black",
     "colorHex": "#1e293b",
     "gauge": "10 AWG",
@@ -6074,13 +6142,14 @@ const UPS_PDU_DATABASE = [
       "Heavy-gauge 10 AWG copper wire rated for 30A loads",
       "IEC C19 connector for high-draw core switches and blade chassis",
       "UL listed"
-    ]
+    ],
+    "wireGauge": "10 AWG"
   },
   {
     "id": "pwr-l620p-c13-10ft-blk",
     "sku": "P043-010",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 0.88,
     "model": "Tripp Lite 10ft Locking NEMA L6-20P to IEC C13 15A Power Cord (Black)",
     "name": "Tripp Lite 10ft Locking NEMA L6-20P to IEC C13 15A Power Cord (Black)",
     "vendor": "Tripp Lite",
@@ -6095,7 +6164,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "NEMA L6-20P",
     "outputConnector": "IEC C13",
     "lengthFt": 10,
-    "lengthMeters": 3,
+    "lengthMeters": 3.05,
     "color": "Black",
     "colorHex": "#1e293b",
     "gauge": "14 AWG",
@@ -6110,13 +6179,14 @@ const UPS_PDU_DATABASE = [
       "IEC C13 connector fits standard server and switch power supplies",
       "14 AWG wire rated 15A continuous at 250V AC",
       "UL approved"
-    ]
+    ],
+    "wireGauge": "14 AWG"
   },
   {
     "id": "pwr-l630p-c19-10ft-blk",
     "sku": "P041-010",
     "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "weightLbs": 1.68,
     "model": "Tripp Lite 10ft Locking NEMA L6-30P to IEC C19 30A Power Cord (Black)",
     "name": "Tripp Lite 10ft Locking NEMA L6-30P to IEC C19 30A Power Cord (Black)",
     "vendor": "Tripp Lite",
@@ -6131,7 +6201,7 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "NEMA L6-30P",
     "outputConnector": "IEC C19",
     "lengthFt": 10,
-    "lengthMeters": 3,
+    "lengthMeters": 3.05,
     "color": "Black",
     "colorHex": "#1e293b",
     "gauge": "10 AWG",
@@ -6146,13 +6216,14 @@ const UPS_PDU_DATABASE = [
       "Heavy 10 AWG copper conductors support up to 30A continuous load",
       "IEC C19 connector for blade chassis and large SAN controllers",
       "UL and cUL certified"
-    ]
+    ],
+    "wireGauge": "10 AWG"
   },
   {
     "id": "eaton-network-m2",
     "sku": "NETWORK-M2",
     "depthInches": 5.2,
-    "weightLbs": 0.35,
+    "weightLbs": 0.2,
     "model": "Eaton Gigabit Network Card (Network-M2)",
     "name": "Eaton Gigabit Network Card (Network-M2) for 5PX/9PX/ePDU",
     "vendor": "Eaton",
@@ -6162,7 +6233,7 @@ const UPS_PDU_DATABASE = [
     "mounting": "UPS / ePDU Mini-Slot",
     "msrp": 349,
     "baseWatts": 3,
-    "description": "Gigabit network management card for Eaton 5PX G2, 9PX, 9PXM UPS and ePDU G3 systems. First in industry certified to UL 2900-1 and IEC 62443-4-2 cybersecurity standards with dual RJ-45 GbE ports and environmental probe support.",
+    "description": "UL 2900-1 and IEC 62443-4-2 cybersecurity-certified Gigabit Ethernet (10/100/1000Base-T RJ45) network management card for Eaton 5PX G2, 9PX, and 9PXM UPS systems with environmental probe and automated VM migration support.",
     "keyFeatures": [
       "10/100/1000Base-T Gigabit Ethernet uplink speed",
       "UL 2900-1 and IEC 62443-4-2 cybersecurity certified firmware",
@@ -6187,8 +6258,8 @@ const UPS_PDU_DATABASE = [
   {
     "id": "tripplite-webcardlxe",
     "sku": "WEBCARDLXE",
-    "depthInches": 5.2,
-    "weightLbs": 0.35,
+    "depthInches": 4.7,
+    "weightLbs": 0.2,
     "model": "Tripp Lite HTML5 LX Platform Web Management Accessory Card",
     "name": "Tripp Lite HTML5 LX Platform Web Management Card",
     "vendor": "Tripp Lite",
@@ -6200,11 +6271,10 @@ const UPS_PDU_DATABASE = [
     "baseWatts": 3,
     "description": "HTML5 Web/SNMP network management card for compatible Tripp Lite SmartPro and SmartOnline UPS systems and controllable PDUs. Provides full remote control and monitoring without Java browser plug-ins.",
     "keyFeatures": [
-      "10/100 Mbps auto-sensing network interface",
-      "Modern HTML5 web interface (no Java runtime required)",
-      "SNMP v1/v2c/v3, IPv6, HTTP, HTTPS, SSH, Telnet, Syslog protocols",
-      "Supports automated mass configuration and firmware upgrades",
-      "RJ-45 serial/environmental port supports Tripp Lite E2MT sensor module"
+      "10/100/1000 Mbps Gigabit Ethernet RJ45 network interface",
+      "Java-free HTML5 responsive HTTPS web interface",
+      "SNMP v1/v2c/v3, HTTPS, SSH, SMTP, Syslog, and Modbus-TCP protocols",
+      "USB Type-A accessory port supports Tripp Lite E2MT EnviroSense2 sensor module"
     ],
     "compatibleWith": [
       "SMART1000RM2UN",
@@ -6222,8 +6292,8 @@ const UPS_PDU_DATABASE = [
   {
     "id": "apc-ap9641",
     "sku": "AP9641",
-    "depthInches": 4.8,
-    "weightLbs": 0.38,
+    "depthInches": 4.5,
+    "weightLbs": 0.2,
     "model": "APC UPS Network Management Card 3 (NMC3) with Environmental Monitoring",
     "name": "APC UPS Network Management Card 3 (NMC3) with Environmental Monitoring",
     "vendor": "APC",
@@ -6254,8 +6324,8 @@ const UPS_PDU_DATABASE = [
   {
     "id": "eaton-empdt1h1c2",
     "sku": "EMPDT1H1C2",
-    "depthInches": 2.3,
-    "weightLbs": 0.22,
+    "depthInches": 3.2,
+    "weightLbs": 0.2,
     "model": "Eaton Environmental Monitoring Probe Gen 2 (EMP Gen 2)",
     "name": "Eaton Environmental Monitoring Probe Gen 2 (Temp/Humidity/Contacts)",
     "vendor": "Eaton",
@@ -6267,11 +6337,10 @@ const UPS_PDU_DATABASE = [
     "baseWatts": 1,
     "description": "Gen 2 environmental probe for Eaton Network-M2 card and ePDU G3. Measures temperature and humidity with dual dry-contact inputs for security door switches, smoke detectors, or water leak sensors. Up to 3 probes can be daisy-chained.",
     "keyFeatures": [
-      "Temperature measurement range: 0°C to 70°C (±0.5°C accuracy)",
+      "Temperature measurement range: -10°C to +70°C (14°F to 158°F) ±0.5°C accuracy",
       "Relative humidity measurement range: 10% to 90% RH (±2.0% accuracy)",
-      "2 Dry-Contact inputs for rack door switches or leak detection ropes",
-      "Daisy-chain up to 3 EMP probes on a single Network-M2 card",
-      "Automatic policy execution in IPM 2.0 (VM migration on overheat)"
+      "2 Dry-Contact inputs for rack door reed switches or water leak sensors",
+      "Daisy-chain up to 3 EMP Gen 2 probes on a single Network-M2 card (up to 50m via Cat5e)"
     ],
     "compatibleWith": [
       "NETWORK-M2",
@@ -6288,8 +6357,8 @@ const UPS_PDU_DATABASE = [
   {
     "id": "tripplite-e2mt",
     "sku": "E2MT",
-    "depthInches": 2.5,
-    "weightLbs": 0.25,
+    "depthInches": 3,
+    "weightLbs": 0.2,
     "model": "Tripp Lite EnviroSense2 (E2) Environmental Sensor Module",
     "name": "Tripp Lite EnviroSense2 (E2) Sensor (Temp/Humidity/Dry Contacts)",
     "vendor": "Tripp Lite",
@@ -6299,13 +6368,11 @@ const UPS_PDU_DATABASE = [
     "mounting": "Rack / Magnetic / Adhesive",
     "msrp": 189,
     "baseWatts": 1,
-    "description": "EnviroSense2 (E2) environmental sensor module for Tripp Lite LX Platform network cards and PDUs. Monitors ambient rack temperature and relative humidity with two digital dry-contact input channels.",
+    "description": "EnviroSense2 (E2) environmental sensor module connecting via USB Type-A to Tripp Lite WEBCARDLXE and LX Platform PDUs. Monitors rack temperature (0°C to 65°C), humidity (10% to 90% RH), and dry-contact closure input.",
     "keyFeatures": [
-      "Ambient temperature monitoring from 0°C to 65°C (32°F to 149°F)",
-      "Relative humidity sensing from 0% to 95% non-condensing",
-      "2 Digital contact closure inputs for rack intrusion sensors or water detectors",
-      "Plug-and-play RJ-45 connection to WEBCARDLXE or LX Platform PDU",
-      "Configurable high/low alarm thresholds with email alert notification"
+      "Ambient temperature monitoring from 0°C to 65°C (±1°C) and humidity 10% to 90% RH (±3%)",
+      "1x Dry-contact terminal block input for rack door switch or water leak sensor",
+      "Direct USB Type-A connection to WEBCARDLXE or LX Platform PDU with daisy-chain support"
     ],
     "compatibleWith": [
       "WEBCARDLXE",
@@ -6320,8 +6387,8 @@ const UPS_PDU_DATABASE = [
   {
     "id": "apc-ap9335th",
     "sku": "AP9335TH",
-    "depthInches": 2,
-    "weightLbs": 0.3,
+    "depthInches": 3.9,
+    "weightLbs": 0.4,
     "model": "APC Temperature and Humidity Sensor Probe",
     "name": "APC Temperature and Humidity Sensor Probe (13ft Cable)",
     "vendor": "APC",
@@ -6351,17 +6418,17 @@ const UPS_PDU_DATABASE = [
     "sku": "MBP3000",
     "weightLbs": 12,
     "depthInches": 5.5,
-    "receptacles": "6x NEMA 5-20R, 1x NEMA L5-30R",
+    "receptacles": "4x NEMA 5-20R, 1x NEMA L5-30R",
     "model": "Eaton 3000VA Maintenance Bypass PDU (120V 30A L5-30P)",
-    "name": "Eaton MBP3000 3000VA Maintenance Bypass PDU (2U / Rear-Mount)",
+    "name": "Eaton MBP3000 3000VA Maintenance Bypass PDU (3U / Rear-UPS Mount)",
     "vendor": "Eaton",
     "category": "pdus",
     "type": "pdu",
     "isEbp": false,
     "isPdu": true,
     "role": "Maintenance Bypass PDU",
-    "mounting": "Rack (2U) / Wall / Rear-UPS Mount",
-    "rackUnits": 2,
+    "mounting": "Rack (3U) / Wall / Rear-UPS Mount",
+    "rackUnits": 3,
     "msrp": 549,
     "powerWatts": 2880,
     "maxCapacityWatts": 2880,
@@ -6372,19 +6439,18 @@ const UPS_PDU_DATABASE = [
     "inputConnector": "L5-30P",
     "description": "Maintenance bypass PDU for Eaton 5PX and 9PX 3000VA UPS systems. Allows complete hot-swap replacement or servicing of the UPS without interrupting power to connected network servers and switches.",
     "keyFeatures": [
-      "2.88kW Capacity (120V 30A NEMA L5-30P input)",
-      "7 Outlets: 6x NEMA 5-20R + 1x NEMA L5-30R twist-lock",
-      "Make-before-break manual rotary transfer switch ensures zero downtime",
-      "Flexible mounting: 2U 19\" rackmount, wallmount, or direct rear-UPS piggyback",
-      "Dedicated UPS input and UPS output cords included for quick installation"
+      "2.88kW Continuous Capacity (120V 30A NEMA L5-30P twist-lock input)",
+      "5 Outlets: 4x NEMA 5-20R + 1x NEMA L5-30R twist-lock",
+      "Make-before-break rotary bypass switch enables zero-downtime UPS replacement",
+      "Mounts in 3U 19\" rack space or directly to rear of Eaton 5PX/9PX 3000VA UPS"
     ],
-    "outletsCount": 7,
-    "portCount": 7,
+    "outletsCount": 5,
+    "portCount": 5,
     "plugType": "NEMA L5-30P Locking (120V 30A)",
     "receptacleBreakdown": [
       {
         "type": "NEMA 5-20R",
-        "count": 6
+        "count": 4
       },
       {
         "type": "NEMA L5-30R",
@@ -6398,7 +6464,8 @@ const UPS_PDU_DATABASE = [
       "9PX3000RT"
     ],
     "datasheetPath": "Datasheets/Infrastructure/Eaton/Eaton MBP3000 - Tech Specs.pdf",
-    "image": "assets/images/products/eaton_mbp3000.webp"
+    "image": "assets/images/products/eaton_mbp3000.webp",
+    "acOutletsCount": 5
   },
   {
     "id": "tripplite-pdub15",
@@ -6406,7 +6473,7 @@ const UPS_PDU_DATABASE = [
     "weightLbs": 7,
     "depthInches": 6.5,
     "model": "Tripp Lite 1.44kW Single-Phase 120V Basic Maintenance Bypass PDU",
-    "name": "Tripp Lite PDUB15 1.44kW Maintenance Bypass PDU (5-15P, 6x 5-15R)",
+    "name": "Tripp Lite PDUB15 1.44kW Hot-Swap Maintenance Bypass PDU (2U, 8x 5-15R)",
     "vendor": "Tripp Lite",
     "category": "pdus",
     "type": "pdu",
@@ -6422,23 +6489,22 @@ const UPS_PDU_DATABASE = [
     "inputVoltage": 120,
     "outputVoltage": 120,
     "inputCircuitAmps": 15,
-    "inputConnector": "5-15P",
-    "receptacles": "6x NEMA 5-15R",
-    "description": "1.44kW 120V maintenance bypass PDU enabling hot-swap replacement of 1000VA to 1500VA UPS systems without downtime. Features make-before-break manual bypass switch and 6x 5-15R outlets.",
+    "inputConnector": "Dual 5-15P",
+    "receptacles": "8x NEMA 5-15R",
+    "description": "2U 1.44kW 120V 15A hot-swap maintenance bypass PDU enabling zero-downtime servicing or replacement of 1000VA–1500VA UPS systems across 8x NEMA 5-15R outlets.",
     "keyFeatures": [
-      "1.44kW Capacity (120V 15A NEMA 5-15P input cord)",
-      "6 Outlets: 6x NEMA 5-15R receptacles",
-      "Make-before-break rotary switch routes utility power directly to equipment during UPS servicing",
-      "Mounts in 2U rack space or bolts directly to rear of compatible Tripp Lite UPS",
-      "Includes color-coded connection cables for utility input and UPS loop"
+      "1.44kW Continuous Capacity (120V 15A dual NEMA 5-15P UPS + Utility input cords)",
+      "8x NEMA 5-15R output receptacles",
+      "Make-before-break manual rotary switch transfers connected loads without interruption",
+      "2U 19-inch rackmount all-steel chassis (6.5\" depth, 7.0 lbs)"
     ],
-    "outletsCount": 6,
-    "portCount": 6,
-    "plugType": "NEMA 5-15P (120V 15A)",
+    "outletsCount": 8,
+    "portCount": 8,
+    "plugType": "Dual NEMA 5-15P (UPS + Utility Inputs)",
     "receptacleBreakdown": [
       {
         "type": "NEMA 5-15R",
-        "count": 6
+        "count": 8
       }
     ],
     "isNetworked": false,
@@ -6451,7 +6517,8 @@ const UPS_PDU_DATABASE = [
       "9PX1500RT"
     ],
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite PDUB15 - Tech Specs.pdf",
-    "image": "assets/images/products/tripplite_pdub15.webp"
+    "image": "assets/images/products/tripplite_pdub15.webp",
+    "acOutletsCount": 8
   },
   {
     "id": "tripplite-pdub20",
@@ -6459,7 +6526,7 @@ const UPS_PDU_DATABASE = [
     "weightLbs": 7.5,
     "depthInches": 6.5,
     "model": "Tripp Lite 1.9kW Single-Phase 120V Basic Maintenance Bypass PDU",
-    "name": "Tripp Lite PDUB20 1.9kW Maintenance Bypass PDU (5-20P/L5-20P, 8x 5-20R)",
+    "name": "Tripp Lite PDUB20 1.92kW Hot-Swap Maintenance Bypass PDU (2U, 8x 5-15/20R)",
     "vendor": "Tripp Lite",
     "category": "pdus",
     "type": "pdu",
@@ -6475,8 +6542,8 @@ const UPS_PDU_DATABASE = [
     "inputVoltage": 120,
     "outputVoltage": 120,
     "inputCircuitAmps": 20,
-    "inputConnector": "5-20P / L5-20P",
-    "receptacles": "8x NEMA 5-20R",
+    "inputConnector": "Dual 5-20P",
+    "receptacles": "8x NEMA 5-15/20R",
     "description": "1.9kW 120V maintenance bypass PDU enabling zero-downtime maintenance and replacement of 2200VA UPS systems. Features dual input cord options (5-20P and L5-20P) and 8x 5-20R outlets.",
     "keyFeatures": [
       "1.92kW Capacity (120V 20A NEMA 5-20P straight-blade or L5-20P locking plug)",
@@ -6487,10 +6554,10 @@ const UPS_PDU_DATABASE = [
     ],
     "outletsCount": 8,
     "portCount": 8,
-    "plugType": "NEMA 5-20P / L5-20P (120V 20A)",
+    "plugType": "Dual NEMA 5-20P (UPS + Utility Inputs)",
     "receptacleBreakdown": [
       {
-        "type": "NEMA 5-20R",
+        "type": "NEMA 5-15/20R",
         "count": 8
       }
     ],
@@ -6504,7 +6571,8 @@ const UPS_PDU_DATABASE = [
       "9PX2000RT"
     ],
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite PDUB20 - Tech Specs.pdf",
-    "image": "assets/images/products/tripplite_pdub20.webp"
+    "image": "assets/images/products/tripplite_pdub20.webp",
+    "acOutletsCount": 8
   },
   {
     "id": "eaton-ipm-optimize-1y",
@@ -6603,7 +6671,7 @@ const UPS_PDU_DATABASE = [
   {
     "id": "amg-2001",
     "sku": "AMG2001",
-    "depthInches": 2.4,
+    "depthInches": 2.83,
     "weightLbs": 0.4,
     "model": "AMG 2001 15VDC 15W Plug-In Mains Power Supply",
     "name": "AMG 2001 15VDC 15W Commercial Mains Power Supply",
@@ -6625,7 +6693,7 @@ const UPS_PDU_DATABASE = [
   {
     "id": "amg-2002",
     "sku": "AMG2002",
-    "depthInches": 2.4,
+    "depthInches": 3.74,
     "weightLbs": 0.5,
     "model": "AMG 2002 15VDC 30W Plug-In Mains Power Supply",
     "name": "AMG 2002 15VDC 30W Commercial Mains Power Supply",
@@ -6647,14 +6715,14 @@ const UPS_PDU_DATABASE = [
   {
     "id": "amg-2003a",
     "sku": "AMG2003A",
-    "depthInches": 3.8,
+    "depthInches": 3.86,
     "weightLbs": 0.55,
     "model": "AMG 2003A 15VDC 30W Industrial Power Supply (-20°C to +70°C)",
     "name": "AMG 2003A 15VDC 30W Hardened Power Supply",
     "vendor": "AMG",
     "category": "power_supply",
     "type": "power_supply",
-    "mounting": "DIN-Rail / Surface",
+    "mounting": "Inline / Surface",
     "msrp": 85,
     "baseWatts": 0,
     "powerWatts": 30,
@@ -6669,21 +6737,21 @@ const UPS_PDU_DATABASE = [
   {
     "id": "amg-2004a",
     "sku": "AMG2004A",
-    "depthInches": 3.9,
-    "weightLbs": 0.6,
-    "model": "AMG 2004A 12-24VDC Industrial DIN-Rail Power Supply",
-    "name": "AMG 2004A Industrial DIN-Rail DC Power Supply for AMG9000 Series",
+    "depthInches": 3.94,
+    "weightLbs": 0.44,
+    "model": "AMG 2004A 12-15VDC 48W Industrial DIN-Rail Power Supply",
+    "name": "AMG 2004A 48W (12-15VDC) Industrial DIN-Rail DC Power Supply",
     "vendor": "AMG",
     "category": "power_supply",
     "type": "power_supply",
     "mounting": "DIN-Rail",
     "msrp": 95,
     "baseWatts": 0,
-    "powerWatts": 30,
-    "description": "Industrial DIN-rail power supply with 3000V isolation for AMG9000 non-PoE industrial switches.",
+    "powerWatts": 48,
+    "description": "Industrial 48W 12-15VDC (trim 11.4–15.6VDC) DIN-rail AC/DC power supply (-25°C to +71°C) with 3000VAC input/output isolation for non-PoE AMG industrial Ethernet switches and media converters.",
     "keyFeatures": [
-      "3000VAC isolation voltage",
-      "DIN-rail mountable for AMG9HM2P/9HMU switches"
+      "48W regulated 12-15VDC output (85-264VAC / 120-375VDC universal input)",
+      "3000VAC isolation voltage; -25°C to +71°C DIN-rail operation (200g / 0.44 lbs)"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG2004A Datasheet D24343-01.pdf",
     "image": "assets/images/products/amgpsu_i12_p24a.webp"
@@ -6691,7 +6759,7 @@ const UPS_PDU_DATABASE = [
   {
     "id": "amg-2012",
     "sku": "AMG2012",
-    "depthInches": 4.5,
+    "depthInches": 4.38,
     "weightLbs": 1.8,
     "model": "AMG 2012 48-56VDC 240W Industrial DIN-Rail PoE Power Supply",
     "name": "AMG 2012 240W (48-56VDC) Industrial DIN-Rail PoE Power Supply",
@@ -6713,7 +6781,7 @@ const UPS_PDU_DATABASE = [
   {
     "id": "amg-2013",
     "sku": "AMG2013",
-    "depthInches": 5,
+    "depthInches": 4.57,
     "weightLbs": 2.6,
     "model": "AMG 2013 48-56VDC 480W Industrial DIN-Rail PoE++ Power Supply",
     "name": "AMG 2013 480W (48-56VDC) Industrial DIN-Rail High-Power PoE++ PSU",
@@ -6735,10 +6803,10 @@ const UPS_PDU_DATABASE = [
   {
     "id": "amg-2016",
     "sku": "AMG2016",
-    "depthInches": 4,
+    "depthInches": 4.53,
     "weightLbs": 0.85,
-    "model": "AMG 2016 48-56VDC 60W Industrial DIN-Rail PoE Power Supply",
-    "name": "AMG 2016 60W (48-56VDC) Industrial DIN-Rail PoE Power Supply",
+    "model": "AMG 2016 48-55VDC 60W Industrial DIN-Rail PoE Power Supply",
+    "name": "AMG 2016 60W (48-55VDC) Industrial DIN-Rail PoE Power Supply",
     "vendor": "AMG",
     "category": "power_supply",
     "type": "power_supply",
@@ -6748,8 +6816,8 @@ const UPS_PDU_DATABASE = [
     "powerWatts": 60,
     "description": "Compact 60W 48-56VDC (1.25A) industrial DIN-rail power supply for AMG PoE switches and media converters.",
     "keyFeatures": [
-      "60W 48-56VDC output",
-      "3000VAC input/output isolation"
+      "60W 48-55VDC Class 2 output (85-264VAC universal input)",
+      "3000VAC input/output isolation (-40°C to +71°C DIN-rail)"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG2016 Datasheet D24242-03.pdf",
     "image": "assets/images/products/amgpsu_i48_p60.webp"
@@ -6757,10 +6825,10 @@ const UPS_PDU_DATABASE = [
   {
     "id": "amg-2019",
     "sku": "AMG2019",
-    "depthInches": 4.5,
+    "depthInches": 4.57,
     "weightLbs": 1.3,
-    "model": "AMG 2019 48-56VDC 120W Industrial DIN-Rail PoE Power Supply",
-    "name": "AMG 2019 120W (48-56VDC) Industrial DIN-Rail PoE Power Supply",
+    "model": "AMG 2019 45-55VDC 120W Industrial DIN-Rail PoE Power Supply",
+    "name": "AMG 2019 120W (45-55VDC) Industrial DIN-Rail PoE Power Supply",
     "vendor": "AMG",
     "category": "power_supply",
     "type": "power_supply",
@@ -6770,8 +6838,8 @@ const UPS_PDU_DATABASE = [
     "powerWatts": 120,
     "description": "Industrial 120W 48-56VDC (2.5A) DIN-rail power supply for AMG9050G-HP and AMG9HM2P/9HMU PoE switches.",
     "keyFeatures": [
-      "120W 48-56VDC output",
-      "90-264VAC / 210-375VDC universal input"
+      "120W 45-55VDC Class 2 output (-35°C to +71°C DIN-rail)",
+      "90-264VAC / 210-375VDC universal input w/ 3000VAC isolation"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG2019 Datasheet D24243-03.pdf",
     "image": "assets/images/products/amgpsu_i48_p120.webp"
@@ -6779,24 +6847,24 @@ const UPS_PDU_DATABASE = [
   {
     "id": "amg-2023",
     "sku": "AMG2023",
-    "depthInches": 4,
+    "depthInches": 4.53,
     "weightLbs": 0.75,
-    "model": "AMG 2023 Industrial DIN-Rail DC Power Supply",
-    "name": "AMG 2023 Industrial DIN-Rail Power Supply (-25°C to +71°C)",
+    "model": "AMG 2023 48-55VDC 30W Industrial DIN-Rail PoE Power Supply",
+    "name": "AMG 2023 30W (48-55VDC) Industrial DIN-Rail PoE Power Supply (-40°C to +71°C)",
     "vendor": "AMG",
     "category": "power_supply",
     "type": "power_supply",
     "mounting": "DIN-Rail",
     "msrp": 115,
     "baseWatts": 0,
-    "powerWatts": 45,
-    "description": "Industrial DIN-rail power supply with 3000VAC isolation for AMG transmission and switching equipment.",
+    "powerWatts": 30,
+    "description": "Compact 30W 48-55VDC Class 2 industrial DIN-rail power supply (-40°C to +71°C) with 3000VAC isolation for AMG industrial PoE/PoE+ media converters and compact switches.",
     "keyFeatures": [
-      "3000VAC isolation",
-      "-25°C to +71°C operating temperature"
+      "30W 48-55VDC Class 2 regulated PoE output (85-264VAC / 90-375VDC universal input)",
+      "3000VAC isolation; -40°C to +71°C wide-temperature DIN-rail operation"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG2023 Datasheet D24314-02.pdf",
-    "image": "assets/images/products/amgpsu_i12_p24a.webp"
+    "image": "assets/images/products/amgpsu_i48_p60.webp"
   }
 ];
 

@@ -275,7 +275,8 @@ const UNIFI_SWITCHES = [
     "isDinMounted": false,
     "acousticNoiseDb": 35,
     "operatingTempMinC": -5,
-    "operatingTempMaxC": 40
+    "operatingTempMaxC": 40,
+    "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Hi-Capacity Aggregation - Tech Specs.pdf"
   },
   {
     "id": "unifi-usw-agg",
@@ -441,10 +442,12 @@ const UNIFI_SWITCHES = [
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
-      "802.3bt"
+      "802.3bt",
+      "802.3bt-Type3",
+      "802.3bt-Type4"
     ],
     "baseWatts": 250,
-    "maxPowerWatts": 2000,
+    "maxPowerWatts": 2400,
     "heatBtuPerHour": 785,
     "rackUnits": 1,
     "weightLbs": 21.1,
@@ -467,7 +470,7 @@ const UNIFI_SWITCHES = [
       "UACC-Fan-4020"
     ],
     "keyFeatures": [
-      "16x 2.5GbE + 32x 10GbE PoE+++ (90W) ports with Etherlighting\u2122",
+      "16x 2.5GbE + 32x 10GbE PoE+++ (90W) ports with Etherlighting™",
       "4x 25G SFP28 optical uplinks",
       "Modular hot-swappable dual 1,200W power supplies (1,750W PoE @ 120V / 2,150W @ 240V)",
       "Layer 3 routing & campus access control features"
@@ -489,7 +492,8 @@ const UNIFI_SWITCHES = [
     "isDinMounted": false,
     "acousticNoiseDb": 35,
     "operatingTempMinC": -5,
-    "operatingTempMaxC": 40
+    "operatingTempMaxC": 40,
+    "poeStandard": "802.3bt"
   },
   {
     "id": "unifi-ecs-48s-poe",
@@ -522,10 +526,12 @@ const UNIFI_SWITCHES = [
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
-      "802.3bt"
+      "802.3bt",
+      "802.3bt-Type3",
+      "802.3bt-Type4"
     ],
     "baseWatts": 250,
-    "maxPowerWatts": 2000,
+    "maxPowerWatts": 2400,
     "heatBtuPerHour": 853,
     "rackUnits": 1,
     "weightLbs": 21.1,
@@ -569,7 +575,8 @@ const UNIFI_SWITCHES = [
     "isDinMounted": false,
     "acousticNoiseDb": 35,
     "operatingTempMinC": -5,
-    "operatingTempMaxC": 40
+    "operatingTempMaxC": 40,
+    "poeStandard": "802.3bt"
   },
   {
     "id": "unifi-ecs-48s",
@@ -673,7 +680,9 @@ const UNIFI_SWITCHES = [
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
-      "802.3bt"
+      "802.3bt",
+      "802.3bt-Type3",
+      "802.3bt-Type4"
     ],
     "baseWatts": 150,
     "maxPowerWatts": 1200,
@@ -701,7 +710,7 @@ const UNIFI_SWITCHES = [
     "keyFeatures": [
       "8x 2.5GbE + 16x 10GbE PoE+++ ports + 2x 25G SFP28 optical uplinks",
       "Hot-swap redundant power module architecture (1,050W shared w/ 2x 600W PSUs)",
-      "Layer 3 routing & Etherlighting\u2122"
+      "Layer 3 routing & Etherlighting™"
     ],
     "vendor": "UniFi",
     "mgmtTypes": [
@@ -720,7 +729,8 @@ const UNIFI_SWITCHES = [
     "isDinMounted": false,
     "acousticNoiseDb": 35,
     "operatingTempMinC": -5,
-    "operatingTempMaxC": 40
+    "operatingTempMaxC": 40,
+    "poeStandard": "802.3bt"
   },
   {
     "id": "unifi-ecs-24s-poe",
@@ -753,7 +763,9 @@ const UNIFI_SWITCHES = [
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
-      "802.3bt"
+      "802.3bt",
+      "802.3bt-Type3",
+      "802.3bt-Type4"
     ],
     "baseWatts": 150,
     "maxPowerWatts": 1200,
@@ -800,7 +812,8 @@ const UNIFI_SWITCHES = [
     "isDinMounted": false,
     "acousticNoiseDb": 35,
     "operatingTempMinC": -5,
-    "operatingTempMaxC": 40
+    "operatingTempMaxC": 40,
+    "poeStandard": "802.3bt"
   },
   {
     "id": "unifi-ecs-24s",
@@ -900,7 +913,9 @@ const UNIFI_SWITCHES = [
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
-      "802.3bt"
+      "802.3bt",
+      "802.3bt-Type3",
+      "802.3bt-Type4"
     ],
     "baseWatts": 200,
     "maxPowerWatts": 1172,
@@ -925,7 +940,7 @@ const UNIFI_SWITCHES = [
       "USP-Cable"
     ],
     "keyFeatures": [
-      "16x 2.5GbE + 32x 10GbE RJ45 PoE+++ (90W) ports with Etherlighting\u2122",
+      "16x 2.5GbE + 32x 10GbE RJ45 PoE+++ (90W) ports with Etherlighting™",
       "4x 25G SFP28 high-bandwidth optical uplinks",
       "972W (120V) / 1,080W (240V) total PoE availability for ultra-dense deployments",
       "Layer 3 routing, SmartPower RPS backup & 1.3\" color touchscreen LCM"
@@ -947,7 +962,8 @@ const UNIFI_SWITCHES = [
     "isDinMounted": false,
     "acousticNoiseDb": 35,
     "operatingTempMinC": -5,
-    "operatingTempMaxC": 40
+    "operatingTempMaxC": 40,
+    "poeStandard": "802.3bt"
   },
   {
     "id": "unifi-usw-pro-xg-48",
@@ -1041,7 +1057,9 @@ const UNIFI_SWITCHES = [
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
-      "802.3bt"
+      "802.3bt",
+      "802.3bt-Type3",
+      "802.3bt-Type4"
     ],
     "baseWatts": 150,
     "maxPowerWatts": 870,
@@ -1066,7 +1084,7 @@ const UNIFI_SWITCHES = [
       "USP-Cable"
     ],
     "keyFeatures": [
-      "8x 2.5GbE + 16x 10GbE PoE+++ (90W) ports with Etherlighting\u2122",
+      "8x 2.5GbE + 16x 10GbE PoE+++ (90W) ports with Etherlighting™",
       "2x 25G SFP28 uplinks for ultra-low latency backbone links",
       "Layer 3 switching & SmartPower RPS DC input",
       "720W power budget for high-speed multi-sensor camera arrays"
@@ -1088,7 +1106,8 @@ const UNIFI_SWITCHES = [
     "isDinMounted": false,
     "acousticNoiseDb": 35,
     "operatingTempMinC": -5,
-    "operatingTempMaxC": 40
+    "operatingTempMaxC": 40,
+    "poeStandard": "802.3bt"
   },
   {
     "id": "unifi-usw-pro-xg-24",
@@ -1181,7 +1200,9 @@ const UNIFI_SWITCHES = [
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
-      "802.3bt"
+      "802.3bt",
+      "802.3bt-Type3",
+      "802.3bt-Type4"
     ],
     "baseWatts": 65,
     "maxPowerWatts": 520,
@@ -1227,7 +1248,8 @@ const UNIFI_SWITCHES = [
     "isDinMounted": false,
     "acousticNoiseDb": 35,
     "operatingTempMinC": -5,
-    "operatingTempMaxC": 40
+    "operatingTempMaxC": 40,
+    "poeStandard": "802.3bt"
   },
   {
     "id": "unifi-usw-pro-xg-8-poe",
@@ -1251,17 +1273,18 @@ const UNIFI_SWITCHES = [
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
-      "802.3bt"
+      "802.3bt",
+      "802.3bt-Type3"
     ],
     "baseWatts": 61,
     "maxPowerWatts": 210,
     "heatBtuPerHour": 119,
-    "rackUnits": 1,
+    "rackUnits": 0,
     "weightLbs": 3.5,
     "depthInches": 6.84,
     "shallowDepth": true,
     "fanless": false,
-    "mounting": "19\" Rackmount (1U Shallow) / Desktop",
+    "mounting": "Desktop / Wall Mount",
     "stacking": false,
     "dualPsu": false,
     "msrp": 699,
@@ -1292,10 +1315,11 @@ const UNIFI_SWITCHES = [
     "isDinMounted": false,
     "acousticNoiseDb": 35,
     "operatingTempMinC": -5,
-    "operatingTempMaxC": 40,
+    "operatingTempMaxC": 45,
     "compatibleAccessories": [
       "UACC-Adapter-AC-210W"
-    ]
+    ],
+    "poeStandard": "802.3bt"
   },
   {
     "id": "unifi-usw-pro-max-48-poe",
@@ -1321,7 +1345,8 @@ const UNIFI_SWITCHES = [
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
-      "802.3bt"
+      "802.3bt",
+      "802.3bt-Type3"
     ],
     "baseWatts": 100,
     "maxPowerWatts": 820,
@@ -1347,7 +1372,7 @@ const UNIFI_SWITCHES = [
       "USP-Cable"
     ],
     "keyFeatures": [
-      "16x 2.5GbE + 32x Gigabit PoE+/PoE++ ports with Etherlighting\u2122",
+      "16x 2.5GbE + 32x Gigabit PoE+/PoE++ ports with Etherlighting™",
       "4x 10G SFP+ optical uplinks",
       "720W total PoE availability & Layer 3 routing",
       "Redundant DC backup input via USP-RPS"
@@ -1369,7 +1394,8 @@ const UNIFI_SWITCHES = [
     "isDinMounted": false,
     "acousticNoiseDb": 35,
     "operatingTempMinC": -5,
-    "operatingTempMaxC": 40
+    "operatingTempMaxC": 40,
+    "poeStandard": "802.3bt"
   },
   {
     "id": "unifi-usw-pro-max-48",
@@ -1463,7 +1489,8 @@ const UNIFI_SWITCHES = [
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
-      "802.3bt"
+      "802.3bt",
+      "802.3bt-Type3"
     ],
     "baseWatts": 50,
     "maxPowerWatts": 450,
@@ -1489,7 +1516,7 @@ const UNIFI_SWITCHES = [
       "USP-Cable"
     ],
     "keyFeatures": [
-      "8x 2.5GbE PoE++ ports + 16x Gigabit (8 PoE++, 8 PoE+) ports with Etherlighting\u2122",
+      "8x 2.5GbE PoE++ ports + 16x Gigabit (8 PoE++, 8 PoE+) ports with Etherlighting™",
       "2x 10G SFP+ optical uplinks & 400W PoE power budget",
       "Layer 3 routing & 1.3\" color touchscreen",
       "USP-RPS DC backup input"
@@ -1511,7 +1538,8 @@ const UNIFI_SWITCHES = [
     "isDinMounted": false,
     "acousticNoiseDb": 35,
     "operatingTempMinC": -5,
-    "operatingTempMaxC": 40
+    "operatingTempMaxC": 40,
+    "poeStandard": "802.3bt"
   },
   {
     "id": "unifi-usw-pro-max-24",
@@ -1605,7 +1633,8 @@ const UNIFI_SWITCHES = [
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
-      "802.3bt"
+      "802.3bt",
+      "802.3bt-Type3"
     ],
     "baseWatts": 25,
     "maxPowerWatts": 210,
@@ -1629,7 +1658,7 @@ const UNIFI_SWITCHES = [
       "UACC-Pro-Max-16-RM"
     ],
     "keyFeatures": [
-      "4x 2.5GbE PoE++ + 12x 1GbE PoE+ ports with Etherlighting\u2122",
+      "4x 2.5GbE PoE++ + 12x 1GbE PoE+ ports with Etherlighting™",
       "2x 10G SFP+ uplinks & 180W PoE power budget",
       "Fanless silent desktop/wall or 1U rackmount with rack ears"
     ],
@@ -1650,7 +1679,8 @@ const UNIFI_SWITCHES = [
     "isDinMounted": false,
     "acousticNoiseDb": 0,
     "operatingTempMinC": -5,
-    "operatingTempMaxC": 40
+    "operatingTempMaxC": 40,
+    "poeStandard": "802.3bt"
   },
   {
     "id": "unifi-usw-pro-max-16",
@@ -1742,7 +1772,8 @@ const UNIFI_SWITCHES = [
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
-      "802.3bt"
+      "802.3bt",
+      "802.3bt-Type3"
     ],
     "baseWatts": 60,
     "maxPowerWatts": 660,
@@ -1768,7 +1799,7 @@ const UNIFI_SWITCHES = [
       "USP-Cable"
     ],
     "keyFeatures": [
-      "22x 2.5GbE + 2x 10GbE high-density PoE++ ports with Etherlighting\u2122",
+      "22x 2.5GbE + 2x 10GbE high-density PoE++ ports with Etherlighting™",
       "4x 10G SFP+ optical uplinks",
       "600W total PoE budget & Layer 3 enterprise switching",
       "SmartPower RPS DC backup"
@@ -1790,7 +1821,8 @@ const UNIFI_SWITCHES = [
     "isDinMounted": false,
     "acousticNoiseDb": 35,
     "operatingTempMinC": -5,
-    "operatingTempMaxC": 40
+    "operatingTempMaxC": 40,
+    "poeStandard": "802.3bt"
   },
   {
     "id": "unifi-usw-pro-hd-24",
@@ -1882,7 +1914,8 @@ const UNIFI_SWITCHES = [
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
-      "802.3bt"
+      "802.3bt",
+      "802.3bt-Type3"
     ],
     "baseWatts": 60,
     "maxPowerWatts": 660,
@@ -1929,7 +1962,8 @@ const UNIFI_SWITCHES = [
     "isDinMounted": false,
     "acousticNoiseDb": 35,
     "operatingTempMinC": -5,
-    "operatingTempMaxC": 40
+    "operatingTempMaxC": 40,
+    "poeStandard": "802.3bt"
   },
   {
     "id": "unifi-usw-pro-48",
@@ -2019,7 +2053,8 @@ const UNIFI_SWITCHES = [
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
-      "802.3bt"
+      "802.3bt",
+      "802.3bt-Type3"
     ],
     "baseWatts": 50,
     "maxPowerWatts": 450,
@@ -2066,7 +2101,8 @@ const UNIFI_SWITCHES = [
     "isDinMounted": false,
     "acousticNoiseDb": 35,
     "operatingTempMinC": -5,
-    "operatingTempMaxC": 40
+    "operatingTempMaxC": 40,
+    "poeStandard": "802.3bt"
   },
   {
     "id": "unifi-usw-pro-24",
@@ -2132,7 +2168,7 @@ const UNIFI_SWITCHES = [
     "isDinMounted": false,
     "acousticNoiseDb": 0,
     "operatingTempMinC": -5,
-    "operatingTempMaxC": 40
+    "operatingTempMaxC": 45
   },
   {
     "id": "unifi-usw-pro-8-poe",
@@ -2156,17 +2192,18 @@ const UNIFI_SWITCHES = [
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
-      "802.3bt"
+      "802.3bt",
+      "802.3bt-Type3"
     ],
     "baseWatts": 30,
     "maxPowerWatts": 150,
     "heatBtuPerHour": 102.4,
-    "rackUnits": 1,
+    "rackUnits": 0,
     "weightLbs": 4.6,
     "depthInches": 9.8,
     "shallowDepth": true,
     "fanless": true,
-    "mounting": "19\" Rackmount (1U Shallow) / Desktop",
+    "mounting": "Desktop / Wall Mount",
     "stacking": false,
     "dualPsu": false,
     "msrp": 349,
@@ -2197,8 +2234,9 @@ const UNIFI_SWITCHES = [
     "isDinMounted": false,
     "acousticNoiseDb": 0,
     "operatingTempMinC": -5,
-    "operatingTempMaxC": 40,
-    "compatibleAccessories": []
+    "operatingTempMaxC": 45,
+    "compatibleAccessories": [],
+    "poeStandard": "802.3bt"
   },
   {
     "id": "unifi-usw-48-poe",
@@ -2263,7 +2301,8 @@ const UNIFI_SWITCHES = [
     "acousticNoiseDb": 35,
     "operatingTempMinC": -5,
     "operatingTempMaxC": 40,
-    "compatibleAccessories": []
+    "compatibleAccessories": [],
+    "poeStandard": "802.3at"
   },
   {
     "id": "unifi-usw-48",
@@ -2322,7 +2361,7 @@ const UNIFI_SWITCHES = [
     "poePassThrough": false,
     "isDinMounted": false,
     "acousticNoiseDb": 0,
-    "operatingTempMinC": -5,
+    "operatingTempMinC": -15,
     "operatingTempMaxC": 40,
     "compatibleAccessories": []
   },
@@ -2389,7 +2428,8 @@ const UNIFI_SWITCHES = [
     "acousticNoiseDb": 0,
     "operatingTempMinC": -5,
     "operatingTempMaxC": 40,
-    "compatibleAccessories": []
+    "compatibleAccessories": [],
+    "poeStandard": "802.3at"
   },
   {
     "id": "unifi-usw-24",
@@ -2449,7 +2489,7 @@ const UNIFI_SWITCHES = [
     "isDinMounted": false,
     "acousticNoiseDb": 0,
     "operatingTempMinC": -5,
-    "operatingTempMaxC": 40,
+    "operatingTempMaxC": 45,
     "compatibleAccessories": []
   },
   {
@@ -2514,7 +2554,8 @@ const UNIFI_SWITCHES = [
     "acousticNoiseDb": 0,
     "operatingTempMinC": -5,
     "operatingTempMaxC": 40,
-    "compatibleAccessories": []
+    "compatibleAccessories": [],
+    "poeStandard": "802.3at"
   },
   {
     "id": "unifi-usw-lite-16-poe",
@@ -2575,11 +2616,12 @@ const UNIFI_SWITCHES = [
     "poePassThrough": false,
     "isDinMounted": false,
     "acousticNoiseDb": 0,
-    "operatingTempMinC": -5,
+    "operatingTempMinC": -15,
     "operatingTempMaxC": 40,
     "compatibleAccessories": [
       "UACC-Switch-DIN"
-    ]
+    ],
+    "poeStandard": "802.3at"
   },
   {
     "id": "unifi-usw-lite-8-poe",
@@ -2640,11 +2682,12 @@ const UNIFI_SWITCHES = [
     "poePassThrough": false,
     "isDinMounted": false,
     "acousticNoiseDb": 0,
-    "operatingTempMinC": -5,
+    "operatingTempMinC": -15,
     "operatingTempMaxC": 40,
     "compatibleAccessories": [
       "UACC-Switch-DIN"
-    ]
+    ],
+    "poeStandard": "802.3at"
   },
   {
     "id": "unifi-usw-ultra-210w",
@@ -2673,10 +2716,10 @@ const UNIFI_SWITCHES = [
     "heatBtuPerHour": 31,
     "rackUnits": 0,
     "weightLbs": 0.71,
-    "depthInches": 3.0,
+    "depthInches": 3,
     "shallowDepth": true,
     "fanless": true,
-    "mounting": "Wall / DIN-Rail / Desktop",
+    "mounting": "Desktop / Wall / Magnetic (Optional DIN)",
     "stacking": false,
     "dualPsu": false,
     "msrp": 229,
@@ -2712,8 +2755,10 @@ const UNIFI_SWITCHES = [
     "poePassThrough": false,
     "isDinMounted": false,
     "acousticNoiseDb": 0,
-    "operatingTempMinC": -5,
-    "operatingTempMaxC": 45
+    "operatingTempMinC": -20,
+    "operatingTempMaxC": 60,
+    "poeStandard": "802.3at",
+    "poePowered": true
   },
   {
     "id": "unifi-usw-ultra-60w",
@@ -2742,10 +2787,10 @@ const UNIFI_SWITCHES = [
     "heatBtuPerHour": 31,
     "rackUnits": 0,
     "weightLbs": 0.71,
-    "depthInches": 3.0,
+    "depthInches": 3,
     "shallowDepth": true,
     "fanless": true,
-    "mounting": "Wall / DIN-Rail / Desktop",
+    "mounting": "Desktop / Wall / Magnetic (Optional DIN)",
     "stacking": false,
     "dualPsu": false,
     "msrp": 159,
@@ -2781,8 +2826,10 @@ const UNIFI_SWITCHES = [
     "poePassThrough": false,
     "isDinMounted": false,
     "acousticNoiseDb": 0,
-    "operatingTempMinC": -5,
-    "operatingTempMaxC": 45
+    "operatingTempMinC": -20,
+    "operatingTempMaxC": 45,
+    "poeStandard": "802.3at",
+    "poePowered": true
   },
   {
     "id": "unifi-usw-ultra",
@@ -2812,12 +2859,12 @@ const UNIFI_SWITCHES = [
     "heatBtuPerHour": 31,
     "rackUnits": 0,
     "weightLbs": 0.71,
-    "depthInches": 3.0,
+    "depthInches": 3,
     "shallowDepth": true,
     "fanless": true,
     "poePassThrough": true,
     "powerSource": "poe_switch",
-    "mounting": "Wall / DIN-Rail / Desktop",
+    "mounting": "Desktop / Wall / Magnetic (Optional DIN)",
     "stacking": false,
     "dualPsu": false,
     "msrp": 109,
@@ -2853,7 +2900,9 @@ const UNIFI_SWITCHES = [
     "isDinMounted": false,
     "acousticNoiseDb": 0,
     "operatingTempMinC": -30,
-    "operatingTempMaxC": 60
+    "operatingTempMaxC": 60,
+    "poeStandard": "802.3at",
+    "poePowered": true
   },
   {
     "id": "unifi-usw-flex-2-5g-8-poe",
@@ -2877,7 +2926,8 @@ const UNIFI_SWITCHES = [
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
-      "802.3bt"
+      "802.3bt",
+      "802.3bt-Type3"
     ],
     "baseWatts": 14,
     "maxPowerWatts": 210,
@@ -2924,7 +2974,9 @@ const UNIFI_SWITCHES = [
       "UACC-Switch-DIN",
       "UACC-Switch-FM",
       "UACC-Flex-Utility-Pro"
-    ]
+    ],
+    "poeStandard": "802.3bt",
+    "poePowered": true
   },
   {
     "id": "unifi-usw-flex-2-5g-8",
@@ -2951,7 +3003,7 @@ const UNIFI_SWITCHES = [
     "heatBtuPerHour": 47.8,
     "rackUnits": 0,
     "weightLbs": 0.87,
-    "depthInches": 3.0,
+    "depthInches": 3,
     "shallowDepth": true,
     "fanless": true,
     "mounting": "Desktop / Wall / DIN / Magnetic",
@@ -2989,7 +3041,8 @@ const UNIFI_SWITCHES = [
     "compatibleAccessories": [
       "UACC-Switch-DIN",
       "UACC-Switch-FM"
-    ]
+    ],
+    "poePowered": true
   },
   {
     "id": "unifi-usw-flex-2-5g-5",
@@ -3016,7 +3069,7 @@ const UNIFI_SWITCHES = [
     "heatBtuPerHour": 17,
     "rackUnits": 0,
     "weightLbs": 0.45,
-    "depthInches": 3.54,
+    "depthInches": 3.5,
     "shallowDepth": true,
     "fanless": true,
     "mounting": "Desktop / Wall",
@@ -3048,11 +3101,12 @@ const UNIFI_SWITCHES = [
     "poePassThrough": false,
     "isDinMounted": false,
     "acousticNoiseDb": 0,
-    "operatingTempMinC": -5,
+    "operatingTempMinC": -20,
     "operatingTempMaxC": 45,
     "compatibleAccessories": [
       "UACC-Switch-DIN"
-    ]
+    ],
+    "poePowered": true
   },
   {
     "id": "unifi-usw-flex-xg",
@@ -3088,7 +3142,7 @@ const UNIFI_SWITCHES = [
     "msrp": 299,
     "maxBackboneSpeed": "10G",
     "switchingCapacity": "82 Gbps",
-    "throughputMpps": 61.0,
+    "throughputMpps": 61,
     "packetBufferMb": 1.5,
     "keyFeatures": [
       "4x 10GbE RJ45 copper ports delivering 10Gbps per port",
@@ -3115,7 +3169,8 @@ const UNIFI_SWITCHES = [
     "operatingTempMaxC": 45,
     "compatibleAccessories": [
       "UACC-Switch-DIN"
-    ]
+    ],
+    "poePowered": true
   },
   {
     "id": "unifi-usw-flex",
@@ -3183,7 +3238,9 @@ const UNIFI_SWITCHES = [
     "isDinMounted": false,
     "acousticNoiseDb": 0,
     "operatingTempMinC": -40,
-    "operatingTempMaxC": 55
+    "operatingTempMaxC": 55,
+    "poeStandard": "802.3at",
+    "poePowered": true
   },
   {
     "id": "unifi-usw-flex-mini",
@@ -3245,7 +3302,8 @@ const UNIFI_SWITCHES = [
     "operatingTempMaxC": 45,
     "compatibleAccessories": [
       "UACC-Switch-DIN"
-    ]
+    ],
+    "poePowered": true
   },
   {
     "id": "unifi-usw-industrial",
@@ -3268,7 +3326,8 @@ const UNIFI_SWITCHES = [
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
-      "802.3bt"
+      "802.3bt",
+      "802.3bt-Type3"
     ],
     "baseWatts": 20,
     "maxPowerWatts": 450,
@@ -3281,7 +3340,7 @@ const UNIFI_SWITCHES = [
     "mounting": "DIN-Rail / Wall Mount (Heavy Cast Aluminum)",
     "stacking": false,
     "dualPsu": false,
-    "env": "Industrial (-40\u00b0C to +50\u00b0C)",
+    "env": "Industrial (-40°C to +50°C)",
     "operatingTempMinC": -40,
     "operatingTempMaxC": 50,
     "msrp": 499,
@@ -3305,12 +3364,12 @@ const UNIFI_SWITCHES = [
     "perpetualPoE": false,
     "directDc": false,
     "dryContacts": false,
-    "env": "Industrial (-40\u00b0C to +50\u00b0C)",
     "substationCertified": false,
     "poePassThrough": false,
     "isDinMounted": true,
     "acousticNoiseDb": 0,
-    "compatibleAccessories": []
+    "compatibleAccessories": [],
+    "poeStandard": "802.3bt"
   },
   {
     "id": "unifi-usw-wan",
@@ -3450,7 +3509,7 @@ const UNIFI_SWITCHES = [
       "rj45_2_5g": 7,
       "rj45_10g": 1
     },
-    "poeAfPorts": 8,
+    "poeAfPorts": 0,
     "poeAtPorts": 8,
     "poeBt60Ports": 0,
     "poeBt90Ports": 0,
@@ -3463,8 +3522,8 @@ const UNIFI_SWITCHES = [
     "maxPowerWatts": 210,
     "heatBtuPerHour": 85,
     "rackUnits": 0,
-    "weightLbs": 2.38,
-    "depthInches": 5.51,
+    "weightLbs": 1.24,
+    "depthInches": 4.4,
     "shallowDepth": true,
     "fanless": true,
     "mounting": "Wall / Desktop Mount",
@@ -3479,9 +3538,9 @@ const UNIFI_SWITCHES = [
     "image": "assets/images/products/unifi_usw_flex_2_5g_8_poe.webp",
     "keyFeatures": [
       "8-Port Multi-Gigabit PoE+ switch with integrated 5GHz/6GHz WiFi 7 wireless bridge uplink",
-      "7x 2.5GbE PoE+ RJ45 + 1x 10GbE PoE+ RJ45 ports delivering up to 185W PoE budget (w/ 210W adapter)",
+      "Ships with 60W AC adapter (35W PoE budget); scales to 185W PoE+ budget with optional UACC-Adapter-AC-210W",
       "Instant wireless mesh uplink to any UniFi AP for hard-to-wire camera or workstation pods",
-      "2x RP-SMA connectors for external antennas & silent fanless desktop/wall design"
+      "High-efficiency internal WiFi 7 bridge antenna & silent fanless desktop/wall design"
     ],
     "vendor": "UniFi",
     "mgmtTypes": [
@@ -3499,11 +3558,12 @@ const UNIFI_SWITCHES = [
     "poePassThrough": false,
     "isDinMounted": false,
     "acousticNoiseDb": 0,
-    "operatingTempMinC": -20,
-    "operatingTempMaxC": 45,
+    "operatingTempMinC": -30,
+    "operatingTempMaxC": 40,
     "compatibleAccessories": [
       "UACC-Adapter-AC-210W"
-    ]
+    ],
+    "poeStandard": "802.3at"
   }
 ];
 

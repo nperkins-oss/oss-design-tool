@@ -7,7 +7,7 @@ const AMG_SWITCHES = [
   {
     "id": "amg-510-8g-2s",
     "vendor": "AMG",
-    "model": "AMG 510-8G-2S Hardened 1U Rack",
+    "model": "AMG 510-8G-2S Commercial L2+ 1U Rack",
     "sku": "AMG510-8G-2S",
     "role": "Access",
     "ports": 10,
@@ -21,27 +21,26 @@ const AMG_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 20,
-    "maxPowerWatts": 30,
+    "baseWatts": 12,
+    "maxPowerWatts": 12,
     "rackUnits": 1,
-    "weightLbs": 7.5,
-    "depthInches": 8.5,
+    "weightLbs": 4.41,
+    "depthInches": 8.27,
     "shallowDepth": true,
     "fanless": true,
     "acousticNoiseDb": 0,
-    "operatingTempMinC": -40,
-    "operatingTempMaxC": 75,
+    "operatingTempMinC": 0,
+    "operatingTempMaxC": 50,
     "perpetualPoE": false,
-    "directDc": true,
+    "directDc": false,
     "dryContacts": true,
-    "env": "Industrial",
+    "env": "Commercial",
     "substationCertified": false,
     "poePassThrough": false,
     "isDinMounted": false,
     "mounting": "19\" Rackmount (1U)",
     "stacking": false,
-    "dualPsu": true,
-    "psuSku": "AMGPSU-I48-P120A",
+    "dualPsu": false,
     "needsExternalPsu": false,
     "evpnVxlan": false,
     "taa": true,
@@ -68,7 +67,7 @@ const AMG_SWITCHES = [
   {
     "id": "amg-510-8gat-2s",
     "vendor": "AMG",
-    "model": "AMG 510-8GAT-2S Hardened 1U Rack (210W)",
+    "model": "AMG 510-8GAT-2S-P210 Commercial L2+ PoE+ Rack",
     "sku": "AMG510-8GAT-2S-P210",
     "role": "Access",
     "ports": 10,
@@ -85,26 +84,26 @@ const AMG_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 25,
-    "maxPowerWatts": 245,
+    "baseWatts": 12,
+    "maxPowerWatts": 222,
     "rackUnits": 1,
-    "weightLbs": 7.8,
-    "depthInches": 8.5,
+    "weightLbs": 4.85,
+    "depthInches": 8.27,
     "shallowDepth": true,
-    "fanless": true,
-    "acousticNoiseDb": 0,
-    "operatingTempMinC": -40,
-    "operatingTempMaxC": 75,
+    "fanless": false,
+    "acousticNoiseDb": 56,
+    "operatingTempMinC": 0,
+    "operatingTempMaxC": 50,
     "perpetualPoE": false,
-    "directDc": true,
+    "directDc": false,
     "dryContacts": true,
-    "env": "Industrial",
+    "env": "Commercial",
     "substationCertified": false,
     "poePassThrough": false,
     "isDinMounted": false,
     "mounting": "19\" Rackmount (1U)",
     "stacking": false,
-    "dualPsu": true,
+    "dualPsu": false,
     "needsExternalPsu": false,
     "evpnVxlan": false,
     "taa": true,
@@ -126,12 +125,14 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_1g": 2
-    }
+    },
+    "poeStandard": "802.3at",
+    "datasheetPath": "Datasheets/Network/AMG/AMG510-8G Series Datasheet D39130-06.pdf"
   },
   {
     "id": "amg-510-16gat-2c",
     "vendor": "AMG",
-    "model": "AMG 510-16GAT-2C Hardened 1U Rack (290W)",
+    "model": "AMG 510-16GAT-2C-P290 Commercial L2+ PoE+ Rack",
     "sku": "AMG510-16GAT-2C-P290",
     "role": "Access",
     "ports": 18,
@@ -148,26 +149,26 @@ const AMG_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 30,
-    "maxPowerWatts": 330,
+    "baseWatts": 19,
+    "maxPowerWatts": 309,
     "rackUnits": 1,
-    "weightLbs": 8.6,
-    "depthInches": 9.5,
+    "weightLbs": 5.51,
+    "depthInches": 8.27,
     "shallowDepth": true,
     "fanless": false,
-    "acousticNoiseDb": 38,
-    "operatingTempMinC": -40,
-    "operatingTempMaxC": 75,
+    "acousticNoiseDb": 56,
+    "operatingTempMinC": 0,
+    "operatingTempMaxC": 50,
     "perpetualPoE": false,
-    "directDc": true,
+    "directDc": false,
     "dryContacts": true,
-    "env": "Industrial",
+    "env": "Commercial",
     "substationCertified": false,
     "poePassThrough": false,
     "isDinMounted": false,
     "mounting": "19\" Rackmount (1U)",
     "stacking": false,
-    "dualPsu": true,
+    "dualPsu": false,
     "needsExternalPsu": false,
     "evpnVxlan": false,
     "taa": true,
@@ -190,12 +191,13 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 16,
       "sfp_1g": 2
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-510-22gat-2cat-2s",
     "vendor": "AMG",
-    "model": "AMG 510-22GAT-2CAT-2S Hardened 1U Rack (460W)",
+    "model": "AMG 510-22GAT-2CAT-2S-P460 Commercial L2+ PoE+ Rack",
     "sku": "AMG510-22GAT-2CAT-2S-P460",
     "datasheetPath": "Datasheets/Network/AMG/AMG510-22G Series Datasheet D39149-04.pdf",
     "role": "Access",
@@ -213,26 +215,26 @@ const AMG_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 35,
-    "maxPowerWatts": 510,
+    "baseWatts": 30,
+    "maxPowerWatts": 490,
     "rackUnits": 1,
-    "weightLbs": 9.2,
-    "depthInches": 11.0,
+    "weightLbs": 9.48,
+    "depthInches": 12.99,
     "shallowDepth": true,
     "fanless": false,
-    "acousticNoiseDb": 40,
-    "operatingTempMinC": -40,
-    "operatingTempMaxC": 75,
+    "acousticNoiseDb": 61,
+    "operatingTempMinC": 0,
+    "operatingTempMaxC": 50,
     "perpetualPoE": false,
-    "directDc": true,
+    "directDc": false,
     "dryContacts": true,
-    "env": "Industrial",
+    "env": "Commercial",
     "substationCertified": false,
     "poePassThrough": false,
     "isDinMounted": false,
     "mounting": "19\" Rackmount (1U)",
     "stacking": false,
-    "dualPsu": true,
+    "dualPsu": false,
     "needsExternalPsu": false,
     "evpnVxlan": false,
     "taa": true,
@@ -255,19 +257,20 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_1g": 2
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-510-24g-4xs",
     "vendor": "AMG",
-    "model": "AMG 510-24G-4XS Hardened Aggregation",
+    "model": "AMG 510-24G-4XS Commercial L2+ 10G Uplink Rack",
     "sku": "AMG510-24G-4XS",
     "datasheetPath": "Datasheets/Network/AMG/AMG510-24G Series Datasheet D39132-06.pdf",
     "role": "Aggregation",
     "ports": 28,
     "portCategory": "24",
     "portSpeed": "10G",
-    "portFormFactorSummary": "24x 1G SFP cages + 4x 10G SFP+ cages",
+    "portFormFactorSummary": "24x 10/100/1000TX RJ-45 + 4x 100M/1G/2.5G/10G SFP+ cages",
     "uplinksSummary": "4x 10G SFP+ optical cages",
     "poeAfPorts": 0,
     "poeAtPorts": 0,
@@ -275,26 +278,26 @@ const AMG_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 35,
-    "maxPowerWatts": 50,
+    "baseWatts": 30,
+    "maxPowerWatts": 30,
     "rackUnits": 1,
-    "weightLbs": 9.9,
-    "depthInches": 11.0,
+    "weightLbs": 5.51,
+    "depthInches": 8.66,
     "shallowDepth": true,
     "fanless": true,
     "acousticNoiseDb": 0,
-    "operatingTempMinC": -40,
-    "operatingTempMaxC": 75,
+    "operatingTempMinC": 0,
+    "operatingTempMaxC": 50,
     "perpetualPoE": false,
-    "directDc": true,
+    "directDc": false,
     "dryContacts": true,
-    "env": "Industrial",
+    "env": "Commercial",
     "substationCertified": false,
     "poePassThrough": false,
     "isDinMounted": false,
     "mounting": "19\" Rackmount (1U)",
     "stacking": false,
-    "dualPsu": true,
+    "dualPsu": false,
     "evpnVxlan": false,
     "taa": true,
     "msrp": 3200,
@@ -313,14 +316,14 @@ const AMG_SWITCHES = [
       "Native Genetec Net-Hawk plugin integration"
     ],
     "portsBreakdown": {
-      "sfp_1g": 24,
+      "rj45_1g": 24,
       "sfp_plus_10g": 4
     }
   },
   {
     "id": "amg-510-24gat-4xs",
     "vendor": "AMG",
-    "model": "AMG 510-24GAT-4XS Hardened 1U Rack (460W)",
+    "model": "AMG 510-24GAT-4XS-P460 Commercial L2+ 10G PoE+ Rack",
     "sku": "AMG510-24GAT-4XS-P460",
     "role": "Access",
     "ports": 28,
@@ -337,26 +340,26 @@ const AMG_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 40,
-    "maxPowerWatts": 520,
+    "baseWatts": 30,
+    "maxPowerWatts": 490,
     "rackUnits": 1,
-    "weightLbs": 10.2,
-    "depthInches": 11.0,
+    "weightLbs": 9.48,
+    "depthInches": 12.99,
     "shallowDepth": true,
     "fanless": false,
-    "acousticNoiseDb": 42,
-    "operatingTempMinC": -40,
-    "operatingTempMaxC": 75,
+    "acousticNoiseDb": 61,
+    "operatingTempMinC": 0,
+    "operatingTempMaxC": 50,
     "perpetualPoE": false,
-    "directDc": true,
+    "directDc": false,
     "dryContacts": true,
-    "env": "Industrial",
+    "env": "Commercial",
     "substationCertified": false,
     "poePassThrough": false,
     "isDinMounted": false,
     "mounting": "19\" Rackmount (1U)",
     "stacking": false,
-    "dualPsu": true,
+    "dualPsu": false,
     "needsExternalPsu": false,
     "evpnVxlan": false,
     "taa": true,
@@ -379,12 +382,13 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_plus_10g": 4
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-510-8gbt-16gat-4xs",
     "vendor": "AMG",
-    "model": "AMG 510-8GBT-16GAT-4XS High-Power 1U Rack (460W)",
+    "model": "AMG 510-8GBT-16GAT-4XS-P460 Commercial L2+ 90W PoE++ Rack",
     "sku": "AMG510-8GBT-16GAT-4XS-P460",
     "role": "Access",
     "ports": 28,
@@ -394,7 +398,7 @@ const AMG_SWITCHES = [
     "uplinksSummary": "4x 10G SFP+ optical cages",
     "poeAfPorts": 24,
     "poeAtPorts": 24,
-    "poeBt60Ports": 8,
+    "poeBt60Ports": 0,
     "poeBt90Ports": 8,
     "poeBudget": 460,
     "poeStandardsSupported": [
@@ -403,26 +407,26 @@ const AMG_SWITCHES = [
       "802.3bt-Type3",
       "802.3bt-Type4"
     ],
-    "baseWatts": 45,
-    "maxPowerWatts": 530,
+    "baseWatts": 30,
+    "maxPowerWatts": 490,
     "rackUnits": 1,
-    "weightLbs": 10.5,
-    "depthInches": 11.0,
+    "weightLbs": 9.48,
+    "depthInches": 12.99,
     "shallowDepth": true,
     "fanless": false,
-    "acousticNoiseDb": 42,
-    "operatingTempMinC": -40,
-    "operatingTempMaxC": 75,
+    "acousticNoiseDb": 61,
+    "operatingTempMinC": 0,
+    "operatingTempMaxC": 50,
     "perpetualPoE": false,
-    "directDc": true,
+    "directDc": false,
     "dryContacts": true,
-    "env": "Industrial",
+    "env": "Commercial",
     "substationCertified": false,
     "poePassThrough": false,
     "isDinMounted": false,
     "mounting": "19\" Rackmount (1U)",
     "stacking": false,
-    "dualPsu": true,
+    "dualPsu": false,
     "needsExternalPsu": false,
     "evpnVxlan": false,
     "taa": true,
@@ -445,12 +449,14 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_plus_10g": 4
-    }
+    },
+    "poeStandard": "802.3bt",
+    "datasheetPath": "Datasheets/Network/AMG/AMG510-24G Series Datasheet D39132-06.pdf"
   },
   {
     "id": "amg-510-24gat-4xs-rp",
     "vendor": "AMG",
-    "model": "AMG 510-24GAT-4XS-RP Hot-Swap Redundant PSU (540W)",
+    "model": "AMG 510-24GAT-4XS-RP540 Redundant PSU Commercial PoE+ Rack",
     "sku": "AMG510-24GAT-4XS-RP540",
     "role": "Access",
     "ports": 28,
@@ -467,20 +473,20 @@ const AMG_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 45,
-    "maxPowerWatts": 610,
+    "baseWatts": 30,
+    "maxPowerWatts": 570,
     "rackUnits": 1,
-    "weightLbs": 11.2,
-    "depthInches": 12.0,
+    "weightLbs": 12.35,
+    "depthInches": 12.99,
     "shallowDepth": true,
     "fanless": false,
-    "acousticNoiseDb": 44,
-    "operatingTempMinC": -40,
-    "operatingTempMaxC": 75,
+    "acousticNoiseDb": 74,
+    "operatingTempMinC": 0,
+    "operatingTempMaxC": 50,
     "perpetualPoE": false,
-    "directDc": true,
+    "directDc": false,
     "dryContacts": true,
-    "env": "Industrial",
+    "env": "Commercial",
     "substationCertified": false,
     "poePassThrough": false,
     "isDinMounted": false,
@@ -509,12 +515,13 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_plus_10g": 4
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-510-48gat-4xs",
     "vendor": "AMG",
-    "model": "AMG 510-48GAT-4XS Hardened 1U Rack",
+    "model": "AMG 510-48GAT-4XS-P860 Commercial L2+ 48-Port PoE+ Rack",
     "sku": "AMG510-48GAT-4XS-P860",
     "role": "Access",
     "ports": 52,
@@ -531,16 +538,16 @@ const AMG_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 45,
+    "baseWatts": 60,
     "maxPowerWatts": 920,
     "rackUnits": 1,
-    "weightLbs": 11.5,
-    "depthInches": 11.2,
+    "weightLbs": 11.91,
+    "depthInches": 14.96,
     "shallowDepth": true,
     "fanless": false,
-    "acousticNoiseDb": 42,
-    "operatingTempMinC": -10,
-    "operatingTempMaxC": 60,
+    "acousticNoiseDb": 74,
+    "operatingTempMinC": 0,
+    "operatingTempMaxC": 50,
     "perpetualPoE": false,
     "directDc": false,
     "dryContacts": false,
@@ -550,7 +557,7 @@ const AMG_SWITCHES = [
     "isDinMounted": false,
     "mounting": "19\" Rackmount (1U)",
     "stacking": false,
-    "dualPsu": true,
+    "dualPsu": false,
     "evpnVxlan": false,
     "taa": true,
     "msrp": 2950,
@@ -572,7 +579,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_plus_10g": 4
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-510-4g-24s-4xs",
@@ -593,15 +601,15 @@ const AMG_SWITCHES = [
     "poeBudget": 0,
     "poeStandardsSupported": [],
     "baseWatts": 40,
-    "maxPowerWatts": 55,
+    "maxPowerWatts": 50,
     "rackUnits": 1,
-    "weightLbs": 10.5,
-    "depthInches": 11.0,
+    "weightLbs": 8.82,
+    "depthInches": 11,
     "shallowDepth": true,
     "fanless": true,
     "acousticNoiseDb": 0,
-    "operatingTempMinC": -40,
-    "operatingTempMaxC": 75,
+    "operatingTempMinC": -10,
+    "operatingTempMaxC": 60,
     "perpetualPoE": false,
     "directDc": true,
     "dryContacts": true,
@@ -621,8 +629,8 @@ const AMG_SWITCHES = [
     ],
     "mgmtLabel": "Standalone / Air-Gapped (Web GUI / CLI)",
     "maxBackboneSpeed": "10G",
-    "switchingCapacity": "128 Gbps",
-    "throughputMpps": 95.23,
+    "switchingCapacity": "136 Gbps",
+    "throughputMpps": 101.19,
     "packetBufferMb": 0.22,
     "keyFeatures": [
       "24x 1G SFP cages + 4x 10G SFP+ uplinks for hardened campus core",
@@ -759,7 +767,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 4,
       "sfp_2_5g": 2
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-570-2gbt-2gat-2s",
@@ -774,7 +783,7 @@ const AMG_SWITCHES = [
     "uplinksSummary": "2x 100M/1G/2.5G SFP optical cages",
     "poeAfPorts": 4,
     "poeAtPorts": 4,
-    "poeBt60Ports": 2,
+    "poeBt60Ports": 0,
     "poeBt90Ports": 2,
     "poeBudget": 240,
     "poeStandardsSupported": [
@@ -825,7 +834,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 4,
       "sfp_2_5g": 2
-    }
+    },
+    "poeStandard": "802.3bt"
   },
   {
     "id": "amg-570-8g-3s",
@@ -874,8 +884,8 @@ const AMG_SWITCHES = [
     ],
     "mgmtLabel": "Standalone / Air-Gapped (Web GUI / CLI)",
     "maxBackboneSpeed": "2.5G",
-    "switchingCapacity": "54 Gbps",
-    "throughputMpps": 40.18,
+    "switchingCapacity": "31 Gbps",
+    "throughputMpps": 23.06,
     "packetBufferMb": 0.22,
     "keyFeatures": [
       "8x 1G RJ45 non-PoE + 3x 2.5G SFP optical cages on DIN rail",
@@ -938,8 +948,8 @@ const AMG_SWITCHES = [
     ],
     "mgmtLabel": "Standalone / Air-Gapped (Web GUI / CLI)",
     "maxBackboneSpeed": "2.5G",
-    "switchingCapacity": "54 Gbps",
-    "throughputMpps": 40.18,
+    "switchingCapacity": "31 Gbps",
+    "throughputMpps": 23.06,
     "packetBufferMb": 0.22,
     "keyFeatures": [
       "8x 30W PoE+ ports (240W budget) on DIN rail",
@@ -950,7 +960,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_2_5g": 3
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-570-2gbt-4gat-2g-3s",
@@ -965,7 +976,7 @@ const AMG_SWITCHES = [
     "uplinksSummary": "3x 100M/1G/2.5G SFP optical cages",
     "poeAfPorts": 6,
     "poeAtPorts": 6,
-    "poeBt60Ports": 2,
+    "poeBt60Ports": 0,
     "poeBt90Ports": 2,
     "poeBudget": 300,
     "poeStandardsSupported": [
@@ -1017,7 +1028,9 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_2_5g": 3
-    }
+    },
+    "poeStandard": "802.3bt",
+    "datasheetPath": "Datasheets/Network/AMG/AMG570 11 Port Series Datasheet D36097-16.pdf"
   },
   {
     "id": "amg-570-4gbt-3s",
@@ -1030,9 +1043,9 @@ const AMG_SWITCHES = [
     "portSpeed": "1G",
     "portFormFactorSummary": "4x 1G (90W) + 4x 1G RJ-45 + 3x 2.5G SFP",
     "uplinksSummary": "3x 2.5G/1G SFP optical cages",
-    "poeAfPorts": 8,
-    "poeAtPorts": 8,
-    "poeBt60Ports": 4,
+    "poeAfPorts": 4,
+    "poeAtPorts": 4,
+    "poeBt60Ports": 0,
     "poeBt90Ports": 4,
     "poeBudget": 360,
     "poeStandardsSupported": [
@@ -1071,8 +1084,8 @@ const AMG_SWITCHES = [
     ],
     "mgmtLabel": "Standalone / Air-Gapped (Web GUI / CLI)",
     "maxBackboneSpeed": "2.5G",
-    "switchingCapacity": "22 Gbps",
-    "throughputMpps": 16.36,
+    "switchingCapacity": "31 Gbps",
+    "throughputMpps": 23.06,
     "packetBufferMb": 0.22,
     "keyFeatures": [
       "Direct 52-56VDC terminal block inputs for solar/battery banks",
@@ -1084,7 +1097,9 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_2_5g": 3
-    }
+    },
+    "poeStandard": "802.3bt",
+    "datasheetPath": "Datasheets/Network/AMG/AMG570 11 Port Series Datasheet D36097-16.pdf"
   },
   {
     "id": "amg-570-8gat-3s-lv",
@@ -1126,7 +1141,7 @@ const AMG_SWITCHES = [
     "mounting": "DIN Rail / Wall Mount",
     "stacking": false,
     "dualPsu": true,
-    "psuSku": "AMGPSU-I48-P240A",
+    "psuSku": "AMGPSU-I24-P120",
     "needsExternalPsu": true,
     "evpnVxlan": false,
     "taa": true,
@@ -1136,8 +1151,8 @@ const AMG_SWITCHES = [
     ],
     "mgmtLabel": "Standalone / Air-Gapped (Web GUI / CLI)",
     "maxBackboneSpeed": "2.5G",
-    "switchingCapacity": "54 Gbps",
-    "throughputMpps": 40.18,
+    "switchingCapacity": "31 Gbps",
+    "throughputMpps": 23.06,
     "packetBufferMb": 0.22,
     "keyFeatures": [
       "Integrated 12-24VDC voltage booster circuit providing 54VDC PoE+",
@@ -1148,7 +1163,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_2_5g": 3
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-570-8gat-4s",
@@ -1159,8 +1175,8 @@ const AMG_SWITCHES = [
     "ports": 12,
     "portCategory": "compact",
     "portSpeed": "1G",
-    "portFormFactorSummary": "8x 1G RJ-45 copper (PoE+ 30W) + 4x SFP cages",
-    "uplinksSummary": "2x 1G SFP + 2x 2.5G SFP optical cages",
+    "portFormFactorSummary": "8x 1G RJ-45 (30W PoE+) + 2x 100M/1G SFP + 2x 100M/1G/2.5G SFP",
+    "uplinksSummary": "2x 1G SFP + 2x 2.5G SFP cages",
     "poeAfPorts": 8,
     "poeAtPorts": 8,
     "poeBt60Ports": 0,
@@ -1211,8 +1227,10 @@ const AMG_SWITCHES = [
     ],
     "portsBreakdown": {
       "rj45_1g": 8,
-      "sfp_1g": 4
-    }
+      "sfp_1g": 2,
+      "sfp_2_5g": 2
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-570-8gbt-4s",
@@ -1223,13 +1241,13 @@ const AMG_SWITCHES = [
     "ports": 12,
     "portCategory": "compact",
     "portSpeed": "1G",
-    "portFormFactorSummary": "8x 1G RJ-45 (90W 802.3bt) + 4x SFP cages",
-    "uplinksSummary": "2x 1G SFP + 2x 2.5G SFP optical cages",
+    "portFormFactorSummary": "8x 1G RJ-45 (90W PoE++) + 2x 100M/1G SFP + 2x 100M/1G/2.5G SFP",
+    "uplinksSummary": "2x 1G SFP + 2x 2.5G SFP cages",
     "poeAfPorts": 8,
     "poeAtPorts": 8,
-    "poeBt60Ports": 8,
+    "poeBt60Ports": 0,
     "poeBt90Ports": 8,
-    "poeBudget": 720,
+    "poeBudget": 360,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
@@ -1237,7 +1255,7 @@ const AMG_SWITCHES = [
       "802.3bt-Type4"
     ],
     "baseWatts": 30,
-    "maxPowerWatts": 760,
+    "maxPowerWatts": 375,
     "rackUnits": 0,
     "weightLbs": 3.5,
     "depthInches": 4.84,
@@ -1278,8 +1296,10 @@ const AMG_SWITCHES = [
     "ulMaxPoeBudgetWatts": 240,
     "portsBreakdown": {
       "rj45_1g": 8,
-      "sfp_1g": 4
-    }
+      "sfp_1g": 2,
+      "sfp_2_5g": 2
+    },
+    "poeStandard": "802.3bt"
   },
   {
     "id": "amg-570-12gat-4s",
@@ -1345,7 +1365,8 @@ const AMG_SWITCHES = [
       "rj45_1g": 12,
       "sfp_1g": 2,
       "sfp_2_5g": 2
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-570-2gbt-10gat-4s",
@@ -1360,7 +1381,7 @@ const AMG_SWITCHES = [
     "uplinksSummary": "2x 1G SFP + 2x 2.5G SFP optical cages",
     "poeAfPorts": 12,
     "poeAtPorts": 12,
-    "poeBt60Ports": 2,
+    "poeBt60Ports": 0,
     "poeBt90Ports": 2,
     "poeBudget": 360,
     "poeStandardsSupported": [
@@ -1413,7 +1434,9 @@ const AMG_SWITCHES = [
       "rj45_1g": 12,
       "sfp_1g": 2,
       "sfp_2_5g": 2
-    }
+    },
+    "poeStandard": "802.3bt",
+    "datasheetPath": "Datasheets/Network/AMG/AMG570 12-16 Port Series Datasheet D36352-05.pdf"
   },
   {
     "id": "amg-570-16gat-8s",
@@ -1424,8 +1447,8 @@ const AMG_SWITCHES = [
     "ports": 24,
     "portCategory": "16",
     "portSpeed": "1G",
-    "portFormFactorSummary": "16x 1G RJ-45 copper + 8x SFP cages",
-    "uplinksSummary": "6x 1G SFP + 2x 2.5G SFP optical cages",
+    "portFormFactorSummary": "16x 1G RJ-45 (30W PoE+) + 6x 100M/1G SFP + 2x 100M/1G/2.5G SFP",
+    "uplinksSummary": "6x 1G SFP + 2x 2.5G SFP cages",
     "poeAfPorts": 16,
     "poeAtPorts": 16,
     "poeBt60Ports": 0,
@@ -1477,8 +1500,10 @@ const AMG_SWITCHES = [
     "ulMaxPoeBudgetWatts": 240,
     "portsBreakdown": {
       "rj45_1g": 16,
-      "sfp_1g": 8
-    }
+      "sfp_1g": 6,
+      "sfp_2_5g": 2
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-570-4gbt-8gat-4g-8s",
@@ -1489,11 +1514,11 @@ const AMG_SWITCHES = [
     "ports": 24,
     "portCategory": "24",
     "portSpeed": "1G",
-    "portFormFactorSummary": "4x 1G (90W bt) + 8x 1G (30W at) + 4x 1G non-PoE + 8x SFP",
-    "uplinksSummary": "6x 1G SFP + 2x 2.5G SFP optical cages",
+    "portFormFactorSummary": "16x 1G RJ-45 (4x 90W PoE++, 8x 30W PoE+, 4x Data) + 6x 1G SFP + 2x 2.5G SFP",
+    "uplinksSummary": "6x 1G SFP + 2x 2.5G SFP cages",
     "poeAfPorts": 12,
     "poeAtPorts": 12,
-    "poeBt60Ports": 4,
+    "poeBt60Ports": 0,
     "poeBt90Ports": 4,
     "poeBudget": 360,
     "poeStandardsSupported": [
@@ -1544,8 +1569,11 @@ const AMG_SWITCHES = [
     "ulMaxPoeBudgetWatts": 240,
     "portsBreakdown": {
       "rj45_1g": 16,
-      "sfp_1g": 8
-    }
+      "sfp_1g": 6,
+      "sfp_2_5g": 2
+    },
+    "poeStandard": "802.3bt",
+    "datasheetPath": "Datasheets/Network/AMG/AMG570 16-24 Port Series Datasheet D36353-06.pdf"
   },
   {
     "id": "amg-570-4gat-2s-k",
@@ -1609,7 +1637,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 4,
       "sfp_2_5g": 2
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-570-8gat-3s-k",
@@ -1673,7 +1702,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_2_5g": 3
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-560-8g-4s",
@@ -1798,7 +1828,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_1g": 4
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-560-8gat-4xs",
@@ -1862,7 +1893,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_plus_10g": 4
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-560-8g-12s",
@@ -1952,7 +1984,7 @@ const AMG_SWITCHES = [
     "fanless": true,
     "acousticNoiseDb": 0,
     "operatingTempMinC": -40,
-    "operatingTempMaxC": 75,
+    "operatingTempMaxC": 60,
     "perpetualPoE": false,
     "directDc": true,
     "dryContacts": false,
@@ -2012,7 +2044,7 @@ const AMG_SWITCHES = [
     "maxPowerWatts": 345,
     "rackUnits": 1,
     "weightLbs": 9.5,
-    "depthInches": 11.0,
+    "depthInches": 11,
     "shallowDepth": true,
     "fanless": false,
     "acousticNoiseDb": 38,
@@ -2050,7 +2082,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_plus_10g": 4
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-560-24gat-4s-rp-ad",
@@ -2114,7 +2147,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_1g": 4
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-350-2g-2s",
@@ -2239,7 +2273,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 2,
       "sfp_1g": 2
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-350-2gbt-2s",
@@ -2254,7 +2289,7 @@ const AMG_SWITCHES = [
     "uplinksSummary": "2x 100/1000M SFP optical cages",
     "poeAfPorts": 2,
     "poeAtPorts": 2,
-    "poeBt60Ports": 2,
+    "poeBt60Ports": 0,
     "poeBt90Ports": 2,
     "poeBudget": 180,
     "poeStandardsSupported": [
@@ -2305,7 +2340,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 2,
       "sfp_1g": 2
-    }
+    },
+    "poeStandard": "802.3bt"
   },
   {
     "id": "amg-350-4g-1c-1s",
@@ -2430,7 +2466,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 5,
       "sfp_1g": 1
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-350-4gbt-1c-1s",
@@ -2445,7 +2482,7 @@ const AMG_SWITCHES = [
     "uplinksSummary": "1x Combo + 1x 1G SFP optical cage",
     "poeAfPorts": 4,
     "poeAtPorts": 4,
-    "poeBt60Ports": 4,
+    "poeBt60Ports": 0,
     "poeBt90Ports": 4,
     "poeBudget": 240,
     "poeStandardsSupported": [
@@ -2496,7 +2533,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 5,
       "sfp_1g": 1
-    }
+    },
+    "poeStandard": "802.3bt"
   },
   {
     "id": "amg-350-5g",
@@ -2618,7 +2656,8 @@ const AMG_SWITCHES = [
     ],
     "portsBreakdown": {
       "rj45_1g": 5
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-350-8g",
@@ -2741,7 +2780,8 @@ const AMG_SWITCHES = [
     ],
     "portsBreakdown": {
       "rj45_1g": 8
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-350-8gat-2s",
@@ -2805,7 +2845,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_1g": 2
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-350-14gat-2s",
@@ -2831,7 +2872,7 @@ const AMG_SWITCHES = [
     "maxPowerWatts": 325,
     "rackUnits": 0,
     "weightLbs": 3.5,
-    "depthInches": 5.0,
+    "depthInches": 5,
     "shallowDepth": true,
     "fanless": true,
     "acousticNoiseDb": 0,
@@ -2870,19 +2911,20 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 14,
       "sfp_1g": 2
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-840-6n-4xs",
     "vendor": "AMG",
-    "model": "AMG 840-6N-4XS Multi-Gigabit Industrial Core (1U)",
+    "model": "AMG 840-6N-4XS-RP Commercial Net-Hawk Server Appliance",
     "sku": "AMG840-6N-4XS-RP",
     "role": "Core",
     "ports": 10,
     "portCategory": "compact",
     "portSpeed": "10G",
-    "portFormFactorSummary": "6x 1G/2.5G/5G/10GBase-T + 4x 10G/25G SFP28",
-    "uplinksSummary": "4x 10G/25G SFP28 ultra high speed optical cages",
+    "portFormFactorSummary": "6x 100M/1G/2.5G RJ-45 + 4x 1G/10G SFP+ cages",
+    "uplinksSummary": "4x 1G/10G SFP+ cages",
     "poeAfPorts": 0,
     "poeAtPorts": 0,
     "poeBt60Ports": 0,
@@ -2890,19 +2932,19 @@ const AMG_SWITCHES = [
     "poeBudget": 0,
     "poeStandardsSupported": [],
     "baseWatts": 60,
-    "maxPowerWatts": 85,
+    "maxPowerWatts": 300,
     "rackUnits": 1,
-    "weightLbs": 12.5,
-    "depthInches": 12.5,
+    "weightLbs": 15.65,
+    "depthInches": 18.82,
     "shallowDepth": false,
     "fanless": false,
-    "acousticNoiseDb": 45,
-    "operatingTempMinC": -40,
-    "operatingTempMaxC": 70,
+    "acousticNoiseDb": 64,
+    "operatingTempMinC": 0,
+    "operatingTempMaxC": 50,
     "perpetualPoE": false,
-    "directDc": true,
+    "directDc": false,
     "dryContacts": true,
-    "env": "Industrial",
+    "env": "Commercial",
     "substationCertified": false,
     "poePassThrough": false,
     "isDinMounted": false,
@@ -2928,8 +2970,8 @@ const AMG_SWITCHES = [
       "-40°C to +70°C hardened operating temperature range"
     ],
     "portsBreakdown": {
-      "rj45_10g": 6,
-      "sfp28_25g": 4
+      "rj45_2_5g": 6,
+      "sfp_plus_10g": 4
     }
   }
 ,
@@ -3062,7 +3104,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 5,
       "sfp_1g": 2
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-350-4gbt-1g-2s-p240",
@@ -3077,7 +3120,7 @@ const AMG_SWITCHES = [
     "uplinksSummary": "2x 1G SFP + 1x 1G RJ45",
     "poeAfPorts": 4,
     "poeAtPorts": 4,
-    "poeBt60Ports": 4,
+    "poeBt60Ports": 0,
     "poeBt90Ports": 4,
     "poeBudget": 240,
     "poeStandardsSupported": [
@@ -3130,7 +3173,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 5,
       "sfp_1g": 2
-    }
+    },
+    "poeStandard": "802.3bt"
   },
   {
     "id": "amg-350r-2g-2s",
@@ -3322,7 +3366,8 @@ const AMG_SWITCHES = [
     ],
     "portsBreakdown": {
       "rj45_1g": 5
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-9hm2p-8g-2s",
@@ -3453,7 +3498,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_1g": 2
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-9hm2p-8gu-2s-p480",
@@ -3521,7 +3567,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_1g": 2
-    }
+    },
+    "poeStandard": "802.3bt"
   },
   {
     "id": "amg-9hm2p-8g4h4n-2s-p480",
@@ -3536,7 +3583,7 @@ const AMG_SWITCHES = [
     "uplinksSummary": "2x 1G SFP optical cages",
     "poeAfPorts": 8,
     "poeAtPorts": 8,
-    "poeBt60Ports": 4,
+    "poeBt60Ports": 0,
     "poeBt90Ports": 4,
     "poeBudget": 480,
     "poeStandardsSupported": [
@@ -3589,7 +3636,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_1g": 2
-    }
+    },
+    "poeStandard": "802.3bt"
   },
   {
     "id": "amg-9hm2p-8gh-2s-4s16c-p240",
@@ -3656,7 +3704,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_1g": 2
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-9hmu-8g-2s",
@@ -3787,7 +3836,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_1g": 2
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "amg-9hmu-8gu-2s-p480",
@@ -3855,7 +3905,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_1g": 2
-    }
+    },
+    "poeStandard": "802.3bt"
   },
   {
     "id": "amg-9hmu-8g4h4n-2s-p480",
@@ -3870,7 +3921,7 @@ const AMG_SWITCHES = [
     "uplinksSummary": "2x 1G SFP optical cages",
     "poeAfPorts": 8,
     "poeAtPorts": 8,
-    "poeBt60Ports": 4,
+    "poeBt60Ports": 0,
     "poeBt90Ports": 4,
     "poeBudget": 480,
     "poeStandardsSupported": [
@@ -3923,7 +3974,8 @@ const AMG_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_1g": 2
-    }
+    },
+    "poeStandard": "802.3bt"
   }
 ];
 

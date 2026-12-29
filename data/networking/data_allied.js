@@ -25,8 +25,8 @@ const ALLIED_SWITCHES = [
     "baseWatts": 220,
     "maxPowerWatts": 450,
     "rackUnits": 1,
-    "weightLbs": 21.0,
-    "depthInches": 21.0,
+    "weightLbs": 20.7,
+    "depthInches": 19.29,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 58,
@@ -53,7 +53,7 @@ const ALLIED_SWITCHES = [
     "defaultMgmtProfile": "standalone",
     "maxBackboneSpeed": "100G",
     "switchingCapacity": "6.4 Tbps",
-    "throughputMpps": 4760,
+    "throughputMpps": 2800,
     "packetBufferMb": 32,
     "stackCableSku": "AT-QSFP28-1CU",
     "featureLicense": {
@@ -92,7 +92,7 @@ const ALLIED_SWITCHES = [
     "baseWatts": 350,
     "maxPowerWatts": 750,
     "rackUnits": 1,
-    "weightLbs": 24.5,
+    "weightLbs": 26.9,
     "depthInches": 22.5,
     "shallowDepth": false,
     "fanless": false,
@@ -120,7 +120,7 @@ const ALLIED_SWITCHES = [
     "defaultMgmtProfile": "standalone",
     "maxBackboneSpeed": "400G",
     "switchingCapacity": "25.6 Tbps",
-    "throughputMpps": 9500,
+    "throughputMpps": 5600,
     "packetBufferMb": 64,
     "stackCableSku": "AT-QSFP-DD-1CU",
     "featureLicense": {
@@ -148,7 +148,7 @@ const ALLIED_SWITCHES = [
     "ports": 28,
     "portCategory": "24",
     "portSpeed": "100G",
-    "portFormFactorSummary": "24x 10G copper/SFP+ combo + 4x 40G/100G QSFP28 cages",
+    "portFormFactorSummary": "24x 1G/2.5G/5G/10G Multi-Gig RJ-45 + 4x 40G/100G QSFP+/QSFP28 + 1x XEM2 bay",
     "uplinksSummary": "4x 100G/40G QSFP28 cages",
     "poeAfPorts": 0,
     "poeAtPorts": 0,
@@ -157,10 +157,10 @@ const ALLIED_SWITCHES = [
     "poeBudget": 0,
     "poeStandardsSupported": [],
     "baseWatts": 180,
-    "maxPowerWatts": 350,
+    "maxPowerWatts": 256,
     "rackUnits": 1,
-    "weightLbs": 18.5,
-    "depthInches": 17.5,
+    "weightLbs": 16.01,
+    "depthInches": 17.52,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 50,
@@ -187,8 +187,8 @@ const ALLIED_SWITCHES = [
     "defaultMgmtProfile": "standalone",
     "maxBackboneSpeed": "100G",
     "switchingCapacity": "1.92 Tbps",
-    "throughputMpps": 1428,
-    "packetBufferMb": 32,
+    "throughputMpps": 1190,
+    "packetBufferMb": 16,
     "stackCableSku": "AT-QSFP28-1CU",
     "featureLicense": {
       "hasOptions": true,
@@ -203,7 +203,7 @@ const ALLIED_SWITCHES = [
       "Dual hot-swap redundant load-sharing PSUs"
     ],
     "portsBreakdown": {
-      "sfp_plus_10g": 24,
+      "rj45_10g": 24,
       "qsfp28_100g": 4
     }
   },
@@ -225,10 +225,10 @@ const ALLIED_SWITCHES = [
     "poeBudget": 0,
     "poeStandardsSupported": [],
     "baseWatts": 150,
-    "maxPowerWatts": 300,
+    "maxPowerWatts": 232,
     "rackUnits": 1,
-    "weightLbs": 17.8,
-    "depthInches": 17.5,
+    "weightLbs": 16.01,
+    "depthInches": 17.52,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 48,
@@ -255,8 +255,8 @@ const ALLIED_SWITCHES = [
     "defaultMgmtProfile": "standalone",
     "maxBackboneSpeed": "100G",
     "switchingCapacity": "1.92 Tbps",
-    "throughputMpps": 1428,
-    "packetBufferMb": 32,
+    "throughputMpps": 1190,
+    "packetBufferMb": 16,
     "stackCableSku": "AT-QSFP28-1CU",
     "featureLicense": {
       "hasOptions": true,
@@ -293,10 +293,10 @@ const ALLIED_SWITCHES = [
     "poeBudget": 0,
     "poeStandardsSupported": [],
     "baseWatts": 250,
-    "maxPowerWatts": 480,
+    "maxPowerWatts": 300,
     "rackUnits": 1,
-    "weightLbs": 21.5,
-    "depthInches": 18.5,
+    "weightLbs": 16.98,
+    "depthInches": 17.68,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 52,
@@ -322,9 +322,9 @@ const ALLIED_SWITCHES = [
     "mgmtLabel": "AlliedWare Plus CLI / AMF Plus",
     "defaultMgmtProfile": "standalone",
     "maxBackboneSpeed": "100G",
-    "switchingCapacity": "2.4 Tbps",
-    "throughputMpps": 1785,
-    "packetBufferMb": 32,
+    "switchingCapacity": "1.92 Tbps",
+    "throughputMpps": 1309,
+    "packetBufferMb": 16,
     "stackCableSku": "AT-QSFP28-1CU",
     "featureLicense": {
       "hasOptions": true,
@@ -361,10 +361,10 @@ const ALLIED_SWITCHES = [
     "poeBudget": 0,
     "poeStandardsSupported": [],
     "baseWatts": 220,
-    "maxPowerWatts": 420,
+    "maxPowerWatts": 267,
     "rackUnits": 1,
-    "weightLbs": 20.8,
-    "depthInches": 18.5,
+    "weightLbs": 16.5,
+    "depthInches": 17.68,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 50,
@@ -390,9 +390,9 @@ const ALLIED_SWITCHES = [
     "mgmtLabel": "AlliedWare Plus CLI / AMF Plus",
     "defaultMgmtProfile": "standalone",
     "maxBackboneSpeed": "100G",
-    "switchingCapacity": "2.4 Tbps",
-    "throughputMpps": 1785,
-    "packetBufferMb": 32,
+    "switchingCapacity": "1.92 Tbps",
+    "throughputMpps": 1309,
+    "packetBufferMb": 16,
     "stackCableSku": "AT-QSFP28-1CU",
     "featureLicense": {
       "hasOptions": true,
@@ -434,13 +434,13 @@ const ALLIED_SWITCHES = [
     "baseWatts": 80,
     "maxPowerWatts": 980,
     "rackUnits": 1,
-    "weightLbs": 14.5,
-    "depthInches": 17.0,
+    "weightLbs": 11.2,
+    "depthInches": 16.54,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 45,
     "operatingTempMinC": 0,
-    "operatingTempMaxC": 50,
+    "operatingTempMaxC": 45,
     "perpetualPoE": true,
     "directDc": false,
     "dryContacts": false,
@@ -475,7 +475,8 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_plus_10g": 4
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "at-x930-28gtx",
@@ -497,8 +498,8 @@ const ALLIED_SWITCHES = [
     "baseWatts": 60,
     "maxPowerWatts": 110,
     "rackUnits": 1,
-    "weightLbs": 13.2,
-    "depthInches": 17.0,
+    "weightLbs": 11.2,
+    "depthInches": 16.54,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -559,8 +560,8 @@ const ALLIED_SWITCHES = [
     "baseWatts": 70,
     "maxPowerWatts": 130,
     "rackUnits": 1,
-    "weightLbs": 13.8,
-    "depthInches": 17.0,
+    "weightLbs": 11.2,
+    "depthInches": 16.54,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -625,13 +626,13 @@ const ALLIED_SWITCHES = [
     "baseWatts": 110,
     "maxPowerWatts": 1650,
     "rackUnits": 1,
-    "weightLbs": 16.8,
-    "depthInches": 17.0,
+    "weightLbs": 11.5,
+    "depthInches": 16.54,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 48,
     "operatingTempMinC": 0,
-    "operatingTempMaxC": 50,
+    "operatingTempMaxC": 45,
     "perpetualPoE": true,
     "directDc": false,
     "dryContacts": false,
@@ -654,7 +655,7 @@ const ALLIED_SWITCHES = [
     "defaultMgmtProfile": "standalone",
     "maxBackboneSpeed": "10G",
     "switchingCapacity": "336 Gbps",
-    "throughputMpps": 250.0,
+    "throughputMpps": 250,
     "packetBufferMb": 4,
     "keyFeatures": [
       "48x 1G PoE+ with Continuous PoE support",
@@ -666,7 +667,8 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_plus_10g": 4
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "at-x930-52gtx",
@@ -688,8 +690,8 @@ const ALLIED_SWITCHES = [
     "baseWatts": 85,
     "maxPowerWatts": 150,
     "rackUnits": 1,
-    "weightLbs": 15.2,
-    "depthInches": 17.0,
+    "weightLbs": 11.2,
+    "depthInches": 16.54,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 46,
@@ -716,7 +718,7 @@ const ALLIED_SWITCHES = [
     "defaultMgmtProfile": "standalone",
     "maxBackboneSpeed": "10G",
     "switchingCapacity": "336 Gbps",
-    "throughputMpps": 250.0,
+    "throughputMpps": 250,
     "packetBufferMb": 4,
     "keyFeatures": [
       "48x 1G RJ-45 copper enterprise distribution",
@@ -813,8 +815,8 @@ const ALLIED_SWITCHES = [
     "baseWatts": 85,
     "maxPowerWatts": 160,
     "rackUnits": 1,
-    "weightLbs": 14.1,
-    "depthInches": 16.5,
+    "weightLbs": 7,
+    "depthInches": 13.6,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 45,
@@ -927,7 +929,8 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_plus_10g": 4
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "at-x530-28gtxm",
@@ -947,10 +950,10 @@ const ALLIED_SWITCHES = [
     "poeBudget": 0,
     "poeStandardsSupported": [],
     "baseWatts": 60,
-    "maxPowerWatts": 120,
+    "maxPowerWatts": 77,
     "rackUnits": 1,
-    "weightLbs": 11.5,
-    "depthInches": 16.5,
+    "weightLbs": 10.58,
+    "depthInches": 12.72,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 41,
@@ -965,7 +968,7 @@ const ALLIED_SWITCHES = [
     "isDinMounted": false,
     "mounting": "19\" Rackmount (1U)",
     "stacking": true,
-    "dualPsu": true,
+    "dualPsu": false,
     "evpnVxlan": true,
     "taa": true,
     "msrp": 3200,
@@ -976,8 +979,8 @@ const ALLIED_SWITCHES = [
     "mgmtLabel": "AlliedWare Plus CLI / AMF Plus",
     "defaultMgmtProfile": "standalone",
     "maxBackboneSpeed": "10G",
-    "switchingCapacity": "240 Gbps",
-    "throughputMpps": 178.5,
+    "switchingCapacity": "160 Gbps",
+    "throughputMpps": 119,
     "packetBufferMb": 4,
     "keyFeatures": [
       "24x Multi-Gigabit ports (20x 5G + 4x 10G copper)",
@@ -1012,8 +1015,8 @@ const ALLIED_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 70,
-    "maxPowerWatts": 920,
+    "baseWatts": 77,
+    "maxPowerWatts": 900,
     "rackUnits": 1,
     "weightLbs": 12.8,
     "depthInches": 16.5,
@@ -1031,7 +1034,7 @@ const ALLIED_SWITCHES = [
     "isDinMounted": false,
     "mounting": "19\" Rackmount (1U)",
     "stacking": true,
-    "dualPsu": true,
+    "dualPsu": false,
     "psuSku": "AT-PWR800",
     "evpnVxlan": true,
     "taa": true,
@@ -1043,8 +1046,8 @@ const ALLIED_SWITCHES = [
     "mgmtLabel": "AlliedWare Plus CLI / AMF Plus",
     "defaultMgmtProfile": "standalone",
     "maxBackboneSpeed": "10G",
-    "switchingCapacity": "240 Gbps",
-    "throughputMpps": 178.5,
+    "switchingCapacity": "160 Gbps",
+    "throughputMpps": 119,
     "packetBufferMb": 4,
     "keyFeatures": [
       "24x Multi-Gigabit PoE+ ports (up to 740W budget)",
@@ -1057,7 +1060,8 @@ const ALLIED_SWITCHES = [
       "rj45_5g": 20,
       "rj45_10g": 4,
       "sfp_plus_10g": 4
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "at-x530dp-28ghxm",
@@ -1072,17 +1076,17 @@ const ALLIED_SWITCHES = [
     "uplinksSummary": "4x 10G SFP+ optical cages",
     "poeAfPorts": 24,
     "poeAtPorts": 24,
-    "poeBt60Ports": 24,
+    "poeBt60Ports": 0,
     "poeBt90Ports": 24,
-    "poeBudget": 1440,
+    "poeBudget": 1480,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "802.3bt-Type3",
       "802.3bt-Type4"
     ],
-    "baseWatts": 80,
-    "maxPowerWatts": 1600,
+    "baseWatts": 140,
+    "maxPowerWatts": 1840,
     "rackUnits": 1,
     "weightLbs": 14.8,
     "depthInches": 17.5,
@@ -1111,8 +1115,8 @@ const ALLIED_SWITCHES = [
     "mgmtLabel": "AlliedWare Plus CLI / AMF Plus",
     "defaultMgmtProfile": "standalone",
     "maxBackboneSpeed": "10G",
-    "switchingCapacity": "240 Gbps",
-    "throughputMpps": 178.5,
+    "switchingCapacity": "160 Gbps",
+    "throughputMpps": 119,
     "packetBufferMb": 4,
     "keyFeatures": [
       "All 24 Multi-Gigabit ports support 90W 802.3bt PoE++",
@@ -1125,7 +1129,8 @@ const ALLIED_SWITCHES = [
       "rj45_5g": 20,
       "rj45_10g": 4,
       "sfp_plus_10g": 4
-    }
+    },
+    "poeStandard": "802.3bt"
   },
   {
     "id": "at-x530-52gpx",
@@ -1199,7 +1204,8 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_plus_10g": 4
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "at-x530-52gtxm",
@@ -1218,8 +1224,8 @@ const ALLIED_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 95,
-    "maxPowerWatts": 180,
+    "baseWatts": 60,
+    "maxPowerWatts": 85,
     "rackUnits": 1,
     "weightLbs": 13.9,
     "depthInches": 16.5,
@@ -1237,7 +1243,7 @@ const ALLIED_SWITCHES = [
     "isDinMounted": false,
     "mounting": "19\" Rackmount (1U)",
     "stacking": true,
-    "dualPsu": true,
+    "dualPsu": false,
     "evpnVxlan": true,
     "taa": true,
     "msrp": 4600,
@@ -1248,8 +1254,8 @@ const ALLIED_SWITCHES = [
     "mgmtLabel": "AlliedWare Plus CLI / AMF Plus",
     "defaultMgmtProfile": "standalone",
     "maxBackboneSpeed": "10G",
-    "switchingCapacity": "400 Gbps",
-    "throughputMpps": 297.6,
+    "switchingCapacity": "240 Gbps",
+    "throughputMpps": 179,
     "packetBufferMb": 4,
     "keyFeatures": [
       "48x Multi-Gigabit ports (40x 5G + 8x 10G copper)",
@@ -1279,13 +1285,13 @@ const ALLIED_SWITCHES = [
     "poeAtPorts": 48,
     "poeBt60Ports": 0,
     "poeBt90Ports": 0,
-    "poeBudget": 1480,
+    "poeBudget": 740,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 110,
-    "maxPowerWatts": 1750,
+    "baseWatts": 88,
+    "maxPowerWatts": 970,
     "rackUnits": 1,
     "weightLbs": 15.6,
     "depthInches": 17.5,
@@ -1303,7 +1309,7 @@ const ALLIED_SWITCHES = [
     "isDinMounted": false,
     "mounting": "19\" Rackmount (1U)",
     "stacking": true,
-    "dualPsu": true,
+    "dualPsu": false,
     "psuSku": "AT-PWR800",
     "evpnVxlan": true,
     "taa": true,
@@ -1315,8 +1321,8 @@ const ALLIED_SWITCHES = [
     "mgmtLabel": "AlliedWare Plus CLI / AMF Plus",
     "defaultMgmtProfile": "standalone",
     "maxBackboneSpeed": "10G",
-    "switchingCapacity": "400 Gbps",
-    "throughputMpps": 297.6,
+    "switchingCapacity": "240 Gbps",
+    "throughputMpps": 179,
     "packetBufferMb": 4,
     "keyFeatures": [
       "48x Multi-Gigabit PoE+ ports (up to 1480W dual PSU budget)",
@@ -1329,7 +1335,8 @@ const ALLIED_SWITCHES = [
       "rj45_5g": 40,
       "rj45_10g": 8,
       "sfp_plus_10g": 4
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "at-x530dp-52ghxm",
@@ -1344,17 +1351,17 @@ const ALLIED_SWITCHES = [
     "uplinksSummary": "4x 10G SFP+ optical cages",
     "poeAfPorts": 48,
     "poeAtPorts": 48,
-    "poeBt60Ports": 48,
+    "poeBt60Ports": 0,
     "poeBt90Ports": 48,
-    "poeBudget": 2040,
+    "poeBudget": 1480,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "802.3bt-Type3",
       "802.3bt-Type4"
     ],
-    "baseWatts": 130,
-    "maxPowerWatts": 2200,
+    "baseWatts": 170,
+    "maxPowerWatts": 1930,
     "rackUnits": 1,
     "weightLbs": 17.5,
     "depthInches": 18.5,
@@ -1383,8 +1390,8 @@ const ALLIED_SWITCHES = [
     "mgmtLabel": "AlliedWare Plus CLI / AMF Plus",
     "defaultMgmtProfile": "standalone",
     "maxBackboneSpeed": "10G",
-    "switchingCapacity": "400 Gbps",
-    "throughputMpps": 297.6,
+    "switchingCapacity": "240 Gbps",
+    "throughputMpps": 179,
     "packetBufferMb": 4,
     "keyFeatures": [
       "All 48 Multi-Gigabit ports support 90W 802.3bt PoE++",
@@ -1397,7 +1404,8 @@ const ALLIED_SWITCHES = [
       "rj45_5g": 40,
       "rj45_10g": 8,
       "sfp_plus_10g": 4
-    }
+    },
+    "poeStandard": "802.3bt"
   },
   {
     "id": "at-x530-28spxx",
@@ -1475,16 +1483,16 @@ const ALLIED_SWITCHES = [
     "model": "Allied Telesis x530L-10GHXm 90W Multi-Gig",
     "sku": "AT-x530L-10GHXm",
     "role": "Access",
-    "ports": 12,
+    "ports": 10,
     "portCategory": "compact",
     "portSpeed": "mGig",
-    "portFormFactorSummary": "8x 100M/1G/2.5G/5G mGig RJ-45 (90W PoE++) + 4x 10G SFP+ cages",
+    "portFormFactorSummary": "8x 100M/1G/2.5G/5G Multi-Gig RJ-45 (90W PoE++) + 2x 1G/10G SFP+",
     "uplinksSummary": "2x 10G SFP+ optical cages",
     "poeAfPorts": 8,
     "poeAtPorts": 8,
-    "poeBt60Ports": 8,
+    "poeBt60Ports": 0,
     "poeBt90Ports": 8,
-    "poeBudget": 360,
+    "poeBudget": 500,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
@@ -1492,10 +1500,10 @@ const ALLIED_SWITCHES = [
       "802.3bt-Type4"
     ],
     "baseWatts": 45,
-    "maxPowerWatts": 620,
+    "maxPowerWatts": 630,
     "rackUnits": 1,
     "weightLbs": 7.7,
-    "depthInches": 12.8,
+    "depthInches": 14.25,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 38,
@@ -1521,8 +1529,8 @@ const ALLIED_SWITCHES = [
     "mgmtLabel": "AlliedWare Plus CLI / AMF Plus",
     "defaultMgmtProfile": "standalone",
     "maxBackboneSpeed": "10G",
-    "switchingCapacity": "160 Gbps",
-    "throughputMpps": 119.0,
+    "switchingCapacity": "120 Gbps",
+    "throughputMpps": 89.2,
     "packetBufferMb": 3,
     "stackCableSku": "AT-SP10TW1",
     "featureLicense": {
@@ -1540,8 +1548,9 @@ const ALLIED_SWITCHES = [
     ],
     "portsBreakdown": {
       "rj45_5g": 8,
-      "sfp_plus_10g": 4
-    }
+      "sfp_plus_10g": 2
+    },
+    "poeStandard": "802.3bt"
   },
   {
     "id": "at-x530l-18ghxm",
@@ -1549,14 +1558,14 @@ const ALLIED_SWITCHES = [
     "model": "Allied Telesis x530L-18GHXm 90W Multi-Gig",
     "sku": "AT-x530L-18GHXm",
     "role": "Access",
-    "ports": 20,
+    "ports": 18,
     "portCategory": "16",
     "portSpeed": "mGig",
-    "portFormFactorSummary": "16x 100M/1G/2.5G/5G mGig RJ-45 (90W PoE++) + 4x 10G SFP+ cages",
+    "portFormFactorSummary": "16x 100M/1G/2.5G/5G Multi-Gig RJ-45 (90W PoE++) + 2x 1G/10G SFP+",
     "uplinksSummary": "2x 10G SFP+ optical cages",
     "poeAfPorts": 16,
     "poeAtPorts": 16,
-    "poeBt60Ports": 16,
+    "poeBt60Ports": 0,
     "poeBt90Ports": 16,
     "poeBudget": 720,
     "poeStandardsSupported": [
@@ -1566,11 +1575,11 @@ const ALLIED_SWITCHES = [
       "802.3bt-Type4"
     ],
     "baseWatts": 55,
-    "maxPowerWatts": 650,
+    "maxPowerWatts": 970,
     "rackUnits": 1,
-    "weightLbs": 8.8,
-    "depthInches": 12.8,
-    "shallowDepth": false,
+    "weightLbs": 9.48,
+    "depthInches": 10.07,
+    "shallowDepth": true,
     "fanless": false,
     "acousticNoiseDb": 39,
     "operatingTempMinC": 0,
@@ -1595,8 +1604,8 @@ const ALLIED_SWITCHES = [
     "mgmtLabel": "AlliedWare Plus CLI / AMF Plus",
     "defaultMgmtProfile": "standalone",
     "maxBackboneSpeed": "10G",
-    "switchingCapacity": "240 Gbps",
-    "throughputMpps": 178.5,
+    "switchingCapacity": "200 Gbps",
+    "throughputMpps": 148.8,
     "packetBufferMb": 3,
     "keyFeatures": [
       "16x Multi-Gigabit ports with 90W 802.3bt PoE++ per port",
@@ -1607,8 +1616,9 @@ const ALLIED_SWITCHES = [
     "stackCableSku": "AT-SP10TW1",
     "portsBreakdown": {
       "rj45_5g": 16,
-      "sfp_plus_10g": 4
-    }
+      "sfp_plus_10g": 2
+    },
+    "poeStandard": "802.3bt"
   },
   {
     "id": "at-x530l-28gtx",
@@ -1687,16 +1697,16 @@ const ALLIED_SWITCHES = [
     "poeAtPorts": 24,
     "poeBt60Ports": 0,
     "poeBt90Ports": 0,
-    "poeBudget": 370,
+    "poeBudget": 740,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at"
     ],
     "baseWatts": 45,
-    "maxPowerWatts": 470,
+    "maxPowerWatts": 910,
     "rackUnits": 1,
-    "weightLbs": 9.9,
-    "depthInches": 12.0,
+    "weightLbs": 13.67,
+    "depthInches": 16.57,
     "shallowDepth": true,
     "perpetualPoE": true,
     "directDc": false,
@@ -1738,7 +1748,12 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_plus_10g": 4
-    }
+    },
+    "poeStandard": "802.3at",
+    "fanless": false,
+    "acousticNoiseDb": 43,
+    "operatingTempMinC": 0,
+    "operatingTempMaxC": 50
   },
   {
     "id": "at-x530l-52gtx",
@@ -1865,7 +1880,8 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_plus_10g": 4
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "at-x230-10gp",
@@ -1929,7 +1945,8 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_1g": 2
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "at-x230-10gt",
@@ -1949,10 +1966,10 @@ const ALLIED_SWITCHES = [
     "poeBudget": 0,
     "poeStandardsSupported": [],
     "baseWatts": 12,
-    "maxPowerWatts": 15,
+    "maxPowerWatts": 16,
     "rackUnits": 1,
-    "weightLbs": 3.8,
-    "depthInches": 7.1,
+    "weightLbs": 1.54,
+    "depthInches": 7.04,
     "shallowDepth": true,
     "fanless": true,
     "acousticNoiseDb": 0,
@@ -2054,7 +2071,8 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 16,
       "sfp_1g": 2
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "at-x230-18gt",
@@ -2079,8 +2097,8 @@ const ALLIED_SWITCHES = [
     "weightLbs": 4.9,
     "depthInches": 8.3,
     "shallowDepth": true,
-    "fanless": true,
-    "acousticNoiseDb": 0,
+    "fanless": false,
+    "acousticNoiseDb": 29,
     "operatingTempMinC": 0,
     "operatingTempMaxC": 50,
     "perpetualPoE": false,
@@ -2179,7 +2197,8 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_1g": 4
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "at-x230-28gt",
@@ -2201,11 +2220,11 @@ const ALLIED_SWITCHES = [
     "baseWatts": 22,
     "maxPowerWatts": 28,
     "rackUnits": 1,
-    "weightLbs": 7.5,
-    "depthInches": 8.3,
+    "weightLbs": 5.3,
+    "depthInches": 9.09,
     "shallowDepth": true,
-    "fanless": true,
-    "acousticNoiseDb": 0,
+    "fanless": false,
+    "acousticNoiseDb": 34,
     "operatingTempMinC": 0,
     "operatingTempMaxC": 50,
     "perpetualPoE": false,
@@ -2257,16 +2276,16 @@ const ALLIED_SWITCHES = [
     "poeAtPorts": 24,
     "poeBt60Ports": 0,
     "poeBt90Ports": 0,
-    "poeBudget": 740,
+    "poeBudget": 370,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at"
     ],
     "baseWatts": 60,
-    "maxPowerWatts": 880,
+    "maxPowerWatts": 510,
     "rackUnits": 1,
     "weightLbs": 12.1,
-    "depthInches": 15.0,
+    "depthInches": 15,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 42,
@@ -2293,7 +2312,7 @@ const ALLIED_SWITCHES = [
     "defaultMgmtProfile": "standalone",
     "maxBackboneSpeed": "10G",
     "switchingCapacity": "160 Gbps",
-    "throughputMpps": 119.0,
+    "throughputMpps": 119,
     "packetBufferMb": 3,
     "keyFeatures": [
       "4x Multi-Gigabit ports (up to 5G) + 20x 1G RJ-45 (740W PoE+ budget)",
@@ -2306,7 +2325,8 @@ const ALLIED_SWITCHES = [
       "rj45_1g": 20,
       "rj45_5g": 4,
       "sfp_plus_10g": 4
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "at-gs980mx-52psm",
@@ -2323,16 +2343,16 @@ const ALLIED_SWITCHES = [
     "poeAtPorts": 48,
     "poeBt60Ports": 0,
     "poeBt90Ports": 0,
-    "poeBudget": 740,
+    "poeBudget": 370,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at"
     ],
     "baseWatts": 80,
-    "maxPowerWatts": 950,
+    "maxPowerWatts": 530,
     "rackUnits": 1,
     "weightLbs": 14.2,
-    "depthInches": 15.0,
+    "depthInches": 15,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -2372,7 +2392,8 @@ const ALLIED_SWITCHES = [
       "rj45_1g": 40,
       "rj45_5g": 8,
       "sfp_plus_10g": 4
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "at-gs980mx-10hsm",
@@ -2387,7 +2408,7 @@ const ALLIED_SWITCHES = [
     "uplinksSummary": "2x 10G SFP+ optical cages",
     "poeAfPorts": 8,
     "poeAtPorts": 8,
-    "poeBt60Ports": 8,
+    "poeBt60Ports": 0,
     "poeBt90Ports": 8,
     "poeBudget": 500,
     "poeStandardsSupported": [
@@ -2439,7 +2460,8 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "rj45_5g": 8,
       "sfp_plus_10g": 2
-    }
+    },
+    "poeStandard": "802.3bt"
   },
   {
     "id": "at-gs980mx-18hsm",
@@ -2454,9 +2476,9 @@ const ALLIED_SWITCHES = [
     "uplinksSummary": "2x 10G SFP+ optical cages",
     "poeAfPorts": 16,
     "poeAtPorts": 16,
-    "poeBt60Ports": 16,
+    "poeBt60Ports": 0,
     "poeBt90Ports": 16,
-    "poeBudget": 500,
+    "poeBudget": 720,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
@@ -2464,10 +2486,10 @@ const ALLIED_SWITCHES = [
       "802.3bt-Type4"
     ],
     "baseWatts": 50,
-    "maxPowerWatts": 600,
+    "maxPowerWatts": 970,
     "rackUnits": 1,
-    "weightLbs": 8.4,
-    "depthInches": 11.8,
+    "weightLbs": 9.48,
+    "depthInches": 10.07,
     "shallowDepth": true,
     "fanless": false,
     "acousticNoiseDb": 38,
@@ -2506,7 +2528,8 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "rj45_5g": 16,
       "sfp_plus_10g": 2
-    }
+    },
+    "poeStandard": "802.3bt"
   },
   {
     "id": "at-gs980em-10h",
@@ -2521,23 +2544,23 @@ const ALLIED_SWITCHES = [
     "uplinksSummary": "2x 1G SFP optical cages",
     "poeAfPorts": 8,
     "poeAtPorts": 8,
-    "poeBt60Ports": 8,
+    "poeBt60Ports": 0,
     "poeBt90Ports": 8,
-    "poeBudget": 500,
+    "poeBudget": 480,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "802.3bt-Type3",
       "802.3bt-Type4"
     ],
-    "baseWatts": 30,
-    "maxPowerWatts": 550,
+    "baseWatts": 21,
+    "maxPowerWatts": 600,
     "rackUnits": 0,
-    "weightLbs": 4.6,
-    "depthInches": 7.1,
+    "weightLbs": 3.53,
+    "depthInches": 7.08,
     "shallowDepth": true,
-    "fanless": false,
-    "acousticNoiseDb": 32,
+    "fanless": true,
+    "acousticNoiseDb": 0,
     "operatingTempMinC": 0,
     "operatingTempMaxC": 50,
     "perpetualPoE": true,
@@ -2562,8 +2585,8 @@ const ALLIED_SWITCHES = [
     "mgmtLabel": "AlliedWare Plus CLI",
     "defaultMgmtProfile": "standalone",
     "maxBackboneSpeed": "1G",
-    "switchingCapacity": "20 Gbps",
-    "throughputMpps": 14.8,
+    "switchingCapacity": "24 Gbps",
+    "throughputMpps": 14.96,
     "packetBufferMb": 2,
     "featureLicense": {
       "hasOptions": true,
@@ -2580,7 +2603,8 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_1g": 2
-    }
+    },
+    "poeStandard": "802.3bt"
   },
   {
     "id": "at-gs980em-11pt",
@@ -2591,13 +2615,13 @@ const ALLIED_SWITCHES = [
     "ports": 11,
     "portCategory": "compact",
     "portSpeed": "1G",
-    "portFormFactorSummary": "8x 1G RJ-45 PoE Out + 2x 1G RJ-45 PoE In (PD) + 1x 1G SFP",
-    "uplinksSummary": "2x 1G RJ-45 PoE PD In + 1x 1G SFP",
+    "portFormFactorSummary": "8x 1G RJ-45 PoE+ Out + 1x 1G RJ-45 PoE++ In (PD) + 2x 1G SFP",
+    "uplinksSummary": "1x 1G RJ-45 PoE++ PD In + 2x 1G SFP",
     "poeAfPorts": 8,
     "poeAtPorts": 4,
     "poeBt60Ports": 0,
     "poeBt90Ports": 0,
-    "poeBudget": 60,
+    "poeBudget": 62,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at"
@@ -2605,8 +2629,8 @@ const ALLIED_SWITCHES = [
     "baseWatts": 15,
     "maxPowerWatts": 75,
     "rackUnits": 0,
-    "weightLbs": 3.9,
-    "depthInches": 7.1,
+    "weightLbs": 3.53,
+    "depthInches": 7.08,
     "shallowDepth": true,
     "fanless": true,
     "acousticNoiseDb": 0,
@@ -2632,7 +2656,7 @@ const ALLIED_SWITCHES = [
     "mgmtLabel": "AlliedWare Plus CLI / AMF Plus",
     "defaultMgmtProfile": "standalone",
     "maxBackboneSpeed": "1G",
-    "switchingCapacity": "22 Gbps",
+    "switchingCapacity": "24 Gbps",
     "throughputMpps": 16.4,
     "packetBufferMb": 2,
     "keyFeatures": [
@@ -2642,9 +2666,11 @@ const ALLIED_SWITCHES = [
       "Extends Gigabit Ethernet & PoE up to another 100 meters"
     ],
     "portsBreakdown": {
-      "rj45_1g": 10,
-      "sfp_1g": 1
-    }
+      "rj45_1g": 9,
+      "sfp_1g": 2
+    },
+    "poeStandard": "802.3at",
+    "poePowered": true
   },
   {
     "id": "at-ie340-12gp",
@@ -2716,7 +2742,8 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_1g": 4
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "at-ie340-12gt",
@@ -2795,13 +2822,13 @@ const ALLIED_SWITCHES = [
     "poeAtPorts": 16,
     "poeBt60Ports": 0,
     "poeBt90Ports": 0,
-    "poeBudget": 480,
+    "poeBudget": 240,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 35,
-    "maxPowerWatts": 530,
+    "baseWatts": 24,
+    "maxPowerWatts": 271,
     "rackUnits": 0,
     "weightLbs": 4.4,
     "depthInches": 5.5,
@@ -2849,7 +2876,8 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 16,
       "sfp_1g": 4
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "at-ie340-18gp",
@@ -2866,16 +2894,16 @@ const ALLIED_SWITCHES = [
     "poeAtPorts": 16,
     "poeBt60Ports": 0,
     "poeBt90Ports": 0,
-    "poeBudget": 480,
+    "poeBudget": 240,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 40,
-    "maxPowerWatts": 540,
+    "baseWatts": 24,
+    "maxPowerWatts": 271,
     "rackUnits": 1,
     "weightLbs": 8.9,
-    "depthInches": 12.0,
+    "depthInches": 12,
     "shallowDepth": true,
     "fanless": true,
     "acousticNoiseDb": 0,
@@ -2912,7 +2940,8 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 16,
       "sfp_1g": 2
-    }
+    },
+    "poeStandard": "802.3at"
   },
   {
     "id": "at-ie220-6ghx",
@@ -2922,14 +2951,14 @@ const ALLIED_SWITCHES = [
     "role": "Access",
     "ports": 6,
     "portCategory": "compact",
-    "portSpeed": "mGig",
-    "portFormFactorSummary": "4x 1G/2.5G/5G/10G RJ-45 (95W 802.3bt) + 2x 10G SFP+",
+    "portSpeed": "1G",
+    "portFormFactorSummary": "4x 10/100/1000T RJ-45 (2x 95W PoE++ & 2x 30W PoE+) + 2x 1G/10G SFP+",
     "uplinksSummary": "2x 10G SFP+ optical cages",
     "poeAfPorts": 4,
-    "poeAtPorts": 4,
-    "poeBt60Ports": 4,
-    "poeBt90Ports": 4,
-    "poeBudget": 380,
+    "poeAtPorts": 2,
+    "poeBt60Ports": 0,
+    "poeBt90Ports": 2,
+    "poeBudget": 180,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
@@ -2937,9 +2966,9 @@ const ALLIED_SWITCHES = [
       "802.3bt-Type4"
     ],
     "baseWatts": 30,
-    "maxPowerWatts": 420,
+    "maxPowerWatts": 240,
     "rackUnits": 0,
-    "weightLbs": 3.3,
+    "weightLbs": 5.16,
     "depthInches": 5.5,
     "shallowDepth": true,
     "fanless": true,
@@ -2965,8 +2994,8 @@ const ALLIED_SWITCHES = [
     "mgmtLabel": "AlliedWare Plus / Web GUI",
     "defaultMgmtProfile": "standalone",
     "maxBackboneSpeed": "10G",
-    "switchingCapacity": "120 Gbps",
-    "throughputMpps": 89.2,
+    "switchingCapacity": "48 Gbps",
+    "throughputMpps": 35.7,
     "packetBufferMb": 2,
     "keyFeatures": [
       "4x 10G multi-gig ports supporting 95W PoE++",
@@ -2976,9 +3005,10 @@ const ALLIED_SWITCHES = [
     ],
     "psuSku": "AT-PWR05",
     "portsBreakdown": {
-      "rj45_10g": 4,
+      "rj45_1g": 4,
       "sfp_plus_10g": 2
-    }
+    },
+    "poeStandard": "802.3bt"
   },
   {
     "id": "at-ie220-10ghx",
@@ -2988,14 +3018,14 @@ const ALLIED_SWITCHES = [
     "role": "Access",
     "ports": 10,
     "portCategory": "compact",
-    "portSpeed": "mGig",
-    "portFormFactorSummary": "8x 1G/2.5G/5G/10G RJ-45 (95W 802.3bt) + 2x 10G SFP+",
+    "portSpeed": "1G",
+    "portFormFactorSummary": "8x 10/100/1000T RJ-45 (4x 95W PoE++ & 4x 30W PoE+) + 2x 1G/10G SFP+",
     "uplinksSummary": "2x 10G SFP+ optical cages",
     "poeAfPorts": 8,
-    "poeAtPorts": 8,
-    "poeBt60Ports": 8,
-    "poeBt90Ports": 8,
-    "poeBudget": 480,
+    "poeAtPorts": 4,
+    "poeBt60Ports": 0,
+    "poeBt90Ports": 4,
+    "poeBudget": 240,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
@@ -3003,9 +3033,9 @@ const ALLIED_SWITCHES = [
       "802.3bt-Type4"
     ],
     "baseWatts": 45,
-    "maxPowerWatts": 550,
+    "maxPowerWatts": 266,
     "rackUnits": 0,
-    "weightLbs": 4.6,
+    "weightLbs": 5.16,
     "depthInches": 5.5,
     "shallowDepth": true,
     "fanless": true,
@@ -3031,8 +3061,8 @@ const ALLIED_SWITCHES = [
     "mgmtLabel": "AlliedWare Plus / Web GUI",
     "defaultMgmtProfile": "standalone",
     "maxBackboneSpeed": "10G",
-    "switchingCapacity": "200 Gbps",
-    "throughputMpps": 148.8,
+    "switchingCapacity": "56 Gbps",
+    "throughputMpps": 41.7,
     "packetBufferMb": 2,
     "keyFeatures": [
       "8x 10G Multi-Gigabit ports with 95W 802.3bt PoE++ per port",
@@ -3042,9 +3072,10 @@ const ALLIED_SWITCHES = [
     ],
     "psuSku": "AT-PWR05",
     "portsBreakdown": {
-      "rj45_10g": 8,
+      "rj45_1g": 8,
       "sfp_plus_10g": 2
-    }
+    },
+    "poeStandard": "802.3bt"
   },
   {
     "id": "at-ie560-12gsx",
@@ -3101,7 +3132,7 @@ const ALLIED_SWITCHES = [
       "Substation IEC 61850-3 certified with sub-50ms ring protection",
       "Dual redundant DC inputs & alarm output relays"
     ],
-    "psuSku": "AMGPSU-I12-P24A",
+    "psuSku": "AT-PWR05",
     "portsBreakdown": {
       "sfp28_25g": 12
     }
@@ -3153,7 +3184,7 @@ const ALLIED_SWITCHES = [
     "defaultMgmtProfile": "standalone",
     "maxBackboneSpeed": "10G",
     "switchingCapacity": "160 Gbps",
-    "throughputMpps": 119.0,
+    "throughputMpps": 119,
     "packetBufferMb": 3,
     "keyFeatures": [
       "8x Multi-Gigabit (up to 5G) industrial DIN rail ports",
@@ -3161,7 +3192,7 @@ const ALLIED_SWITCHES = [
       "-40°C to +75°C fanless wide-temperature tolerance",
       "Continuous alarm monitoring relays & dual DC inputs"
     ],
-    "psuSku": "AMGPSU-I12-P24A",
+    "psuSku": "AT-PWR05",
     "portsBreakdown": {
       "rj45_5g": 8,
       "sfp_plus_10g": 4
@@ -3441,10 +3472,10 @@ const ALLIED_SWITCHES = [
     "model": "Allied Telesis SBx908 GEN3 Modular Core Chassis (3U, 8-Slot)",
     "sku": "AT-SBx908GEN3",
     "role": "Core",
-    "ports": 96,
+    "ports": 64,
     "portCategory": "48",
     "portSpeed": "100G",
-    "portFormFactorSummary": "8x High-Speed XEM3 Expansion Bays (Up to 16x 400G, 64x 100G, or 96x 25G/10G)",
+    "portFormFactorSummary": "8x High-Speed XEM3 Bays (64-Port Ref Config: 48x 25G SFP28 + 16x 100G QSFP28; Max 96x 25G / 64x 100G / 16x 400G)",
     "uplinksSummary": "Modular XEM3 Line Cards (10G / 25G / 40G / 100G / 400G)",
     "poeAfPorts": 0,
     "poeAtPorts": 0,
@@ -3453,11 +3484,11 @@ const ALLIED_SWITCHES = [
     "poeBudget": 0,
     "poeStandardsSupported": [],
     "baseWatts": 240,
-    "maxPowerWatts": 1200,
-    "heatBtuPerHour": 4095,
+    "maxPowerWatts": 1130,
+    "heatBtuPerHour": 3856,
     "rackUnits": 3,
-    "weightLbs": 39.2,
-    "depthInches": 16,
+    "weightLbs": 34.85,
+    "depthInches": 18.89,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 54,
@@ -3489,7 +3520,7 @@ const ALLIED_SWITCHES = [
     "maxBackboneSpeed": "100G",
     "switchingCapacity": "12.8 Tbps",
     "throughputMpps": 2800,
-    "packetBufferMb": 64,
+    "packetBufferMb": 24,
     "datasheetPath": "Datasheets/Network/Allied Telesis/ati-sbx908gen3-ds.pdf",
     "image": "assets/images/products/at-x950-28xsq.webp",
     "keyFeatures": [

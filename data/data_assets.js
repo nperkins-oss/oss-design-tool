@@ -292,10 +292,6 @@ const CATALOG_ASSETS = {
         "datasheetPath": "Datasheets/Infrastructure/Altelix/Altelix NF141208 - Datasheet.pdf",
         "image": "assets/images/products/altelix_nf141208.webp"
     },
-    "altelix-nf171408": {
-        "datasheetPath": "Datasheets/Infrastructure/Altelix/Altelix NF141208 - Datasheet.pdf",
-        "image": "assets/images/products/altelix_nf141208.webp"
-    },
     "ALTELIX-NF171408": {
         "datasheetPath": "Datasheets/Infrastructure/Altelix/Altelix NF141208 - Datasheet.pdf",
         "image": "assets/images/products/altelix_nf141208.webp"
@@ -393,7 +389,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/amg-155-1gat-p30.webp"
     },
     "amg-156-1gbt-p90": {
-        "datasheetPath": "Datasheets/Network/AMG/AMG156 8_16_24 Series Datasheet D33394-03.pdf",
         "image": "assets/images/products/amg-156-1gbt-p90.webp"
     },
     "amg-160-1f-1ec": {
@@ -462,7 +457,7 @@ const CATALOG_ASSETS = {
     },
     "amg-2023": {
         "datasheetPath": "Datasheets/Network/AMG/AMG2023 Datasheet D24314-02.pdf",
-        "image": "assets/images/products/amgpsu_i12_p24a.webp"
+        "image": "assets/images/products/amgpsu_i48_p60.webp"
     },
     "amg-2027": {
         "datasheetPath": "Datasheets/Network/AMG/AMG2027 DIN Rail 4U Rack Datasheet D29749-02.pdf",
@@ -673,11 +668,11 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/amg-510-8g-2s.webp"
     },
     "amg-510-8gat-2s": {
-        "datasheetPath": "Datasheets/Network/AMG/AMG510-8G Series Datasheet D39130-03.pdf",
+        "datasheetPath": "Datasheets/Network/AMG/AMG510-8G Series Datasheet D39130-06.pdf",
         "image": "assets/images/products/amg-510-8g-2s.webp"
     },
     "amg-510-8gbt-16gat-4xs": {
-        "datasheetPath": "Datasheets/Network/AMG/AMG510-16G Series Datasheet D39131-06.pdf",
+        "datasheetPath": "Datasheets/Network/AMG/AMG510-24G Series Datasheet D39132-06.pdf",
         "image": "assets/images/products/amg-510-16gat-2c.webp"
     },
     "amg-5122": {
@@ -729,7 +724,7 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/amg-570-16gat-8s.webp"
     },
     "amg-570-2gbt-10gat-4s": {
-        "datasheetPath": "Datasheets/Network/AMG/AMG570 6 Port Series Datasheet D36098-13.pdf",
+        "datasheetPath": "Datasheets/Network/AMG/AMG570 12-16 Port Series Datasheet D36352-05.pdf",
         "image": "assets/images/products/amg-570-4g-2s.webp"
     },
     "amg-570-2gbt-2gat-2s": {
@@ -737,7 +732,7 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/amg-570-4g-2s.webp"
     },
     "amg-570-2gbt-4gat-2g-3s": {
-        "datasheetPath": "Datasheets/Network/AMG/AMG570 6 Port Series Datasheet D36098-13.pdf",
+        "datasheetPath": "Datasheets/Network/AMG/AMG570 11 Port Series Datasheet D36097-16.pdf",
         "image": "assets/images/products/amg-570-4g-2s.webp"
     },
     "amg-570-4g-2s": {
@@ -753,11 +748,11 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/amg-570-4g-2s.webp"
     },
     "amg-570-4gbt-3s": {
-        "datasheetPath": "Datasheets/Network/AMG/AMG570 6 Port Series Datasheet D36098-13.pdf",
+        "datasheetPath": "Datasheets/Network/AMG/AMG570 11 Port Series Datasheet D36097-16.pdf",
         "image": "assets/images/products/amg-570-4g-2s.webp"
     },
     "amg-570-4gbt-8gat-4g-8s": {
-        "datasheetPath": "Datasheets/Network/AMG/AMG570 11 Port Series Datasheet D36097-16.pdf",
+        "datasheetPath": "Datasheets/Network/AMG/AMG570 16-24 Port Series Datasheet D36353-06.pdf",
         "image": "assets/images/products/amg-570-8g-3s.webp"
     },
     "amg-570-8g-3s": {
@@ -889,7 +884,6 @@ const CATALOG_ASSETS = {
         "datasheetPath": "Datasheets/Network/AMG/SFP-DAC-10G Series Datasheet D39265-01.pdf"
     },
     "amg-eoc-7501": {
-        "datasheetPath": "Datasheets/Network/AMG/AMG750 Series Datasheet D39110-10.pdf",
         "image": "assets/images/products/amg-eoc-7501.webp"
     },
     "amg-fib-1sd-3cc-s1a": {
@@ -933,11 +927,9 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/amg-mnt-mag-04.webp"
     },
     "amg-psu-t24-p24": {
-        "datasheetPath": "Datasheets/Network/AMG/AMG8870F-06 Datasheet D26090-04.pdf",
         "image": "assets/images/products/amgpsu_t24_p24.webp"
     },
     "amg-sfp-conv-7111": {
-        "datasheetPath": "Datasheets/Network/AMG/AMG140-1GR Series Datasheet D37287-01.pdf",
         "image": "assets/images/products/amg-250-1g-1s.webp"
     },
     "AMG110-2X-SP": {
@@ -1041,7 +1033,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/amg-156-1gbt-p90.webp"
     },
     "AMG156-1GBT-P90": {
-        "datasheetPath": "Datasheets/Network/AMG/AMG156 8_16_24 Series Datasheet D33394-03.pdf",
         "image": "assets/images/products/amg-156-1gbt-p90.webp"
     },
     "amg160-1f-1ec": {
@@ -1122,7 +1113,7 @@ const CATALOG_ASSETS = {
     },
     "AMG2023": {
         "datasheetPath": "Datasheets/Network/AMG/AMG2023 Datasheet D24314-02.pdf",
-        "image": "assets/images/products/amgpsu_i12_p24a.webp"
+        "image": "assets/images/products/amgpsu_i48_p60.webp"
     },
     "AMG2027": {
         "datasheetPath": "Datasheets/Network/AMG/AMG2027 DIN Rail 4U Rack Datasheet D29749-02.pdf",
@@ -1473,7 +1464,7 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/amg-510-8g-2s.webp"
     },
     "AMG510-8GAT-2S-P210": {
-        "datasheetPath": "Datasheets/Network/AMG/AMG510-8G Series Datasheet D39130-03.pdf",
+        "datasheetPath": "Datasheets/Network/AMG/AMG510-8G Series Datasheet D39130-06.pdf",
         "image": "assets/images/products/amg-510-8g-2s.webp"
     },
     "amg510-8gbt-16gat-4xs-p460": {
@@ -1481,7 +1472,7 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/amg-510-16gat-2c.webp"
     },
     "AMG510-8GBT-16GAT-4XS-P460": {
-        "datasheetPath": "Datasheets/Network/AMG/AMG510-16G Series Datasheet D39131-06.pdf",
+        "datasheetPath": "Datasheets/Network/AMG/AMG510-24G Series Datasheet D39132-06.pdf",
         "image": "assets/images/products/amg-510-16gat-2c.webp"
     },
     "AMG5122": {
@@ -1573,7 +1564,7 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/amg-570-4g-2s.webp"
     },
     "AMG570-2GBT-10GAT-4S-P360": {
-        "datasheetPath": "Datasheets/Network/AMG/AMG570 6 Port Series Datasheet D36098-13.pdf",
+        "datasheetPath": "Datasheets/Network/AMG/AMG570 12-16 Port Series Datasheet D36352-05.pdf",
         "image": "assets/images/products/amg-570-4g-2s.webp"
     },
     "amg570-2gbt-2gat-2s-p240": {
@@ -1589,7 +1580,7 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/amg-570-4g-2s.webp"
     },
     "AMG570-2GBT-4GAT-2G-3S-P300": {
-        "datasheetPath": "Datasheets/Network/AMG/AMG570 6 Port Series Datasheet D36098-13.pdf",
+        "datasheetPath": "Datasheets/Network/AMG/AMG570 11 Port Series Datasheet D36097-16.pdf",
         "image": "assets/images/products/amg-570-4g-2s.webp"
     },
     "amg570-4g-2s": {
@@ -1621,7 +1612,7 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/amg-570-4g-2s.webp"
     },
     "AMG570-4GBT-4G-3S-P360": {
-        "datasheetPath": "Datasheets/Network/AMG/AMG570 6 Port Series Datasheet D36098-13.pdf",
+        "datasheetPath": "Datasheets/Network/AMG/AMG570 11 Port Series Datasheet D36097-16.pdf",
         "image": "assets/images/products/amg-570-4g-2s.webp"
     },
     "amg570-4gbt-8gat-4g-8s-p360": {
@@ -1629,7 +1620,7 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/amg-570-8g-3s.webp"
     },
     "AMG570-4GBT-8GAT-4G-8S-P360": {
-        "datasheetPath": "Datasheets/Network/AMG/AMG570 11 Port Series Datasheet D36097-16.pdf",
+        "datasheetPath": "Datasheets/Network/AMG/AMG570 16-24 Port Series Datasheet D36353-06.pdf",
         "image": "assets/images/products/amg-570-8g-3s.webp"
     },
     "amg570-8g-3s": {
@@ -1697,7 +1688,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/amg-250-1g-1s.webp"
     },
     "AMG7111-1S-1C": {
-        "datasheetPath": "Datasheets/Network/AMG/AMG140-1GR Series Datasheet D37287-01.pdf",
         "image": "assets/images/products/amg-250-1g-1s.webp"
     },
     "amg750-1g-4gat-104-p120": {
@@ -1713,7 +1703,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/amg-eoc-7501.webp"
     },
     "AMG7501-1C-1E": {
-        "datasheetPath": "Datasheets/Network/AMG/AMG750 Series Datasheet D39110-10.pdf",
         "image": "assets/images/products/amg-eoc-7501.webp"
     },
     "AMG810-1F-PD": {
@@ -2053,7 +2042,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/amgpsu_t24_p24.webp"
     },
     "AMGPSU-T24-P24": {
-        "datasheetPath": "Datasheets/Network/AMG/AMG8870F-06 Datasheet D26090-04.pdf",
         "image": "assets/images/products/amgpsu_t24_p24.webp"
     },
     "AMGPSU-T48-P60": {
@@ -2095,14 +2083,9 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/apc_ap7752.webp"
     },
     "AP7753": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7752 ATS - Datasheet.pdf",
-        "image": "assets/images/products/apc_ap7752.webp"
+        "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7752 ATS - Datasheet.pdf"
     },
     "ap7900b": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7920B Rack PDU - Datasheet.pdf",
-        "image": "assets/images/products/apc_ap7920b.webp"
-    },
-    "AP7900B": {
         "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7920B Rack PDU - Datasheet.pdf",
         "image": "assets/images/products/apc_ap7920b.webp"
     },
@@ -2110,15 +2093,7 @@ const CATALOG_ASSETS = {
         "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7920B Rack PDU - Datasheet.pdf",
         "image": "assets/images/products/apc_ap7920b.webp"
     },
-    "AP7902B": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7920B Rack PDU - Datasheet.pdf",
-        "image": "assets/images/products/apc_ap7920b.webp"
-    },
     "ap7911a": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7920B Rack PDU - Datasheet.pdf",
-        "image": "assets/images/products/apc_ap7920b.webp"
-    },
-    "AP7911A": {
         "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7920B Rack PDU - Datasheet.pdf",
         "image": "assets/images/products/apc_ap7920b.webp"
     },
@@ -2166,10 +2141,6 @@ const CATALOG_ASSETS = {
         "datasheetPath": "Datasheets/Infrastructure/APC/APC AP8841 Rack PDU 2G - Datasheet.pdf",
         "image": "assets/images/products/apc_ap8841.webp"
     },
-    "AP8832": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC AP8841 Rack PDU 2G - Datasheet.pdf",
-        "image": "assets/images/products/apc_ap8841.webp"
-    },
     "ap8841": {
         "datasheetPath": "Datasheets/Infrastructure/APC/APC AP8841 Rack PDU 2G - Datasheet.pdf",
         "image": "assets/images/products/apc_ap8841.webp"
@@ -2179,10 +2150,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/apc_ap8841.webp"
     },
     "ap8941": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC AP8841 Rack PDU 2G - Datasheet.pdf",
-        "image": "assets/images/products/apc_ap8841.webp"
-    },
-    "AP8941": {
         "datasheetPath": "Datasheets/Infrastructure/APC/APC AP8841 Rack PDU 2G - Datasheet.pdf",
         "image": "assets/images/products/apc_ap8841.webp"
     },
@@ -2210,10 +2177,6 @@ const CATALOG_ASSETS = {
         "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7920B Rack PDU - Datasheet.pdf",
         "image": "assets/images/products/apc_ap7920b.webp"
     },
-    "AP9562": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7920B Rack PDU - Datasheet.pdf",
-        "image": "assets/images/products/apc_ap7920b.webp"
-    },
     "AP9641": {
         "datasheetPath": "Datasheets/Infrastructure/APC/APC AP9641 - Tech Specs.pdf",
         "image": "assets/images/products/apc_ap9641.webp"
@@ -2227,40 +2190,15 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/apc_ap7752.webp"
     },
     "apc-ap7753": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7752 ATS - Datasheet.pdf",
-        "image": "assets/images/products/apc_ap7752.webp"
-    },
-    "apc-ap7900b": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7920B Rack PDU - Datasheet.pdf",
-        "image": "assets/images/products/apc_ap7920b.webp"
-    },
-    "apc-ap7902b": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7920B Rack PDU - Datasheet.pdf",
-        "image": "assets/images/products/apc_ap7920b.webp"
-    },
-    "apc-ap7911a": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7920B Rack PDU - Datasheet.pdf",
-        "image": "assets/images/products/apc_ap7920b.webp"
-    },
-    "apc-ap8832": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC AP8841 Rack PDU 2G - Datasheet.pdf",
-        "image": "assets/images/products/apc_ap8841.webp"
+        "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7752 ATS - Datasheet.pdf"
     },
     "apc-ap8841": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC AP8841 Rack PDU 2G - Datasheet.pdf",
-        "image": "assets/images/products/apc_ap8841.webp"
-    },
-    "apc-ap8941": {
         "datasheetPath": "Datasheets/Infrastructure/APC/APC AP8841 Rack PDU 2G - Datasheet.pdf",
         "image": "assets/images/products/apc_ap8841.webp"
     },
     "apc-ap9335th": {
         "datasheetPath": "Datasheets/Infrastructure/APC/APC AP9335TH - Tech Specs.pdf",
         "image": "assets/images/products/apc_ap9335th.webp"
-    },
-    "apc-ap9562": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC AP7920B Rack PDU - Datasheet.pdf",
-        "image": "assets/images/products/apc_ap7920b.webp"
     },
     "apc-ap9641": {
         "datasheetPath": "Datasheets/Infrastructure/APC/APC AP9641 - Tech Specs.pdf",
@@ -2270,10 +2208,6 @@ const CATALOG_ASSETS = {
         "datasheetPath": "Datasheets/Infrastructure/APC/APC AP98115 - Tech Specs.pdf",
         "image": "assets/images/products/apc_ap98115.webp"
     },
-    "apc-netshelter-24u": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC NetShelter SX AR3100 - Datasheet.pdf",
-        "image": "assets/images/products/apc_ar3100.webp"
-    },
     "apc-netshelter-42u": {
         "datasheetPath": "Datasheets/Infrastructure/APC/APC NetShelter SX AR3100 - Datasheet.pdf",
         "image": "assets/images/products/apc_ar3100.webp"
@@ -2282,31 +2216,11 @@ const CATALOG_ASSETS = {
         "datasheetPath": "Datasheets/Infrastructure/APC/APC NetShelter SX AR3100 - Datasheet.pdf",
         "image": "assets/images/products/apc_ar3100.webp"
     },
-    "apc-netshelter-48u": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC NetShelter SX AR3100 - Datasheet.pdf",
-        "image": "assets/images/products/apc_ar3100.webp"
-    },
-    "apc-smt1500i": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS SMT3000RM2U - Datasheet.pdf",
-        "image": "assets/images/products/apc_smt3000rm2u.webp"
-    },
-    "apc-smt1500rm2uc": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS SMT3000RM2U - Datasheet.pdf",
-        "image": "assets/images/products/apc_smt3000rm2u.webp"
-    },
     "APC-SMT1500RM2UC": {
         "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS SMT3000RM2U - Datasheet.pdf",
         "image": "assets/images/products/apc_smt3000rm2u.webp"
     },
-    "apc-smt2200rm2u": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS SMT3000RM2U - Datasheet.pdf",
-        "image": "assets/images/products/apc_smt3000rm2u.webp"
-    },
     "apc-smt3000rm2u": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS SMT3000RM2U - Datasheet.pdf",
-        "image": "assets/images/products/apc_smt3000rm2u.webp"
-    },
-    "apc-smt750i": {
         "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS SMT3000RM2U - Datasheet.pdf",
         "image": "assets/images/products/apc_smt3000rm2u.webp"
     },
@@ -2334,15 +2248,7 @@ const CATALOG_ASSETS = {
         "datasheetPath": "Datasheets/Infrastructure/APC/APC NetShelter SX AR3100 - Datasheet.pdf",
         "image": "assets/images/products/apc_ar3100.webp"
     },
-    "AR3104": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC NetShelter SX AR3100 - Datasheet.pdf",
-        "image": "assets/images/products/apc_ar3100.webp"
-    },
     "ar3107": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC NetShelter SX AR3100 - Datasheet.pdf",
-        "image": "assets/images/products/apc_ar3100.webp"
-    },
-    "AR3107": {
         "datasheetPath": "Datasheets/Infrastructure/APC/APC NetShelter SX AR3100 - Datasheet.pdf",
         "image": "assets/images/products/apc_ar3100.webp"
     },
@@ -2351,7 +2257,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/at-ar2050v-10.webp"
     },
     "AT-AR2050V-10": {
-        "datasheetPath": "Datasheets/Network/Allied Telesis/ati-ar4050s-5g-ds.pdf",
         "image": "assets/images/products/at-ar2050v-10.webp"
     },
     "at-ar3050s-10": {
@@ -2359,7 +2264,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/at-ar2050v-10.webp"
     },
     "AT-AR3050S-10": {
-        "datasheetPath": "Datasheets/Network/Allied Telesis/ati-ar4050s-5g-ds.pdf",
         "image": "assets/images/products/at-ar2050v-10.webp"
     },
     "at-ar4050s-10": {
@@ -2367,7 +2271,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/at-ar2050v-10.webp"
     },
     "AT-AR4050S-10": {
-        "datasheetPath": "Datasheets/Network/Allied Telesis/ati-ar4050s-5g-ds.pdf",
         "image": "assets/images/products/at-ar2050v-10.webp"
     },
     "at-ar4050s-5g-10": {
@@ -2523,19 +2426,15 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/at-ie340-20gp.webp"
     },
     "at-ie360-12": {
-        "datasheetPath": "Datasheets/Network/Allied Telesis/ati-ie340series-ds.pdf",
         "image": "assets/images/products/at-ie360-12.webp"
     },
     "AT-IE360-12": {
-        "datasheetPath": "Datasheets/Network/Allied Telesis/ati-ie340series-ds.pdf",
         "image": "assets/images/products/at-ie360-12.webp"
     },
     "at-ie560-12gsx": {
-        "datasheetPath": "Datasheets/Network/Allied Telesis/ati-ie340series-ds.pdf",
         "image": "assets/images/products/at-ie560-12gsx.webp"
     },
     "AT-IE560-12GSX": {
-        "datasheetPath": "Datasheets/Network/Allied Telesis/ati-ie340series-ds.pdf",
         "image": "assets/images/products/at-ie560-12gsx.webp"
     },
     "at-pwr05": {
@@ -2545,6 +2444,14 @@ const CATALOG_ASSETS = {
     "AT-PWR05": {
         "datasheetPath": "Datasheets/Network/Allied Telesis/ati-ie340series-ds.pdf",
         "image": "assets/images/products/meanwell_ndr_120_48.webp"
+    },
+    "AT-PWR100-AC": {
+        "datasheetPath": "Datasheets/Network/Allied Telesis/ati-x530series-ds.pdf",
+        "image": "assets/images/products/ruckus_rps_ac.webp"
+    },
+    "AT-PWR1200": {
+        "datasheetPath": "Datasheets/Network/Allied Telesis/ati-x530series-ds.pdf",
+        "image": "assets/images/products/ruckus_rps_poe.webp"
     },
     "at-pwr150-ac": {
         "datasheetPath": "Datasheets/Network/Allied Telesis/ati-x930series-ds.pdf",
@@ -2592,6 +2499,13 @@ const CATALOG_ASSETS = {
         "datasheetPath": "Datasheets/Network/Allied Telesis/ati-x930series-ds.pdf",
         "image": "assets/images/products/ruckus_rps_poe.webp"
     },
+    "AT-QSFP-DD-1CU": {
+        "datasheetPath": "Datasheets/Network/Allied Telesis/ati-x980-series-ds.pdf",
+        "image": "assets/images/products/unifi_uacc_dac_qsfp28.webp"
+    },
+    "AT-QSFP100-LR4": {
+        "datasheetPath": "Datasheets/Network/Allied Telesis/ati-x950series-ds.pdf"
+    },
     "at-sbx908gen3": {
         "datasheetPath": "Datasheets/Network/Allied Telesis/ati-sbx908gen3-ds.pdf",
         "image": "assets/images/products/at-x950-28xsq.webp"
@@ -2603,6 +2517,13 @@ const CATALOG_ASSETS = {
     "AT-SBxPWRSYS2": {
         "datasheetPath": "Datasheets/Network/Allied Telesis/ati-sbx908gen3-ds.pdf",
         "image": "assets/images/products/ruckus_rps_ac.webp"
+    },
+    "AT-STACKQS": {
+        "datasheetPath": "Datasheets/Network/Allied Telesis/ati-x930series-ds.pdf"
+    },
+    "AT-StackXG": {
+        "datasheetPath": "Datasheets/Network/Allied Telesis/ati-x930series-ds.pdf",
+        "image": "assets/images/products/unifi_uacc_dac_qsfp28.webp"
     },
     "at-x230-10gp": {
         "datasheetPath": "Datasheets/Network/Allied Telesis/ati-x230series-ds.pdf",
@@ -2677,11 +2598,9 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/at-x530-28gpx.webp"
     },
     "at-x530-28spxx": {
-        "datasheetPath": "Datasheets/Network/Allied Telesis/ati-x530series-ds.pdf",
         "image": "assets/images/products/at-x550-18xsq.webp"
     },
     "AT-x530-28SPXx": {
-        "datasheetPath": "Datasheets/Network/Allied Telesis/ati-x530series-ds.pdf",
         "image": "assets/images/products/at-x550-18xsq.webp"
     },
     "at-x530-52gpx": {
@@ -2781,11 +2700,9 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/at-x550-18xsq.webp"
     },
     "at-x560-28ysq": {
-        "datasheetPath": "Datasheets/Network/Allied Telesis/ati-x550series-ds.pdf",
         "image": "assets/images/products/at-x550-18xsq.webp"
     },
     "AT-x560-28YSQ": {
-        "datasheetPath": "Datasheets/Network/Allied Telesis/ati-x550series-ds.pdf",
         "image": "assets/images/products/at-x550-18xsq.webp"
     },
     "at-x930-28gpx": {
@@ -2925,7 +2842,7 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/ax_mk_1ft_b.webp"
     },
     "AX-SP-01": {
-        "datasheetPath": "Datasheets/Network/Siklu/Siklu EtherHaul 8010FX - Tech Specs.pdf",
+        "datasheetPath": "Datasheets/Network/Siklu/Siklu MultiHaul TG Terminal Unit T260 - Tech Specs.pdf",
         "image": "assets/images/products/ax_sp_01.webp"
     },
     "axis-a1001-network-controller": {
@@ -3755,10 +3672,6 @@ const CATALOG_ASSETS = {
         "datasheetPath": "Datasheets/Infrastructure/Chatsworth/Chatsworth 55053-703 Standard Rack - Datasheet.pdf",
         "image": "assets/images/products/chatsworth_55053_703.webp"
     },
-    "CPI-50110-703": {
-        "datasheetPath": "Datasheets/Infrastructure/Chatsworth/Chatsworth 55053-703 Standard Rack - Datasheet.pdf",
-        "image": "assets/images/products/chatsworth_55053_703.webp"
-    },
     "cpi-55053-703": {
         "datasheetPath": "Datasheets/Infrastructure/Chatsworth/Chatsworth 55053-703 Standard Rack - Datasheet.pdf",
         "image": "assets/images/products/chatsworth_55053_703.webp"
@@ -3774,10 +3687,6 @@ const CATALOG_ASSETS = {
     "CPI-RACK-45U-2POST": {
         "datasheetPath": "Datasheets/Infrastructure/Chatsworth/Chatsworth 55053-703 Standard Rack - Datasheet.pdf"
     },
-    "cpi-rack-45u-4post": {
-        "datasheetPath": "Datasheets/Infrastructure/Chatsworth/Chatsworth 55053-703 Standard Rack - Datasheet.pdf",
-        "image": "assets/images/products/chatsworth_55053_703.webp"
-    },
     "CPI-RACK-45U-4POST": {
         "datasheetPath": "Datasheets/Infrastructure/Chatsworth/Chatsworth 55053-703 Standard Rack - Datasheet.pdf"
     },
@@ -3790,8 +3699,7 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/cyberpower_pdu20sw8rnet.webp"
     },
     "cyberpower-pdu30svt24f": {
-        "datasheetPath": "Datasheets/Infrastructure/CyberPower/CyberPower Switched PDU Series - Datasheet.pdf",
-        "image": "assets/images/products/cyberpower_pdu20sw8rnet.webp"
+        "datasheetPath": "Datasheets/Infrastructure/CyberPower/CyberPower Switched PDU Series - Datasheet.pdf"
     },
     "CYBERPOWER-PDU30SVT24F": {
         "datasheetPath": "Datasheets/Infrastructure/CyberPower/CyberPower Switched PDU Series - Datasheet.pdf",
@@ -4150,7 +4058,7 @@ const CATALOG_ASSETS = {
     },
     "EX2300-24T": {
         "datasheetPath": "Datasheets/Network/Juniper/ex2300-hardware-guide.pdf",
-        "image": "assets/images/products/juniper-ex2300-24p.webp"
+        "image": "assets/images/products/juniper-ex2300-24t.webp"
     },
     "ex2300-48mp": {
         "datasheetPath": "Datasheets/Network/Juniper/ex2300-hardware-guide.pdf",
@@ -4174,7 +4082,7 @@ const CATALOG_ASSETS = {
     },
     "EX2300-48T": {
         "datasheetPath": "Datasheets/Network/Juniper/ex2300-hardware-guide.pdf",
-        "image": "assets/images/products/juniper-ex2300-48p.webp"
+        "image": "assets/images/products/juniper-ex2300-48t.webp"
     },
     "ex2300-c-12p": {
         "datasheetPath": "Datasheets/Network/Juniper/ex2300-hardware-guide.pdf",
@@ -4206,7 +4114,7 @@ const CATALOG_ASSETS = {
     },
     "EX3400-24T": {
         "datasheetPath": "Datasheets/Network/Juniper/ex3400-hardware-guide.pdf",
-        "image": "assets/images/products/juniper-ex3400-24p.webp"
+        "image": "assets/images/products/juniper-ex3400-24t.webp"
     },
     "ex3400-48p": {
         "datasheetPath": "Datasheets/Network/Juniper/ex3400-hardware-guide.pdf",
@@ -4222,7 +4130,7 @@ const CATALOG_ASSETS = {
     },
     "EX3400-48T": {
         "datasheetPath": "Datasheets/Network/Juniper/ex3400-hardware-guide.pdf",
-        "image": "assets/images/products/juniper-ex3400-48p.webp"
+        "image": "assets/images/products/juniper-ex3400-48t.webp"
     },
     "ex4100-24mp": {
         "datasheetPath": "Datasheets/Network/Juniper/ex4100-hardware-guide.pdf",
@@ -4326,7 +4234,7 @@ const CATALOG_ASSETS = {
     },
     "EX4100-H-12MP": {
         "datasheetPath": "Datasheets/Network/Juniper/ex4100-h-hardware-guide.pdf",
-        "image": "assets/images/products/juniper-ex4100-h-12t.webp"
+        "image": "assets/images/products/juniper-ex4100-h-12mp.webp"
     },
     "ex4100-h-12t": {
         "datasheetPath": "Datasheets/Network/Juniper/ex4100-h-hardware-guide.pdf",
@@ -4358,7 +4266,7 @@ const CATALOG_ASSETS = {
     },
     "EX4300-24T": {
         "datasheetPath": "Datasheets/Network/Juniper/ex4300-datasheet.pdf",
-        "image": "assets/images/products/juniper-ex4300-24p.webp"
+        "image": "assets/images/products/juniper-ex4300-24t.webp"
     },
     "ex4300-32f": {
         "datasheetPath": "Datasheets/Network/Juniper/ex4300-datasheet.pdf",
@@ -4390,7 +4298,7 @@ const CATALOG_ASSETS = {
     },
     "EX4300-48T": {
         "datasheetPath": "Datasheets/Network/Juniper/ex4300-datasheet.pdf",
-        "image": "assets/images/products/juniper-ex4300-48p.webp"
+        "image": "assets/images/products/juniper-ex4300-48t.webp"
     },
     "ex4300-fan": {
         "datasheetPath": "Datasheets/Network/Juniper/ex4300-hardware-guide.pdf",
@@ -4746,6 +4654,9 @@ const CATALOG_ASSETS = {
     "genetec-gsc-1u-client": {
         "datasheetPath": "Datasheets/Genetec/ProductCompatability.pdf"
     },
+    "genetec-gsc-1wu": {
+        "datasheetPath": "Datasheets/Genetec/ProductCompatability.pdf"
+    },
     "genetec-gsc-base-514": {
         "datasheetPath": "Datasheets/Genetec/SystemRequirements.pdf"
     },
@@ -4917,11 +4828,8 @@ const CATALOG_ASSETS = {
     "genetec-rsa-pro": {
         "datasheetPath": "Datasheets/Genetec/Plugins/Genetec_RSA_Surveillance_Plugin_Datasheet.pdf"
     },
-    "genetec-rsa-sta": {
-        "datasheetPath": "Datasheets/Genetec/Plugins/Genetec_RSA_Surveillance_Plugin_Datasheet.pdf"
-    },
     "genetec-rsa-standard": {
-        "datasheetPath": "Datasheets/Genetec/RSA.pdf"
+        "datasheetPath": "Datasheets/Genetec/Plugins/Genetec_RSA_Surveillance_Plugin_Datasheet.pdf"
     },
     "genetec-sdk-aa-accentra": {
         "datasheetPath": "Datasheets/Genetec/SupportedPlugins.pdf"
@@ -5031,7 +4939,8 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/bcdvideo_bcd104_1u.webp"
     },
     "genetec-sv-4041ex-r28": {
-        "datasheetPath": "Datasheets/Genetec/Datasheet_EN_Streamvault-SV-4000E.pdf"
+        "datasheetPath": "Datasheets/Genetec/Datasheet_EN_Streamvault-SV-4000E.pdf",
+        "image": "assets/images/products/dell_poweredge_r760xd2.webp"
     },
     "genetec-sv-4041ex-r6s": {
         "datasheetPath": "Datasheets/Genetec/Datasheet_EN_Streamvault-SV-4000E.pdf",
@@ -5098,6 +5007,9 @@ const CATALOG_ASSETS = {
     },
     "genetec-sy-e-1gchmstu": {
         "datasheetPath": "Datasheets/Genetec/ProductCompatability.pdf"
+    },
+    "genetec-synergis-cloudlink": {
+        "datasheetPath": "Datasheets/Genetec/SystemRequirements.pdf"
     },
     "gri-180-12-dps-contact": {
         "datasheetPath": "Datasheets/Access Control/GRI/GRI 180-12 - Datasheet.pdf",
@@ -5233,6 +5145,9 @@ const CATALOG_ASSETS = {
         "datasheetPath": "Datasheets/Genetec/ProductCompatability.pdf"
     },
     "GSC-1U": {
+        "datasheetPath": "Datasheets/Genetec/ProductCompatability.pdf"
+    },
+    "GSC-1WU": {
         "datasheetPath": "Datasheets/Genetec/ProductCompatability.pdf"
     },
     "GSC-Av-S": {
@@ -6160,7 +6075,7 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/juniper_jpsu_ac.webp"
     },
     "JPSU-600-AC-AFO": {
-        "datasheetPath": "Datasheets/Network/Juniper/ex4100-hardware-guide.pdf",
+        "datasheetPath": "Datasheets/Network/Juniper/ex3400-hardware-guide.pdf",
         "image": "assets/images/products/juniper_jpsu_ac.webp"
     },
     "jpsu-650-ac-afi": {
@@ -6293,7 +6208,7 @@ const CATALOG_ASSETS = {
     },
     "juniper-ex2300-24t": {
         "datasheetPath": "Datasheets/Network/Juniper/ex2300-hardware-guide.pdf",
-        "image": "assets/images/products/juniper-ex2300-24p.webp"
+        "image": "assets/images/products/juniper-ex2300-24t.webp"
     },
     "juniper-ex2300-48mp": {
         "datasheetPath": "Datasheets/Network/Juniper/ex2300-hardware-guide.pdf",
@@ -6305,7 +6220,7 @@ const CATALOG_ASSETS = {
     },
     "juniper-ex2300-48t": {
         "datasheetPath": "Datasheets/Network/Juniper/ex2300-hardware-guide.pdf",
-        "image": "assets/images/products/juniper-ex2300-48p.webp"
+        "image": "assets/images/products/juniper-ex2300-48t.webp"
     },
     "juniper-ex2300-c-12p": {
         "datasheetPath": "Datasheets/Network/Juniper/ex2300-hardware-guide.pdf",
@@ -6321,7 +6236,7 @@ const CATALOG_ASSETS = {
     },
     "juniper-ex3400-24t": {
         "datasheetPath": "Datasheets/Network/Juniper/ex3400-hardware-guide.pdf",
-        "image": "assets/images/products/juniper-ex3400-24p.webp"
+        "image": "assets/images/products/juniper-ex3400-24t.webp"
     },
     "juniper-ex3400-48p": {
         "datasheetPath": "Datasheets/Network/Juniper/ex3400-hardware-guide.pdf",
@@ -6329,7 +6244,7 @@ const CATALOG_ASSETS = {
     },
     "juniper-ex3400-48t": {
         "datasheetPath": "Datasheets/Network/Juniper/ex3400-hardware-guide.pdf",
-        "image": "assets/images/products/juniper-ex3400-48p.webp"
+        "image": "assets/images/products/juniper-ex3400-48t.webp"
     },
     "juniper-ex4100-24mp": {
         "datasheetPath": "Datasheets/Network/Juniper/ex4100-hardware-guide.pdf",
@@ -6381,7 +6296,7 @@ const CATALOG_ASSETS = {
     },
     "juniper-ex4100-h-12mp": {
         "datasheetPath": "Datasheets/Network/Juniper/ex4100-h-hardware-guide.pdf",
-        "image": "assets/images/products/juniper-ex4100-h-12t.webp"
+        "image": "assets/images/products/juniper-ex4100-h-12mp.webp"
     },
     "juniper-ex4100-h-12t": {
         "datasheetPath": "Datasheets/Network/Juniper/ex4100-h-hardware-guide.pdf",
@@ -6397,7 +6312,7 @@ const CATALOG_ASSETS = {
     },
     "juniper-ex4300-24t": {
         "datasheetPath": "Datasheets/Network/Juniper/ex4300-datasheet.pdf",
-        "image": "assets/images/products/juniper-ex4300-24p.webp"
+        "image": "assets/images/products/juniper-ex4300-24t.webp"
     },
     "juniper-ex4300-32f": {
         "datasheetPath": "Datasheets/Network/Juniper/ex4300-datasheet.pdf",
@@ -6413,7 +6328,7 @@ const CATALOG_ASSETS = {
     },
     "juniper-ex4300-48t": {
         "datasheetPath": "Datasheets/Network/Juniper/ex4300-datasheet.pdf",
-        "image": "assets/images/products/juniper-ex4300-48p.webp"
+        "image": "assets/images/products/juniper-ex4300-48t.webp"
     },
     "juniper-ex4400-24mp": {
         "datasheetPath": "Datasheets/Network/Juniper/ex4400-hardware-guide.pdf",
@@ -6976,7 +6891,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/mg51-hw.webp"
     },
     "MG51-HW": {
-        "datasheetPath": "Datasheets/Network/Cisco/Cisco Meraki MS Accessories Datasheet.pdf",
         "image": "assets/images/products/mg51-hw.webp"
     },
     "MH-N366-CCP-PoE-B": {
@@ -7815,7 +7729,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/mx105-hw.webp"
     },
     "MX105-HW": {
-        "datasheetPath": "Datasheets/Network/Cisco/Cisco Meraki MS Accessories Datasheet.pdf",
         "image": "assets/images/products/mx105-hw.webp"
     },
     "mx250-hw": {
@@ -7823,7 +7736,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/mx250-hw.webp"
     },
     "MX250-HW": {
-        "datasheetPath": "Datasheets/Network/Cisco/Cisco Meraki MS Accessories Datasheet.pdf",
         "image": "assets/images/products/mx250-hw.webp"
     },
     "mx450-hw": {
@@ -7831,7 +7743,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/mx450-hw.webp"
     },
     "MX450-HW": {
-        "datasheetPath": "Datasheets/Network/Cisco/Cisco Meraki MS Accessories Datasheet.pdf",
         "image": "assets/images/products/mx450-hw.webp"
     },
     "mx67-hw": {
@@ -7839,7 +7750,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/mx67-hw.webp"
     },
     "MX67-HW": {
-        "datasheetPath": "Datasheets/Network/Cisco/Cisco Meraki MS Accessories Datasheet.pdf",
         "image": "assets/images/products/mx67-hw.webp"
     },
     "mx68cw-hw": {
@@ -7847,7 +7757,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/mx68cw-hw.webp"
     },
     "MX68CW-HW": {
-        "datasheetPath": "Datasheets/Network/Cisco/Cisco Meraki MS Accessories Datasheet.pdf",
         "image": "assets/images/products/mx68cw-hw.webp"
     },
     "mx75-hw": {
@@ -7855,7 +7764,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/mx75-hw.webp"
     },
     "MX75-HW": {
-        "datasheetPath": "Datasheets/Network/Cisco/Cisco Meraki MS Accessories Datasheet.pdf",
         "image": "assets/images/products/mx75-hw.webp"
     },
     "mx85-hw": {
@@ -7863,7 +7771,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/mx85-hw.webp"
     },
     "MX85-HW": {
-        "datasheetPath": "Datasheets/Network/Cisco/Cisco Meraki MS Accessories Datasheet.pdf",
         "image": "assets/images/products/mx85-hw.webp"
     },
     "mx95-hw": {
@@ -7871,7 +7778,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/mx95-hw.webp"
     },
     "MX95-HW": {
-        "datasheetPath": "Datasheets/Network/Cisco/Cisco Meraki MS Accessories Datasheet.pdf",
         "image": "assets/images/products/mx95-hw.webp"
     },
     "N000000L125A": {
@@ -7942,10 +7848,6 @@ const CATALOG_ASSETS = {
         "datasheetPath": "Datasheets/Infrastructure/Altelix/Altelix NF141208 - Datasheet.pdf",
         "image": "assets/images/products/altelix_nf141208.webp"
     },
-    "NF171408": {
-        "datasheetPath": "Datasheets/Infrastructure/Altelix/Altelix NF141208 - Datasheet.pdf",
-        "image": "assets/images/products/altelix_nf141208.webp"
-    },
     "OMNIVSX1500": {
         "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite OMNIVSX1500 - Tech Specs.pdf",
         "image": "assets/images/products/tripplite_omnivsx1500.webp"
@@ -7999,8 +7901,7 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/cyberpower_pdu20sw8rnet.webp"
     },
     "PDU30SVT24F": {
-        "datasheetPath": "Datasheets/Infrastructure/CyberPower/CyberPower Switched PDU Series - Datasheet.pdf",
-        "image": "assets/images/products/cyberpower_pdu20sw8rnet.webp"
+        "datasheetPath": "Datasheets/Infrastructure/CyberPower/CyberPower Switched PDU Series - Datasheet.pdf"
     },
     "PDUB15": {
         "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite PDUB15 - Tech Specs.pdf",
@@ -8062,39 +7963,7 @@ const CATALOG_ASSETS = {
         "datasheetPath": "Datasheets/Infrastructure/Hoffman/Hoffman PF22000T12LG Filter Fan - Datasheet.pdf",
         "image": "assets/images/products/hoffman_pf22000t12lg.webp"
     },
-    "PLC13-003-BLK": {
-        "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
-        "image": "assets/images/products/apc_ap8841.webp"
-    },
-    "PLC13-003-BLU": {
-        "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
-        "image": "assets/images/products/apc_ap8841.webp"
-    },
-    "PLC13-003-RED": {
-        "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
-        "image": "assets/images/products/apc_ap8841.webp"
-    },
-    "PLC13-006-BLK": {
-        "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
-        "image": "assets/images/products/apc_ap8841.webp"
-    },
-    "PLC13-006-BLU": {
-        "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
-        "image": "assets/images/products/apc_ap8841.webp"
-    },
-    "PLC13-006-RED": {
-        "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
-        "image": "assets/images/products/apc_ap8841.webp"
-    },
-    "PLC19-006-BLK": {
-        "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
-        "image": "assets/images/products/apc_ap8841.webp"
-    },
     "poe-24-12w-g": {
-        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi PoE Injector 15W - Tech Specs.pdf",
-        "image": "assets/images/products/unifi_u_poe_af.webp"
-    },
-    "POE-24-12W-G": {
         "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi PoE Injector 15W - Tech Specs.pdf",
         "image": "assets/images/products/unifi_u_poe_af.webp"
     },
@@ -8262,15 +8131,7 @@ const CATALOG_ASSETS = {
         "datasheetPath": "Datasheets/Network/Cisco/Cisco Catalyst 9200L-M Datasheet.pdf",
         "image": "assets/images/products/ruckus_rps_poe.webp"
     },
-    "pwr-lock-c14-c13-3ft-blk": {
-        "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
-        "image": "assets/images/products/apc_ap8841.webp"
-    },
     "PWR-LOCK-C14-C13-3FT-BLK": {
-        "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
-        "image": "assets/images/products/apc_ap8841.webp"
-    },
-    "pwr-lock-c14-c13-3ft-blu": {
         "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
         "image": "assets/images/products/apc_ap8841.webp"
     },
@@ -8278,15 +8139,7 @@ const CATALOG_ASSETS = {
         "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
         "image": "assets/images/products/apc_ap8841.webp"
     },
-    "pwr-lock-c14-c13-3ft-red": {
-        "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
-        "image": "assets/images/products/apc_ap8841.webp"
-    },
     "PWR-LOCK-C14-C13-3FT-RED": {
-        "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
-        "image": "assets/images/products/apc_ap8841.webp"
-    },
-    "pwr-lock-c14-c13-6ft-blk": {
         "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
         "image": "assets/images/products/apc_ap8841.webp"
     },
@@ -8294,23 +8147,11 @@ const CATALOG_ASSETS = {
         "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
         "image": "assets/images/products/apc_ap8841.webp"
     },
-    "pwr-lock-c14-c13-6ft-blu": {
-        "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
-        "image": "assets/images/products/apc_ap8841.webp"
-    },
     "PWR-LOCK-C14-C13-6FT-BLU": {
         "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
         "image": "assets/images/products/apc_ap8841.webp"
     },
-    "pwr-lock-c14-c13-6ft-red": {
-        "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
-        "image": "assets/images/products/apc_ap8841.webp"
-    },
     "PWR-LOCK-C14-C13-6FT-RED": {
-        "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
-        "image": "assets/images/products/apc_ap8841.webp"
-    },
-    "pwr-lock-c20-c19-6ft-blk": {
         "datasheetPath": "Datasheets/Network/AMG/LINECORD-IEC-LOCK Secure Locking Power Cables Datasheet D39295-00.pdf",
         "image": "assets/images/products/apc_ap8841.webp"
     },
@@ -8817,7 +8658,7 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/ax_mk_1ft_b.webp"
     },
     "siklu-ax-sp-01": {
-        "datasheetPath": "Datasheets/Network/Siklu/Siklu EtherHaul 8010FX - Tech Specs.pdf",
+        "datasheetPath": "Datasheets/Network/Siklu/Siklu MultiHaul TG Terminal Unit T260 - Tech Specs.pdf",
         "image": "assets/images/products/ax_sp_01.webp"
     },
     "siklu-eh-1200fx": {
@@ -8884,23 +8725,11 @@ const CATALOG_ASSETS = {
         "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS SMT3000RM2U - Datasheet.pdf",
         "image": "assets/images/products/apc_smt3000rm2u.webp"
     },
-    "SMT1500I": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS SMT3000RM2U - Datasheet.pdf",
-        "image": "assets/images/products/apc_smt3000rm2u.webp"
-    },
     "smt1500rm2uc": {
         "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS SMT3000RM2U - Datasheet.pdf",
         "image": "assets/images/products/apc_smt3000rm2u.webp"
     },
-    "SMT1500RM2UC": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS SMT3000RM2U - Datasheet.pdf",
-        "image": "assets/images/products/apc_smt3000rm2u.webp"
-    },
     "smt2200rm2u": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS SMT3000RM2U - Datasheet.pdf",
-        "image": "assets/images/products/apc_smt3000rm2u.webp"
-    },
-    "SMT2200RM2U": {
         "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS SMT3000RM2U - Datasheet.pdf",
         "image": "assets/images/products/apc_smt3000rm2u.webp"
     },
@@ -8913,10 +8742,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/apc_smt3000rm2u.webp"
     },
     "smt750i": {
-        "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS SMT3000RM2U - Datasheet.pdf",
-        "image": "assets/images/products/apc_smt3000rm2u.webp"
-    },
-    "SMT750I": {
         "datasheetPath": "Datasheets/Infrastructure/APC/APC Smart-UPS SMT3000RM2U - Datasheet.pdf",
         "image": "assets/images/products/apc_smt3000rm2u.webp"
     },
@@ -8996,10 +8821,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/tripplite_srw26us.webp"
     },
     "srw6us": {
-        "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite SRW12US - Datasheet.pdf",
-        "image": "assets/images/products/tripplite_srw12us.webp"
-    },
-    "SRW6US": {
         "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite SRW12US - Datasheet.pdf",
         "image": "assets/images/products/tripplite_srw12us.webp"
     },
@@ -9184,7 +9005,8 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/bcdvideo_bcd104_1u.webp"
     },
     "SV-4041EX-R28-575T-2X5416S": {
-        "datasheetPath": "Datasheets/Genetec/Datasheet_EN_Streamvault-SV-4000E.pdf"
+        "datasheetPath": "Datasheets/Genetec/Datasheet_EN_Streamvault-SV-4000E.pdf",
+        "image": "assets/images/products/dell_poweredge_r760xd2.webp"
     },
     "SV-4041EX-R6S-2X4410Y": {
         "datasheetPath": "Datasheets/Genetec/Datasheet_EN_Streamvault-SV-4000E.pdf",
@@ -9269,6 +9091,9 @@ const CATALOG_ASSETS = {
     "SVW-500E-R-XEON-2XRTX4000": {
         "datasheetPath": "Datasheets/Genetec/Datasheet_EN_Streamvault-SVW-500E.pdf",
         "image": "assets/images/products/bcdvideo_bcd104_1u.webp"
+    },
+    "SY-CLOUDLINK": {
+        "datasheetPath": "Datasheets/Genetec/SystemRequirements.pdf"
     },
     "t1kv14": {
         "datasheetPath": "Datasheets/Infrastructure/Altronix/Altronix Trove1 - Datasheet.pdf",
@@ -9438,10 +9263,6 @@ const CATALOG_ASSETS = {
         "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite SRW26US - Datasheet.pdf",
         "image": "assets/images/products/tripplite_srw26us.webp"
     },
-    "tripplite-srw6us": {
-        "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite SRW12US - Datasheet.pdf",
-        "image": "assets/images/products/tripplite_srw12us.webp"
-    },
     "TRIPPLITE-SRW6US": {
         "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite SRW12US - Datasheet.pdf",
         "image": "assets/images/products/tripplite_srw12us.webp"
@@ -9567,12 +9388,15 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/unifi_uacc_adapter_60w.webp"
     },
     "UACC-Adapter-60W": {
-        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi 60W AC Power Adapter - Tech Specs.pdf",
         "image": "assets/images/products/unifi_uacc_adapter_60w.webp"
     },
     "UACC-ADAPTER-60W": {
         "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi 60W AC Power Adapter - Tech Specs.pdf",
         "image": "assets/images/products/unifi_uacc_adapter_60w.webp"
+    },
+    "UACC-Adapter-AC-210W": {
+        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi 210W AC Power Adapter - Tech Specs.pdf",
+        "image": "assets/images/products/unifi_uacc_adapter_210w.webp"
     },
     "UACC-AE": {
         "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Media Converter - Tech Specs.pdf",
@@ -9595,12 +9419,10 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/unifi_uacc_aoc_sfp28.webp"
     },
     "UACC-Cable-Extender-C6A": {
-        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Easy Cable, 2-Pack - Tech Specs.pdf",
-        "image": "assets/images/products/unifi_usp_cable.webp"
+        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Easy Cable, 2-Pack - Tech Specs.pdf"
     },
     "UACC-Cable-Patch": {
-        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Patch Cable - Tech Specs.pdf",
-        "image": "assets/images/products/unifi_usp_cable.webp"
+        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Patch Cable - Tech Specs.pdf"
     },
     "uacc-cable-patch-el-0.15m-w": {
         "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Etherlighting Patch Cable - Tech Specs.pdf",
@@ -9676,15 +9498,13 @@ const CATALOG_ASSETS = {
     },
     "UACC-Cable-Patch-EL-C6A": {
         "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Premium Patch Cable - Tech Specs.pdf",
-        "image": "assets/images/products/unifi_usp_cable.webp"
+        "image": "assets/images/products/unifi_etherlighting_patch_cable.webp"
     },
     "UACC-Cable-Patch-Outdoor": {
-        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Patch Cable Outdoor - Tech Specs.pdf",
-        "image": "assets/images/products/unifi_usp_cable.webp"
+        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Patch Cable Outdoor - Tech Specs.pdf"
     },
     "UACC-Cable-Patch-Outdoor-C6A": {
-        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Premium Patch Cable Outdoor - Tech Specs.pdf",
-        "image": "assets/images/products/unifi_usp_cable.webp"
+        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Premium Patch Cable Outdoor - Tech Specs.pdf"
     },
     "uacc-cm-rj45": {
         "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi SFP to RJ45 Adapter - Tech Specs.pdf",
@@ -9719,13 +9539,13 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/unifi_uacc_dac_qsfp28.webp"
     },
     "UACC-DAC-QSFP28-1M": {
-        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi 100G Long-Range Direct Attach Cable - Tech Specs.pdf"
+        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi 100G Direct Attach Cable - Tech Specs.pdf"
     },
     "UACC-DAC-QSFP28-2M": {
-        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi 100G Long-Range Direct Attach Cable - Tech Specs.pdf"
+        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi 100G Direct Attach Cable - Tech Specs.pdf"
     },
     "UACC-DAC-QSFP28-3M": {
-        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi 100G Long-Range Direct Attach Cable - Tech Specs.pdf"
+        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi 100G Direct Attach Cable - Tech Specs.pdf"
     },
     "uacc-dac-sfp10": {
         "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi 10G Direct Attach Cable - Tech Specs.pdf",
@@ -9800,24 +9620,16 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/unifi_uacc_lre.webp"
     },
     "UACC-OFC-M2-LULU": {
-        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi OM4 Duplex LC UPC Fiber Patch Cable - Tech Specs.pdf",
-        "image": "assets/images/products/unifi_usp_cable.webp"
+        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi OM4 Duplex LC UPC Fiber Patch Cable - Tech Specs.pdf"
     },
     "UACC-OFC-MA-MPMP": {
-        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi OM4 MPO-12 UPC Fiber Patch Cable - Tech Specs.pdf",
-        "image": "assets/images/products/unifi_usp_cable.webp"
-    },
-    "UACC-OFC-S1-LULU": {
-        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi OS1 Simplex LC UPC Fiber Patch Cable - Tech Specs.pdf",
-        "image": "assets/images/products/unifi_usp_cable.webp"
+        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi OM4 MPO-12 UPC Fiber Patch Cable - Tech Specs.pdf"
     },
     "UACC-OFC-S2-LULU": {
-        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi OS2 Duplex LC UPC Fiber Patch Cable - Tech Specs.pdf",
-        "image": "assets/images/products/unifi_usp_cable.webp"
+        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi OS2 Duplex LC UPC Fiber Patch Cable - Tech Specs.pdf"
     },
     "UACC-OFC-SA-MPMP": {
-        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi OS2 MPO-12 APC Fiber Patch Cable - Tech Specs.pdf",
-        "image": "assets/images/products/unifi_usp_cable.webp"
+        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi OS2 MPO-12 APC Fiber Patch Cable - Tech Specs.pdf"
     },
     "uacc-om-mm-10g-d": {
         "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi 10G Multi-Mode Optical Module - Tech Specs.pdf",
@@ -10109,7 +9921,7 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/unifi_uacc_pro_max_16_rm.webp"
     },
     "UACC-UCG-Industrial-RM": {
-        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Industrial - Tech Specs.pdf",
+        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Cloud Gateway Industrial - Tech Specs.pdf",
         "image": "assets/images/products/unifi_uacc_pro_max_16_rm.webp"
     },
     "UACC-UCG-INDUSTRIAL-RM": {
@@ -10422,7 +10234,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/unifi_uacc_adapter_210w.webp"
     },
     "unifi-uacc-adapter-60w": {
-        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi 60W AC Power Adapter - Tech Specs.pdf",
         "image": "assets/images/products/unifi_uacc_adapter_60w.webp"
     },
     "UNIFI-UACC-ADAPTER-60W": {
@@ -10450,7 +10261,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/unifi_uacc_switch_din.webp"
     },
     "unifi-uacc-flex-din": {
-        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Flex - Tech Specs  - Accessories.pdf",
         "image": "assets/images/products/unifi_uacc_switch_din.webp"
     },
     "UNIFI-UACC-FLEX-DIN": {
@@ -10691,7 +10501,7 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/unifi-usw-flex.webp"
     },
     "unifi-usw-flex-2-5g-5": {
-        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Flex 2.5G - Tech Specs.pdf",
+        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Flex Mini 2.5G - Tech Specs.pdf",
         "image": "assets/images/products/unifi-usw-flex-2-5g-5.webp"
     },
     "unifi-usw-flex-2-5g-8": {
@@ -10767,7 +10577,7 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/unifi-usw-pro-8-poe.webp"
     },
     "unifi-usw-pro-agg": {
-        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Pro XG Aggregation - Tech Specs.pdf",
+        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Hi-Capacity Aggregation - Tech Specs.pdf",
         "image": "assets/images/products/unifi-usw-pro-agg.webp"
     },
     "unifi-usw-pro-hd-24": {
@@ -10963,7 +10773,7 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/unifi-usw-flex-2-5g-5.webp"
     },
     "USW-Flex-2.5G-5": {
-        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Flex 2.5G - Tech Specs.pdf",
+        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Flex Mini 2.5G - Tech Specs.pdf",
         "image": "assets/images/products/unifi-usw-flex-2-5g-5.webp"
     },
     "usw-flex-2.5g-8": {
@@ -11099,7 +10909,7 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/unifi-usw-pro-agg.webp"
     },
     "USW-Pro-Aggregation": {
-        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Pro XG Aggregation - Tech Specs.pdf",
+        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Hi-Capacity Aggregation - Tech Specs.pdf",
         "image": "assets/images/products/unifi-usw-pro-agg.webp"
     },
     "usw-pro-hd-24": {
@@ -11275,7 +11085,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/uxg-enterprise.webp"
     },
     "UXG-Enterprise": {
-        "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Enterprise Firewall - Tech Specs.pdf",
         "image": "assets/images/products/uxg-enterprise.webp"
     },
     "uxg-pro": {
@@ -11453,7 +11262,6 @@ const CATALOG_ASSETS = {
         "image": "assets/images/products/z4c-hw.webp"
     },
     "Z4C-HW": {
-        "datasheetPath": "Datasheets/Network/Cisco/Cisco Meraki MS Accessories Datasheet.pdf",
         "image": "assets/images/products/z4c-hw.webp"
     }
 };

@@ -372,15 +372,15 @@ const POWER_SUPPLY_CATALOG = {
         datasheetPath: "Datasheets/Network/Juniper/ex4400-hardware-guide.pdf",
         image: "assets/images/products/juniper_jpsu_ac.webp"
     },
-  "JPSU-1600-C-AC-AFO": { sku: "JPSU-1600-C-AC-AFO", name: "Juniper 1600W AC Redundant PSU (EX4400-48MP PoE-bt)", vendor: "Juniper", msrp: 1450, category: "internal_psu", wattage: 1600, poeBudgetContribution: 1400, weightLbs: 2.3,
+  "JPSU-1600-C-AC-AFO": { sku: "JPSU-1600-C-AC-AFO", name: "Juniper 1600W AC Redundant PSU (EX4400-48P/48MP PoE++)", vendor: "Juniper", msrp: 1450, category: "internal_psu", wattage: 1600, poeBudgetContribution: 1310, weightLbs: 2.3,
         datasheetPath: "Datasheets/Network/Juniper/ex4400-hardware-guide.pdf",
         image: "assets/images/products/juniper_jpsu_ac.webp"
     },
-  "JPSU-1050-C-AC-AFO": { sku: "JPSU-1050-C-AC-AFO", name: "Juniper 1050W AC Redundant PSU (EX4400 PoE+)", vendor: "Juniper", msrp: 1050, category: "internal_psu", wattage: 1050, poeBudgetContribution: 880, weightLbs: 2.2,
+  "JPSU-1050-C-AC-AFO": { sku: "JPSU-1050-C-AC-AFO", name: "Juniper 1050W AC Redundant PSU (EX4400-24P/24MP PoE++)", vendor: "Juniper", msrp: 1050, category: "internal_psu", wattage: 1050, poeBudgetContribution: 783, weightLbs: 2.2,
         datasheetPath: "Datasheets/Network/Juniper/ex4400-hardware-guide.pdf",
         image: "assets/images/products/juniper_jpsu_ac.webp"
     },
-  "JPSU-920-AC-AFO": { sku: "JPSU-920-AC-AFO", name: "Juniper 920W AC Redundant PSU Front-to-Back (EX4100-48P)", vendor: "Juniper", msrp: 950, category: "internal_psu", wattage: 920, poeBudgetContribution: 740, weightLbs: 2.2,
+  "JPSU-920-AC-AFO": { sku: "JPSU-920-AC-AFO", name: "Juniper 920W AC Redundant PSU Front-to-Back (EX4100-24P/48P)", vendor: "Juniper", msrp: 950, category: "internal_psu", wattage: 920, poeBudgetContribution: 740, weightLbs: 2.2,
         datasheetPath: "Datasheets/Network/Juniper/ex4100-hardware-guide.pdf",
         image: "assets/images/products/juniper_jpsu_ac.webp"
     },
@@ -388,8 +388,8 @@ const POWER_SUPPLY_CATALOG = {
         datasheetPath: "Datasheets/Network/Juniper/ex4400-hardware-guide.pdf",
         image: "assets/images/products/juniper_jpsu_ac.webp"
     },
-  "JPSU-600-AC-AFO": { sku: "JPSU-600-AC-AFO", name: "Juniper 600W AC Redundant PSU (EX4100-24P)", vendor: "Juniper", msrp: 650, category: "internal_psu", wattage: 600, poeBudgetContribution: 450, weightLbs: 2.0,
-        datasheetPath: "Datasheets/Network/Juniper/ex4100-hardware-guide.pdf",
+  "JPSU-600-AC-AFO": { sku: "JPSU-600-AC-AFO", name: "Juniper 600W AC Redundant PSU (EX3400-24P)", vendor: "Juniper", msrp: 650, category: "internal_psu", wattage: 600, poeBudgetContribution: 370, weightLbs: 2.0,
+        datasheetPath: "Datasheets/Network/Juniper/ex3400-hardware-guide.pdf",
         image: "assets/images/products/juniper_jpsu_ac.webp"
     },
   "JPSU-550-C-AC-AFO": { sku: "JPSU-550-C-AC-AFO", name: "Juniper 550W AC Redundant PSU (EX4400 Data AFO)", vendor: "Juniper", msrp: 650, category: "internal_psu", wattage: 550, poeBudgetContribution: 0, weightLbs: 2.0,
@@ -602,12 +602,20 @@ const POWER_SUPPLY_CATALOG = {
     },
 
   // Allied Telesis Modular Power
-  "AT-PWR600-AC": { sku: "AT-PWR600-AC", name: "Allied Telesis 600W Hot-Swap AC System Power Supply (x950 Series)", vendor: "Allied Telesis", msrp: 850, category: "internal_psu", wattage: 600, poeBudgetContribution: 0, weightLbs: 2.6,
+  "AT-PWR100-AC": { sku: "AT-PWR100-AC", name: "Allied Telesis 100W Hot-Swap AC System Power Supply (x530 Fiber Series)", vendor: "Allied Telesis", msrp: 340, category: "internal_psu", wattage: 100, poeBudgetContribution: 0, weightLbs: 1.8,
+        datasheetPath: "Datasheets/Network/Allied Telesis/ati-x530series-ds.pdf",
+        image: "assets/images/products/ruckus_rps_ac.webp"
+    },
+  "AT-PWR600-AC": { sku: "AT-PWR600-AC", name: "Allied Telesis 600W Hot-Swap AC System Power Supply (x950 Series)", vendor: "Allied Telesis", msrp: 850, category: "internal_psu", wattage: 600, poeBudgetContribution: 0, weightLbs: 1.85,
         datasheetPath: "Datasheets/Network/Allied Telesis/ati-x950series-ds.pdf",
         image: "assets/images/products/ruckus_rps_ac.webp"
     },
   "AT-PWR800": { sku: "AT-PWR800-80", name: "Allied Telesis 800W AC Redundant PSU (x530 / x930 Series)", vendor: "Allied Telesis", msrp: 750, category: "internal_psu", wattage: 800, poeBudgetContribution: 500, weightLbs: 2.5,
         datasheetPath: "Datasheets/Network/Allied Telesis/ati-x930series-ds.pdf",
+        image: "assets/images/products/ruckus_rps_poe.webp"
+    },
+  "AT-PWR1200": { sku: "AT-PWR1200", name: "Allied Telesis 1200W AC Redundant PoE++ Power Supply (x530DP / x930 Series)", vendor: "Allied Telesis", msrp: 1150, category: "internal_psu", wattage: 1200, poeBudgetContribution: 740, weightLbs: 2.8,
+        datasheetPath: "Datasheets/Network/Allied Telesis/ati-x530series-ds.pdf",
         image: "assets/images/products/ruckus_rps_poe.webp"
     },
   "AT-PWR250-AC": { sku: "AT-PWR250-AC", name: "Allied Telesis 250W AC Redundant System Power Supply (x930 / x530)", vendor: "Allied Telesis", msrp: 450, category: "internal_psu", wattage: 250, poeBudgetContribution: 0, weightLbs: 2.1,
@@ -726,21 +734,29 @@ const POWER_SUPPLY_CATALOG = {
         datasheetPath: "Datasheets/Network/Ubiquiti/UniFi Redundant Power - Tech Specs.pdf",
         image: "assets/images/products/unifi_usp_rps.webp"
     },
+  "USP-Cable": { sku: "USP-Cable", name: "UniFi SmartPower DC Redundant Power Cable (1.5m)", vendor: "UniFi", msrp: 29, category: "power_cord", wattage: 0, poeBudgetContribution: 0, weightLbs: 1.12,
+        datasheetPath: "Datasheets/Network/Ubiquiti/UniFi SmartPower Cable - Tech Specs.pdf",
+        image: "assets/images/products/unifi_usp_cable.webp"
+    },
+  "UACC-Adapter-AC-210W": { sku: "UACC-Adapter-AC-210W", name: "UniFi 210W AC Power Adapter (54VDC)", vendor: "UniFi", msrp: 59, category: "external_brick", wattage: 210, poeBudgetContribution: 196, weightLbs: 1.59, depthInches: 6.3,
+        datasheetPath: "Datasheets/Network/Ubiquiti/UniFi 210W AC Power Adapter - Tech Specs.pdf",
+        image: "assets/images/products/unifi_uacc_adapter_210w.webp"
+    },
 
   // UniFi Enterprise Modular Power Supplies
-  "UACC-PSU-54V-1200W": { sku: "UACC-PSU-54V-1200W", name: "UniFi 1,200W 54V Hot-Swappable AC Power Supply Module", vendor: "UniFi", msrp: 299, category: "internal_psu", wattage: 1200, poeBudgetContribution: 720, weightLbs: 2.2,
+  "UACC-PSU-54V-1200W": { sku: "UACC-PSU-54V-1200W", name: "UniFi 1,200W 54V Hot-Swappable AC Power Supply Module", vendor: "UniFi", msrp: 299, category: "internal_psu", wattage: 1200, poeBudgetContribution: 720, weightLbs: 1.65,
         datasheetPath: "Datasheets/Network/Ubiquiti/UniFi Hot-Swappable Power Supply 1200W - Tech Specs.pdf",
         image: "assets/images/products/unifi_uacc_psu_54v_1200w.webp"
     },
-  "UACC-PSU-54V-600W": { sku: "UACC-PSU-54V-600W", name: "UniFi 600W 54V Hot-Swappable AC Power Supply Module", vendor: "UniFi", msrp: 199, category: "internal_psu", wattage: 600, poeBudgetContribution: 370, weightLbs: 1.9,
+  "UACC-PSU-54V-600W": { sku: "UACC-PSU-54V-600W", name: "UniFi 600W 54V Hot-Swappable AC Power Supply Module", vendor: "UniFi", msrp: 199, category: "internal_psu", wattage: 600, poeBudgetContribution: 370, weightLbs: 1.65,
         datasheetPath: "Datasheets/Network/Ubiquiti/UniFi Hot-Swappable Power Supply 600W - Tech Specs.pdf",
         image: "assets/images/products/unifi_uacc_psu_54v_600w.webp"
     },
-  "UACC-PSU-12V-550W": { sku: "UACC-PSU-12V-550W", name: "UniFi 550W 12V Hot-Swappable AC Power Supply Module", vendor: "UniFi", msrp: 149, category: "internal_psu", wattage: 550, poeBudgetContribution: 0, weightLbs: 1.8,
+  "UACC-PSU-12V-550W": { sku: "UACC-PSU-12V-550W", name: "UniFi 550W 12V Hot-Swappable AC Power Supply Module", vendor: "UniFi", msrp: 149, category: "internal_psu", wattage: 550, poeBudgetContribution: 0, weightLbs: 1.64,
         datasheetPath: "Datasheets/Network/Ubiquiti/UniFi Hot-Swappable Power Supply 550W - Tech Specs.pdf",
         image: "assets/images/products/unifi_uacc_psu_12v_550w.webp"
     },
-  "UACC-PSU-12V-150W": { sku: "UACC-PSU-12V-150W", name: "UniFi 150W 12V Hot-Swappable AC Power Supply Module", vendor: "UniFi", msrp: 99, category: "internal_psu", wattage: 150, poeBudgetContribution: 0, weightLbs: 1.5,
+  "UACC-PSU-12V-150W": { sku: "UACC-PSU-12V-150W", name: "UniFi 150W 12V Hot-Swappable AC Power Supply Module", vendor: "UniFi", msrp: 99, category: "internal_psu", wattage: 150, poeBudgetContribution: 0, weightLbs: 1.62,
         datasheetPath: "Datasheets/Network/Ubiquiti/UniFi Hot-Swappable Power Supply 150W - Tech Specs.pdf",
         image: "assets/images/products/unifi_uacc_psu_12v_150w.webp"
     },
@@ -788,12 +804,16 @@ const POWER_SUPPLY_CATALOG = {
     datasheetPath: "Datasheets/Network/Cisco/nb-06-cat9300-swit-ser-cte-en.pdf",
     image: "assets/images/products/unifi_usp_cable.webp"
   },
-  "AT-SBxPWRSYS2": {"sku":"AT-SBxPWRSYS2","name":"Allied Telesis 1200W Hot-Swappable AC System Power Supply (SBx908 GEN3)","vendor":"Allied Telesis","msrp":1650,"category":"internal_psu","wattage":1200,"poeBudgetContribution":0,"weightLbs":3.4,"datasheetPath":"Datasheets/Network/Allied Telesis/ati-sbx908gen3-ds.pdf","image":"assets/images/products/ruckus_rps_ac.webp"},
+  "AT-SBxPWRSYS2": {"sku":"AT-SBxPWRSYS2","name":"Allied Telesis 1200W Hot-Swappable AC System Power Supply (SBx908 GEN3)","vendor":"Allied Telesis","msrp":1650,"category":"internal_psu","wattage":1200,"poeBudgetContribution":0,"weightLbs":4.18,"datasheetPath":"Datasheets/Network/Allied Telesis/ati-sbx908gen3-ds.pdf","image":"assets/images/products/ruckus_rps_ac.webp"},
+  "AMG2004A": {"sku":"AMG2004A","name":"AMG 30W 15VDC Industrial DIN Rail Power Supply (-40°C to +70°C, AMG9000 Series)","vendor":"AMG","msrp":135,"category":"din_psu","wattage":30,"poeBudgetContribution":0,"weightLbs":0.65,"depthInches":4.0,"datasheetPath":"Datasheets/Network/AMG/AMG2004A Datasheet D24343-01.pdf","image":"assets/images/products/amgpsu_i12_p24a.webp"},
+  "AMG2012": {"sku":"AMG2012","name":"AMG 240W 48-56VDC Industrial DIN Rail PoE Power Supply (-40°C to +70°C, AMG9000 Series)","vendor":"AMG","msrp":285,"category":"din_psu","wattage":240,"poeBudgetContribution":240,"weightLbs":1.85,"depthInches":4.5,"datasheetPath":"Datasheets/Network/AMG/AMG2012 Datasheet D24244-03.pdf","image":"assets/images/products/amgpsu_i48_p240.webp"},
+  "AMG2013": {"sku":"AMG2013","name":"AMG 480W 48-56VDC Industrial DIN Rail PoE++ Power Supply (-40°C to +70°C, AMG9000 Series)","vendor":"AMG","msrp":435,"category":"din_psu","wattage":480,"poeBudgetContribution":480,"weightLbs":2.65,"depthInches":5.0,"datasheetPath":"Datasheets/Network/AMG/AMG2013 Datasheet D24245-03.pdf","image":"assets/images/products/amgpsu_i48_p480.webp"},
+  "AMG2019": {"sku":"AMG2019","name":"AMG 120W 48-56VDC Industrial DIN Rail PoE Power Supply (-40°C to +70°C, AMG9000 Series)","vendor":"AMG","msrp":210,"category":"din_psu","wattage":120,"poeBudgetContribution":120,"weightLbs":1.35,"depthInches":4.5,"datasheetPath":"Datasheets/Network/AMG/AMG2019 Datasheet D24243-03.pdf","image":"assets/images/products/amgpsu_i48_p120.webp"},
   "AMGPSU-I12-P24": {"sku":"AMGPSU-I12-P24","name":"AMG 24W 12VDC Industrial DIN Rail PSU (-40°C to +70°C)","vendor":"AMG","msrp":72,"category":"din_psu","wattage":24,"poeBudgetContribution":0,"weightLbs":0.45,"depthInches":3.9,"datasheetPath":"Datasheets/Network/AMG/AMGPSU-I[12_24]-P[24_36] Datasheet D39168-06.pdf","image":"assets/images/products/amgpsu_i12_p24a.webp"},
   "AMGPSU-I24-P36": {"sku":"AMGPSU-I24-P36","name":"AMG 36W 24VDC Industrial DIN Rail PSU (-40°C to +70°C)","vendor":"AMG","msrp":85,"category":"din_psu","wattage":36,"poeBudgetContribution":0,"weightLbs":0.5,"depthInches":3.9,"datasheetPath":"Datasheets/Network/AMG/AMGPSU-I[12_24]-P[24_36] Datasheet D39168-06.pdf","image":"assets/images/products/amgpsu_i12_p24a.webp"},
   "AMGPSU-I48-P60A": {"sku":"AMGPSU-I48-P60A","name":"AMG 60W Industrial High-Efficiency DIN Rail PSU (48-55VDC)","vendor":"AMG","msrp":145,"category":"din_psu","wattage":60,"poeBudgetContribution":60,"weightLbs":0.75,"depthInches":4,"datasheetPath":"Datasheets/Network/AMG/AMGPSU-I48-P60A Datasheet D39311-03.pdf","image":"assets/images/products/amgpsu_i48_p60.webp"},
   "AMGPSU-I48L-P120": {"sku":"AMGPSU-I48L-P120","name":"AMG 120W Light Industrial DIN Rail PSU (48-55VDC)","vendor":"AMG","msrp":165,"category":"din_psu","wattage":120,"poeBudgetContribution":120,"weightLbs":1.15,"depthInches":4.3,"datasheetPath":"Datasheets/Network/AMG/AMGPSU-I48L-P120 Datasheet D39173-02.pdf","image":"assets/images/products/amgpsu_i48_p120.webp"},
-  "AMGPSU-I48-P145": {"sku":"AMGPSU-I48-P145","name":"AMG 145W Industrial DIN Rail PSU (48-55VDC)","vendor":"AMG","msrp":225,"category":"din_psu","wattage":145,"poeBudgetContribution":145,"weightLbs":1.4,"depthInches":4.5,"datasheetPath":"Datasheets/Network/AMG/AMGPSU-I48-P145 Datasheet D39296-04.pdf","image":"assets/images/products/amgpsu_i48_p120a.webp"},
+  "AMGPSU-I48-P145": {"sku":"AMGPSU-I48-P145","name":"AMG 145W Industrial DIN Rail PSU (48-55VDC)","vendor":"AMG","msrp":225,"category":"din_psu","wattage":145,"poeBudgetContribution":145,"weightLbs":1.32,"depthInches":4.06,"datasheetPath":"Datasheets/Network/AMG/AMGPSU-I48-P145 Datasheet D39296-04.pdf","image":"assets/images/products/amgpsu_i48_p120a.webp"},
   "AMGPSU-I48-P120A-IEC": {"sku":"AMGPSU-I48-P120A-IEC","name":"AMG 120W Industrial DIN Rail PSU with C14 IEC Mains (Ultra-Slim)","vendor":"AMG","msrp":235,"category":"din_psu","wattage":120,"poeBudgetContribution":120,"weightLbs":1.4,"depthInches":4.5,"datasheetPath":"Datasheets/Network/AMG/AMGPSU-I48-P120A-IEC Datasheet D39315-03.pdf","image":"assets/images/products/amgpsu_i48_p120_iec.webp"},
   "AMGPSU-I48-P240-IEC": {"sku":"AMGPSU-I48-P240-IEC","name":"AMG 240W Industrial DIN Rail PSU with C14 IEC Mains","vendor":"AMG","msrp":275,"category":"din_psu","wattage":240,"poeBudgetContribution":240,"weightLbs":1.9,"depthInches":4.5,"datasheetPath":"Datasheets/Network/AMG/AMGPSU-I48-P240-IEC Datasheet D39236-03.pdf","image":"assets/images/products/amgpsu_i48_p240a_iec.webp"},
   "AMGPSU-I48-P480-IEC": {"sku":"AMGPSU-I48-P480-IEC","name":"AMG 480W Industrial DIN Rail PSU with C14 IEC Mains","vendor":"AMG","msrp":445,"category":"din_psu","wattage":480,"poeBudgetContribution":480,"weightLbs":2.7,"depthInches":5,"datasheetPath":"Datasheets/Network/AMG/AMGPSU-I48-P480-IEC Datasheet D39237-04.pdf","image":"assets/images/products/amgpsu_i48_p480a_iec.webp"},
@@ -982,7 +1002,7 @@ const MOUNTING_CATALOG = {
     weightLbs: 1.5,
     depthInches: 7.5,
     description: "1U 19-inch rackmount adapter kit for the UniFi Cloud Gateway Industrial (UCG-Industrial)",
-        datasheetPath: "Datasheets/Network/Ubiquiti/UniFi Industrial - Tech Specs.pdf",
+        datasheetPath: "Datasheets/Network/Ubiquiti/UniFi Cloud Gateway Industrial - Tech Specs.pdf",
         image: "assets/images/products/unifi_uacc_pro_max_16_rm.webp"
     },
   "RM-FR-T10": {
@@ -1059,9 +1079,9 @@ const MOUNTING_CATALOG = {
     category: "mounting",
     type: "rack_shelf",
     rackUnits: 1,
-    weightLbs: 4.5,
-    depthInches: 10.6,
-    description: "Compact 1U 2-post cantilever rack shelf for compact non-rackmount switches",
+    weightLbs: 6.0,
+    depthInches: 16.9,
+    description: "Compact 1U 2-post cantilever shallow depth rack shelf for compact non-rackmount switches",
         datasheetPath: "Datasheets/Network/Ubiquiti/UniFi Sliding Rack Shelf - Tech Specs.pdf",
         image: "assets/images/products/unifi_uacc_rack_shelf_sd.webp"
     },
@@ -1073,9 +1093,9 @@ const MOUNTING_CATALOG = {
     category: "mounting",
     type: "rack_shelf",
     rackUnits: 1,
-    weightLbs: 8.2,
-    depthInches: 21.3,
-    description: "Heavy-duty vented 4-post rack shelf supporting non-rackmount equipment",
+    weightLbs: 7.9,
+    depthInches: 24.4,
+    description: "Heavy-duty vented 4-post full depth rack shelf supporting up to 80 kg (176 lb) of non-rackmount equipment",
         datasheetPath: "Datasheets/Network/Ubiquiti/UniFi Fixed Depth Rack Shelf - Tech Specs.pdf",
         image: "assets/images/products/unifi_uacc_rack_shelf_fd.webp"
     },
@@ -1374,7 +1394,9 @@ const OPTICS_LIST = [
   { vendor: "Juniper", sku: "EX-QSFP-40GE-DAC-50CM", name: "Juniper Virtual Chassis QSFP+ Dedicated Stacking Cable (0.5m)", speed: "40G", speedRank: 40, formFactor: "Stacking", medium: "stacking", msrp: 165, lengthMeters: 0.5, reach: "0.5m", industrial: false },
   { vendor: "Juniper", sku: "EX-QSFP-40GE-DAC-1M", name: "Juniper Virtual Chassis QSFP+ Dedicated Stacking Cable (1m)", speed: "40G", speedRank: 40, formFactor: "Stacking", medium: "stacking", msrp: 195, lengthMeters: 1, reach: "1m", industrial: false },
   { vendor: "Juniper", sku: "EX-QSFP-40GE-DAC-3M", name: "Juniper Virtual Chassis QSFP+ Dedicated Stacking Cable (3m)", speed: "40G", speedRank: 40, formFactor: "Stacking", medium: "stacking", msrp: 245, lengthMeters: 3, reach: "3m", industrial: false },
-  { vendor: "Allied Telesis", sku: "AT-STACKQS", name: "Allied Telesis x930/x950 40G QSFP+ Stacking Module & Cable Kit", speed: "40G", speedRank: 40, formFactor: "Stacking", medium: "stacking", msrp: 450, lengthMeters: 1, reach: "1m", industrial: false },
+  { vendor: "Allied Telesis", sku: "AT-STACKQS", name: "Allied Telesis x930/x950 40G QSFP+ Stacking Module & Cable Kit", speed: "40G", speedRank: 40, formFactor: "Stacking", medium: "stacking", msrp: 450, lengthMeters: 1, reach: "1m", industrial: false, datasheetPath: "Datasheets/Network/Allied Telesis/ati-x930series-ds.pdf" },
+  { vendor: "Allied Telesis", sku: "AT-StackXG", name: "Allied Telesis x930 Dual 40G HiStack Stacking Module & Cable Kit", speed: "40G", speedRank: 40, formFactor: "Stacking", medium: "stacking", msrp: 450, lengthMeters: 1, reach: "1m", industrial: false, datasheetPath: "Datasheets/Network/Allied Telesis/ati-x930series-ds.pdf" },
+  { vendor: "Allied Telesis", sku: "AT-QSFP-DD-1CU", name: "Allied Telesis 400G QSFP-DD Direct Attach Copper / Stacking Cable (1m)", speed: "400G", speedRank: 400, formFactor: "DAC", medium: "stacking", msrp: 495, lengthMeters: 1, reach: "1m", industrial: false, datasheetPath: "Datasheets/Network/Allied Telesis/ati-x980-series-ds.pdf" },
   { vendor: "Fortinet", sku: "FG-TRAN-SFP+SR", name: "Fortinet 10GBASE-SR SFP+ Multi-Mode Transceiver (300m)", speed: "10G", speedRank: 10, formFactor: "SFP+", medium: "mmf", msrp: 550, industrial: false },
   { vendor: "Fortinet", sku: "FG-TRAN-SFP+LR", name: "Fortinet 10GBASE-LR SFP+ Single-Mode Transceiver (10km)", speed: "10G", speedRank: 10, formFactor: "SFP+", medium: "smf", msrp: 950, industrial: false },
   { vendor: "Fortinet", sku: "FG-TRAN-GC", name: "Fortinet 1000BASE-T RJ45 Copper SFP Transceiver", speed: "1G", speedRank: 1, formFactor: "SFP", medium: "copper", msrp: 195, industrial: false },
@@ -1393,11 +1415,18 @@ const OPTICS_LIST = [
   // 1-Meter DAC Cables
   { vendor: "UniFi", sku: "UACC-DAC-SFP10-1M", name: "UniFi 10G SFP+ Direct Attach Copper Cable (1m)", speed: "10G", speedRank: 10, formFactor: "DAC", medium: "dac", msrp: 25, lengthMeters: 1, reach: "1m", industrial: false },
   { vendor: "UniFi", sku: "UACC-DAC-SFP28-1M", name: "UniFi 25G SFP28 Direct Attach Copper Cable (1m)", speed: "25G", speedRank: 25, formFactor: "DAC", medium: "dac", msrp: 39, lengthMeters: 1, reach: "1m", industrial: false },
-  { vendor: "UniFi", sku: "UACC-DAC-QSFP28-1M", name: "UniFi 100G QSFP28 Direct Attach Copper Cable (1m)", speed: "100G", speedRank: 100, formFactor: "DAC", medium: "dac", msrp: 89, lengthMeters: 1, reach: "1m", industrial: false , datasheetPath: "Datasheets/Network/Ubiquiti/UniFi 100G Long-Range Direct Attach Cable - Tech Specs.pdf" },
+  { vendor: "UniFi", sku: "UACC-DAC-QSFP28-1M", name: "UniFi 100G QSFP28 Direct Attach Copper Cable (1m)", speed: "100G", speedRank: 100, formFactor: "DAC", medium: "dac", msrp: 89, lengthMeters: 1, reach: "1m", industrial: false, datasheetPath: "Datasheets/Network/Ubiquiti/UniFi 100G Direct Attach Cable - Tech Specs.pdf" },
+  { vendor: "Cisco", sku: "SFP-H10GB-CU1M", name: "Cisco 10GBASE-CU SFP+ Direct Attach Copper Cable (1m)", speed: "10G", speedRank: 10, formFactor: "DAC", medium: "dac", msrp: 115, lengthMeters: 1, reach: "1m", industrial: false },
+  { vendor: "Cisco", sku: "QSFP-H40G-CU1M", name: "Cisco 40GBASE-CR4 QSFP+ Direct Attach Copper Cable (1m)", speed: "40G", speedRank: 40, formFactor: "DAC", medium: "dac", msrp: 280, lengthMeters: 1, reach: "1m", industrial: false },
   { vendor: "Meraki", sku: "MA-CBL-TA-1M", name: "Meraki 10G SFP+ Direct Attach Copper Cable (1m)", speed: "10G", speedRank: 10, formFactor: "DAC", medium: "dac", msrp: 120, lengthMeters: 1, reach: "1m", industrial: false },
   { vendor: "Meraki", sku: "SFP-H25G-CU1M", name: "Cisco 25G SFP28 Direct Attach Copper Cable (1m)", speed: "25G", speedRank: 25, formFactor: "DAC", medium: "dac", msrp: 195, lengthMeters: 1, reach: "1m", industrial: false },
-  { vendor: "Meraki", sku: "MA-CBL-40G-1M", name: "Meraki 40G QSFP+ Direct Attach Copper Cable (1m)", speed: "40G", speedRank: 40, formFactor: "DAC", medium: "dac", msrp: 280, lengthMeters: 1, reach: "1m", industrial: false },
   { vendor: "Meraki", sku: "QSFP-100G-CU1M", name: "Cisco 100G QSFP28 Direct Attach Copper Cable (1m)", speed: "100G", speedRank: 100, formFactor: "DAC", medium: "dac", msrp: 340, lengthMeters: 1, reach: "1m", industrial: false },
+  { vendor: "Fortinet", sku: "FN-CBL-SFP+1", name: "Fortinet 10G SFP+ Passive Direct Attach Copper Cable (1m)", speed: "10G", speedRank: 10, formFactor: "DAC", medium: "dac", msrp: 95, lengthMeters: 1, reach: "1m", industrial: false },
+  { vendor: "Fortinet", sku: "FN-CBL-SFP28-1", name: "Fortinet 25G SFP28 Passive Direct Attach Copper Cable (1m)", speed: "25G", speedRank: 25, formFactor: "DAC", medium: "dac", msrp: 180, lengthMeters: 1, reach: "1m", industrial: false },
+  { vendor: "Fortinet", sku: "FN-CBL-QSFP28-1", name: "Fortinet 100G QSFP28 Passive Direct Attach Copper Cable (1m)", speed: "100G", speedRank: 100, formFactor: "DAC", medium: "dac", msrp: 290, lengthMeters: 1, reach: "1m", industrial: false },
+  { vendor: "Palo Alto", sku: "PAN-SFP-PLUS-CU-1M", name: "Palo Alto 10G SFP+ Direct Attach Copper Cable (1m)", speed: "10G", speedRank: 10, formFactor: "DAC", medium: "dac", msrp: 110, lengthMeters: 1, reach: "1m", industrial: false },
+  { vendor: "Palo Alto", sku: "PAN-SFP28-CU-1M", name: "Palo Alto 25G SFP28 Direct Attach Copper Cable (1m)", speed: "25G", speedRank: 25, formFactor: "DAC", medium: "dac", msrp: 195, lengthMeters: 1, reach: "1m", industrial: false },
+  { vendor: "Palo Alto", sku: "PAN-QSFP28-CU-1M", name: "Palo Alto 100G QSFP28 Direct Attach Copper Cable (1m)", speed: "100G", speedRank: 100, formFactor: "DAC", medium: "dac", msrp: 320, lengthMeters: 1, reach: "1m", industrial: false },
   { vendor: "Ruckus", sku: "10G-SFPP-TWX-0101", name: "Ruckus 10G SFP+ Direct Attach Copper Cable (1m)", speed: "10G", speedRank: 10, formFactor: "DAC", medium: "dac", msrp: 95, lengthMeters: 1, reach: "1m", industrial: false },
   { vendor: "Ruckus", sku: "25G-SFP28-TWX-0101", name: "Ruckus 25G SFP28 Direct Attach Copper Cable (1m)", speed: "25G", speedRank: 25, formFactor: "DAC", medium: "dac", msrp: 160, lengthMeters: 1, reach: "1m", industrial: false },
   { vendor: "Ruckus", sku: "100G-QSFP28-TWX-0101", name: "Ruckus 100G QSFP28 Direct Attach Copper Cable (1m)", speed: "100G", speedRank: 100, formFactor: "DAC", medium: "dac", msrp: 290, lengthMeters: 1, reach: "1m", industrial: false },
@@ -1411,7 +1440,7 @@ const OPTICS_LIST = [
   // 2-Meter DAC Cables
   { vendor: "UniFi", sku: "UACC-DAC-SFP10-2M", name: "UniFi 10G SFP+ Direct Attach Copper Cable (2m)", speed: "10G", speedRank: 10, formFactor: "DAC", medium: "dac", msrp: 30, lengthMeters: 2, reach: "2m", industrial: false },
   { vendor: "UniFi", sku: "UACC-DAC-SFP28-2M", name: "UniFi 25G SFP28 Direct Attach Copper Cable (2m)", speed: "25G", speedRank: 25, formFactor: "DAC", medium: "dac", msrp: 45, lengthMeters: 2, reach: "2m", industrial: false },
-  { vendor: "UniFi", sku: "UACC-DAC-QSFP28-2M", name: "UniFi 100G QSFP28 Direct Attach Copper Cable (2m)", speed: "100G", speedRank: 100, formFactor: "DAC", medium: "dac", msrp: 119, lengthMeters: 2, reach: "2m", industrial: false , datasheetPath: "Datasheets/Network/Ubiquiti/UniFi 100G Long-Range Direct Attach Cable - Tech Specs.pdf" },
+  { vendor: "UniFi", sku: "UACC-DAC-QSFP28-2M", name: "UniFi 100G QSFP28 Direct Attach Copper Cable (2m)", speed: "100G", speedRank: 100, formFactor: "DAC", medium: "dac", msrp: 119, lengthMeters: 2, reach: "2m", industrial: false, datasheetPath: "Datasheets/Network/Ubiquiti/UniFi 100G Direct Attach Cable - Tech Specs.pdf" },
   { vendor: "Cisco", sku: "SFP-H10GB-CU2M", name: "Cisco 10GBASE-CU SFP+ Direct Attach Copper Cable (2m)", speed: "10G", speedRank: 10, formFactor: "DAC", medium: "dac", msrp: 145, lengthMeters: 2, reach: "2m", industrial: false },
   { vendor: "Cisco", sku: "SFP-H25G-CU2M", name: "Cisco 25G SFP28 Direct Attach Copper Cable (2m)", speed: "25G", speedRank: 25, formFactor: "DAC", medium: "dac", msrp: 220, lengthMeters: 2, reach: "2m", industrial: false },
   { vendor: "Ruckus", sku: "10G-SFPP-TWX-0201", name: "Ruckus 10G SFP+ Direct Attach Copper Cable (2m)", speed: "10G", speedRank: 10, formFactor: "DAC", medium: "dac", msrp: 115, lengthMeters: 2, reach: "2m", industrial: false },
@@ -1421,7 +1450,7 @@ const OPTICS_LIST = [
   // 3-Meter DAC Cables
   { vendor: "UniFi", sku: "UACC-DAC-SFP10-3M", name: "UniFi 10G SFP+ Direct Attach Copper Cable (3m)", speed: "10G", speedRank: 10, formFactor: "DAC", medium: "dac", msrp: 35, lengthMeters: 3, reach: "3m", industrial: false },
   { vendor: "UniFi", sku: "UACC-DAC-SFP28-3M", name: "UniFi 25G SFP28 Direct Attach Copper Cable (3m)", speed: "25G", speedRank: 25, formFactor: "DAC", medium: "dac", msrp: 52, lengthMeters: 3, reach: "3m", industrial: false },
-  { vendor: "UniFi", sku: "UACC-DAC-QSFP28-3M", name: "UniFi 100G QSFP28 Direct Attach Copper Cable (3m)", speed: "100G", speedRank: 100, formFactor: "DAC", medium: "dac", msrp: 149, lengthMeters: 3, reach: "3m", industrial: false , datasheetPath: "Datasheets/Network/Ubiquiti/UniFi 100G Long-Range Direct Attach Cable - Tech Specs.pdf" },
+  { vendor: "UniFi", sku: "UACC-DAC-QSFP28-3M", name: "UniFi 100G QSFP28 Direct Attach Copper Cable (3m)", speed: "100G", speedRank: 100, formFactor: "DAC", medium: "dac", msrp: 149, lengthMeters: 3, reach: "3m", industrial: false, datasheetPath: "Datasheets/Network/Ubiquiti/UniFi 100G Direct Attach Cable - Tech Specs.pdf" },
   { vendor: "Meraki", sku: "MA-CBL-TA-3M", name: "Meraki 10G SFP+ Direct Attach Copper Cable (3m)", speed: "10G", speedRank: 10, formFactor: "DAC", medium: "dac", msrp: 160, lengthMeters: 3, reach: "3m", industrial: false },
   { vendor: "Cisco", sku: "SFP-H10GB-CU3M", name: "Cisco 10GBASE-CU SFP+ Direct Attach Copper Cable (3m)", speed: "10G", speedRank: 10, formFactor: "DAC", medium: "dac", msrp: 165, lengthMeters: 3, reach: "3m", industrial: false },
   { vendor: "Cisco", sku: "SFP-H25G-CU3M", name: "Cisco 25G SFP28 Direct Attach Copper Cable (3m)", speed: "25G", speedRank: 25, formFactor: "DAC", medium: "dac", msrp: 250, lengthMeters: 3, reach: "3m", industrial: false },
@@ -1430,7 +1459,6 @@ const OPTICS_LIST = [
   { vendor: "Ruckus", sku: "100G-QSFP28-TWX-0301", name: "Ruckus 100G QSFP28 Direct Attach Copper Cable (3m)", speed: "100G", speedRank: 100, formFactor: "DAC", medium: "dac", msrp: 380, lengthMeters: 3, reach: "3m", industrial: false },
   { vendor: "Juniper", sku: "EX-SFP-10GE-DAC-3M", name: "Juniper 10G SFP+ Direct Attach Copper (3m)", speed: "10G", speedRank: 10, formFactor: "DAC", medium: "dac", msrp: 155, lengthMeters: 3, reach: "3m", industrial: false },
   { vendor: "Juniper", sku: "JNP-25G-DAC-3M", name: "Juniper 25G SFP28 Direct Attach Copper (3m)", speed: "25G", speedRank: 25, formFactor: "DAC", medium: "dac", msrp: 230, lengthMeters: 3, reach: "3m", industrial: false },
-  { vendor: "Juniper", sku: "JNP-100G-DAC-1M", name: "Juniper 100G QSFP28 Direct Attach Copper (1m)", speed: "100G", speedRank: 100, formFactor: "DAC", medium: "dac", msrp: 290, lengthMeters: 1, reach: "1m", industrial: false },
   { vendor: "Juniper", sku: "JNP-100G-DAC-3M", name: "Juniper 100G QSFP28 Direct Attach Copper (3m)", speed: "100G", speedRank: 100, formFactor: "DAC", medium: "dac", msrp: 390, lengthMeters: 3, reach: "3m", industrial: false },
   { vendor: "AMG", sku: "AMG-DAC-10G-3M", name: "AMG Industrial 10G SFP+ DAC Cable (3m)", speed: "10G", speedRank: 10, formFactor: "DAC", medium: "dac", msrp: 110, lengthMeters: 3, reach: "3m", industrial: true , datasheetPath: "Datasheets/Network/AMG/SFP-DAC-10G Series Datasheet D39265-01.pdf" },
   { vendor: "Allied Telesis", sku: "AT-SP10TW3", name: "Allied Telesis 10G SFP+ Direct Attach Cable (3m)", speed: "10G", speedRank: 10, formFactor: "DAC", medium: "dac", msrp: 125, lengthMeters: 3, reach: "3m", industrial: false },
@@ -1451,8 +1479,21 @@ const OPTICS_LIST = [
         datasheetPath: "Datasheets/Network/Ubiquiti/UniFi 10G Multi-Mode Optical Module - Tech Specs.pdf",
         image: "assets/images/products/unifi_uacc_om_mm_10g_d.webp"
     },
-  { vendor: "UniFi", sku: "UACC-OM-MM-25G-D", name: "UniFi 25G MMF SFP28 Transceiver (2-Pack)", speed: "25G", speedRank: 25, formFactor: "SFP28", medium: "mmf", msrp: 120, packQty: 2, industrial: false },
-  { vendor: "UniFi", sku: "UACC-OM-MM-100G-D", name: "UniFi 100G MMF QSFP28 Transceiver", speed: "100G", speedRank: 100, formFactor: "QSFP28", medium: "mmf", msrp: 299, industrial: false },
+  { vendor: "UniFi", sku: "UACC-OM-MM-25G-D", name: "UniFi 25G MMF SFP28 Transceiver (2-Pack)", speed: "25G", speedRank: 25, formFactor: "SFP28", medium: "mmf", wavelength: "850nm", reach: "100m", msrp: 120, packQty: 2, industrial: false },
+  { vendor: "UniFi", sku: "UACC-OM-SFP28-SR", name: "UniFi 25G Multi-Mode SFP28 Optical Module (850nm, 100m)", speed: "25G", speedRank: 25, formFactor: "SFP28", medium: "mmf", wavelength: "850nm", reach: "100m", msrp: 49, industrial: false, datasheetPath: "Datasheets/Network/Ubiquiti/UniFi 25G Multi-Mode Optical Module - Tech Specs.pdf", image: "assets/images/products/unifi_uacc_om_sfp28_sr.webp" },
+  { vendor: "UniFi", sku: "UACC-OM-MM-100G-D", name: "UniFi 100G MMF QSFP28 Transceiver", speed: "100G", speedRank: 100, formFactor: "QSFP28", medium: "mmf", wavelength: "850nm", reach: "100m", msrp: 299, industrial: false },
+  { vendor: "UniFi", sku: "UACC-OM-QSFP28-SR4", name: "UniFi 100G SR4 Multi-Mode QSFP28 Optical Module (850nm, 100m, MPO-12)", speed: "100G", speedRank: 100, formFactor: "QSFP28", medium: "mmf", wavelength: "850nm", reach: "100m", msrp: 199, industrial: false, datasheetPath: "Datasheets/Network/Ubiquiti/UniFi 100G SR4 Multi-Mode Optical Module - Tech Specs.pdf", image: "assets/images/products/unifi_uacc_om_qsfp28_sr4.webp" },
+  { vendor: "Cisco", sku: "GLC-SX-MMD", name: "Cisco 1000BASE-SX Multi-Mode SFP Transceiver (850nm, 550m, DOM)", speed: "1G", speedRank: 1, formFactor: "SFP", medium: "mmf", wavelength: "850nm", reach: "550m", msrp: 230, industrial: false },
+  { vendor: "Cisco", sku: "SFP-10G-SR", name: "Cisco 10GBASE-SR Multi-Mode SFP+ Transceiver (850nm, 300m)", speed: "10G", speedRank: 10, formFactor: "SFP+", medium: "mmf", wavelength: "850nm", reach: "300m", msrp: 750, industrial: false },
+  { vendor: "Cisco", sku: "QSFP-40G-SR4", name: "Cisco 40GBASE-SR4 Multi-Mode QSFP+ Transceiver (850nm, 150m, MPO-12)", speed: "40G", speedRank: 40, formFactor: "QSFP+", medium: "mmf", wavelength: "850nm", reach: "150m", msrp: 1900, industrial: false },
+  { vendor: "Fortinet", sku: "FN-TRAN-SX", name: "Fortinet 1GBASE-SX Multi-Mode SFP Transceiver (850nm, 500m)", speed: "1G", speedRank: 1, formFactor: "SFP", medium: "mmf", wavelength: "850nm", reach: "500m", msrp: 180, industrial: false },
+  { vendor: "Fortinet", sku: "FN-TRAN-SFP+SR", name: "Fortinet 10GBASE-SR Multi-Mode SFP+ Transceiver (850nm, 300m)", speed: "10G", speedRank: 10, formFactor: "SFP+", medium: "mmf", wavelength: "850nm", reach: "300m", msrp: 550, industrial: false },
+  { vendor: "Fortinet", sku: "FN-TRAN-SFP28-SR", name: "Fortinet 25GBASE-SR Multi-Mode SFP28 Transceiver (850nm, 100m)", speed: "25G", speedRank: 25, formFactor: "SFP28", medium: "mmf", wavelength: "850nm", reach: "100m", msrp: 890, industrial: false },
+  { vendor: "Fortinet", sku: "FN-TRAN-QSFP28-SR4", name: "Fortinet 100GBASE-SR4 Multi-Mode QSFP28 Transceiver (850nm, 100m, MPO-12)", speed: "100G", speedRank: 100, formFactor: "QSFP28", medium: "mmf", wavelength: "850nm", reach: "100m", msrp: 2200, industrial: false },
+  { vendor: "Palo Alto", sku: "PAN-SFP-SX", name: "Palo Alto 1000BASE-SX Multi-Mode SFP Transceiver (850nm, 550m)", speed: "1G", speedRank: 1, formFactor: "SFP", medium: "mmf", wavelength: "850nm", reach: "550m", msrp: 210, industrial: false },
+  { vendor: "Palo Alto", sku: "PAN-SFP-PLUS-SR", name: "Palo Alto 10GBASE-SR Multi-Mode SFP+ Transceiver (850nm, 300m)", speed: "10G", speedRank: 10, formFactor: "SFP+", medium: "mmf", wavelength: "850nm", reach: "300m", msrp: 650, industrial: false },
+  { vendor: "Palo Alto", sku: "PAN-SFP28-25GBASE-SR", name: "Palo Alto 25GBASE-SR Multi-Mode SFP28 Transceiver (850nm, 100m)", speed: "25G", speedRank: 25, formFactor: "SFP28", medium: "mmf", wavelength: "850nm", reach: "100m", msrp: 950, industrial: false },
+  { vendor: "Palo Alto", sku: "PAN-QSFP28-100GBASE-SR4", name: "Palo Alto 100GBASE-SR4 Multi-Mode QSFP28 Transceiver (850nm, 100m, MPO-12)", speed: "100G", speedRank: 100, formFactor: "QSFP28", medium: "mmf", wavelength: "850nm", reach: "100m", msrp: 2500, industrial: false },
   { vendor: "Meraki", sku: "MA-SFP-1GB-SX", name: "Meraki 1G Multi-Mode SFP (SX, 500m)", speed: "1G", speedRank: 1, formFactor: "SFP", medium: "mmf", msrp: 230, industrial: false },
   { vendor: "Meraki", sku: "MA-SFP-10GB-SR", name: "Meraki 10G Multi-Mode SFP+ (SR, 300m)", speed: "10G", speedRank: 10, formFactor: "SFP+", medium: "mmf", msrp: 750, industrial: false },
   { vendor: "Meraki", sku: "SFP-25G-SR-S", name: "Cisco 25G Multi-Mode SFP28 (SR, 100m)", speed: "25G", speedRank: 25, formFactor: "SFP28", medium: "mmf", msrp: 1100, industrial: false },
@@ -1498,8 +1539,22 @@ const OPTICS_LIST = [
   { vendor: "AMG", sku: "SFP-SM-2.5G-LX", name: "AMG Industrial 2.5G SMF SFP (-40°C to +85°C)", speed: "2.5G", speedRank: 2.5, formFactor: "SFP", medium: "smf", msrp: 195, industrial: true , datasheetPath: "Datasheets/Network/AMG/SFP-2.5G Series Datasheet D39263-04.pdf" },
   { vendor: "AMG", sku: "SFP-SM-10G-LR", name: "AMG Industrial 10G SMF SFP+ (-40°C to +85°C)", speed: "10G", speedRank: 10, formFactor: "SFP+", medium: "smf", msrp: 360, industrial: true , datasheetPath: "Datasheets/Network/AMG/SFP-10G Series Datasheet D39264-04.pdf" },
   { vendor: "AMG", sku: "SFP-CW-1G-EX40-31", name: "AMG Industrial 1G CWDM SFP (40km, 1310nm, -40°C to +85°C)", speed: "1G", speedRank: 1, formFactor: "SFP", medium: "smf", msrp: 320, industrial: true , datasheetPath: "Datasheets/Network/AMG/SFP-CW-1G Series Datasheet D39262-03.pdf" },
-  { vendor: "Allied Telesis", sku: "AT-SPLX10", name: "Allied Telesis 1G Single-Mode SFP (LX, 10km)", speed: "1G", speedRank: 1, formFactor: "SFP", medium: "smf", msrp: 280, industrial: false },
-  { vendor: "Allied Telesis", sku: "AT-SP10LR", name: "Allied Telesis 10G Single-Mode SFP+ (LR, 10km)", speed: "10G", speedRank: 10, formFactor: "SFP+", medium: "smf", msrp: 980, industrial: false },
+  { vendor: "Allied Telesis", sku: "AT-SPLX10", name: "Allied Telesis 1G Single-Mode SFP (LX, 10km)", speed: "1G", speedRank: 1, formFactor: "SFP", medium: "smf", wavelength: "1310nm", reach: "10km", msrp: 280, industrial: false },
+  { vendor: "Allied Telesis", sku: "AT-SP10LR", name: "Allied Telesis 10G Single-Mode SFP+ (LR, 10km)", speed: "10G", speedRank: 10, formFactor: "SFP+", medium: "smf", wavelength: "1310nm", reach: "10km", msrp: 980, industrial: false },
+  { vendor: "Allied Telesis", sku: "AT-QSFP100-LR4", name: "Allied Telesis 100GBASE-LR4 Single-Mode QSFP28 Transceiver (1310nm, 10km)", speed: "100G", speedRank: 100, formFactor: "QSFP28", medium: "smf", wavelength: "1310nm", reach: "10km", msrp: 4100, industrial: false, datasheetPath: "Datasheets/Network/Allied Telesis/ati-x950series-ds.pdf" },
+  { vendor: "UniFi", sku: "UACC-OM-SFP28-LR", name: "UniFi 25G Single-Mode SFP28 Optical Module (1310nm, 10km)", speed: "25G", speedRank: 25, formFactor: "SFP28", medium: "smf", wavelength: "1310nm", reach: "10km", msrp: 79, industrial: false, datasheetPath: "Datasheets/Network/Ubiquiti/UniFi 25G Single-Mode Optical Module - Tech Specs.pdf", image: "assets/images/products/unifi_uacc_om_sfp28_lr.webp" },
+  { vendor: "UniFi", sku: "UACC-OM-QSFP28-LR4", name: "UniFi 100G LR4 Single-Mode QSFP28 Optical Module (1310nm LAN-WDM, 10km, Duplex LC)", speed: "100G", speedRank: 100, formFactor: "QSFP28", medium: "smf", wavelength: "1310nm", reach: "10km", msrp: 299, industrial: false, datasheetPath: "Datasheets/Network/Ubiquiti/UniFi 100G LR4 Single-Mode Optical Module - Tech Specs.pdf", image: "assets/images/products/unifi_uacc_om_qsfp28_lr4.webp" },
+  { vendor: "Cisco", sku: "GLC-LH-SMD", name: "Cisco 1000BASE-LX/LH Single-Mode SFP Transceiver (1310nm, 10km, DOM)", speed: "1G", speedRank: 1, formFactor: "SFP", medium: "smf", wavelength: "1310nm", reach: "10km", msrp: 450, industrial: false },
+  { vendor: "Cisco", sku: "SFP-10G-LR", name: "Cisco 10GBASE-LR Single-Mode SFP+ Transceiver (1310nm, 10km)", speed: "10G", speedRank: 10, formFactor: "SFP+", medium: "smf", wavelength: "1310nm", reach: "10km", msrp: 1400, industrial: false },
+  { vendor: "Cisco", sku: "QSFP-40G-LR4", name: "Cisco 40GBASE-LR4 Single-Mode QSFP+ Transceiver (1310nm, 10km, Duplex LC)", speed: "40G", speedRank: 40, formFactor: "QSFP+", medium: "smf", wavelength: "1310nm", reach: "10km", msrp: 3400, industrial: false },
+  { vendor: "Cisco", sku: "QSFP-100G-LR4-S", name: "Cisco 100GBASE-LR4 Single-Mode QSFP28 Transceiver (1310nm, 10km, Duplex LC)", speed: "100G", speedRank: 100, formFactor: "QSFP28", medium: "smf", wavelength: "1310nm", reach: "10km", msrp: 4800, industrial: false },
+  { vendor: "Fortinet", sku: "FN-TRAN-LX", name: "Fortinet 1GBASE-LX Single-Mode SFP Transceiver (1310nm, 10km)", speed: "1G", speedRank: 1, formFactor: "SFP", medium: "smf", wavelength: "1310nm", reach: "10km", msrp: 320, industrial: false },
+  { vendor: "Fortinet", sku: "FN-TRAN-SFP+LR", name: "Fortinet 10GBASE-LR Single-Mode SFP+ Transceiver (1310nm, 10km)", speed: "10G", speedRank: 10, formFactor: "SFP+", medium: "smf", wavelength: "1310nm", reach: "10km", msrp: 950, industrial: false },
+  { vendor: "Fortinet", sku: "FN-TRAN-SFP28-LR", name: "Fortinet 25GBASE-LR Single-Mode SFP28 Transceiver (1310nm, 10km)", speed: "25G", speedRank: 25, formFactor: "SFP28", medium: "smf", wavelength: "1310nm", reach: "10km", msrp: 1650, industrial: false },
+  { vendor: "Fortinet", sku: "FN-TRAN-QSFP28-LR4", name: "Fortinet 100GBASE-LR4 Single-Mode QSFP28 Transceiver (1310nm, 10km, Duplex LC)", speed: "100G", speedRank: 100, formFactor: "QSFP28", medium: "smf", wavelength: "1310nm", reach: "10km", msrp: 3900, industrial: false },
+  { vendor: "Palo Alto", sku: "PAN-SFP-LX", name: "Palo Alto 1000BASE-LX Single-Mode SFP Transceiver (1310nm, 10km)", speed: "1G", speedRank: 1, formFactor: "SFP", medium: "smf", wavelength: "1310nm", reach: "10km", msrp: 390, industrial: false },
+  { vendor: "Palo Alto", sku: "PAN-SFP-PLUS-LR", name: "Palo Alto 10GBASE-LR Single-Mode SFP+ Transceiver (1310nm, 10km)", speed: "10G", speedRank: 10, formFactor: "SFP+", medium: "smf", wavelength: "1310nm", reach: "10km", msrp: 1250, industrial: false },
+  { vendor: "Palo Alto", sku: "PAN-SFP28-25GBASE-LR", name: "Palo Alto 25GBASE-LR Single-Mode SFP28 Transceiver (1310nm, 10km)", speed: "25G", speedRank: 25, formFactor: "SFP28", medium: "smf", wavelength: "1310nm", reach: "10km", msrp: 1800, industrial: false },
 
   // ----------------------------------------
   // E. Bi-Directional (BiDi / Simplex LC Single-Strand) Transceivers
@@ -1647,7 +1702,7 @@ const OPTICS_CATALOG = {
     "40G": {
       "mmf": { sku: "MA-QSFP-40G-SR4", name: "Meraki 40G Multi-Mode QSFP+", msrp: 1900 },
       "smf": null,
-      "dac": { sku: "MA-CBL-40G-1M", name: "Meraki 40G Direct Attach Copper (1m)", msrp: 280 }
+      "dac": { sku: "MA-CBL-40G-1M", name: "Meraki 40G Direct Attach Copper (1m)", msrp: 180 }
     },
     "100G": {
       "mmf": { sku: "QSFP-100G-SR4-S", name: "Cisco 100G Multi-Mode QSFP28", msrp: 2900 },

@@ -21,11 +21,11 @@ const MERAKI_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 140,
-    "maxPowerWatts": 300,
+    "baseWatts": 57,
+    "maxPowerWatts": 138,
     "rackUnits": 1,
     "weightLbs": 13.8,
-    "depthInches": 18.9,
+    "depthInches": 18.85,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 48,
@@ -85,11 +85,11 @@ const MERAKI_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 110,
-    "maxPowerWatts": 240,
+    "baseWatts": 98,
+    "maxPowerWatts": 136,
     "rackUnits": 1,
     "weightLbs": 14,
-    "depthInches": 17.5,
+    "depthInches": 20.67,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 45,
@@ -149,11 +149,11 @@ const MERAKI_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 90,
-    "maxPowerWatts": 200,
+    "baseWatts": 98,
+    "maxPowerWatts": 136,
     "rackUnits": 1,
-    "weightLbs": 13.5,
-    "depthInches": 17.5,
+    "weightLbs": 13.7,
+    "depthInches": 20.67,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 43,
@@ -213,8 +213,8 @@ const MERAKI_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 65,
-    "maxPowerWatts": 150,
+    "baseWatts": 50,
+    "maxPowerWatts": 85,
     "rackUnits": 1,
     "weightLbs": 12.6,
     "depthInches": 19,
@@ -266,11 +266,11 @@ const MERAKI_SWITCHES = [
     "model": "Meraki MS410-16 1G/10G Fiber Aggregation",
     "sku": "MS410-16-HW",
     "role": "Aggregation",
-    "ports": 20,
+    "ports": 18,
     "portCategory": "16",
     "portSpeed": "1G",
-    "portFormFactorSummary": "16x 1G SFP cages + 4x 10G SFP+ uplinks",
-    "uplinksSummary": "4x 10G SFP+ optical cages",
+    "portFormFactorSummary": "16x 1G SFP optical cages + 2x 10G SFP+ uplinks",
+    "uplinksSummary": "2x 10G SFP+ cages",
     "poeAfPorts": 0,
     "poeAtPorts": 0,
     "poeBt60Ports": 0,
@@ -278,7 +278,7 @@ const MERAKI_SWITCHES = [
     "poeBudget": 0,
     "poeStandardsSupported": [],
     "baseWatts": 50,
-    "maxPowerWatts": 120,
+    "maxPowerWatts": 85,
     "rackUnits": 1,
     "weightLbs": 11.8,
     "depthInches": 19,
@@ -321,7 +321,7 @@ const MERAKI_SWITCHES = [
     "image": "assets/images/products/meraki-ms410-16.webp",
     "portsBreakdown": {
       "sfp_1g": 16,
-      "sfp_plus_10g": 4
+      "sfp_plus_10g": 2
     }
   },
   {
@@ -330,7 +330,7 @@ const MERAKI_SWITCHES = [
     "model": "Cisco Catalyst C9300X-24Y Cloud-Managed",
     "sku": "C9300X-24Y-M",
     "role": "Aggregation",
-    "ports": 28,
+    "ports": 32,
     "portCategory": "24",
     "portSpeed": "25G",
     "portFormFactorSummary": "24x 25G SFP28 fiber + modular uplink slot (up to 4x 100G)",
@@ -341,11 +341,11 @@ const MERAKI_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 120,
-    "maxPowerWatts": 320,
+    "baseWatts": 140,
+    "maxPowerWatts": 244,
     "rackUnits": 1,
-    "weightLbs": 15.4,
-    "depthInches": 17.7,
+    "weightLbs": 16.2,
+    "depthInches": 20.7,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 45,
@@ -403,7 +403,7 @@ const MERAKI_SWITCHES = [
     "fanSku": "FAN-T2-M",
     "psuSku": "PWR-C1-1100WAC-P-M",
     "portsBreakdown": {
-      "sfp28_25g": 28
+      "sfp28_25g": 32
     },
     "defaultPsuSku": "PWR-C1-1100WAC-P-M",
     "maxPsuBays": 2,
@@ -430,7 +430,7 @@ const MERAKI_SWITCHES = [
     "model": "Cisco Catalyst C9300X-12Y Cloud-Managed",
     "sku": "C9300X-12Y-M",
     "role": "Aggregation",
-    "ports": 16,
+    "ports": 20,
     "portCategory": "16",
     "portSpeed": "25G",
     "portFormFactorSummary": "12x 25G SFP28 fiber + modular uplink slot (up to 4x 100G)",
@@ -441,11 +441,11 @@ const MERAKI_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 95,
-    "maxPowerWatts": 250,
+    "baseWatts": 97,
+    "maxPowerWatts": 157,
     "rackUnits": 1,
-    "weightLbs": 14.8,
-    "depthInches": 17.7,
+    "weightLbs": 15,
+    "depthInches": 19.2,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -480,13 +480,8 @@ const MERAKI_SWITCHES = [
       "defaultModuleSku": "C9300X-NM-8Y",
       "supportedModules": [
         "C9300X-NM-8Y",
-        "C9300X-NM-2C",
-        "C9300X-NM-4C",
-        "C9300-NM-8X",
-        "C9300-NM-2Q",
-        "C9300-NM-4M",
-        "C9300-NM-2Y-M",
         "C9300X-NM-8Y-M",
+        "C9300X-NM-2C",
         "C9300X-NM-2C-M",
         "C9300-NM-BLANK"
       ]
@@ -503,7 +498,7 @@ const MERAKI_SWITCHES = [
     "fanSku": "FAN-T2-M",
     "psuSku": "PWR-C1-1100WAC-P-M",
     "portsBreakdown": {
-      "sfp28_25g": 16
+      "sfp28_25g": 20
     },
     "defaultPsuSku": "PWR-C1-1100WAC-P-M",
     "maxPsuBays": 2,
@@ -530,7 +525,7 @@ const MERAKI_SWITCHES = [
     "model": "Cisco Catalyst C9300-24S Cloud-Managed Fiber",
     "sku": "C9300-24S-M",
     "role": "Aggregation",
-    "ports": 28,
+    "ports": 32,
     "portCategory": "24",
     "portSpeed": "1G",
     "portFormFactorSummary": "24x 1G SFP fiber + modular uplink slot (up to 2x 40G / 2x 25G)",
@@ -541,10 +536,10 @@ const MERAKI_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 55,
-    "maxPowerWatts": 120,
+    "baseWatts": 85,
+    "maxPowerWatts": 117,
     "rackUnits": 1,
-    "weightLbs": 16.1,
+    "weightLbs": 16.84,
     "depthInches": 17.7,
     "shallowDepth": false,
     "fanless": false,
@@ -571,8 +566,8 @@ const MERAKI_SWITCHES = [
     "mgmtLicenseSku": "LIC-C9300-24-1YR",
     "mgmtLicenseMsrp": 460,
     "maxBackboneSpeed": "40G",
-    "switchingCapacity": "128 Gbps",
-    "throughputMpps": 95.23,
+    "switchingCapacity": "208 Gbps",
+    "throughputMpps": 154.76,
     "packetBufferMb": 16,
     "stackCableSku": "STACK-T1-50CM-M",
     "modularUplink": {
@@ -603,7 +598,7 @@ const MERAKI_SWITCHES = [
     "psuSku": "PWR-C1-350WAC-P-M",
     "portsBreakdown": {
       "sfp_1g": 24,
-      "sfp28_25g": 4
+      "sfp_plus_10g": 8
     },
     "defaultPsuSku": "PWR-C1-350WAC-P-M",
     "maxPsuBays": 2,
@@ -632,7 +627,7 @@ const MERAKI_SWITCHES = [
     "model": "Cisco Catalyst C9300-48S Cloud-Managed Fiber",
     "sku": "C9300-48S-M",
     "role": "Aggregation",
-    "ports": 52,
+    "ports": 56,
     "portCategory": "48",
     "portSpeed": "1G",
     "portFormFactorSummary": "48x 1G SFP fiber + modular uplink slot (up to 2x 40G / 2x 25G)",
@@ -643,11 +638,11 @@ const MERAKI_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 75,
-    "maxPowerWatts": 160,
+    "baseWatts": 89,
+    "maxPowerWatts": 151,
     "rackUnits": 1,
-    "weightLbs": 17.4,
-    "depthInches": 17.7,
+    "weightLbs": 17.32,
+    "depthInches": 19.2,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 43,
@@ -673,8 +668,8 @@ const MERAKI_SWITCHES = [
     "mgmtLicenseSku": "LIC-C9300-48-1YR",
     "mgmtLicenseMsrp": 640,
     "maxBackboneSpeed": "40G",
-    "switchingCapacity": "176 Gbps",
-    "throughputMpps": 130.95,
+    "switchingCapacity": "256 Gbps",
+    "throughputMpps": 190.48,
     "packetBufferMb": 16,
     "stackCableSku": "STACK-T1-50CM-M",
     "modularUplink": {
@@ -705,7 +700,7 @@ const MERAKI_SWITCHES = [
     "psuSku": "PWR-C1-350WAC-P-M",
     "portsBreakdown": {
       "sfp_1g": 48,
-      "sfp28_25g": 4
+      "sfp_plus_10g": 8
     },
     "defaultPsuSku": "PWR-C1-350WAC-P-M",
     "maxPsuBays": 2,
@@ -746,10 +741,10 @@ const MERAKI_SWITCHES = [
     "poeBudget": 0,
     "poeStandardsSupported": [],
     "baseWatts": 5,
-    "maxPowerWatts": 10,
+    "maxPowerWatts": 9,
     "rackUnits": 0,
     "weightLbs": 2.36,
-    "depthInches": 6,
+    "depthInches": 5.91,
     "shallowDepth": true,
     "fanless": true,
     "acousticNoiseDb": 0,
@@ -811,11 +806,11 @@ const MERAKI_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 8,
-    "maxPowerWatts": 85,
+    "baseWatts": 7,
+    "maxPowerWatts": 88,
     "rackUnits": 0,
     "weightLbs": 2.76,
-    "depthInches": 6,
+    "depthInches": 5.91,
     "shallowDepth": true,
     "fanless": true,
     "acousticNoiseDb": 0,
@@ -877,11 +872,11 @@ const MERAKI_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 10,
-    "maxPowerWatts": 145,
+    "baseWatts": 9,
+    "maxPowerWatts": 162,
     "rackUnits": 0,
     "weightLbs": 3.42,
-    "depthInches": 6,
+    "depthInches": 8.58,
     "shallowDepth": true,
     "fanless": true,
     "acousticNoiseDb": 0,
@@ -940,8 +935,8 @@ const MERAKI_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 12,
-    "maxPowerWatts": 25,
+    "baseWatts": 8,
+    "maxPowerWatts": 18,
     "rackUnits": 1,
     "weightLbs": 8.09,
     "depthInches": 10,
@@ -1006,8 +1001,8 @@ const MERAKI_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 24,
-    "maxPowerWatts": 435,
+    "baseWatts": 28,
+    "maxPowerWatts": 425,
     "rackUnits": 1,
     "weightLbs": 9.26,
     "depthInches": 10,
@@ -1069,8 +1064,8 @@ const MERAKI_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 24,
-    "maxPowerWatts": 40,
+    "baseWatts": 16,
+    "maxPowerWatts": 36,
     "rackUnits": 1,
     "weightLbs": 8.97,
     "depthInches": 10,
@@ -1135,8 +1130,8 @@ const MERAKI_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 35,
-    "maxPowerWatts": 460,
+    "baseWatts": 37,
+    "maxPowerWatts": 477,
     "rackUnits": 1,
     "weightLbs": 12.7,
     "depthInches": 13.4,
@@ -1201,8 +1196,8 @@ const MERAKI_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 45,
-    "maxPowerWatts": 890,
+    "baseWatts": 37,
+    "maxPowerWatts": 908,
     "rackUnits": 1,
     "weightLbs": 12.7,
     "depthInches": 13.4,
@@ -1264,11 +1259,11 @@ const MERAKI_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 16,
-    "maxPowerWatts": 30,
+    "baseWatts": 10,
+    "maxPowerWatts": 26,
     "rackUnits": 1,
     "weightLbs": 8.16,
-    "depthInches": 10,
+    "depthInches": 9.84,
     "shallowDepth": true,
     "fanless": true,
     "acousticNoiseDb": 0,
@@ -1330,11 +1325,11 @@ const MERAKI_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 28,
-    "maxPowerWatts": 445,
+    "baseWatts": 25,
+    "maxPowerWatts": 426,
     "rackUnits": 1,
     "weightLbs": 9.26,
-    "depthInches": 10,
+    "depthInches": 9.84,
     "shallowDepth": true,
     "fanless": false,
     "acousticNoiseDb": 40,
@@ -1393,11 +1388,11 @@ const MERAKI_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 30,
-    "maxPowerWatts": 50,
+    "baseWatts": 22,
+    "maxPowerWatts": 42,
     "rackUnits": 1,
     "weightLbs": 9.26,
-    "depthInches": 10,
+    "depthInches": 9.84,
     "shallowDepth": true,
     "fanless": true,
     "acousticNoiseDb": 0,
@@ -1460,10 +1455,10 @@ const MERAKI_SWITCHES = [
       "802.3at"
     ],
     "baseWatts": 40,
-    "maxPowerWatts": 480,
+    "maxPowerWatts": 440,
     "rackUnits": 1,
     "weightLbs": 11.9,
-    "depthInches": 13.4,
+    "depthInches": 13.38,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 42,
@@ -1529,7 +1524,7 @@ const MERAKI_SWITCHES = [
     "maxPowerWatts": 910,
     "rackUnits": 1,
     "weightLbs": 11.9,
-    "depthInches": 13.4,
+    "depthInches": 13.38,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 45,
@@ -1708,8 +1703,8 @@ const MERAKI_SWITCHES = [
     "role": "Access",
     "ports": 10,
     "portCategory": "compact",
-    "portSpeed": "1G",
-    "portFormFactorSummary": "8x 1G RJ-45 copper (PoE+ 120W) + 2x 10G SFP+",
+    "portSpeed": "2.5G",
+    "portFormFactorSummary": "6x 1G RJ-45 + 2x 2.5G mGig RJ-45 (PoE+ 30W) + 2x 10G SFP+ uplinks",
     "uplinksSummary": "2x 10G SFP+ optical cages",
     "poeAfPorts": 8,
     "poeAtPorts": 8,
@@ -1720,13 +1715,13 @@ const MERAKI_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 10,
-    "maxPowerWatts": 135,
+    "baseWatts": 16,
+    "maxPowerWatts": 136,
     "rackUnits": 0,
     "weightLbs": 2.12,
-    "depthInches": 6,
+    "depthInches": 8.58,
     "shallowDepth": true,
-    "fanless": true,
+    "fanless": false,
     "acousticNoiseDb": 0,
     "operatingTempMinC": 0,
     "operatingTempMaxC": 45,
@@ -1750,8 +1745,8 @@ const MERAKI_SWITCHES = [
     "mgmtLicenseSku": "LIC-MS130-8-1YR",
     "mgmtLicenseMsrp": 125,
     "maxBackboneSpeed": "10G",
-    "switchingCapacity": "56 Gbps",
-    "throughputMpps": 41.67,
+    "switchingCapacity": "62 Gbps",
+    "throughputMpps": 46.13,
     "packetBufferMb": 1.5,
     "keyFeatures": [
       "8x 1G access ports + 2x 10G SFP+ optical cages",
@@ -1762,7 +1757,8 @@ const MERAKI_SWITCHES = [
     "datasheetPath": "Datasheets/Network/Cisco/Cisco Meraki MS130 Datasheet.pdf",
     "image": "assets/images/products/meraki-ms120-8.webp",
     "portsBreakdown": {
-      "rj45_1g": 8,
+      "rj45_1g": 6,
+      "rj45_2_5g": 2,
       "sfp_plus_10g": 2
     }
   },
@@ -1773,9 +1769,9 @@ const MERAKI_SWITCHES = [
     "sku": "MS130-12X-HW",
     "role": "Access",
     "ports": 14,
-    "portCategory": "16",
+    "portCategory": "compact",
     "portSpeed": "2.5G",
-    "portFormFactorSummary": "12x 2.5G mGig RJ-45 (PoE+ 240W) + 2x 10G SFP+",
+    "portFormFactorSummary": "8x 1G RJ-45 + 4x 2.5G mGig RJ-45 (PoE+ 30W) + 2x 10G SFP+ uplinks",
     "uplinksSummary": "2x 10G SFP+ optical cages",
     "poeAfPorts": 12,
     "poeAtPorts": 12,
@@ -1786,11 +1782,11 @@ const MERAKI_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 20,
-    "maxPowerWatts": 285,
-    "rackUnits": 1,
-    "weightLbs": 2.86,
-    "depthInches": 8.5,
+    "baseWatts": 19,
+    "maxPowerWatts": 260,
+    "rackUnits": 0,
+    "weightLbs": 2.34,
+    "depthInches": 8.58,
     "shallowDepth": true,
     "fanless": false,
     "acousticNoiseDb": 36,
@@ -1803,7 +1799,7 @@ const MERAKI_SWITCHES = [
     "substationCertified": false,
     "poePassThrough": false,
     "isDinMounted": false,
-    "mounting": "19\" Rackmount (1U)",
+    "mounting": "Desktop / Wall Mount",
     "stacking": false,
     "dualPsu": false,
     "evpnVxlan": false,
@@ -1816,8 +1812,8 @@ const MERAKI_SWITCHES = [
     "mgmtLicenseSku": "LIC-MS130-12-1YR",
     "mgmtLicenseMsrp": 160,
     "maxBackboneSpeed": "10G",
-    "switchingCapacity": "100 Gbps",
-    "throughputMpps": 74.4,
+    "switchingCapacity": "76 Gbps",
+    "throughputMpps": 56.55,
     "packetBufferMb": 2,
     "keyFeatures": [
       "12x 2.5G access ports + 2x 10G SFP+ optical cages",
@@ -1828,7 +1824,8 @@ const MERAKI_SWITCHES = [
     "datasheetPath": "Datasheets/Network/Cisco/Cisco Meraki MS130 Datasheet.pdf",
     "image": "assets/images/products/meraki-ms130-12x.webp",
     "portsBreakdown": {
-      "rj45_5g": 12,
+      "rj45_1g": 8,
+      "rj45_2_5g": 4,
       "sfp_plus_10g": 2
     }
   },
@@ -1969,8 +1966,8 @@ const MERAKI_SWITCHES = [
     "role": "Access",
     "ports": 28,
     "portCategory": "24",
-    "portSpeed": "1G",
-    "portFormFactorSummary": "24x 1G RJ-45 copper (PoE+ 370W) + 4x 10G SFP+",
+    "portSpeed": "2.5G",
+    "portFormFactorSummary": "18x 1G RJ-45 + 6x 2.5G mGig RJ-45 (PoE+ 30W) + 4x 10G SFP+ uplinks",
     "uplinksSummary": "4x 10G SFP+ optical cages",
     "poeAfPorts": 24,
     "poeAtPorts": 24,
@@ -1981,8 +1978,8 @@ const MERAKI_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 28,
-    "maxPowerWatts": 450,
+    "baseWatts": 50,
+    "maxPowerWatts": 421,
     "rackUnits": 1,
     "weightLbs": 9.37,
     "depthInches": 10,
@@ -2011,8 +2008,8 @@ const MERAKI_SWITCHES = [
     "mgmtLicenseSku": "LIC-MS130-24-1YR",
     "mgmtLicenseMsrp": 180,
     "maxBackboneSpeed": "10G",
-    "switchingCapacity": "128 Gbps",
-    "throughputMpps": 95.24,
+    "switchingCapacity": "146 Gbps",
+    "throughputMpps": 108.63,
     "packetBufferMb": 1.5,
     "keyFeatures": [
       "24x 1G access ports + 4x 10G SFP+ optical cages",
@@ -2023,7 +2020,8 @@ const MERAKI_SWITCHES = [
     "datasheetPath": "Datasheets/Network/Cisco/Cisco Meraki MS130 Datasheet.pdf",
     "image": "assets/images/products/meraki-ms130-24.webp",
     "portsBreakdown": {
-      "rj45_1g": 24,
+      "rj45_1g": 18,
+      "rj45_2_5g": 6,
       "sfp_plus_10g": 4
     }
   },
@@ -2105,13 +2103,13 @@ const MERAKI_SWITCHES = [
     "poeAtPorts": 48,
     "poeBt60Ports": 0,
     "poeBt90Ports": 0,
-    "poeBudget": 370,
+    "poeBudget": 740,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 38,
-    "maxPowerWatts": 465,
+    "baseWatts": 49,
+    "maxPowerWatts": 803,
     "rackUnits": 1,
     "weightLbs": 12.13,
     "depthInches": 13.4,
@@ -2230,8 +2228,8 @@ const MERAKI_SWITCHES = [
     "role": "Access",
     "ports": 52,
     "portCategory": "48",
-    "portSpeed": "1G",
-    "portFormFactorSummary": "48x 1G RJ-45 copper (PoE+ 740W) + 4x 10G SFP+",
+    "portSpeed": "2.5G",
+    "portFormFactorSummary": "40x 1G RJ-45 + 8x 2.5G mGig RJ-45 (PoE+ 30W) + 4x 10G SFP+ uplinks",
     "uplinksSummary": "4x 10G SFP+ optical cages",
     "poeAfPorts": 48,
     "poeAtPorts": 48,
@@ -2242,10 +2240,10 @@ const MERAKI_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 55,
-    "maxPowerWatts": 940,
+    "baseWatts": 60,
+    "maxPowerWatts": 808,
     "rackUnits": 1,
-    "weightLbs": 12.7,
+    "weightLbs": 12.59,
     "depthInches": 13.4,
     "shallowDepth": false,
     "fanless": false,
@@ -2272,8 +2270,8 @@ const MERAKI_SWITCHES = [
     "mgmtLicenseSku": "LIC-MS130-48-1YR",
     "mgmtLicenseMsrp": 310,
     "maxBackboneSpeed": "10G",
-    "switchingCapacity": "176 Gbps",
-    "throughputMpps": 130.95,
+    "switchingCapacity": "200 Gbps",
+    "throughputMpps": 148.81,
     "packetBufferMb": 3,
     "keyFeatures": [
       "48x 1G access ports + 4x 10G SFP+ optical cages",
@@ -2284,7 +2282,8 @@ const MERAKI_SWITCHES = [
     "datasheetPath": "Datasheets/Network/Cisco/Cisco Meraki MS130 Datasheet.pdf",
     "image": "assets/images/products/meraki-ms130-48.webp",
     "portsBreakdown": {
-      "rj45_1g": 48,
+      "rj45_1g": 40,
+      "rj45_2_5g": 8,
       "sfp_plus_10g": 4
     }
   },
@@ -2308,11 +2307,11 @@ const MERAKI_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 15,
-    "maxPowerWatts": 255,
+    "baseWatts": 12,
+    "maxPowerWatts": 257,
     "rackUnits": 0,
     "weightLbs": 2.12,
-    "depthInches": 6.7,
+    "depthInches": 6.69,
     "shallowDepth": true,
     "fanless": true,
     "acousticNoiseDb": 0,
@@ -2375,8 +2374,8 @@ const MERAKI_SWITCHES = [
     "maxPowerWatts": 35,
     "rackUnits": 1,
     "weightLbs": 7.61,
-    "depthInches": 11.5,
-    "shallowDepth": false,
+    "depthInches": 9.84,
+    "shallowDepth": true,
     "fanless": false,
     "acousticNoiseDb": 42,
     "operatingTempMinC": 0,
@@ -2442,8 +2441,8 @@ const MERAKI_SWITCHES = [
     "maxPowerWatts": 445,
     "rackUnits": 1,
     "weightLbs": 7.94,
-    "depthInches": 11.5,
-    "shallowDepth": false,
+    "depthInches": 9.84,
+    "shallowDepth": true,
     "fanless": false,
     "acousticNoiseDb": 42,
     "operatingTempMinC": 0,
@@ -2506,8 +2505,8 @@ const MERAKI_SWITCHES = [
     "maxPowerWatts": 45,
     "rackUnits": 1,
     "weightLbs": 7.61,
-    "depthInches": 11.5,
-    "shallowDepth": false,
+    "depthInches": 9.84,
+    "shallowDepth": true,
     "fanless": false,
     "acousticNoiseDb": 42,
     "operatingTempMinC": 0,
@@ -2573,8 +2572,8 @@ const MERAKI_SWITCHES = [
     "maxPowerWatts": 460,
     "rackUnits": 1,
     "weightLbs": 7.94,
-    "depthInches": 11.5,
-    "shallowDepth": false,
+    "depthInches": 9.84,
+    "shallowDepth": true,
     "fanless": false,
     "acousticNoiseDb": 42,
     "operatingTempMinC": 0,
@@ -2624,26 +2623,26 @@ const MERAKI_SWITCHES = [
     "role": "Access",
     "ports": 28,
     "portCategory": "24",
-    "portSpeed": "2.5G",
+    "portSpeed": "5G",
     "portFormFactorSummary": "16x 1G RJ-45 + 8x 2.5G/5G mGig RJ-45 + 4x 10G SFP+ cages",
     "uplinksSummary": "4x 10G SFP+ optical cages",
     "poeAfPorts": 24,
     "poeAtPorts": 24,
     "poeBt60Ports": 8,
     "poeBt90Ports": 0,
-    "poeBudget": 437,
+    "poeBudget": 370,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "802.3bt",
       "UPoE"
     ],
-    "baseWatts": 45,
-    "maxPowerWatts": 550,
+    "baseWatts": 43,
+    "maxPowerWatts": 454,
     "rackUnits": 1,
-    "weightLbs": 12.13,
-    "depthInches": 14.5,
-    "shallowDepth": false,
+    "weightLbs": 9.7,
+    "depthInches": 9.84,
+    "shallowDepth": true,
     "fanless": false,
     "acousticNoiseDb": 42,
     "operatingTempMinC": 0,
@@ -2709,8 +2708,8 @@ const MERAKI_SWITCHES = [
     "baseWatts": 40,
     "maxPowerWatts": 480,
     "rackUnits": 1,
-    "weightLbs": 11.24,
-    "depthInches": 14.5,
+    "weightLbs": 11.91,
+    "depthInches": 13.38,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 42,
@@ -2776,8 +2775,8 @@ const MERAKI_SWITCHES = [
     "baseWatts": 55,
     "maxPowerWatts": 940,
     "rackUnits": 1,
-    "weightLbs": 12.13,
-    "depthInches": 14.5,
+    "weightLbs": 11.94,
+    "depthInches": 13.38,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 42,
@@ -2843,8 +2842,8 @@ const MERAKI_SWITCHES = [
     "baseWatts": 45,
     "maxPowerWatts": 495,
     "rackUnits": 1,
-    "weightLbs": 11.24,
-    "depthInches": 14.5,
+    "weightLbs": 11.91,
+    "depthInches": 13.38,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 42,
@@ -2910,8 +2909,8 @@ const MERAKI_SWITCHES = [
     "baseWatts": 60,
     "maxPowerWatts": 960,
     "rackUnits": 1,
-    "weightLbs": 12.13,
-    "depthInches": 14.5,
+    "weightLbs": 11.94,
+    "depthInches": 13.38,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 42,
@@ -2977,10 +2976,10 @@ const MERAKI_SWITCHES = [
       "UPoE"
     ],
     "baseWatts": 75,
-    "maxPowerWatts": 1020,
+    "maxPowerWatts": 933,
     "rackUnits": 1,
-    "weightLbs": 12.8,
-    "depthInches": 14.5,
+    "weightLbs": 12.59,
+    "depthInches": 13.38,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 42,
@@ -3115,8 +3114,8 @@ const MERAKI_SWITCHES = [
     "maxPowerWatts": 485,
     "rackUnits": 1,
     "weightLbs": 9.63,
-    "depthInches": 9.05,
-    "shallowDepth": true,
+    "depthInches": 13.38,
+    "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 40,
     "operatingTempMinC": 0,
@@ -3182,8 +3181,8 @@ const MERAKI_SWITCHES = [
     "maxPowerWatts": 940,
     "rackUnits": 1,
     "weightLbs": 9.63,
-    "depthInches": 9.05,
-    "shallowDepth": true,
+    "depthInches": 13.38,
+    "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 40,
     "operatingTempMinC": 0,
@@ -3377,9 +3376,9 @@ const MERAKI_SWITCHES = [
     "maxPowerWatts": 55,
     "rackUnits": 1,
     "weightLbs": 8.78,
-    "depthInches": 9.05,
-    "shallowDepth": true,
-    "fanless": false,
+    "depthInches": 13.38,
+    "shallowDepth": false,
+    "fanless": true,
     "acousticNoiseDb": 40,
     "operatingTempMinC": 0,
     "operatingTempMaxC": 45,
@@ -3444,8 +3443,8 @@ const MERAKI_SWITCHES = [
     "maxPowerWatts": 495,
     "rackUnits": 1,
     "weightLbs": 9.63,
-    "depthInches": 9.05,
-    "shallowDepth": true,
+    "depthInches": 13.38,
+    "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 40,
     "operatingTempMinC": 0,
@@ -3511,8 +3510,8 @@ const MERAKI_SWITCHES = [
     "maxPowerWatts": 960,
     "rackUnits": 1,
     "weightLbs": 9.63,
-    "depthInches": 9.05,
-    "shallowDepth": true,
+    "depthInches": 13.38,
+    "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 40,
     "operatingTempMinC": 0,
@@ -3575,7 +3574,7 @@ const MERAKI_SWITCHES = [
     "maxPowerWatts": 50,
     "rackUnits": 1,
     "weightLbs": 9.9,
-    "depthInches": 16.5,
+    "depthInches": 14.89,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 42,
@@ -3650,10 +3649,10 @@ const MERAKI_SWITCHES = [
       "802.3at"
     ],
     "baseWatts": 38,
-    "maxPowerWatts": 890,
+    "maxPowerWatts": 434,
     "rackUnits": 1,
     "weightLbs": 10.59,
-    "depthInches": 16.5,
+    "depthInches": 14.89,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 42,
@@ -3705,7 +3704,8 @@ const MERAKI_SWITCHES = [
       "MA-PWR-250WAC",
       "MA-PWR-640WAC",
       "MA-PWR-1025WAC"
-    ]
+    ],
+    "maxPoeBudget": 740
   },
   {
     "id": "meraki-ms250-48",
@@ -3728,7 +3728,7 @@ const MERAKI_SWITCHES = [
     "maxPowerWatts": 75,
     "rackUnits": 1,
     "weightLbs": 11.56,
-    "depthInches": 16.5,
+    "depthInches": 18.82,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 42,
@@ -3806,7 +3806,7 @@ const MERAKI_SWITCHES = [
     "maxPowerWatts": 510,
     "rackUnits": 1,
     "weightLbs": 12.37,
-    "depthInches": 16.5,
+    "depthInches": 18.82,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 42,
@@ -3858,7 +3858,8 @@ const MERAKI_SWITCHES = [
       "MA-PWR-250WAC",
       "MA-PWR-640WAC",
       "MA-PWR-1025WAC"
-    ]
+    ],
+    "maxPoeBudget": 740
   },
   {
     "id": "meraki-ms250-48fp",
@@ -3881,10 +3882,10 @@ const MERAKI_SWITCHES = [
       "802.3at"
     ],
     "baseWatts": 68,
-    "maxPowerWatts": 980,
+    "maxPowerWatts": 874,
     "rackUnits": 1,
     "weightLbs": 12.83,
-    "depthInches": 16.5,
+    "depthInches": 20.42,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 42,
@@ -3936,7 +3937,8 @@ const MERAKI_SWITCHES = [
       "MA-PWR-250WAC",
       "MA-PWR-640WAC",
       "MA-PWR-1025WAC"
-    ]
+    ],
+    "maxPoeBudget": 1440
   },
   {
     "id": "meraki-ms350-24",
@@ -3955,8 +3957,8 @@ const MERAKI_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 35,
-    "maxPowerWatts": 65,
+    "baseWatts": 56,
+    "maxPowerWatts": 66,
     "rackUnits": 1,
     "weightLbs": 12.37,
     "depthInches": 18.85,
@@ -4033,8 +4035,8 @@ const MERAKI_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 48,
-    "maxPowerWatts": 495,
+    "baseWatts": 57,
+    "maxPowerWatts": 466,
     "rackUnits": 1,
     "weightLbs": 13.14,
     "depthInches": 18.85,
@@ -4089,7 +4091,8 @@ const MERAKI_SWITCHES = [
       "MA-PWR-250WAC",
       "MA-PWR-640WAC",
       "MA-PWR-1025WAC"
-    ]
+    ],
+    "maxPoeBudget": 740
   },
   {
     "id": "meraki-ms350-48",
@@ -4108,8 +4111,8 @@ const MERAKI_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 50,
-    "maxPowerWatts": 85,
+    "baseWatts": 56,
+    "maxPowerWatts": 63,
     "rackUnits": 1,
     "weightLbs": 11.56,
     "depthInches": 18.85,
@@ -4186,8 +4189,8 @@ const MERAKI_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 65,
-    "maxPowerWatts": 525,
+    "baseWatts": 63,
+    "maxPowerWatts": 478,
     "rackUnits": 1,
     "weightLbs": 12.37,
     "depthInches": 18.85,
@@ -4242,7 +4245,8 @@ const MERAKI_SWITCHES = [
       "MA-PWR-250WAC",
       "MA-PWR-640WAC",
       "MA-PWR-1025WAC"
-    ]
+    ],
+    "maxPoeBudget": 740
   },
   {
     "id": "meraki-ms350-48fp",
@@ -4264,11 +4268,11 @@ const MERAKI_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 80,
-    "maxPowerWatts": 990,
+    "baseWatts": 69,
+    "maxPowerWatts": 888,
     "rackUnits": 1,
     "weightLbs": 12.83,
-    "depthInches": 18.85,
+    "depthInches": 20.32,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -4320,7 +4324,8 @@ const MERAKI_SWITCHES = [
       "MA-PWR-250WAC",
       "MA-PWR-640WAC",
       "MA-PWR-1025WAC"
-    ]
+    ],
+    "maxPoeBudget": 1440
   },
   {
     "id": "meraki-ms355-24x",
@@ -4328,11 +4333,11 @@ const MERAKI_SWITCHES = [
     "model": "Meraki MS355-24X Multi-Gigabit UPoE",
     "sku": "MS355-24X-HW",
     "role": "Access",
-    "ports": 28,
+    "ports": 30,
     "portCategory": "24",
     "portSpeed": "10G",
-    "portFormFactorSummary": "24x 1G/2.5G/5G/10G mGig RJ-45 (UPoE 740W) + 4x 10G SFP+",
-    "uplinksSummary": "4x 10G SFP+ fixed optical cages",
+    "portFormFactorSummary": "16x 1G RJ-45 + 8x 10G mGig RJ-45 (60W UPoE) + 4x 10G SFP+ + 2x 40G QSFP+",
+    "uplinksSummary": "4x 10G SFP+ + 2x 40G QSFP+ cages",
     "poeAfPorts": 24,
     "poeAtPorts": 24,
     "poeBt60Ports": 24,
@@ -4344,11 +4349,11 @@ const MERAKI_SWITCHES = [
       "802.3bt",
       "UPoE"
     ],
-    "baseWatts": 75,
-    "maxPowerWatts": 950,
+    "baseWatts": 110,
+    "maxPowerWatts": 930,
     "rackUnits": 1,
-    "weightLbs": 15.8,
-    "depthInches": 18.5,
+    "weightLbs": 15.34,
+    "depthInches": 20.34,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 46,
@@ -4373,9 +4378,9 @@ const MERAKI_SWITCHES = [
     "mgmtLabel": "Paid Cloud-Managed (Meraki Dashboard)",
     "mgmtLicenseSku": "LIC-MS355-24-1YR",
     "mgmtLicenseMsrp": 780,
-    "maxBackboneSpeed": "10G",
-    "switchingCapacity": "640 Gbps",
-    "throughputMpps": 476.19,
+    "maxBackboneSpeed": "40G",
+    "switchingCapacity": "352 Gbps",
+    "throughputMpps": 261.9,
     "packetBufferMb": 16,
     "stackCableSku": "MA-CBL-100G-50CM",
     "keyFeatures": [
@@ -4388,8 +4393,10 @@ const MERAKI_SWITCHES = [
     "image": "assets/images/products/meraki-ms355-24x.webp",
     "psuSku": "MA-PWR-1025WAC",
     "portsBreakdown": {
-      "rj45_10g": 24,
-      "sfp_plus_10g": 4
+      "rj45_1g": 16,
+      "rj45_10g": 8,
+      "sfp_plus_10g": 4,
+      "qsfp_plus_40g": 2
     },
     "defaultPsuSku": "MA-PWR-1025WAC",
     "maxPsuBays": 2,
@@ -4399,7 +4406,8 @@ const MERAKI_SWITCHES = [
     "supportedSecondaryPsus": [
       "MA-PWR-1025WAC",
       "MA-PWR-1100WAC"
-    ]
+    ],
+    "maxPoeBudget": 1440
   },
   {
     "id": "meraki-ms355-24x2",
@@ -4407,11 +4415,11 @@ const MERAKI_SWITCHES = [
     "model": "Meraki MS355-24X2 Multi-Gigabit 40G Uplink",
     "sku": "MS355-24X2-HW",
     "role": "Access",
-    "ports": 26,
+    "ports": 30,
     "portCategory": "24",
     "portSpeed": "10G",
-    "portFormFactorSummary": "24x 1G/2.5G/5G/10G mGig RJ-45 (UPoE 740W) + 2x 40G QSFP+",
-    "uplinksSummary": "2x 40G QSFP+ fixed optical cages",
+    "portFormFactorSummary": "24x 10G mGig RJ-45 (60W UPoE) + 4x 10G SFP+ + 2x 40G QSFP+",
+    "uplinksSummary": "4x 10G SFP+ + 2x 40G QSFP+ cages",
     "poeAfPorts": 24,
     "poeAtPorts": 24,
     "poeBt60Ports": 24,
@@ -4423,11 +4431,11 @@ const MERAKI_SWITCHES = [
       "802.3bt",
       "UPoE"
     ],
-    "baseWatts": 80,
-    "maxPowerWatts": 960,
+    "baseWatts": 110,
+    "maxPowerWatts": 930,
     "rackUnits": 1,
-    "weightLbs": 16,
-    "depthInches": 18.5,
+    "weightLbs": 15.08,
+    "depthInches": 20.34,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 46,
@@ -4468,6 +4476,7 @@ const MERAKI_SWITCHES = [
     "psuSku": "MA-PWR-1025WAC",
     "portsBreakdown": {
       "rj45_10g": 24,
+      "sfp_plus_10g": 4,
       "qsfp_plus_40g": 2
     },
     "defaultPsuSku": "MA-PWR-1025WAC",
@@ -4478,7 +4487,8 @@ const MERAKI_SWITCHES = [
     "supportedSecondaryPsus": [
       "MA-PWR-1025WAC",
       "MA-PWR-1100WAC"
-    ]
+    ],
+    "maxPoeBudget": 1440
   },
   {
     "id": "meraki-ms355-48x",
@@ -4486,11 +4496,11 @@ const MERAKI_SWITCHES = [
     "model": "Meraki MS355-48X Multi-Gigabit UPoE",
     "sku": "MS355-48X-HW",
     "role": "Access",
-    "ports": 52,
+    "ports": 54,
     "portCategory": "48",
     "portSpeed": "10G",
-    "portFormFactorSummary": "24x 1G + 24x 10G mGig RJ-45 (UPoE 740W) + 4x 10G SFP+",
-    "uplinksSummary": "4x 10G SFP+ fixed optical cages",
+    "portFormFactorSummary": "32x 1G RJ-45 + 16x 10G mGig RJ-45 (60W UPoE) + 4x 10G SFP+ + 2x 40G QSFP+",
+    "uplinksSummary": "4x 10G SFP+ + 2x 40G QSFP+ cages",
     "poeAfPorts": 48,
     "poeAtPorts": 48,
     "poeBt60Ports": 48,
@@ -4503,10 +4513,10 @@ const MERAKI_SWITCHES = [
       "UPoE"
     ],
     "baseWatts": 110,
-    "maxPowerWatts": 1150,
+    "maxPowerWatts": 930,
     "rackUnits": 1,
-    "weightLbs": 17.4,
-    "depthInches": 18.5,
+    "weightLbs": 16.05,
+    "depthInches": 20.34,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 46,
@@ -4531,9 +4541,9 @@ const MERAKI_SWITCHES = [
     "mgmtLabel": "Paid Cloud-Managed (Meraki Dashboard)",
     "mgmtLicenseSku": "LIC-MS355-48-1YR",
     "mgmtLicenseMsrp": 1080,
-    "maxBackboneSpeed": "10G",
-    "switchingCapacity": "880 Gbps",
-    "throughputMpps": 654.76,
+    "maxBackboneSpeed": "40G",
+    "switchingCapacity": "544 Gbps",
+    "throughputMpps": 404.76,
     "packetBufferMb": 16,
     "stackCableSku": "MA-CBL-100G-50CM",
     "keyFeatures": [
@@ -4544,21 +4554,22 @@ const MERAKI_SWITCHES = [
     ],
     "datasheetPath": "Datasheets/Network/Cisco/Cisco Meraki MS355 Datasheet.pdf",
     "image": "assets/images/products/meraki-ms355-48x.webp",
-    "psuSku": "MA-PWR-1100WAC",
+    "psuSku": "MA-PWR-1025WAC",
     "portsBreakdown": {
-      "rj45_1g": 24,
-      "rj45_10g": 24,
-      "sfp_plus_10g": 4
+      "rj45_1g": 32,
+      "rj45_10g": 16,
+      "sfp_plus_10g": 4,
+      "qsfp_plus_40g": 2
     },
-    "defaultPsuSku": "MA-PWR-1100WAC",
+    "defaultPsuSku": "MA-PWR-1025WAC",
     "maxPsuBays": 2,
     "supportedPrimaryPsus": [
-      "MA-PWR-1100WAC"
+      "MA-PWR-1025WAC"
     ],
     "supportedSecondaryPsus": [
-      "MA-PWR-1025WAC",
-      "MA-PWR-1100WAC"
-    ]
+      "MA-PWR-1025WAC"
+    ],
+    "maxPoeBudget": 1440
   },
   {
     "id": "meraki-ms355-48x2",
@@ -4566,11 +4577,11 @@ const MERAKI_SWITCHES = [
     "model": "Meraki MS355-48X2 Multi-Gigabit 40G Uplink",
     "sku": "MS355-48X2-HW",
     "role": "Access",
-    "ports": 50,
+    "ports": 54,
     "portCategory": "48",
     "portSpeed": "10G",
-    "portFormFactorSummary": "24x 1G + 24x 10G mGig RJ-45 (UPoE 740W) + 2x 40G QSFP+",
-    "uplinksSummary": "2x 40G QSFP+ fixed optical cages",
+    "portFormFactorSummary": "24x 1G RJ-45 + 24x 10G mGig RJ-45 (60W UPoE) + 4x 10G SFP+ + 2x 40G QSFP+",
+    "uplinksSummary": "4x 10G SFP+ + 2x 40G QSFP+ cages",
     "poeAfPorts": 48,
     "poeAtPorts": 48,
     "poeBt60Ports": 48,
@@ -4582,11 +4593,11 @@ const MERAKI_SWITCHES = [
       "802.3bt",
       "UPoE"
     ],
-    "baseWatts": 115,
-    "maxPowerWatts": 1160,
+    "baseWatts": 110,
+    "maxPowerWatts": 930,
     "rackUnits": 1,
-    "weightLbs": 17.6,
-    "depthInches": 18.5,
+    "weightLbs": 16.15,
+    "depthInches": 20.34,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 46,
@@ -4612,8 +4623,8 @@ const MERAKI_SWITCHES = [
     "mgmtLicenseSku": "LIC-MS355-48-1YR",
     "mgmtLicenseMsrp": 1080,
     "maxBackboneSpeed": "40G",
-    "switchingCapacity": "880 Gbps",
-    "throughputMpps": 654.76,
+    "switchingCapacity": "688 Gbps",
+    "throughputMpps": 511.9,
     "packetBufferMb": 16,
     "stackCableSku": "MA-CBL-100G-50CM",
     "keyFeatures": [
@@ -4624,21 +4635,22 @@ const MERAKI_SWITCHES = [
     ],
     "datasheetPath": "Datasheets/Network/Cisco/Cisco Meraki MS355 Datasheet.pdf",
     "image": "assets/images/products/meraki-ms355-48x.webp",
-    "psuSku": "MA-PWR-1100WAC",
+    "psuSku": "MA-PWR-1025WAC",
     "portsBreakdown": {
       "rj45_1g": 24,
       "rj45_10g": 24,
+      "sfp_plus_10g": 4,
       "qsfp_plus_40g": 2
     },
-    "defaultPsuSku": "MA-PWR-1100WAC",
+    "defaultPsuSku": "MA-PWR-1025WAC",
     "maxPsuBays": 2,
     "supportedPrimaryPsus": [
-      "MA-PWR-1100WAC"
+      "MA-PWR-1025WAC"
     ],
     "supportedSecondaryPsus": [
-      "MA-PWR-1025WAC",
-      "MA-PWR-1100WAC"
-    ]
+      "MA-PWR-1025WAC"
+    ],
+    "maxPoeBudget": 1440
   },
   {
     "id": "meraki-ms390-24p",
@@ -4646,7 +4658,7 @@ const MERAKI_SWITCHES = [
     "model": "Meraki MS390-24P Modular PoE+",
     "sku": "MS390-24P-HW",
     "role": "Access",
-    "ports": 28,
+    "ports": 32,
     "portCategory": "24",
     "portSpeed": "1G",
     "portFormFactorSummary": "24x 1G RJ-45 (PoE+ 437W) + modular uplinks",
@@ -4655,16 +4667,16 @@ const MERAKI_SWITCHES = [
     "poeAtPorts": 24,
     "poeBt60Ports": 0,
     "poeBt90Ports": 0,
-    "poeBudget": 437,
+    "poeBudget": 445,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 50,
-    "maxPowerWatts": 550,
+    "baseWatts": 84,
+    "maxPowerWatts": 554,
     "rackUnits": 1,
-    "weightLbs": 16,
-    "depthInches": 17.5,
+    "weightLbs": 16.33,
+    "depthInches": 17.7,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -4690,8 +4702,8 @@ const MERAKI_SWITCHES = [
     "mgmtLicenseSku": "LIC-MS390-24E-1YR",
     "mgmtLicenseMsrp": 460,
     "maxBackboneSpeed": "40G",
-    "switchingCapacity": "128 Gbps",
-    "throughputMpps": 95.24,
+    "switchingCapacity": "208 Gbps",
+    "throughputMpps": 154.76,
     "packetBufferMb": 16,
     "stackCableSku": "STACK-T1-50CM-M",
     "modularUplink": {
@@ -4724,7 +4736,7 @@ const MERAKI_SWITCHES = [
     "psuSku": "PWR-C1-715WAC-P-M",
     "portsBreakdown": {
       "rj45_1g": 24,
-      "sfp_plus_10g": 4
+      "sfp_plus_10g": 8
     },
     "defaultPsuSku": "PWR-C1-715WAC-P-M",
     "maxPsuBays": 2,
@@ -4743,7 +4755,8 @@ const MERAKI_SWITCHES = [
     ],
     "stackPowerSupported": true,
     "stackPowerShortSku": "MA-CBL-SPWR-30CM",
-    "stackPowerLongSku": "MA-CBL-SPWR-150CM"
+    "stackPowerLongSku": "MA-CBL-SPWR-150CM",
+    "maxPoeBudget": 720
   },
   {
     "id": "meraki-ms390-24u",
@@ -4751,7 +4764,7 @@ const MERAKI_SWITCHES = [
     "model": "Meraki MS390-24U Modular UPoE 60W",
     "sku": "MS390-24U-HW",
     "role": "Access",
-    "ports": 28,
+    "ports": 32,
     "portCategory": "24",
     "portSpeed": "1G",
     "portFormFactorSummary": "24x 1G RJ-45 (UPoE 825W) + modular uplinks",
@@ -4760,18 +4773,18 @@ const MERAKI_SWITCHES = [
     "poeAtPorts": 24,
     "poeBt60Ports": 24,
     "poeBt90Ports": 0,
-    "poeBudget": 825,
+    "poeBudget": 830,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "802.3bt",
       "UPoE"
     ],
-    "baseWatts": 55,
-    "maxPowerWatts": 980,
+    "baseWatts": 85,
+    "maxPowerWatts": 990,
     "rackUnits": 1,
-    "weightLbs": 16.5,
-    "depthInches": 17.5,
+    "weightLbs": 16.63,
+    "depthInches": 19.2,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -4797,8 +4810,8 @@ const MERAKI_SWITCHES = [
     "mgmtLicenseSku": "LIC-MS390-24E-1YR",
     "mgmtLicenseMsrp": 460,
     "maxBackboneSpeed": "40G",
-    "switchingCapacity": "128 Gbps",
-    "throughputMpps": 95.24,
+    "switchingCapacity": "208 Gbps",
+    "throughputMpps": 154.76,
     "packetBufferMb": 16,
     "stackCableSku": "STACK-T1-50CM-M",
     "modularUplink": {
@@ -4831,7 +4844,7 @@ const MERAKI_SWITCHES = [
     "psuSku": "PWR-C1-1100WAC-P-M",
     "portsBreakdown": {
       "rj45_1g": 24,
-      "sfp_plus_10g": 4
+      "sfp_plus_10g": 8
     },
     "defaultPsuSku": "PWR-C1-1100WAC-P-M",
     "maxPsuBays": 2,
@@ -4848,7 +4861,8 @@ const MERAKI_SWITCHES = [
     ],
     "stackPowerSupported": true,
     "stackPowerShortSku": "MA-CBL-SPWR-30CM",
-    "stackPowerLongSku": "MA-CBL-SPWR-150CM"
+    "stackPowerLongSku": "MA-CBL-SPWR-150CM",
+    "maxPoeBudget": 1440
   },
   {
     "id": "meraki-ms390-24ux",
@@ -4856,7 +4870,7 @@ const MERAKI_SWITCHES = [
     "model": "Meraki MS390-24UX Multi-Gigabit UPoE",
     "sku": "MS390-24UX-HW",
     "role": "Access",
-    "ports": 28,
+    "ports": 32,
     "portCategory": "24",
     "portSpeed": "10G",
     "portFormFactorSummary": "24x 10G mGig RJ-45 (UPoE 825W) + modular uplinks",
@@ -4865,18 +4879,18 @@ const MERAKI_SWITCHES = [
     "poeAtPorts": 24,
     "poeBt60Ports": 24,
     "poeBt90Ports": 0,
-    "poeBudget": 825,
+    "poeBudget": 560,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "802.3bt",
       "UPoE"
     ],
-    "baseWatts": 65,
-    "maxPowerWatts": 1050,
+    "baseWatts": 163,
+    "maxPowerWatts": 810,
     "rackUnits": 1,
-    "weightLbs": 17.2,
-    "depthInches": 17.5,
+    "weightLbs": 18.18,
+    "depthInches": 20.2,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -4908,22 +4922,11 @@ const MERAKI_SWITCHES = [
     "stackCableSku": "STACK-T1-50CM-M",
     "modularUplink": {
       "hasSlot": true,
-      "defaultModuleSku": "C9300-NM-8X",
+      "defaultModuleSku": "MA-MOD-8X10G",
       "supportedModules": [
-        "C9300-NM-8X",
-        "C9300-NM-4G",
-        "C9300-NM-2Q",
-        "C9300-NM-4M",
-        "C9300-NM-2Y-M",
-        "C9300X-NM-8Y",
-        "C9300X-NM-2C",
-        "C9300X-NM-4C",
         "MA-MOD-4X10G",
         "MA-MOD-8X10G",
-        "MA-MOD-2X40G",
-        "C9300-NM-8X-M",
-        "C9300-NM-2Q-M",
-        "C9300-NM-BLANK"
+        "MA-MOD-2X40G"
       ]
     },
     "keyFeatures": [
@@ -4939,7 +4942,7 @@ const MERAKI_SWITCHES = [
     "psuSku": "PWR-C1-1100WAC-P-M",
     "portsBreakdown": {
       "rj45_10g": 24,
-      "sfp_plus_10g": 4
+      "sfp_plus_10g": 8
     },
     "defaultPsuSku": "PWR-C1-1100WAC-P-M",
     "maxPsuBays": 2,
@@ -4956,7 +4959,8 @@ const MERAKI_SWITCHES = [
     ],
     "stackPowerSupported": true,
     "stackPowerShortSku": "MA-CBL-SPWR-30CM",
-    "stackPowerLongSku": "MA-CBL-SPWR-150CM"
+    "stackPowerLongSku": "MA-CBL-SPWR-150CM",
+    "maxPoeBudget": 1440
   },
   {
     "id": "meraki-ms390-48p",
@@ -4964,7 +4968,7 @@ const MERAKI_SWITCHES = [
     "model": "Meraki MS390-48P Modular PoE+",
     "sku": "MS390-48P-HW",
     "role": "Access",
-    "ports": 52,
+    "ports": 56,
     "portCategory": "48",
     "portSpeed": "1G",
     "portFormFactorSummary": "48x 1G RJ-45 (PoE+ 437W) + modular uplinks",
@@ -4978,11 +4982,11 @@ const MERAKI_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 70,
-    "maxPowerWatts": 580,
+    "baseWatts": 93,
+    "maxPowerWatts": 555,
     "rackUnits": 1,
-    "weightLbs": 17.5,
-    "depthInches": 17.5,
+    "weightLbs": 16.73,
+    "depthInches": 17.7,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -5008,8 +5012,8 @@ const MERAKI_SWITCHES = [
     "mgmtLicenseSku": "LIC-MS390-48E-1YR",
     "mgmtLicenseMsrp": 620,
     "maxBackboneSpeed": "40G",
-    "switchingCapacity": "176 Gbps",
-    "throughputMpps": 130.95,
+    "switchingCapacity": "256 Gbps",
+    "throughputMpps": 190.48,
     "packetBufferMb": 16,
     "stackCableSku": "STACK-T1-50CM-M",
     "modularUplink": {
@@ -5042,7 +5046,7 @@ const MERAKI_SWITCHES = [
     "psuSku": "PWR-C1-715WAC-P-M",
     "portsBreakdown": {
       "rj45_1g": 48,
-      "sfp_plus_10g": 4
+      "sfp_plus_10g": 8
     },
     "defaultPsuSku": "PWR-C1-715WAC-P-M",
     "maxPsuBays": 2,
@@ -5061,7 +5065,8 @@ const MERAKI_SWITCHES = [
     ],
     "stackPowerSupported": true,
     "stackPowerShortSku": "MA-CBL-SPWR-30CM",
-    "stackPowerLongSku": "MA-CBL-SPWR-150CM"
+    "stackPowerLongSku": "MA-CBL-SPWR-150CM",
+    "maxPoeBudget": 1440
   },
   {
     "id": "meraki-ms390-48u",
@@ -5069,7 +5074,7 @@ const MERAKI_SWITCHES = [
     "model": "Meraki MS390-48U Modular UPoE 60W",
     "sku": "MS390-48U-HW",
     "role": "Access",
-    "ports": 52,
+    "ports": 56,
     "portCategory": "48",
     "portSpeed": "1G",
     "portFormFactorSummary": "48x 1G RJ-45 (UPoE 825W) + modular uplinks",
@@ -5078,18 +5083,18 @@ const MERAKI_SWITCHES = [
     "poeAtPorts": 48,
     "poeBt60Ports": 48,
     "poeBt90Ports": 0,
-    "poeBudget": 825,
+    "poeBudget": 822,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "802.3bt",
       "UPoE"
     ],
-    "baseWatts": 80,
-    "maxPowerWatts": 1050,
+    "baseWatts": 145,
+    "maxPowerWatts": 845,
     "rackUnits": 1,
-    "weightLbs": 18,
-    "depthInches": 17.5,
+    "weightLbs": 17.03,
+    "depthInches": 19.2,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -5115,8 +5120,8 @@ const MERAKI_SWITCHES = [
     "mgmtLicenseSku": "LIC-MS390-48E-1YR",
     "mgmtLicenseMsrp": 620,
     "maxBackboneSpeed": "40G",
-    "switchingCapacity": "176 Gbps",
-    "throughputMpps": 130.95,
+    "switchingCapacity": "256 Gbps",
+    "throughputMpps": 190.48,
     "packetBufferMb": 16,
     "stackCableSku": "STACK-T1-50CM-M",
     "modularUplink": {
@@ -5149,7 +5154,7 @@ const MERAKI_SWITCHES = [
     "psuSku": "PWR-C1-1100WAC-P-M",
     "portsBreakdown": {
       "rj45_1g": 48,
-      "sfp_plus_10g": 4
+      "sfp_plus_10g": 8
     },
     "defaultPsuSku": "PWR-C1-1100WAC-P-M",
     "maxPsuBays": 2,
@@ -5166,7 +5171,8 @@ const MERAKI_SWITCHES = [
     ],
     "stackPowerSupported": true,
     "stackPowerShortSku": "MA-CBL-SPWR-30CM",
-    "stackPowerLongSku": "MA-CBL-SPWR-150CM"
+    "stackPowerLongSku": "MA-CBL-SPWR-150CM",
+    "maxPoeBudget": 1800
   },
   {
     "id": "meraki-ms390-48ux",
@@ -5174,27 +5180,27 @@ const MERAKI_SWITCHES = [
     "model": "Meraki MS390-48UX Multi-Gigabit UPoE",
     "sku": "MS390-48UX-HW",
     "role": "Access",
-    "ports": 52,
+    "ports": 56,
     "portCategory": "48",
     "portSpeed": "10G",
-    "portFormFactorSummary": "36x 2.5G + 12x 10G mGig RJ-45 (UPoE 825W) + modular uplinks",
+    "portFormFactorSummary": "36x 2.5G mGig + 12x 10G mGig RJ-45 (60W UPoE) + modular uplink slot",
     "uplinksSummary": "Modular Uplink (4x 10G SFP+ / 2x 40G QSFP+)",
     "poeAfPorts": 48,
     "poeAtPorts": 48,
     "poeBt60Ports": 48,
     "poeBt90Ports": 0,
-    "poeBudget": 825,
+    "poeBudget": 490,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "802.3bt",
       "UPoE"
     ],
-    "baseWatts": 95,
-    "maxPowerWatts": 1120,
+    "baseWatts": 219,
+    "maxPowerWatts": 786,
     "rackUnits": 1,
-    "weightLbs": 18.8,
-    "depthInches": 17.5,
+    "weightLbs": 20.5,
+    "depthInches": 22.2,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -5220,28 +5226,17 @@ const MERAKI_SWITCHES = [
     "mgmtLicenseSku": "LIC-MS390-48E-1YR",
     "mgmtLicenseMsrp": 620,
     "maxBackboneSpeed": "40G",
-    "switchingCapacity": "640 Gbps",
-    "throughputMpps": 476.19,
+    "switchingCapacity": "580 Gbps",
+    "throughputMpps": 431.54,
     "packetBufferMb": 16,
     "stackCableSku": "STACK-T1-50CM-M",
     "modularUplink": {
       "hasSlot": true,
-      "defaultModuleSku": "C9300-NM-8X",
+      "defaultModuleSku": "MA-MOD-8X10G",
       "supportedModules": [
-        "C9300-NM-8X",
-        "C9300-NM-4G",
-        "C9300-NM-2Q",
-        "C9300-NM-4M",
-        "C9300-NM-2Y-M",
-        "C9300X-NM-8Y",
-        "C9300X-NM-2C",
-        "C9300X-NM-4C",
         "MA-MOD-4X10G",
         "MA-MOD-8X10G",
-        "MA-MOD-2X40G",
-        "C9300-NM-8X-M",
-        "C9300-NM-2Q-M",
-        "C9300-NM-BLANK"
+        "MA-MOD-2X40G"
       ]
     },
     "keyFeatures": [
@@ -5256,9 +5251,9 @@ const MERAKI_SWITCHES = [
     "fanSku": "FAN-T2-M",
     "psuSku": "PWR-C1-1100WAC-P-M",
     "portsBreakdown": {
-      "rj45_5g": 36,
+      "rj45_2_5g": 36,
       "rj45_10g": 12,
-      "sfp_plus_10g": 4
+      "sfp_plus_10g": 8
     },
     "defaultPsuSku": "PWR-C1-1100WAC-P-M",
     "maxPsuBays": 2,
@@ -5275,7 +5270,8 @@ const MERAKI_SWITCHES = [
     ],
     "stackPowerSupported": true,
     "stackPowerShortSku": "MA-CBL-SPWR-30CM",
-    "stackPowerLongSku": "MA-CBL-SPWR-150CM"
+    "stackPowerLongSku": "MA-CBL-SPWR-150CM",
+    "maxPoeBudget": 1590
   },
   {
     "id": "meraki-ms390-48ux2",
@@ -5283,7 +5279,7 @@ const MERAKI_SWITCHES = [
     "model": "Meraki MS390-48UX2 Multi-Gigabit UPoE",
     "sku": "MS390-48UX2-HW",
     "role": "Access",
-    "ports": 52,
+    "ports": 56,
     "portCategory": "48",
     "portSpeed": "5G",
     "portFormFactorSummary": "48x 5G mGig RJ-45 (UPoE 825W) + modular uplinks",
@@ -5292,18 +5288,18 @@ const MERAKI_SWITCHES = [
     "poeAtPorts": 48,
     "poeBt60Ports": 48,
     "poeBt90Ports": 0,
-    "poeBudget": 825,
+    "poeBudget": 645,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "802.3bt",
       "UPoE"
     ],
-    "baseWatts": 100,
-    "maxPowerWatts": 1150,
+    "baseWatts": 158,
+    "maxPowerWatts": 844,
     "rackUnits": 1,
-    "weightLbs": 19,
-    "depthInches": 17.5,
+    "weightLbs": 20.05,
+    "depthInches": 22.2,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -5335,22 +5331,11 @@ const MERAKI_SWITCHES = [
     "stackCableSku": "STACK-T1-50CM-M",
     "modularUplink": {
       "hasSlot": true,
-      "defaultModuleSku": "C9300-NM-8X",
+      "defaultModuleSku": "MA-MOD-8X10G",
       "supportedModules": [
-        "C9300-NM-8X",
-        "C9300-NM-4G",
-        "C9300-NM-2Q",
-        "C9300-NM-4M",
-        "C9300-NM-2Y-M",
-        "C9300X-NM-8Y",
-        "C9300X-NM-2C",
-        "C9300X-NM-4C",
         "MA-MOD-4X10G",
         "MA-MOD-8X10G",
-        "MA-MOD-2X40G",
-        "C9300-NM-8X-M",
-        "C9300-NM-2Q-M",
-        "C9300-NM-BLANK"
+        "MA-MOD-2X40G"
       ]
     },
     "keyFeatures": [
@@ -5366,7 +5351,7 @@ const MERAKI_SWITCHES = [
     "psuSku": "PWR-C1-1100WAC-P-M",
     "portsBreakdown": {
       "rj45_5g": 48,
-      "sfp_plus_10g": 4
+      "sfp_plus_10g": 8
     },
     "defaultPsuSku": "PWR-C1-1100WAC-P-M",
     "maxPsuBays": 2,
@@ -5383,7 +5368,8 @@ const MERAKI_SWITCHES = [
     ],
     "stackPowerSupported": true,
     "stackPowerShortSku": "MA-CBL-SPWR-30CM",
-    "stackPowerLongSku": "MA-CBL-SPWR-150CM"
+    "stackPowerLongSku": "MA-CBL-SPWR-150CM",
+    "maxPoeBudget": 1745
   },
   {
     "id": "cisco-c9200l-24p-4g-m",
@@ -5405,12 +5391,12 @@ const MERAKI_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 35,
-    "maxPowerWatts": 460,
+    "baseWatts": 40,
+    "maxPowerWatts": 466,
     "rackUnits": 1,
-    "weightLbs": 9.59,
-    "depthInches": 11.3,
-    "shallowDepth": true,
+    "weightLbs": 10.38,
+    "depthInches": 12.9,
+    "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 42,
     "operatingTempMinC": -5,
@@ -5463,7 +5449,8 @@ const MERAKI_SWITCHES = [
       "PWR-C5-600WAC",
       "PWR-C5-1KWAC"
     ],
-    "stackPowerSupported": false
+    "stackPowerSupported": false,
+    "maxPoeBudget": 740
   },
   {
     "id": "cisco-c9200l-24p-4x-m",
@@ -5485,12 +5472,12 @@ const MERAKI_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 40,
-    "maxPowerWatts": 475,
+    "baseWatts": 39,
+    "maxPowerWatts": 434,
     "rackUnits": 1,
-    "weightLbs": 9.59,
-    "depthInches": 11.3,
-    "shallowDepth": true,
+    "weightLbs": 10.38,
+    "depthInches": 12.9,
+    "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 42,
     "operatingTempMinC": -5,
@@ -5543,7 +5530,8 @@ const MERAKI_SWITCHES = [
       "PWR-C5-600WAC",
       "PWR-C5-1KWAC"
     ],
-    "stackPowerSupported": false
+    "stackPowerSupported": false,
+    "maxPoeBudget": 740
   },
   {
     "id": "cisco-c9200l-24pxg-4x-m",
@@ -5565,12 +5553,12 @@ const MERAKI_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 50,
-    "maxPowerWatts": 500,
+    "baseWatts": 65,
+    "maxPowerWatts": 472,
     "rackUnits": 1,
-    "weightLbs": 9.8,
-    "depthInches": 11.3,
-    "shallowDepth": true,
+    "weightLbs": 12,
+    "depthInches": 15.4,
+    "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 42,
     "operatingTempMinC": -5,
@@ -5596,7 +5584,7 @@ const MERAKI_SWITCHES = [
     "mgmtLicenseMsrp": 240,
     "maxBackboneSpeed": "10G",
     "switchingCapacity": "272 Gbps",
-    "throughputMpps": 202.38,
+    "throughputMpps": 214.28,
     "packetBufferMb": 6,
     "stackCableSku": "STACK-T4-50CM-M",
     "keyFeatures": [
@@ -5624,7 +5612,8 @@ const MERAKI_SWITCHES = [
       "PWR-C5-600WAC",
       "PWR-C5-1KWAC"
     ],
-    "stackPowerSupported": false
+    "stackPowerSupported": false,
+    "maxPoeBudget": 740
   },
   {
     "id": "cisco-c9200l-48p-4g-m",
@@ -5646,12 +5635,12 @@ const MERAKI_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 55,
-    "maxPowerWatts": 980,
+    "baseWatts": 46,
+    "maxPowerWatts": 933,
     "rackUnits": 1,
-    "weightLbs": 10.38,
-    "depthInches": 11.3,
-    "shallowDepth": true,
+    "weightLbs": 10.58,
+    "depthInches": 12.9,
+    "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 42,
     "operatingTempMinC": -5,
@@ -5688,15 +5677,15 @@ const MERAKI_SWITCHES = [
     ],
     "datasheetPath": "Datasheets/Network/Cisco/Cisco Catalyst 9200L-M Datasheet.pdf",
     "image": "assets/images/products/cisco-c9200l-48p-4g-m.webp",
-    "psuSku": "PWR-C5-600WAC",
+    "psuSku": "PWR-C5-1KWAC",
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_1g": 4
     },
-    "defaultPsuSku": "PWR-C5-600WAC",
+    "defaultPsuSku": "PWR-C5-1KWAC",
     "maxPsuBays": 2,
     "supportedPrimaryPsus": [
-      "PWR-C5-600WAC"
+      "PWR-C5-1KWAC"
     ],
     "supportedSecondaryPsus": [
       "PWR-C5-600WAC-M",
@@ -5704,7 +5693,8 @@ const MERAKI_SWITCHES = [
       "PWR-C5-600WAC",
       "PWR-C5-1KWAC"
     ],
-    "stackPowerSupported": false
+    "stackPowerSupported": false,
+    "maxPoeBudget": 1440
   },
   {
     "id": "cisco-c9200l-48p-4x-m",
@@ -5726,12 +5716,12 @@ const MERAKI_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 60,
-    "maxPowerWatts": 1000,
+    "baseWatts": 50,
+    "maxPowerWatts": 873,
     "rackUnits": 1,
-    "weightLbs": 10.38,
-    "depthInches": 11.3,
-    "shallowDepth": true,
+    "weightLbs": 10.58,
+    "depthInches": 12.9,
+    "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 42,
     "operatingTempMinC": -5,
@@ -5768,15 +5758,15 @@ const MERAKI_SWITCHES = [
     ],
     "datasheetPath": "Datasheets/Network/Cisco/Cisco Catalyst 9200L-M Datasheet.pdf",
     "image": "assets/images/products/cisco-c9200l-48p-4g-m.webp",
-    "psuSku": "PWR-C5-600WAC",
+    "psuSku": "PWR-C5-1KWAC",
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_plus_10g": 4
     },
-    "defaultPsuSku": "PWR-C5-600WAC",
+    "defaultPsuSku": "PWR-C5-1KWAC",
     "maxPsuBays": 2,
     "supportedPrimaryPsus": [
-      "PWR-C5-600WAC"
+      "PWR-C5-1KWAC"
     ],
     "supportedSecondaryPsus": [
       "PWR-C5-600WAC-M",
@@ -5784,7 +5774,8 @@ const MERAKI_SWITCHES = [
       "PWR-C5-600WAC",
       "PWR-C5-1KWAC"
     ],
-    "stackPowerSupported": false
+    "stackPowerSupported": false,
+    "maxPoeBudget": 1440
   },
   {
     "id": "cisco-c9200l-48pxg-4x-m",
@@ -5806,12 +5797,12 @@ const MERAKI_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 80,
-    "maxPowerWatts": 1060,
+    "baseWatts": 72,
+    "maxPowerWatts": 930,
     "rackUnits": 1,
-    "weightLbs": 10.8,
-    "depthInches": 11.3,
-    "shallowDepth": true,
+    "weightLbs": 12.6,
+    "depthInches": 15.4,
+    "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 42,
     "operatingTempMinC": -5,
@@ -5865,7 +5856,8 @@ const MERAKI_SWITCHES = [
       "PWR-C5-600WAC",
       "PWR-C5-1KWAC"
     ],
-    "stackPowerSupported": false
+    "stackPowerSupported": false,
+    "maxPoeBudget": 1440
   },
   {
     "id": "cisco-c9300l-24p-4x-m",
@@ -5890,8 +5882,8 @@ const MERAKI_SWITCHES = [
     "baseWatts": 45,
     "maxPowerWatts": 620,
     "rackUnits": 1,
-    "weightLbs": 14.5,
-    "depthInches": 17.5,
+    "weightLbs": 16.2,
+    "depthInches": 17.7,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -5948,7 +5940,8 @@ const MERAKI_SWITCHES = [
       "PWR-C1-715WAC-P-M",
       "PWR-C1-1100WAC-P-M"
     ],
-    "stackPowerSupported": false
+    "stackPowerSupported": false,
+    "maxPoeBudget": 720
   },
   {
     "id": "cisco-c9300l-24uxg-4x-m",
@@ -5963,7 +5956,7 @@ const MERAKI_SWITCHES = [
     "uplinksSummary": "4x 10G SFP+ fixed optical cages",
     "poeAfPorts": 24,
     "poeAtPorts": 24,
-    "poeBt60Ports": 8,
+    "poeBt60Ports": 24,
     "poeBt90Ports": 0,
     "poeBudget": 880,
     "poeStandardsSupported": [
@@ -5975,8 +5968,8 @@ const MERAKI_SWITCHES = [
     "baseWatts": 55,
     "maxPowerWatts": 1080,
     "rackUnits": 1,
-    "weightLbs": 15.2,
-    "depthInches": 17.5,
+    "weightLbs": 15.73,
+    "depthInches": 19.2,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -6032,7 +6025,8 @@ const MERAKI_SWITCHES = [
       "PWR-C1-715WAC-P-M",
       "PWR-C1-1100WAC-P-M"
     ],
-    "stackPowerSupported": false
+    "stackPowerSupported": false,
+    "maxPoeBudget": 1440
   },
   {
     "id": "cisco-c9300l-48p-4x-m",
@@ -6057,8 +6051,8 @@ const MERAKI_SWITCHES = [
     "baseWatts": 65,
     "maxPowerWatts": 680,
     "rackUnits": 1,
-    "weightLbs": 15.6,
-    "depthInches": 17.5,
+    "weightLbs": 15.46,
+    "depthInches": 17.7,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -6115,7 +6109,8 @@ const MERAKI_SWITCHES = [
       "PWR-C1-715WAC-P-M",
       "PWR-C1-1100WAC-P-M"
     ],
-    "stackPowerSupported": false
+    "stackPowerSupported": false,
+    "maxPoeBudget": 1440
   },
   {
     "id": "cisco-c9300l-48pf-4x-m",
@@ -6140,8 +6135,8 @@ const MERAKI_SWITCHES = [
     "baseWatts": 75,
     "maxPowerWatts": 1120,
     "rackUnits": 1,
-    "weightLbs": 16,
-    "depthInches": 17.5,
+    "weightLbs": 15.48,
+    "depthInches": 19.2,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -6196,7 +6191,8 @@ const MERAKI_SWITCHES = [
       "PWR-C1-715WAC-P-M",
       "PWR-C1-1100WAC-P-M"
     ],
-    "stackPowerSupported": false
+    "stackPowerSupported": false,
+    "maxPoeBudget": 1440
   },
   {
     "id": "cisco-c9300l-48uxg-4x-m",
@@ -6211,9 +6207,9 @@ const MERAKI_SWITCHES = [
     "uplinksSummary": "4x 10G SFP+ fixed optical cages",
     "poeAfPorts": 48,
     "poeAtPorts": 48,
-    "poeBt60Ports": 12,
+    "poeBt60Ports": 48,
     "poeBt90Ports": 0,
-    "poeBudget": 880,
+    "poeBudget": 675,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
@@ -6221,10 +6217,10 @@ const MERAKI_SWITCHES = [
       "UPoE"
     ],
     "baseWatts": 85,
-    "maxPowerWatts": 1150,
+    "maxPowerWatts": 875,
     "rackUnits": 1,
-    "weightLbs": 16.5,
-    "depthInches": 17.5,
+    "weightLbs": 16.86,
+    "depthInches": 19.2,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -6280,7 +6276,8 @@ const MERAKI_SWITCHES = [
       "PWR-C1-715WAC-P-M",
       "PWR-C1-1100WAC-P-M"
     ],
-    "stackPowerSupported": false
+    "stackPowerSupported": false,
+    "maxPoeBudget": 1775
   },
   {
     "id": "cisco-c9300-24p-m",
@@ -6288,7 +6285,7 @@ const MERAKI_SWITCHES = [
     "model": "Cisco Catalyst C9300-24P Cloud-Managed PoE+",
     "sku": "C9300-24P-M",
     "role": "Access",
-    "ports": 28,
+    "ports": 32,
     "portCategory": "24",
     "portSpeed": "1G",
     "portFormFactorSummary": "24x 1G RJ-45 (PoE+ 445W) + modular uplinks",
@@ -6302,10 +6299,10 @@ const MERAKI_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 50,
-    "maxPowerWatts": 580,
+    "baseWatts": 84,
+    "maxPowerWatts": 554,
     "rackUnits": 1,
-    "weightLbs": 16.3,
+    "weightLbs": 16.33,
     "depthInches": 17.7,
     "shallowDepth": false,
     "fanless": false,
@@ -6332,8 +6329,8 @@ const MERAKI_SWITCHES = [
     "mgmtLicenseSku": "LIC-C9300-24-1YR",
     "mgmtLicenseMsrp": 460,
     "maxBackboneSpeed": "40G",
-    "switchingCapacity": "128 Gbps",
-    "throughputMpps": 95.23,
+    "switchingCapacity": "208 Gbps",
+    "throughputMpps": 154.76,
     "packetBufferMb": 16,
     "stackCableSku": "STACK-T1-50CM-M",
     "modularUplink": {
@@ -6364,7 +6361,7 @@ const MERAKI_SWITCHES = [
     "psuSku": "PWR-C1-715WAC-P-M",
     "portsBreakdown": {
       "rj45_1g": 24,
-      "sfp28_25g": 4
+      "sfp_plus_10g": 8
     },
     "defaultPsuSku": "PWR-C1-715WAC-P-M",
     "maxPsuBays": 2,
@@ -6387,7 +6384,8 @@ const MERAKI_SWITCHES = [
     ],
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
-    "stackPowerLongSku": "CAB-SPWR-150CM-M"
+    "stackPowerLongSku": "CAB-SPWR-150CM-M",
+    "maxPoeBudget": 720
   },
   {
     "id": "cisco-c9300-24u-m",
@@ -6395,7 +6393,7 @@ const MERAKI_SWITCHES = [
     "model": "Cisco Catalyst C9300-24U Cloud-Managed UPoE",
     "sku": "C9300-24U-M",
     "role": "Access",
-    "ports": 28,
+    "ports": 32,
     "portCategory": "24",
     "portSpeed": "1G",
     "portFormFactorSummary": "24x 1G RJ-45 (UPoE 830W) + modular uplinks",
@@ -6411,11 +6409,11 @@ const MERAKI_SWITCHES = [
       "802.3bt",
       "UPoE"
     ],
-    "baseWatts": 55,
-    "maxPowerWatts": 1020,
+    "baseWatts": 85,
+    "maxPowerWatts": 990,
     "rackUnits": 1,
-    "weightLbs": 16.8,
-    "depthInches": 17.7,
+    "weightLbs": 16.63,
+    "depthInches": 19.2,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -6441,8 +6439,8 @@ const MERAKI_SWITCHES = [
     "mgmtLicenseSku": "LIC-C9300-24-1YR",
     "mgmtLicenseMsrp": 460,
     "maxBackboneSpeed": "40G",
-    "switchingCapacity": "128 Gbps",
-    "throughputMpps": 95.23,
+    "switchingCapacity": "208 Gbps",
+    "throughputMpps": 154.76,
     "packetBufferMb": 16,
     "stackCableSku": "STACK-T1-50CM-M",
     "modularUplink": {
@@ -6473,7 +6471,7 @@ const MERAKI_SWITCHES = [
     "psuSku": "PWR-C1-1100WAC-P-M",
     "portsBreakdown": {
       "rj45_1g": 24,
-      "sfp28_25g": 4
+      "sfp_plus_10g": 8
     },
     "defaultPsuSku": "PWR-C1-1100WAC-P-M",
     "maxPsuBays": 2,
@@ -6494,7 +6492,8 @@ const MERAKI_SWITCHES = [
     ],
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
-    "stackPowerLongSku": "CAB-SPWR-150CM-M"
+    "stackPowerLongSku": "CAB-SPWR-150CM-M",
+    "maxPoeBudget": 1440
   },
   {
     "id": "cisco-c9300-24ux-m",
@@ -6502,7 +6501,7 @@ const MERAKI_SWITCHES = [
     "model": "Cisco Catalyst C9300-24UX Cloud-Managed UPoE",
     "sku": "C9300-24UX-M",
     "role": "Access",
-    "ports": 28,
+    "ports": 32,
     "portCategory": "24",
     "portSpeed": "10G",
     "portFormFactorSummary": "24x 10G mGig RJ-45 (UPoE 830W) + modular uplinks",
@@ -6511,18 +6510,18 @@ const MERAKI_SWITCHES = [
     "poeAtPorts": 24,
     "poeBt60Ports": 24,
     "poeBt90Ports": 0,
-    "poeBudget": 830,
+    "poeBudget": 560,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "802.3bt",
       "UPoE"
     ],
-    "baseWatts": 65,
-    "maxPowerWatts": 1050,
+    "baseWatts": 163,
+    "maxPowerWatts": 810,
     "rackUnits": 1,
-    "weightLbs": 17.2,
-    "depthInches": 17.7,
+    "weightLbs": 18.18,
+    "depthInches": 20.2,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -6580,7 +6579,7 @@ const MERAKI_SWITCHES = [
     "psuSku": "PWR-C1-1100WAC-P-M",
     "portsBreakdown": {
       "rj45_10g": 24,
-      "sfp28_25g": 4
+      "sfp_plus_10g": 8
     },
     "defaultPsuSku": "PWR-C1-1100WAC-P-M",
     "maxPsuBays": 2,
@@ -6601,7 +6600,8 @@ const MERAKI_SWITCHES = [
     ],
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
-    "stackPowerLongSku": "CAB-SPWR-150CM-M"
+    "stackPowerLongSku": "CAB-SPWR-150CM-M",
+    "maxPoeBudget": 1440
   },
   {
     "id": "cisco-c9300-48p-m",
@@ -6609,7 +6609,7 @@ const MERAKI_SWITCHES = [
     "model": "Cisco Catalyst C9300-48P Cloud-Managed PoE+",
     "sku": "C9300-48P-M",
     "role": "Access",
-    "ports": 52,
+    "ports": 56,
     "portCategory": "48",
     "portSpeed": "1G",
     "portFormFactorSummary": "48x 1G RJ-45 (PoE+ 445W) + modular uplinks",
@@ -6618,15 +6618,15 @@ const MERAKI_SWITCHES = [
     "poeAtPorts": 48,
     "poeBt60Ports": 0,
     "poeBt90Ports": 0,
-    "poeBudget": 445,
+    "poeBudget": 437,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 70,
-    "maxPowerWatts": 620,
+    "baseWatts": 93,
+    "maxPowerWatts": 555,
     "rackUnits": 1,
-    "weightLbs": 17.8,
+    "weightLbs": 16.73,
     "depthInches": 17.7,
     "shallowDepth": false,
     "fanless": false,
@@ -6653,8 +6653,8 @@ const MERAKI_SWITCHES = [
     "mgmtLicenseSku": "LIC-C9300-48-1YR",
     "mgmtLicenseMsrp": 640,
     "maxBackboneSpeed": "40G",
-    "switchingCapacity": "176 Gbps",
-    "throughputMpps": 130.95,
+    "switchingCapacity": "256 Gbps",
+    "throughputMpps": 190.48,
     "packetBufferMb": 16,
     "stackCableSku": "STACK-T1-50CM-M",
     "modularUplink": {
@@ -6685,7 +6685,7 @@ const MERAKI_SWITCHES = [
     "psuSku": "PWR-C1-715WAC-P-M",
     "portsBreakdown": {
       "rj45_1g": 48,
-      "sfp28_25g": 4
+      "sfp_plus_10g": 8
     },
     "defaultPsuSku": "PWR-C1-715WAC-P-M",
     "maxPsuBays": 2,
@@ -6708,7 +6708,8 @@ const MERAKI_SWITCHES = [
     ],
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
-    "stackPowerLongSku": "CAB-SPWR-150CM-M"
+    "stackPowerLongSku": "CAB-SPWR-150CM-M",
+    "maxPoeBudget": 1440
   },
   {
     "id": "cisco-c9300-48u-m",
@@ -6716,7 +6717,7 @@ const MERAKI_SWITCHES = [
     "model": "Cisco Catalyst C9300-48U Cloud-Managed UPoE",
     "sku": "C9300-48U-M",
     "role": "Access",
-    "ports": 52,
+    "ports": 56,
     "portCategory": "48",
     "portSpeed": "1G",
     "portFormFactorSummary": "48x 1G RJ-45 (UPoE 830W) + modular uplinks",
@@ -6725,18 +6726,18 @@ const MERAKI_SWITCHES = [
     "poeAtPorts": 48,
     "poeBt60Ports": 48,
     "poeBt90Ports": 0,
-    "poeBudget": 830,
+    "poeBudget": 822,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "802.3bt",
       "UPoE"
     ],
-    "baseWatts": 80,
-    "maxPowerWatts": 1090,
+    "baseWatts": 145,
+    "maxPowerWatts": 845,
     "rackUnits": 1,
-    "weightLbs": 18.2,
-    "depthInches": 17.7,
+    "weightLbs": 17.03,
+    "depthInches": 19.2,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -6762,8 +6763,8 @@ const MERAKI_SWITCHES = [
     "mgmtLicenseSku": "LIC-C9300-48-1YR",
     "mgmtLicenseMsrp": 640,
     "maxBackboneSpeed": "40G",
-    "switchingCapacity": "176 Gbps",
-    "throughputMpps": 130.95,
+    "switchingCapacity": "256 Gbps",
+    "throughputMpps": 190.48,
     "packetBufferMb": 16,
     "stackCableSku": "STACK-T1-50CM-M",
     "modularUplink": {
@@ -6794,7 +6795,7 @@ const MERAKI_SWITCHES = [
     "psuSku": "PWR-C1-1100WAC-P-M",
     "portsBreakdown": {
       "rj45_1g": 48,
-      "sfp28_25g": 4
+      "sfp_plus_10g": 8
     },
     "defaultPsuSku": "PWR-C1-1100WAC-P-M",
     "maxPsuBays": 2,
@@ -6815,7 +6816,8 @@ const MERAKI_SWITCHES = [
     ],
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
-    "stackPowerLongSku": "CAB-SPWR-150CM-M"
+    "stackPowerLongSku": "CAB-SPWR-150CM-M",
+    "maxPoeBudget": 1800
   },
   {
     "id": "cisco-c9300-48uxm-m",
@@ -6823,27 +6825,27 @@ const MERAKI_SWITCHES = [
     "model": "Cisco Catalyst C9300-48UXM Cloud-Managed UPoE",
     "sku": "C9300-48UXM-M",
     "role": "Access",
-    "ports": 52,
+    "ports": 56,
     "portCategory": "48",
     "portSpeed": "10G",
-    "portFormFactorSummary": "36x 2.5G + 12x 10G mGig RJ-45 (UPoE 830W) + modular uplinks",
+    "portFormFactorSummary": "36x 2.5G mGig + 12x 10G mGig RJ-45 (60W UPOE) + modular uplink slot",
     "uplinksSummary": "Modular Uplink (4x 10G SFP+ / 2x 40G QSFP+ / 2x 25G SFP28)",
     "poeAfPorts": 48,
     "poeAtPorts": 48,
     "poeBt60Ports": 48,
     "poeBt90Ports": 0,
-    "poeBudget": 830,
+    "poeBudget": 490,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "802.3bt",
       "UPoE"
     ],
-    "baseWatts": 95,
-    "maxPowerWatts": 1150,
+    "baseWatts": 219,
+    "maxPowerWatts": 786,
     "rackUnits": 1,
-    "weightLbs": 18.5,
-    "depthInches": 17.7,
+    "weightLbs": 20.5,
+    "depthInches": 22.2,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -6869,8 +6871,8 @@ const MERAKI_SWITCHES = [
     "mgmtLicenseSku": "LIC-C9300-48-1YR",
     "mgmtLicenseMsrp": 640,
     "maxBackboneSpeed": "40G",
-    "switchingCapacity": "640 Gbps",
-    "throughputMpps": 476.19,
+    "switchingCapacity": "580 Gbps",
+    "throughputMpps": 431.54,
     "packetBufferMb": 16,
     "stackCableSku": "STACK-T1-50CM-M",
     "modularUplink": {
@@ -6900,9 +6902,9 @@ const MERAKI_SWITCHES = [
     "fanSku": "FAN-T2-M",
     "psuSku": "PWR-C1-1100WAC-P-M",
     "portsBreakdown": {
-      "rj45_5g": 36,
+      "rj45_2_5g": 36,
       "rj45_10g": 12,
-      "sfp28_25g": 4
+      "sfp_plus_10g": 8
     },
     "defaultPsuSku": "PWR-C1-1100WAC-P-M",
     "maxPsuBays": 2,
@@ -6923,7 +6925,8 @@ const MERAKI_SWITCHES = [
     ],
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
-    "stackPowerLongSku": "CAB-SPWR-150CM-M"
+    "stackPowerLongSku": "CAB-SPWR-150CM-M",
+    "maxPoeBudget": 1800
   },
   {
     "id": "cisco-c9300-48un-m",
@@ -6931,7 +6934,7 @@ const MERAKI_SWITCHES = [
     "model": "Cisco Catalyst C9300-48UN Cloud-Managed UPoE",
     "sku": "C9300-48UN-M",
     "role": "Access",
-    "ports": 52,
+    "ports": 56,
     "portCategory": "48",
     "portSpeed": "5G",
     "portFormFactorSummary": "48x 5G mGig RJ-45 (UPoE 830W) + modular uplinks",
@@ -6940,18 +6943,18 @@ const MERAKI_SWITCHES = [
     "poeAtPorts": 48,
     "poeBt60Ports": 48,
     "poeBt90Ports": 0,
-    "poeBudget": 830,
+    "poeBudget": 645,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "802.3bt",
       "UPoE"
     ],
-    "baseWatts": 100,
-    "maxPowerWatts": 1180,
+    "baseWatts": 158,
+    "maxPowerWatts": 844,
     "rackUnits": 1,
-    "weightLbs": 18.8,
-    "depthInches": 17.7,
+    "weightLbs": 20.05,
+    "depthInches": 22.2,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -7009,7 +7012,7 @@ const MERAKI_SWITCHES = [
     "psuSku": "PWR-C1-1100WAC-P-M",
     "portsBreakdown": {
       "rj45_5g": 48,
-      "sfp28_25g": 4
+      "sfp_plus_10g": 8
     },
     "defaultPsuSku": "PWR-C1-1100WAC-P-M",
     "maxPsuBays": 2,
@@ -7030,7 +7033,8 @@ const MERAKI_SWITCHES = [
     ],
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
-    "stackPowerLongSku": "CAB-SPWR-150CM-M"
+    "stackPowerLongSku": "CAB-SPWR-150CM-M",
+    "maxPoeBudget": 1800
   },
   {
     "id": "cisco-c9300x-24hx-m",
@@ -7038,7 +7042,7 @@ const MERAKI_SWITCHES = [
     "model": "Cisco Catalyst C9300X-24HX Cloud-Managed UPoE+",
     "sku": "C9300X-24HX-M",
     "role": "Access",
-    "ports": 28,
+    "ports": 32,
     "portCategory": "24",
     "portSpeed": "10G",
     "portFormFactorSummary": "24x 10G mGig RJ-45 (UPoE+ 90W 1440W) + modular uplinks",
@@ -7047,7 +7051,7 @@ const MERAKI_SWITCHES = [
     "poeAtPorts": 24,
     "poeBt60Ports": 24,
     "poeBt90Ports": 24,
-    "poeBudget": 1440,
+    "poeBudget": 735,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
@@ -7055,11 +7059,11 @@ const MERAKI_SWITCHES = [
       "UPoE",
       "UPoE+"
     ],
-    "baseWatts": 75,
-    "maxPowerWatts": 1650,
+    "baseWatts": 127,
+    "maxPowerWatts": 913,
     "rackUnits": 1,
-    "weightLbs": 17.8,
-    "depthInches": 19.5,
+    "weightLbs": 13.8,
+    "depthInches": 20.63,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 46,
@@ -7085,8 +7089,8 @@ const MERAKI_SWITCHES = [
     "mgmtLicenseSku": "LIC-C9300X-24-1YR",
     "mgmtLicenseMsrp": 460,
     "maxBackboneSpeed": "100G",
-    "switchingCapacity": "1280 Gbps",
-    "throughputMpps": 952.38,
+    "switchingCapacity": "880 Gbps",
+    "throughputMpps": 654.76,
     "packetBufferMb": 32,
     "stackCableSku": "STACK-T1-50CM-M",
     "modularUplink": {
@@ -7094,13 +7098,8 @@ const MERAKI_SWITCHES = [
       "defaultModuleSku": "C9300X-NM-8Y",
       "supportedModules": [
         "C9300X-NM-8Y",
-        "C9300X-NM-2C",
-        "C9300X-NM-4C",
-        "C9300-NM-8X",
-        "C9300-NM-2Q",
-        "C9300-NM-4M",
-        "C9300-NM-2Y-M",
         "C9300X-NM-8Y-M",
+        "C9300X-NM-2C",
         "C9300X-NM-2C-M",
         "C9300-NM-BLANK"
       ]
@@ -7118,7 +7117,7 @@ const MERAKI_SWITCHES = [
     "psuSku": "PWR-C1-1100WAC-P-M",
     "portsBreakdown": {
       "rj45_10g": 24,
-      "sfp28_25g": 4
+      "sfp28_25g": 8
     },
     "defaultPsuSku": "PWR-C1-1100WAC-P-M",
     "maxPsuBays": 2,
@@ -7137,7 +7136,8 @@ const MERAKI_SWITCHES = [
     ],
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
-    "stackPowerLongSku": "CAB-SPWR-150CM-M"
+    "stackPowerLongSku": "CAB-SPWR-150CM-M",
+    "maxPoeBudget": 2160
   },
   {
     "id": "cisco-c9300x-48tx-m",
@@ -7145,7 +7145,7 @@ const MERAKI_SWITCHES = [
     "model": "Cisco Catalyst C9300X-48TX Cloud-Managed Data",
     "sku": "C9300X-48TX-M",
     "role": "Access",
-    "ports": 52,
+    "ports": 56,
     "portCategory": "48",
     "portSpeed": "10G",
     "portFormFactorSummary": "48x 10G mGig RJ-45 (Data-only) + modular uplinks",
@@ -7156,11 +7156,11 @@ const MERAKI_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 95,
-    "maxPowerWatts": 250,
+    "baseWatts": 184,
+    "maxPowerWatts": 270,
     "rackUnits": 1,
-    "weightLbs": 18,
-    "depthInches": 19.5,
+    "weightLbs": 14.6,
+    "depthInches": 22.03,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 46,
@@ -7219,7 +7219,7 @@ const MERAKI_SWITCHES = [
     "psuSku": "PWR-C1-715WAC-P-M",
     "portsBreakdown": {
       "rj45_10g": 48,
-      "sfp28_25g": 4
+      "sfp28_25g": 8
     },
     "defaultPsuSku": "PWR-C1-715WAC-P-M",
     "maxPsuBays": 2,
@@ -7246,7 +7246,7 @@ const MERAKI_SWITCHES = [
     "model": "Cisco Catalyst C9300X-48HX Cloud-Managed UPoE+",
     "sku": "C9300X-48HX-M",
     "role": "Access",
-    "ports": 52,
+    "ports": 56,
     "portCategory": "48",
     "portSpeed": "10G",
     "portFormFactorSummary": "48x 10G mGig RJ-45 (UPoE+ 90W 1440W) + modular uplinks",
@@ -7255,7 +7255,7 @@ const MERAKI_SWITCHES = [
     "poeAtPorts": 48,
     "poeBt60Ports": 48,
     "poeBt90Ports": 48,
-    "poeBudget": 1440,
+    "poeBudget": 590,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
@@ -7263,11 +7263,11 @@ const MERAKI_SWITCHES = [
       "UPoE",
       "UPoE+"
     ],
-    "baseWatts": 115,
-    "maxPowerWatts": 1750,
+    "baseWatts": 179,
+    "maxPowerWatts": 950,
     "rackUnits": 1,
-    "weightLbs": 19.5,
-    "depthInches": 19.5,
+    "weightLbs": 14.6,
+    "depthInches": 22.03,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 46,
@@ -7326,7 +7326,7 @@ const MERAKI_SWITCHES = [
     "psuSku": "PWR-C1-1100WAC-P-M",
     "portsBreakdown": {
       "rj45_10g": 48,
-      "sfp28_25g": 4
+      "sfp28_25g": 8
     },
     "defaultPsuSku": "PWR-C1-1100WAC-P-M",
     "maxPsuBays": 2,
@@ -7345,7 +7345,8 @@ const MERAKI_SWITCHES = [
     ],
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
-    "stackPowerLongSku": "CAB-SPWR-150CM-M"
+    "stackPowerLongSku": "CAB-SPWR-150CM-M",
+    "maxPoeBudget": 2880
   },
   {
     "id": "cisco-c9300x-48hxn-m",
@@ -7353,7 +7354,7 @@ const MERAKI_SWITCHES = [
     "model": "Cisco Catalyst C9300X-48HXN Cloud-Managed UPoE+",
     "sku": "C9300X-48HXN-M",
     "role": "Access",
-    "ports": 52,
+    "ports": 56,
     "portCategory": "48",
     "portSpeed": "10G",
     "portFormFactorSummary": "40x 5G + 8x 10G mGig RJ-45 (UPoE+ 90W 1440W) + modular uplinks",
@@ -7362,7 +7363,7 @@ const MERAKI_SWITCHES = [
     "poeAtPorts": 48,
     "poeBt60Ports": 48,
     "poeBt90Ports": 48,
-    "poeBudget": 1440,
+    "poeBudget": 690,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
@@ -7370,11 +7371,11 @@ const MERAKI_SWITCHES = [
       "UPoE",
       "UPoE+"
     ],
-    "baseWatts": 110,
-    "maxPowerWatts": 1700,
+    "baseWatts": 127,
+    "maxPowerWatts": 913,
     "rackUnits": 1,
-    "weightLbs": 19.2,
-    "depthInches": 19.5,
+    "weightLbs": 14.2,
+    "depthInches": 20.63,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 46,
@@ -7409,13 +7410,8 @@ const MERAKI_SWITCHES = [
       "defaultModuleSku": "C9300X-NM-8Y",
       "supportedModules": [
         "C9300X-NM-8Y",
-        "C9300X-NM-2C",
-        "C9300X-NM-4C",
-        "C9300-NM-8X",
-        "C9300-NM-2Q",
-        "C9300-NM-4M",
-        "C9300-NM-2Y-M",
         "C9300X-NM-8Y-M",
+        "C9300X-NM-2C",
         "C9300X-NM-2C-M",
         "C9300-NM-BLANK"
       ]
@@ -7434,7 +7430,7 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_5g": 40,
       "rj45_10g": 8,
-      "sfp28_25g": 4
+      "sfp28_25g": 8
     },
     "defaultPsuSku": "PWR-C1-1100WAC-P-M",
     "maxPsuBays": 2,
@@ -7453,7 +7449,8 @@ const MERAKI_SWITCHES = [
     ],
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
-    "stackPowerLongSku": "CAB-SPWR-150CM-M"
+    "stackPowerLongSku": "CAB-SPWR-150CM-M",
+    "maxPoeBudget": 2880
   }
 ];
 

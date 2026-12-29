@@ -5,9 +5,9 @@ const RACKS_MOUNTS_DATABASE = [
   {
     "id": "unifi-rack-42u-800-g",
     "sku": "UACC-Rack-42U-800-G",
-    "maxWeightLbs": 2500,
-    "tareWeightLbs": 245,
-    "weightLbs": 245,
+    "maxWeightLbs": 1764,
+    "tareWeightLbs": 203.7,
+    "weightLbs": 203.7,
     "model": "UniFi 42U Server Cabinet (800mm Depth, Glass Door)",
     "name": "UniFi 42U Server Cabinet (800mm Depth, Glass Door)",
     "vendor": "UniFi",
@@ -19,20 +19,23 @@ const RACKS_MOUNTS_DATABASE = [
     "msrp": 1499,
     "description": "42U full-height server rack cabinet with tempered glass front door and integrated cable management.",
     "keyFeatures": [
-      "42U 19-inch EIA-310 compliant capacity",
-      "800mm (31.5-inch) depth for deep enterprise switches and short-depth servers",
-      "Tempered glass front door with key lock",
-      "Removable locking side panels"
+      "42U 19-inch EIA-310 compliant server cabinet (1,764 lb static / 705 lb rolling capacity)",
+      "800mm (31.5-inch) exterior depth with 683mm (26.9-inch) max usable rail depth",
+      "Tempered glass front door with key lock and ventilated rear door",
+      "Removable locking side panels and heavy-duty leveling feet / casters"
     ],
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi 42U Rack Cabinet 800mm - Tech Specs.pdf",
-    "image": "assets/images/products/unifi_rack_42u_800_g.webp"
+    "image": "assets/images/products/unifi_rack_42u_800_g.webp",
+    "weightCapacityLbs": 1764,
+    "rollingWeightCapacityLbs": 705,
+    "maxDepthInches": 26.9
   },
   {
     "id": "unifi-rack-42u-1000-p",
     "sku": "UACC-Rack-42U-1000-P",
-    "maxWeightLbs": 3000,
-    "tareWeightLbs": 285,
-    "weightLbs": 285,
+    "maxWeightLbs": 1764,
+    "tareWeightLbs": 185.6,
+    "weightLbs": 185.6,
     "model": "UniFi 42U Server Cabinet (1000mm Depth, Perforated Door)",
     "name": "UniFi 42U Server Cabinet (1000mm Depth, Perforated Door)",
     "vendor": "UniFi",
@@ -44,20 +47,23 @@ const RACKS_MOUNTS_DATABASE = [
     "msrp": 1699,
     "description": "42U full-depth datacenter server cabinet with high-airflow perforated doors front and rear.",
     "keyFeatures": [
-      "42U 19-inch EIA-310 capacity",
-      "1,000mm (39.4-inch) extra-deep depth for high-density enterprise servers and storage",
-      "75% open perforated airflow doors",
-      "Integrated high-volume vertical cable management"
+      "42U x 1000mm (39.4-inch) deep cabinet with 876mm (34.5-inch) max usable rail depth",
+      "1,764 lb (800 kg) static / 705 lb (320 kg) rolling load capacity",
+      "High-airflow perforated front and split rear doors",
+      "Heavy-duty cold-rolled SPCC steel frame with casters and leveling feet"
     ],
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi 42U Rack Cabinet 1000mm - Tech Specs.pdf",
-    "image": "assets/images/products/unifi_rack_42u_1000_p.webp"
+    "image": "assets/images/products/unifi_rack_42u_1000_p.webp",
+    "weightCapacityLbs": 1764,
+    "rollingWeightCapacityLbs": 705,
+    "maxDepthInches": 34.5
   },
   {
     "id": "unifi-rack-12u-wall-sw-g",
     "sku": "UACC-Rack-12U-Wall-SW-G",
-    "maxWeightLbs": 200,
-    "tareWeightLbs": 68,
-    "weightLbs": 68,
+    "maxWeightLbs": 176,
+    "tareWeightLbs": 64.8,
+    "weightLbs": 64.8,
     "model": "UniFi 12U Swing-Out Wall Cabinet (Glass Door)",
     "name": "UniFi 12U Swing-Out Wall Cabinet (Glass Door)",
     "vendor": "UniFi",
@@ -65,23 +71,25 @@ const RACKS_MOUNTS_DATABASE = [
     "type": "equipment_rack",
     "mounting": "Wall",
     "rackUnits": 12,
-    "depthInches": 23.6,
+    "depthInches": 27.7,
     "msrp": 599,
-    "description": "12U dual-hinge swing-out wall-mount cabinet allowing full rear access to patch panels and switch cabling.",
+    "description": "12U hinged swing-out wall-mount network enclosure (27.7\" exterior depth, 176 lb load rating) with tempered glass front door for effortless rear patch panel access.",
     "keyFeatures": [
-      "12U capacity with dual-hinge rear swing-out design",
-      "600mm (23.6-inch) depth accommodates full-depth switches and UPS units",
-      "Locking front glass door and locking rear swing frame"
+      "Rear swing-out hinge allows full rear cable termination access",
+      "12U 19-inch rack capacity (176 lb / 80 kg weight rating, up to 22\" usable depth)",
+      "Locking tempered glass door with ventilated side panels"
     ],
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi 12U Wall Swing-Out Cabinet Glass - Tech Specs.pdf",
-    "image": "assets/images/products/unifi_rack_12u_wall_sw_g.webp"
+    "image": "assets/images/products/unifi_rack_12u_wall_sw_g.webp",
+    "weightCapacityLbs": 176,
+    "maxDepthInches": 22
   },
   {
     "id": "unifi-rack-12u-wall-sw-p",
     "sku": "UACC-Rack-12U-Wall-SW-P",
-    "maxWeightLbs": 200,
-    "tareWeightLbs": 64,
-    "weightLbs": 64,
+    "maxWeightLbs": 176,
+    "tareWeightLbs": 56.9,
+    "weightLbs": 56.9,
     "model": "UniFi 12U Swing-Out Wall Cabinet (Perforated Door)",
     "name": "UniFi 12U Swing-Out Wall Cabinet (Perforated Door)",
     "vendor": "UniFi",
@@ -89,19 +97,26 @@ const RACKS_MOUNTS_DATABASE = [
     "type": "equipment_rack",
     "mounting": "Wall",
     "rackUnits": 12,
-    "depthInches": 23.6,
+    "depthInches": 27.6,
     "msrp": 599,
-    "description": "12U dual-hinge swing-out wall cabinet with ventilated perforated front door for active equipment cooling.",
+    "description": "12U hinged swing-out wall-mount network enclosure (27.6\" exterior depth, 176 lb load rating) with perforated mesh front door for high-wattage PoE switches.",
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi 12U Wall Swing-Out Cabinet Perforated - Tech Specs.pdf",
-    "image": "assets/images/products/unifi_rack_12u_wall_sw_p.webp"
+    "image": "assets/images/products/unifi_rack_12u_wall_sw_p.webp",
+    "weightCapacityLbs": 176,
+    "maxDepthInches": 22,
+    "keyFeatures": [
+      "Perforated mesh front door maximizes passive convective cooling",
+      "Rear swing-out section simplifies punch-down and patching (176 lb / 80 kg capacity)",
+      "27.6-inch overall depth with up to 22-inch usable mounting rail depth"
+    ]
   },
   {
     "id": "unifi-u-rack-6u-tl",
     "sku": "U-Rack-6U-TL",
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Toolless Mini Rack 6U - Tech Specs.pdf",
-    "maxWeightLbs": 150,
-    "tareWeightLbs": 26.5,
-    "weightLbs": 26.5,
+    "maxWeightLbs": 176,
+    "tareWeightLbs": 22.7,
+    "weightLbs": 22.7,
     "model": "UniFi 6U Toolless Mini Rack",
     "name": "UniFi 6U Toolless Mini Rack",
     "vendor": "UniFi",
@@ -109,21 +124,23 @@ const RACKS_MOUNTS_DATABASE = [
     "type": "equipment_rack",
     "mounting": "Desktop / Floor",
     "rackUnits": 6,
-    "depthInches": 18.1,
+    "depthInches": 18.9,
     "msrp": 299,
     "description": "6U open frame toolless equipment rack on lockable castors with 24-port blank patch panel included.",
     "keyFeatures": [
-      "6U tool-less cage nut free mounting",
-      "Lockable smooth-rolling castor wheels and carry handles",
-      "Built-in 24-port blank keystone patch panel"
+      "Toolless snap-together assembly with lockable heavy-duty casters",
+      "Includes 24-port blank keystone patch panel (176 lb static / 99 lb rolling load rating)",
+      "Designed specifically for UniFi Dream Machine, Pro switches, and UNVR"
     ],
-    "image": "assets/images/products/unifi_toolless_mini_rack.webp"
+    "image": "assets/images/products/unifi_toolless_mini_rack.webp",
+    "weightCapacityLbs": 176,
+    "rollingWeightCapacityLbs": 99
   },
   {
     "id": "unifi-uacc-rack-rails-slide",
     "sku": "UACC-Rack-Rails-Slide",
-    "depthInches": 24,
-    "weightLbs": 5.5,
+    "depthInches": 24.6,
+    "weightLbs": 4.5,
     "model": "UniFi Sliding Rack Rails",
     "name": "UniFi Sliding Rack Rails",
     "vendor": "UniFi",
@@ -134,13 +151,14 @@ const RACKS_MOUNTS_DATABASE = [
     "msrp": 99,
     "description": "Tool-less sliding rail kit for UniFi Enterprise switches, firewalls, and server appliances in 4-post racks.",
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Sliding Rack Rails - Tech Specs.pdf",
-    "image": "assets/images/products/unifi_uacc_rack_rails_slide.webp"
+    "image": "assets/images/products/unifi_uacc_rack_rails_slide.webp",
+    "maxWeightLbs": 99
   },
   {
     "id": "unifi-uacc-rack-hcm",
     "sku": "UACC-Rack-HCM",
-    "depthInches": 2.8,
-    "weightLbs": 1.2,
+    "depthInches": 3.4,
+    "weightLbs": 1.3,
     "model": "UniFi 1U Horizontal Rack Cable Management",
     "name": "UniFi 1U Horizontal Rack Cable Management",
     "vendor": "UniFi",
@@ -156,8 +174,8 @@ const RACKS_MOUNTS_DATABASE = [
   {
     "id": "unifi-uacc-rack-42u-vcm",
     "sku": "UACC-Rack-42U-VCM",
-    "depthInches": 4.5,
-    "weightLbs": 14,
+    "depthInches": 3,
+    "weightLbs": 3.1,
     "model": "UniFi 42U Vertical Rack Cable Management",
     "name": "UniFi 42U Vertical Rack Cable Management",
     "vendor": "UniFi",
@@ -174,8 +192,8 @@ const RACKS_MOUNTS_DATABASE = [
     "id": "unifi-uacc-rack-panel-ocd",
     "sku": "UACC-Rack-Panel-OCD",
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Blank Rack Panel OCD - Tech Specs.pdf",
-    "depthInches": 0.5,
-    "weightLbs": 0.65,
+    "depthInches": 2.5,
+    "weightLbs": 0.55,
     "model": "UniFi 1U Rack Mount OCD Blanking Panel",
     "name": "UniFi 1U Rack Mount OCD Blanking Panel",
     "vendor": "UniFi",
@@ -191,8 +209,8 @@ const RACKS_MOUNTS_DATABASE = [
     "id": "unifi-uacc-rack-panel-patch-blank-24",
     "sku": "UACC-Rack-Panel-Patch-Blank-24",
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi 24-Port Blank Keystone Patch Panel - Tech Specs.pdf",
-    "depthInches": 2,
-    "weightLbs": 1.1,
+    "depthInches": 2.8,
+    "weightLbs": 1.43,
     "model": "UniFi 24-Port Blank Keystone Patch Panel",
     "name": "UniFi 24-Port Blank Keystone Patch Panel",
     "vendor": "UniFi",
@@ -207,8 +225,8 @@ const RACKS_MOUNTS_DATABASE = [
   {
     "id": "unifi-uacc-rack-shelf-fd",
     "sku": "UACC-Rack-Shelf-FD",
-    "depthInches": 24,
-    "weightLbs": 11.5,
+    "depthInches": 24.4,
+    "weightLbs": 7.9,
     "model": "UniFi 1U Full Depth Rack Shelf",
     "name": "UniFi 1U Full Depth Rack Shelf",
     "vendor": "UniFi",
@@ -217,15 +235,21 @@ const RACKS_MOUNTS_DATABASE = [
     "mounting": "Rack",
     "rackUnits": 1,
     "msrp": 79,
-    "description": "Heavy-duty vented 4-post rack shelf supporting up to 100 lbs of non-rackmount equipment.",
+    "description": "1U full-depth 4-post ventilated steel rack shelf (24.4\" depth) supporting up to 176 lbs (80 kg) for non-rackmount towers, modems, and NVR appliances.",
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Fixed Depth Rack Shelf - Tech Specs.pdf",
-    "image": "assets/images/products/unifi_uacc_rack_shelf_fd.webp"
+    "image": "assets/images/products/unifi_uacc_rack_shelf_fd.webp",
+    "maxWeightLbs": 176,
+    "weightCapacityLbs": 176,
+    "keyFeatures": [
+      "4-post adjustable mounting depth (24.4\" shelf depth, up to 176 lb / 80 kg load capacity)",
+      "Perforated slots optimize bottom-to-top rack airflow"
+    ]
   },
   {
     "id": "unifi-uacc-rack-shelf-sd",
     "sku": "UACC-Rack-Shelf-SD",
-    "depthInches": 10.6,
-    "weightLbs": 5.2,
+    "depthInches": 16.9,
+    "weightLbs": 6,
     "model": "UniFi 1U Shallow Depth Rack Shelf",
     "name": "UniFi 1U Shallow Depth Rack Shelf",
     "vendor": "UniFi",
@@ -234,9 +258,15 @@ const RACKS_MOUNTS_DATABASE = [
     "mounting": "Rack",
     "rackUnits": 1,
     "msrp": 49,
-    "description": "Compact 2-post cantilever rack shelf ideal for shallow wall racks.",
+    "description": "1U shallow-depth ventilated 4-post rackmount shelf (16.9\" depth, 176 lb / 80 kg load capacity) for compact switches, ISP gateways, and small desktop devices.",
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Sliding Rack Shelf - Tech Specs.pdf",
-    "image": "assets/images/products/unifi_uacc_rack_shelf_sd.webp"
+    "image": "assets/images/products/unifi_uacc_rack_shelf_sd.webp",
+    "maxWeightLbs": 176,
+    "weightCapacityLbs": 176,
+    "keyFeatures": [
+      "4-post side-mount ventilated steel shelf (16.9\" depth, 176 lb / 80 kg max load)",
+      "UniFi silver powder-coated finish matching Toolless and Enterprise racks"
+    ]
   },
   {
     "id": "unifi-uacc-din-rail",
@@ -283,14 +313,13 @@ const RACKS_MOUNTS_DATABASE = [
       "Enables clean industrial cabinet and NEMA enclosure installation",
       "Corrosion-resistant polycarbonate and steel assembly"
     ],
-    "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Flex - Tech Specs  - Accessories.pdf",
     "image": "assets/images/products/unifi_uacc_switch_din.webp"
   },
   {
     "id": "unifi-uacc-pro-max-16-rm",
     "sku": "UACC-Pro-Max-16-RM",
-    "depthInches": 7.5,
-    "weightLbs": 2.1,
+    "depthInches": 4.5,
+    "weightLbs": 2.4,
     "model": "UniFi Pro Max 16 Rack Mount Kit",
     "name": "UniFi Pro Max 16 Rack Mount Kit",
     "vendor": "UniFi",
@@ -307,8 +336,8 @@ const RACKS_MOUNTS_DATABASE = [
     "id": "unifi-usw-flex-utility",
     "sku": "USW-Flex-Utility",
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Flex Utility - Tech Specs.pdf",
-    "depthInches": 3,
-    "weightLbs": 1.65,
+    "depthInches": 2.4,
+    "weightLbs": 2.09,
     "model": "UniFi Switch Flex Outdoor Weatherproof Enclosure",
     "name": "UniFi Switch Flex Outdoor Weatherproof Enclosure",
     "vendor": "UniFi",
@@ -317,46 +346,50 @@ const RACKS_MOUNTS_DATABASE = [
     "mounting": "Pole / Wall",
     "rackUnits": 0,
     "msrp": 58,
-    "description": "Outdoor weatherproof enclosure for the USW-Flex switch. Includes an internal 60W PoE adapter delivering up to a 46W PoE budget.",
+    "description": "IP55 outdoor weatherproof enclosure specifically tailored for the UniFi Switch Flex (USW-Flex), complete with an integrated 60W (54VDC 1.11A) PoE injector adapter.",
     "baseWatts": 0,
     "powerWatts": 60,
     "keyFeatures": [
-      "Weatherproof IPX5 enclosure for light poles and exterior walls",
-      "Includes 60W internal power injector delivering 46W PoE output",
-      "Tamper-resistant screw lock housing and cable management glands"
+      "Includes dedicated 54VDC 1.11A (60W) PoE injector module (powers USW-Flex at full 46W budget)",
+      "IP55 weatherproof polycarbonate housing (9.8\" x 8.6\" x 2.4\") with pole and wall mounting brackets",
+      "Clean internal patch cord routing and gland weatherproofing"
     ],
-    "image": "assets/images/products/unifi_usw_flex_utility.webp"
+    "image": "assets/images/products/unifi_usw_flex_utility.webp",
+    "nemaRating": "IP55 Weatherproof",
+    "ipRating": "IP55"
   },
   {
     "id": "altelix-nf141208",
     "sku": "NF141208",
-    "depthInches": 8,
-    "weightLbs": 9.8,
-    "model": "Altelix 14x12x8 NEMA 4X Weatherproof Equipment Enclosure",
-    "name": "Altelix 14x12x8 NEMA 4X Weatherproof Equipment Enclosure",
+    "depthInches": 8.6,
+    "weightLbs": 10.8,
+    "model": "Altelix 14x12x8 Fiberglass Weatherproof NEMA 4X Enclosure w/ Aluminum Equipment Plate",
+    "name": "Altelix 14x12x8 Fiberglass Weatherproof NEMA 4X Enclosure w/ Plate",
     "vendor": "Altelix",
     "category": "outdoor_enclosure",
     "type": "enclosure",
     "mounting": "Pole / Wall",
     "rackUnits": 0,
     "msrp": 149,
-    "description": "Vented NEMA 4X / IP66 weatherproof fiberglass/polycarbonate enclosure with aluminum equipment mounting plate. Ideal for housing USW-Flex switches, fiber media converters, and surge suppressors outdoors.",
-    "baseWatts": 5,
-    "powerWatts": 5,
+    "description": "Rugged fiberglass reinforced polyester (FRP) weatherproof NEMA Type 4, 4X / IP66 enclosure (15.7\" x 13.8\" x 8.6\" outer, 13.5\" x 11.5\" interior) with pre-installed aluminum equipment mounting plate for outdoor wireless bridges, industrial PoE switches, and pole-mount cameras.",
+    "baseWatts": 0,
+    "powerWatts": 0,
     "keyFeatures": [
-      "NEMA Type 4, 4X / IP66 rated for extreme outdoor weather resistance",
-      "Finished aluminum equipment sub-plate for mounting switches and DIN rails",
-      "Dual gasketed cable glands and lockable latch",
-      "Universal pole and wall mount bracket included"
+      "NEMA Type 4, 4X / IP66 UV-stabilized fiberglass reinforced polyester (FRP) construction",
+      "RF-transparent non-metallic housing ideal for outdoor Wi-Fi and PtP radios",
+      "Includes 2.0mm pre-drilled aluminum equipment mounting plate and stainless steel quick-release latches"
     ],
     "datasheetPath": "Datasheets/Infrastructure/Altelix/Altelix NF141208 - Datasheet.pdf",
-    "image": "assets/images/products/altelix_nf141208.webp"
+    "image": "assets/images/products/altelix_nf141208.webp",
+    "tareWeightLbs": 10.8,
+    "nemaRating": "NEMA Type 4, 4X / IP66",
+    "ipRating": "IP66"
   },
   {
     "id": "altronix-trove1wp1",
     "sku": "Trove1WP1",
-    "depthInches": 7.9,
-    "weightLbs": 28.5,
+    "depthInches": 6.67,
+    "weightLbs": 15.75,
     "model": "Altronix Trove1WP Outdoor NEMA 4/11 Security Enclosure",
     "name": "Altronix Trove1WP Outdoor NEMA 4/11 Security Enclosure",
     "vendor": "Altronix",
@@ -365,24 +398,28 @@ const RACKS_MOUNTS_DATABASE = [
     "mounting": "Wall / Pole",
     "rackUnits": 0,
     "msrp": 289,
-    "description": "Outdoor weatherproof NEMA 4/11 rated access control & network power enclosure with customizable backplane. Houses access control boards, power supplies, and edge PoE switches like USW-Flex.",
+    "description": "NEMA 4 / IP66 outdoor weatherproof access control enclosure (17.53\" H x 15.3\" W x 6.67\" D) designed to house Altronix power supplies and Mercury/HID sub-assemblies in harsh exterior perimeter gates and parking lots.",
     "baseWatts": 0,
     "powerWatts": 0,
     "keyFeatures": [
-      "NEMA 4 / IP66 rated weatherproof security cabinet",
-      "Removable backplane for access controllers, power supplies, and network switches",
-      "Accommodates up to two 12VDC/7AH batteries",
-      "Cam lock and tamper switch included"
+      "NEMA 4 / IP66 rated weatherproof powder-coated steel outdoor cabinet (15.75 lbs w/ backplane)",
+      "Stainless steel padlockable latches and integral mounting flanges",
+      "Accepts interchangeable Trove1 outdoor backplanes (TV1 series)"
     ],
     "datasheetPath": "Datasheets/Infrastructure/Altronix/Altronix Trove1WP - Datasheet.pdf",
-    "image": "assets/images/products/altronix_trove1wp.webp"
+    "image": "assets/images/products/altronix_trove1wp.webp",
+    "tareWeightLbs": 15.75,
+    "nemaRating": "NEMA 4 / IP66",
+    "ipRating": "IP66",
+    "doorCapacity": 4,
+    "panelCapacity": 2
   },
   {
     "id": "cpi-rack-45u-2post",
     "sku": "CPI-55053-703",
     "maxWeightLbs": 1000,
-    "tareWeightLbs": 34,
-    "weightLbs": 34,
+    "tareWeightLbs": 31,
+    "weightLbs": 31,
     "model": "CPI 45U Standard 2-Post Relay Rack (7-Foot, 19\" EIA)",
     "name": "CPI 45U Standard 2-Post Relay Rack (7-Foot, 19\" EIA)",
     "vendor": "Chatsworth",
@@ -400,14 +437,15 @@ const RACKS_MOUNTS_DATABASE = [
       "Double-sided 12-24 tapped holes on 5/8\"-5/8\"-1/2\" EIA universal spacing"
     ],
     "datasheetPath": "Datasheets/Infrastructure/Chatsworth/Chatsworth 55053-703 Standard Rack - Datasheet.pdf",
-    "image": "assets/images/products/chatsworth_55053_703.webp"
+    "image": "assets/images/products/chatsworth_55053_703.webp",
+    "weightCapacityLbs": 1000
   },
   {
     "id": "tripplite-srw12us-12u",
     "sku": "SRW12US",
-    "maxWeightLbs": 250,
-    "tareWeightLbs": 58,
-    "weightLbs": 58,
+    "maxWeightLbs": 200,
+    "tareWeightLbs": 60,
+    "weightLbs": 60,
     "model": "Tripp Lite 12U Wall-Mount Server Cabinet (Dual-Hinge)",
     "name": "Tripp Lite 12U Wall-Mount Server Cabinet (Dual-Hinge)",
     "vendor": "Tripp Lite",
@@ -415,22 +453,24 @@ const RACKS_MOUNTS_DATABASE = [
     "type": "equipment_rack",
     "mounting": "Wall",
     "rackUnits": 12,
-    "depthInches": 21.6,
+    "depthInches": 21.63,
     "msrp": 429,
     "description": "12U wall-mount server rack cabinet with dual-hinged swing design allowing easy rear access to patch cords and terminations.",
     "keyFeatures": [
-      "12U 19-inch EIA capacity with 20.5\" maximum equipment depth",
-      "Dual-hinge chassis swings away from wall for full rear access",
-      "Perforated locking front door and side panels for active airflow",
-      "250 lb load rating for edge switches and network equipment"
+      "12U 19-inch wall-mount enclosure (200 lb load capacity, 20.5\" max device depth)",
+      "Dual-hinged swing-away rear frame for easy punch-down & patching",
+      "Lockable reversible ventilated front door and removable side panels",
+      "Top and bottom cable knockouts + fan mounting ports"
     ],
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite SRW12US - Datasheet.pdf",
-    "image": "assets/images/products/tripplite_srw12us.webp"
+    "image": "assets/images/products/tripplite_srw12us.webp",
+    "weightCapacityLbs": 200,
+    "maxDepthInches": 20.5
   },
   {
     "id": "middle-atlantic-dwr-18-26",
     "sku": "DWR-18-26",
-    "maxWeightLbs": 300,
+    "maxWeightLbs": 250,
     "tareWeightLbs": 96,
     "weightLbs": 96,
     "model": "Middle Atlantic DWR 18U Wall Rack (26\" Deep, Dual Hinge)",
@@ -440,23 +480,24 @@ const RACKS_MOUNTS_DATABASE = [
     "type": "equipment_rack",
     "mounting": "Wall",
     "rackUnits": 18,
-    "depthInches": 26,
+    "depthInches": 26.3,
     "msrp": 899,
     "description": "18U heavy-duty dual-hinge sectional wall cabinet designed specifically for security headends, deeper switches, and NVRs.",
     "keyFeatures": [
-      "18U capacity accommodating deeper 24\" enterprise equipment",
-      "Center sectional chassis swings open 90° for maintenance",
-      "Solid steel construction supporting up to 300 lbs",
-      "Laser knockouts for conduit and cable pass-throughs"
+      "18U capacity with 26.3-inch overall depth (24-inch usable equipment depth)",
+      "Heavy-duty 250 lb UL Listed load capacity with tool-free Quick-Mount center section",
+      "Center section pivots 90 degrees left or right for walk-in rear service"
     ],
     "datasheetPath": "Datasheets/Infrastructure/Middle Atlantic/Middle Atlantic DWR Series - Datasheet.pdf",
-    "image": "assets/images/products/middle_atlantic_dwr.webp"
+    "image": "assets/images/products/middle_atlantic_dwr.webp",
+    "weightCapacityLbs": 250,
+    "maxDepthInches": 24
   },
   {
     "id": "apc-netshelter-42u",
     "sku": "AR3100",
-    "maxWeightLbs": 3000,
-    "tareWeightLbs": 276,
+    "maxWeightLbs": 3750,
+    "tareWeightLbs": 275.8,
     "weightLbs": 275.8,
     "model": "APC NetShelter SX 42U Server Enclosure (1070mm Deep)",
     "name": "APC NetShelter SX 42U Server Enclosure (1070mm Deep)",
@@ -465,22 +506,25 @@ const RACKS_MOUNTS_DATABASE = [
     "type": "equipment_rack",
     "mounting": "Floor",
     "rackUnits": 42,
-    "depthInches": 42.1,
+    "depthInches": 42.13,
     "msrp": 1799,
     "description": "World-standard 42U server enclosure optimized for high-density networking, storage, compute, and security headends.",
     "keyFeatures": [
-      "42U 19-inch EIA-310 capacity with massive 1070mm depth",
-      "Perforated front and split-rear doors for maximum thermal management",
-      "Toolless vertical zero-U PDU and cable mounting channels",
-      "3,000 lb static / 2,250 lb dynamic load rating"
+      "42U enterprise server & core switch cabinet (600mm / 23.6\" W x 1070mm / 42.13\" D, 36.02\" max rail depth)",
+      "3,750 lb static / 2,250 lb dynamic rolling load rating",
+      "Perforated curved front door and split rear doors for hot-aisle containment",
+      "Integrated rear zero-U accessory channels for toolless APC vertical PDUs"
     ],
     "datasheetPath": "Datasheets/Infrastructure/APC/APC NetShelter SX AR3100 - Datasheet.pdf",
-    "image": "assets/images/products/apc_ar3100.webp"
+    "image": "assets/images/products/apc_ar3100.webp",
+    "weightCapacityLbs": 3750,
+    "rollingWeightCapacityLbs": 2250,
+    "maxDepthInches": 36.02
   },
   {
     "id": "apc-netshelter-24u",
     "sku": "AR3104",
-    "weightLbs": 195,
+    "weightLbs": 196.4,
     "model": "APC NetShelter SX 24U Server Enclosure (1070mm Deep)",
     "name": "APC NetShelter SX 24U Server Enclosure (1070mm Deep)",
     "vendor": "APC",
@@ -488,9 +532,9 @@ const RACKS_MOUNTS_DATABASE = [
     "type": "equipment_rack",
     "mounting": "Floor",
     "rackUnits": 24,
-    "depthInches": 42.1,
-    "maxWeightLbs": 2250,
-    "tareWeightLbs": 195,
+    "depthInches": 42.13,
+    "maxWeightLbs": 3000,
+    "tareWeightLbs": 196.4,
     "doorType": "Perforated Split-Mesh Doors",
     "msrp": 1399,
     "description": "Compact 24U full-depth datacenter enclosure designed for branch offices, edge computing, and mid-sized security headends.",
@@ -500,13 +544,14 @@ const RACKS_MOUNTS_DATABASE = [
       "Perforated doors front and rear for active ventilation",
       "2,250 lb static load capacity with lockable casters and levelers"
     ],
-    "datasheetPath": "Datasheets/Infrastructure/APC/APC NetShelter SX AR3100 - Datasheet.pdf",
-    "image": "assets/images/products/apc_ar3100.webp"
+    "weightCapacityLbs": 3000,
+    "rollingWeightCapacityLbs": 2250,
+    "maxDepthInches": 36.02
   },
   {
     "id": "apc-netshelter-48u",
     "sku": "AR3107",
-    "weightLbs": 310,
+    "weightLbs": 313,
     "model": "APC NetShelter SX 48U Server Enclosure (1070mm Deep)",
     "name": "APC NetShelter SX 48U Server Enclosure (1070mm Deep)",
     "vendor": "APC",
@@ -514,9 +559,9 @@ const RACKS_MOUNTS_DATABASE = [
     "type": "equipment_rack",
     "mounting": "Floor",
     "rackUnits": 48,
-    "depthInches": 42.1,
-    "maxWeightLbs": 3000,
-    "tareWeightLbs": 310,
+    "depthInches": 42.13,
+    "maxWeightLbs": 3750,
+    "tareWeightLbs": 313,
     "doorType": "Perforated Split-Mesh Doors",
     "msrp": 2199,
     "description": "Extra-tall 48U datacenter server enclosure offering maximum vertical capacity in high-density facilities and central MDFs.",
@@ -526,13 +571,14 @@ const RACKS_MOUNTS_DATABASE = [
       "3,000 lb static / 2,250 lb dynamic load rating",
       "Multi-point lockable perforated front and split rear doors"
     ],
-    "datasheetPath": "Datasheets/Infrastructure/APC/APC NetShelter SX AR3100 - Datasheet.pdf",
-    "image": "assets/images/products/apc_ar3100.webp"
+    "weightCapacityLbs": 3750,
+    "rollingWeightCapacityLbs": 2250,
+    "maxDepthInches": 36.02
   },
   {
     "id": "tripplite-sr42ub",
     "sku": "SR42UB",
-    "weightLbs": 275,
+    "weightLbs": 281,
     "model": "Tripp Lite SmartRack 42U Standard-Depth Server Enclosure",
     "name": "Tripp Lite SmartRack 42U Standard-Depth Server Enclosure",
     "vendor": "Tripp Lite",
@@ -540,25 +586,28 @@ const RACKS_MOUNTS_DATABASE = [
     "type": "equipment_rack",
     "mounting": "Floor",
     "rackUnits": 42,
-    "depthInches": 41.5,
-    "maxWeightLbs": 3000,
-    "tareWeightLbs": 275,
+    "depthInches": 43,
+    "maxWeightLbs": 3500,
+    "tareWeightLbs": 281,
     "doorType": "Perforated Locking Steel Doors",
     "msrp": 1299,
     "description": "Heavy-duty 42U server cabinet with massive 3,000 lb weight rating, textured powder-coat finish, and high-flow perforated steel doors.",
     "keyFeatures": [
-      "42U 19-inch EIA capacity with up to 37\" usable equipment depth",
-      "Massive 3,000 lb stationary / 2,250 lb rolling load rating",
-      "Toolless zero-U mounting slots for vertical PDUs and cable managers",
-      "Modular split rear doors and removable locking side panels"
+      "42U full-size 4-post server enclosure (23.6\" W x 43.0\" D exterior, up to 37.0\" rail depth)",
+      "3,500 lb stationary / 2,250 lb rolling load capacity on factory-installed casters",
+      "High-flow perforated front door and split perforated rear doors",
+      "Toolless 0U vertical PDU and cable manager mounting channels built into rear"
     ],
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite SR42UB - Datasheet.pdf",
-    "image": "assets/images/products/tripplite_sr42ub.webp"
+    "image": "assets/images/products/tripplite_sr42ub.webp",
+    "weightCapacityLbs": 3500,
+    "rollingWeightCapacityLbs": 2250,
+    "maxDepthInches": 37
   },
   {
     "id": "tripplite-sr24ub",
     "sku": "SR24UB",
-    "weightLbs": 155,
+    "weightLbs": 123,
     "model": "Tripp Lite SmartRack 24U Mid-Depth Server Enclosure",
     "name": "Tripp Lite SmartRack 24U Mid-Depth Server Enclosure",
     "vendor": "Tripp Lite",
@@ -566,25 +615,27 @@ const RACKS_MOUNTS_DATABASE = [
     "type": "equipment_rack",
     "mounting": "Floor",
     "rackUnits": 24,
-    "depthInches": 33.5,
+    "depthInches": 34.06,
     "maxWeightLbs": 1000,
-    "tareWeightLbs": 155,
+    "tareWeightLbs": 123,
     "doorType": "Perforated Locking Steel Doors",
     "msrp": 999,
-    "description": "24U floor-standing equipment cabinet engineered for space-constrained network closets and remote satellite locations.",
+    "description": "24U mid-height floor-standing enclosure (34.06\" exterior depth, 32.5\" max rail depth, 1,000 lb load rating) designed for security control rooms, regional servers, and edge NVR deployments.",
     "keyFeatures": [
-      "24U capacity with 33.5\" depth fitting short to mid-depth servers and switches",
-      "1,000 lb stationary load rating on heavy-duty casters",
-      "Pre-installed cable routing ports with removable brush strips",
-      "Locking front door and removable side panels"
+      "24U compact height fits under counters or in cramped security offices (123 lb tare weight)",
+      "32.5-inch max internal rail depth fits full-size rackmount NVRs, switches, and 2U UPS units",
+      "1,000 lb stationary and rolling load capacity with pre-installed casters and leveling feet"
     ],
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite SR24UB - Datasheet.pdf",
-    "image": "assets/images/products/tripplite_sr24ub.webp"
+    "image": "assets/images/products/tripplite_sr24ub.webp",
+    "weightCapacityLbs": 1000,
+    "rollingWeightCapacityLbs": 1000,
+    "maxDepthInches": 32.5
   },
   {
     "id": "tripplite-srw6us",
     "sku": "SRW6US",
-    "weightLbs": 42,
+    "weightLbs": 29,
     "model": "Tripp Lite 6U Wall-Mount Server Cabinet (Dual-Hinge)",
     "name": "Tripp Lite 6U Wall-Mount Server Cabinet (Dual-Hinge)",
     "vendor": "Tripp Lite",
@@ -592,25 +643,24 @@ const RACKS_MOUNTS_DATABASE = [
     "type": "equipment_rack",
     "mounting": "Wall",
     "rackUnits": 6,
-    "depthInches": 21.6,
-    "maxWeightLbs": 200,
-    "tareWeightLbs": 42,
+    "depthInches": 16.5,
+    "maxWeightLbs": 140,
+    "tareWeightLbs": 29,
     "doorType": "Perforated Locking Door",
     "msrp": 329,
-    "description": "6U dual-hinged wall-mount rack cabinet swinging away from the wall for easy rear cable termination and maintenance.",
+    "description": "Compact 6U wall-mount SmartRack enclosure (16.5\" depth, 140 lb load capacity) ideal for remote security cameras, edge access switches, and small retail IDF drops.",
     "keyFeatures": [
-      "6U 19-inch EIA capacity with 20.5\" maximum equipment depth",
-      "Dual-hinge swing chassis swings 90° for full rear cable access",
-      "Locking reversible front door and ventilated side panels",
-      "200 lb weight capacity for switches, patch panels, and compact UPS"
+      "6U wall-mount cabinet with locking ventilated front door and removable side panels",
+      "16.5-inch mounting depth tailored for compact PoE switches and patch panels",
+      "140 lb stationary load capacity in heavy-duty cold-rolled steel"
     ],
-    "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite SRW12US - Datasheet.pdf",
-    "image": "assets/images/products/tripplite_srw12us.webp"
+    "weightCapacityLbs": 140,
+    "maxDepthInches": 16.5
   },
   {
     "id": "tripplite-srw18us",
     "sku": "SRW18US",
-    "weightLbs": 78,
+    "weightLbs": 96,
     "model": "Tripp Lite 18U Wall-Mount Server Cabinet (Dual-Hinge)",
     "name": "Tripp Lite 18U Wall-Mount Server Cabinet (Dual-Hinge)",
     "vendor": "Tripp Lite",
@@ -620,7 +670,7 @@ const RACKS_MOUNTS_DATABASE = [
     "rackUnits": 18,
     "depthInches": 21.6,
     "maxWeightLbs": 250,
-    "tareWeightLbs": 78,
+    "tareWeightLbs": 96,
     "doorType": "Perforated Locking Door",
     "msrp": 599,
     "description": "18U dual-hinged wall-mount cabinet designed for edge IDF closets housing multi-switch stacks and patch bays.",
@@ -631,12 +681,14 @@ const RACKS_MOUNTS_DATABASE = [
       "250 lb wall load capacity"
     ],
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite SRW18US - Datasheet.pdf",
-    "image": "assets/images/products/tripplite_srw18us.webp"
+    "image": "assets/images/products/tripplite_srw18us.webp",
+    "weightCapacityLbs": 250,
+    "maxDepthInches": 20.5
   },
   {
     "id": "tripplite-srw26us",
     "sku": "SRW26US",
-    "weightLbs": 105,
+    "weightLbs": 125,
     "model": "Tripp Lite 26U Wall-Mount Server Cabinet (Dual-Hinge)",
     "name": "Tripp Lite 26U Wall-Mount Server Cabinet (Dual-Hinge)",
     "vendor": "Tripp Lite",
@@ -646,7 +698,7 @@ const RACKS_MOUNTS_DATABASE = [
     "rackUnits": 26,
     "depthInches": 21.6,
     "maxWeightLbs": 250,
-    "tareWeightLbs": 105,
+    "tareWeightLbs": 125,
     "doorType": "Perforated Locking Door",
     "msrp": 799,
     "description": "High-capacity 26U wall-mount server rack cabinet for consolidation of network, voice, and physical security headends.",
@@ -657,7 +709,9 @@ const RACKS_MOUNTS_DATABASE = [
       "Top and bottom knockouts for 3\" conduit feeds"
     ],
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite SRW26US - Datasheet.pdf",
-    "image": "assets/images/products/tripplite_srw26us.webp"
+    "image": "assets/images/products/tripplite_srw26us.webp",
+    "weightCapacityLbs": 250,
+    "maxDepthInches": 20.5
   },
   {
     "id": "cpi-rack-45u-4post",
@@ -682,8 +736,7 @@ const RACKS_MOUNTS_DATABASE = [
       "2,000 lb static load capacity with floor mounting anchors",
       "Unrestricted open-air cooling for switches and modular headends"
     ],
-    "datasheetPath": "Datasheets/Infrastructure/Chatsworth/Chatsworth 55053-703 Standard Rack - Datasheet.pdf",
-    "image": "assets/images/products/chatsworth_55053_703.webp"
+    "weightCapacityLbs": 2000
   },
   {
     "id": "middle-atlantic-dwr-24-26",
@@ -696,7 +749,7 @@ const RACKS_MOUNTS_DATABASE = [
     "type": "equipment_rack",
     "mounting": "Wall",
     "rackUnits": 24,
-    "depthInches": 26,
+    "depthInches": 26.3,
     "maxWeightLbs": 300,
     "tareWeightLbs": 115,
     "doorType": "Vented Locking Door",
@@ -709,7 +762,9 @@ const RACKS_MOUNTS_DATABASE = [
       "Laser knockouts for conduit and cable pass-throughs"
     ],
     "datasheetPath": "Datasheets/Infrastructure/Middle Atlantic/Middle Atlantic DWR Series - Datasheet.pdf",
-    "image": "assets/images/products/middle_atlantic_dwr.webp"
+    "image": "assets/images/products/middle_atlantic_dwr.webp",
+    "weightCapacityLbs": 300,
+    "maxDepthInches": 24
   },
   {
     "id": "altronix-trove1v1",
@@ -723,18 +778,21 @@ const RACKS_MOUNTS_DATABASE = [
     "type": "security_cabinet",
     "mounting": "Wall",
     "rackUnits": 0,
-    "depthInches": 4.6,
+    "depthInches": 4.625,
     "subplateBays": 4,
     "msrp": 249,
     "description": "18\" x 14.5\" x 4.625\" wall enclosure with modular backplane accommodating access controllers, power supplies, and network devices.",
     "keyFeatures": [
-      "Accommodates up to 4 controlled doors with power supply and battery backup",
-      "Removable backplane with pre-tapped standoffs for Mercury / Lenel / Software House",
-      "Cam lock and dual tamper switches included",
-      "UL 294 Listed for Access Control Systems"
+      "Accommodates up to 4 doors of HID VertX / Aero or Mercury access controllers w/ Altronix power",
+      "19-gauge steel enclosure (18\" H x 14.5\" W x 4.625\" D) with removable TV1 backplane",
+      "Houses up to two 12VDC/7AH batteries; includes cam lock, tamper switch, and mounting hardware",
+      "UL 294 / cUL Listed access control enclosure"
     ],
     "datasheetPath": "Datasheets/Infrastructure/Altronix/Altronix Trove1 - Datasheet.pdf",
-    "image": "assets/images/products/altronix_trove1.webp"
+    "image": "assets/images/products/altronix_trove1.webp",
+    "doorCapacity": 4,
+    "panelCapacity": 2,
+    "nemaRating": "NEMA 1 (Indoor)"
   },
   {
     "id": "altronix-trove2v2",
@@ -753,13 +811,16 @@ const RACKS_MOUNTS_DATABASE = [
     "msrp": 489,
     "description": "27.25\" x 21.75\" x 6.5\" industry-standard enterprise access control enclosure housing up to 16 doors of subplate controllers and dual power supplies.",
     "keyFeatures": [
-      "Supports 8 to 16 access doors with redundant DC power supplies and batteries",
-      "16-gauge steel construction with ample wire management room and duct channels",
-      "Houses up to four 12VDC/12AH rechargeable batteries in base",
-      "UL 294 / UL 1481 / ULC-S319 compliant"
+      "27.25\" H x 21.5\" W x 6.5\" D 16-gauge powder-coated steel enclosure with removable TV2 backplane",
+      "Accommodates up to 8–16 doors of access control boards with dual power/distribution sub-assemblies",
+      "Houses up to four 12VDC/12AH standby batteries; includes cam lock & tamper switch",
+      "UL 294 / cUL Listed access control system enclosure"
     ],
     "datasheetPath": "Datasheets/Infrastructure/Altronix/Altronix Trove2 - Datasheet.pdf",
-    "image": "assets/images/products/altronix_trove2.webp"
+    "image": "assets/images/products/altronix_trove2.webp",
+    "doorCapacity": 8,
+    "panelCapacity": 4,
+    "nemaRating": "NEMA 1 (Indoor)"
   },
   {
     "id": "altronix-trove3v3",
@@ -773,18 +834,21 @@ const RACKS_MOUNTS_DATABASE = [
     "type": "security_cabinet",
     "mounting": "Wall",
     "rackUnits": 0,
-    "depthInches": 7.1,
+    "depthInches": 7.06,
     "subplateBays": 12,
     "msrp": 749,
     "description": "36.12\" x 30.125\" x 7.06\" massive high-density access control headend cabinet housing up to 24 doors of modular subplate hardware.",
     "keyFeatures": [
-      "Massive 12-bay subplate capacity for enterprise corporate security headends",
-      "Includes wire management brackets, battery shelf, and conduit knockouts",
-      "Houses up to four 12VDC/18AH backup batteries",
+      "36.12\" H x 30.125\" W x 7.06\" D 16-gauge steel enterprise access headend cabinet w/ TV3 backplane",
+      "Massive 12-bay subplate capacity supporting 16–24 doors of modular access hardware",
+      "Accommodates up to four 12VDC/12AH backup batteries; includes cam lock & tamper switch",
       "UL 294 / NFPA 731 compliant"
     ],
     "datasheetPath": "Datasheets/Infrastructure/Altronix/Altronix Trove3 - Datasheet.pdf",
-    "image": "assets/images/products/altronix_trove3.webp"
+    "image": "assets/images/products/altronix_trove3.webp",
+    "doorCapacity": 16,
+    "panelCapacity": 12,
+    "nemaRating": "NEMA 1 (Indoor)"
   },
   {
     "id": "lsp-fpo75-2e2",
@@ -807,7 +871,10 @@ const RACKS_MOUNTS_DATABASE = [
       "Dual-voltage 12VDC and 24VDC independent power buses",
       "Network-manageable power telemetry and battery health monitoring",
       "UL 294 / UL 603 / ULC compliant"
-    ]
+    ],
+    "doorCapacity": 8,
+    "panelCapacity": 4,
+    "nemaRating": "NEMA 1 (Indoor)"
   },
   {
     "id": "lsp-fpo150-4e4",
@@ -830,7 +897,10 @@ const RACKS_MOUNTS_DATABASE = [
       "Automatic battery backup changeover and AC fault signaling",
       "Fire alarm emergency lock release interface",
       "Commercial grade 16-gauge steel enclosure"
-    ]
+    ],
+    "doorCapacity": 16,
+    "panelCapacity": 8,
+    "nemaRating": "NEMA 1 (Indoor)"
   },
   {
     "id": "altelix-nf171408",
@@ -855,16 +925,16 @@ const RACKS_MOUNTS_DATABASE = [
       "Gasketed door with dual stainless steel quick-release latches and padlock hasps",
       "Universal pole and wall mounting hardware included"
     ],
-    "datasheetPath": "Datasheets/Infrastructure/Altelix/Altelix NF141208 - Datasheet.pdf",
-    "image": "assets/images/products/altelix_nf141208.webp"
+    "nemaRating": "NEMA Type 3R, 3RX / IP24 (Vented w/ Thermostat Fan)",
+    "ipRating": "IP24"
   },
   {
     "id": "hoffman-a242008lp",
     "sku": "A242008LP",
     "tareWeightLbs": 42,
     "weightLbs": 42,
-    "model": "Hoffman 24x20x8 NEMA 4/12 Industrial Steel DIN Enclosure",
-    "name": "Hoffman 24x20x8 NEMA 4/12 Industrial Steel DIN Enclosure",
+    "model": "Hoffman Concept 24x20x8 NEMA 12/13 Steel Industrial Enclosure (A242008LP)",
+    "name": "Hoffman Concept 24\"x20\"x8\" NEMA 12/13 Industrial DIN Cabinet",
     "vendor": "Hoffman",
     "category": "industrial_din",
     "type": "industrial_din",
@@ -874,15 +944,16 @@ const RACKS_MOUNTS_DATABASE = [
     "dinRails": 2,
     "railLengthMm": 450,
     "msrp": 429,
-    "description": "Heavy-duty 14-gauge steel NEMA 4/12 industrial enclosure with continuous hinge, oil-resistant gasket, and dual 450mm DIN-rails.",
+    "description": "Heavy-duty 14/16-gauge steel industrial NEMA Type 12 and 13 (IP65) wall-mount enclosure for plant floors, warehouses, and manufacturing IDFs hosting DIN-rail industrial switches and power supplies (subpanel A24P20 and DIN rails sold separately).",
     "keyFeatures": [
-      "NEMA 4, 12, 13 / IP66 rated for factory floors, wastewater, and manufacturing",
-      "Seams continuously welded and ground smooth with ANSI 61 gray polyester finish",
-      "Pre-drilled white back panel with dual 35mm DIN-rails",
-      "UL 508A Listed industrial control panel enclosure"
+      "UL 508A Listed NEMA Type 12, 13 / IP65 dust-tight and oil-resistant continuous-hinge steel enclosure",
+      "24\" H x 20\" W x 8\" D interior footprint ideal for industrial DIN switches and 48VDC PSUs (accepts A24P20 panel)",
+      "Quarter-turn slotted flush latch and seamless foam-in-place gasket"
     ],
     "datasheetPath": "Datasheets/Infrastructure/Hoffman/Hoffman A242008LP - Datasheet.pdf",
-    "image": "assets/images/products/hoffman_a242008lp.webp"
+    "image": "assets/images/products/hoffman_a242008lp.webp",
+    "nemaRating": "NEMA Type 12, 13 / IP65",
+    "ipRating": "IP65"
   },
   {
     "id": "superior-bb-4x8-fr",
@@ -934,7 +1005,7 @@ const RACKS_MOUNTS_DATABASE = [
     "id": "erico-caddy-cat21hp",
     "sku": "CAT21HP",
     "depthInches": 1.3,
-    "weightLbs": 0.12,
+    "weightLbs": 0.14,
     "model": "nVent CADDY Cat HP 1-5/16\" J-Hook",
     "name": "nVent CADDY Cat HP 1-5/16\" J-Hook (50-Cable Capacity)",
     "vendor": "CADDY",
@@ -943,12 +1014,11 @@ const RACKS_MOUNTS_DATABASE = [
     "mounting": "Ceiling / Wall",
     "rackUnits": 0,
     "msrp": 4.5,
-    "description": "High-performance wide-base 1-5/16\" J-Hook engineered for Category 6A, fiber optic, and PoE structured cabling pathway support.",
+    "description": "1-5/16\" diameter heavy-duty steel J-Hook for above-ceiling plenum Cat6/Cat6A structured cable support (UL 2043 plenum rated, box of 50; 40x Cat6 / 25x Cat6A capacity per hook).",
     "keyFeatures": [
-      "Provides rounded bend radius compliance preventing cable pinch points",
-      "Accommodates up to 50x 4-pair Cat6 or Cat6A cables",
-      "TIA-569 and cULus listed pathway compliance",
-      "Pre-galvanized finish with rounded burr-free edges"
+      "Supports up to 50x Cat5e, 40x Cat6, or 25x Cat6A cables per J-Hook",
+      "Wide beveled base prevents cable jacket kinking and maintains Cat6A bend radius",
+      "cULus Listed & complies with NEC 300.11 and TIA-568/569 pathway standards"
     ],
     "datasheetPath": "Datasheets/Infrastructure/Caddy/Caddy CAT HP J-Hook Series - Datasheet.pdf",
     "image": "assets/images/products/caddy_cat_hp_jhook.webp"
@@ -957,7 +1027,7 @@ const RACKS_MOUNTS_DATABASE = [
     "id": "erico-caddy-cat32hp-bat",
     "sku": "CAT32HPBC200",
     "depthInches": 2,
-    "weightLbs": 0.22,
+    "weightLbs": 0.27,
     "model": "nVent CADDY Cat HP 2\" J-Hook with Beam Clamp",
     "name": "nVent CADDY Cat HP 2\" J-Hook with Beam Clamp (90-Cable Capacity)",
     "vendor": "CADDY",
@@ -966,11 +1036,11 @@ const RACKS_MOUNTS_DATABASE = [
     "mounting": "Beam Clamp",
     "rackUnits": 0,
     "msrp": 6.2,
-    "description": "2\" J-hook with swivel beam clamp attaching directly to steel structural beams and bar joists without drilling.",
+    "description": "2-inch diameter J-Hook pre-riveted with spring-steel bat-wing clip for instant snap-on attachment to #12 ceiling drop wire or 1/4\" threaded rod (box of 50; 60x Cat6 / 35x Cat6A capacity per hook).",
     "keyFeatures": [
-      "Supports up to 90x Cat6A horizontal network drops",
-      "Rotates 360° for multi-directional pathway alignment",
-      "Integral retainer strap keeps cables seated during pulling"
+      "Supports up to 90x Cat5e, 60x Cat6, or 35x Cat6A cables per J-Hook",
+      "Pre-assembled bat-wing clip snaps onto ceiling grid wire without tools",
+      "Eliminates cable tie compression damage on PoE++ bundles"
     ],
     "datasheetPath": "Datasheets/Infrastructure/Caddy/Caddy CAT HP J-Hook Series - Datasheet.pdf",
     "image": "assets/images/products/caddy_cat_hp_jhook.webp"
@@ -979,7 +1049,7 @@ const RACKS_MOUNTS_DATABASE = [
     "id": "erico-caddy-cat64hp",
     "sku": "CAT64HP",
     "depthInches": 4,
-    "weightLbs": 0.38,
+    "weightLbs": 0.52,
     "model": "nVent CADDY Cat HP 4\" High-Capacity J-Hook",
     "name": "nVent CADDY Cat HP 4\" High-Capacity J-Hook (300-Cable Capacity)",
     "vendor": "CADDY",
@@ -988,11 +1058,11 @@ const RACKS_MOUNTS_DATABASE = [
     "mounting": "Ceiling / Wall",
     "rackUnits": 0,
     "msrp": 12.5,
-    "description": "Heavy-duty 4-inch extra-wide J-Hook supporting main trunk corridors and backbone bundles up to 300 cables.",
+    "description": "4-inch diameter high-capacity main trunk corridor J-Hook supporting dense MDF/IDF structured cabling bundles above drop ceilings (box of 25; 220x Cat6 / 140x Cat6A capacity per hook).",
     "keyFeatures": [
-      "Accommodates up to 300x Cat6 cables or 200x shielded Cat6A cables",
-      "Replaces expensive wire basket tray in secondary hallway corridors",
-      "Heavy gauge galvanized steel with cable safety latch"
+      "Supports up to 330x Cat5e, 220x Cat6, or 140x Cat6A cables per hook",
+      "Galvanized steel construction with smooth rounded edges and cable retainer clip",
+      "Ideal for main hallway backbone pathways approaching IDF/MDF closets"
     ],
     "datasheetPath": "Datasheets/Infrastructure/Caddy/Caddy CAT HP J-Hook Series - Datasheet.pdf",
     "image": "assets/images/products/caddy_cat_hp_jhook.webp"
@@ -1021,47 +1091,49 @@ const RACKS_MOUNTS_DATABASE = [
     "id": "amg-2015-dr",
     "sku": "AMG2015-DR",
     "datasheetPath": "Datasheets/Network/AMG/AMG2015-DR 3U Rack Datasheet D18966-02.pdf",
-    "weightLbs": 3.8,
-    "model": "AMG 19\\\" 3U DIN Rail Equipment Rackmount Shelf",
-    "name": "AMG 19\\\" 3U DIN Rail Equipment Rackmount Shelf",
+    "weightLbs": 7.94,
+    "model": "AMG 3U 12-Slot 19\" Card Rack Chassis w/ Dual Redundant AC PSUs (AMG2015-DR)",
+    "name": "AMG 3U 12-Slot 19-Inch Card Rack Chassis w/ Dual Redundant 80W PSUs",
     "vendor": "AMG",
     "category": "mounting",
-    "type": "rack_shelf",
+    "type": "chassis",
     "mounting": "Rack (3U)",
     "rackUnits": 3,
-    "depthInches": 8.5,
+    "depthInches": 11.81,
     "msrp": 260,
-    "description": "Heavy-duty 19-inch 3U rackmount shelf with integrated TS-35 DIN rail for installing DIN rail switches and power supplies into standard equipment racks.",
+    "description": "3U 19-inch 12-slot card rackmount chassis with dual redundant integrated 90-264VAC mains power supplies (15VDC @ 80W) and fault relay for hot-swappable AMG250R, AMG350R, and AMG3/4/5000R rack cards.",
     "keyFeatures": [
-      "Integrated heavy-duty steel DIN rail (35mm standard)",
-      "Recessed design allows ample space for cable bend radius and patch leads",
-      "Rear cable tie-down points for organized loom management",
-      "Rugged steel construction with durable powder coat finish"
+      "12 hot-swappable slots for AMG 7HP (1-slot), 14HP (2-slot), and 21HP (3-slot) rack cards",
+      "Dual redundant integrated 90-264VAC mains PSUs delivering 15VDC @ 80W max with Form A fault relay",
+      "Fanless passive cooling (0 dBA) across full -40°C to +75°C industrial temperature range"
     ],
-    "image": "assets/images/products/amg-2015-dr.webp"
+    "image": "assets/images/products/amg-2015-dr.webp",
+    "baseWatts": 5,
+    "powerWatts": 80
   },
   {
     "id": "amg-2031",
     "sku": "AMG2031",
     "datasheetPath": "Datasheets/Network/AMG/AMG2031 1U Rack Datasheet D33276-01.pdf",
-    "weightLbs": 4.2,
-    "model": "AMG 19\\\" 1U Shallow DIN Rail Rackmount Shelf",
-    "name": "AMG 19\\\" 1U Shallow DIN Rail Rackmount Shelf",
+    "weightLbs": 2.54,
+    "model": "AMG 1U 3-Slot 19\" Card Rack Chassis w/ External PSU (AMG2031)",
+    "name": "AMG 1U 3-Slot 19-Inch Card Rack Chassis (Includes 15VDC 30W PSU)",
     "vendor": "AMG",
     "category": "mounting",
-    "type": "rack_shelf",
+    "type": "chassis",
     "mounting": "Rack (1U)",
     "rackUnits": 1,
-    "depthInches": 5.5,
+    "depthInches": 7.95,
     "msrp": 190,
-    "description": "Ultra-compact 1U 19-inch rackmount shelf with recessed DIN rail, designed for shallow wall-mount cabinets and telecom frames.",
+    "description": "1U 19-inch 3-slot card rack chassis supporting up to three hot-swappable AMG250R/350R 7HP rack cards. Features dual redundant 12-24VDC terminal inputs and ships with one AMG2002 15VDC 30W mains PSU.",
     "keyFeatures": [
-      "1U height with recessed DIN rail saving vertical rack space",
-      "Ultra-shallow 5.5\\\" depth fits standard 12\\\" wall cabinets",
-      "Accommodates up to 3 AMG compact DIN switches or media converters",
-      "Rigid steel chassis with cable management slots"
+      "3 hot-swappable card slots in a compact 1U (7.95\" depth) aluminum 19-inch rack chassis",
+      "Dual redundant 12-24VDC power inputs with Form A PSU fault relay (includes 1x AMG2002 15VDC 30W PSU)",
+      "Passive fanless cooling (-40°C to +75°C chassis rating; 0°C to +50°C included commercial PSU)"
     ],
-    "image": "assets/images/products/amg-2031.webp"
+    "image": "assets/images/products/amg-2031.webp",
+    "baseWatts": 2,
+    "powerWatts": 30
   },
   {
     "id": "juniper-ex-4pst-rmk",
@@ -1090,8 +1162,8 @@ const RACKS_MOUNTS_DATABASE = [
     "id": "amg-2035",
     "sku": "AMG2035",
     "datasheetPath": "Datasheets/Network/AMG/AMG2035 90 Degree Bracket Datasheet D39283-01.pdf",
-    "depthInches": 1.5,
-    "weightLbs": 0.35,
+    "depthInches": 2.95,
+    "weightLbs": 0.53,
     "model": "AMG Universal Side Mounted Wall Bracket Adapter Kit",
     "name": "AMG Universal Side Mounted Wall Bracket Adapter Kit",
     "vendor": "AMG",
@@ -1113,8 +1185,8 @@ const RACKS_MOUNTS_DATABASE = [
     "id": "amg-mnt-mag-04",
     "sku": "AMGMNT-MAG-04",
     "datasheetPath": "Datasheets/Network/AMG/AMGMNT-MAG Series Datasheet D39361-00.pdf",
-    "depthInches": 1.2,
-    "weightLbs": 0.45,
+    "depthInches": 0.2,
+    "weightLbs": 0.09,
     "model": "AMG Rear Heavy-Duty Magnetic Mounting Kit",
     "name": "AMG Rear Heavy-Duty Magnetic Mounting Kit",
     "vendor": "AMG",
@@ -1123,12 +1195,11 @@ const RACKS_MOUNTS_DATABASE = [
     "mounting": "Magnetic / Steel Enclosure",
     "rackUnits": 0,
     "msrp": 45,
-    "description": "4x rear-mounted heavy duty neodymium magnets and mounting plates for rapid tool-less attachment of AMG switches to steel cabinets.",
+    "description": "High-strength nickel-plated N42 Neodymium magnetic mounting plate kit (stainless steel casing with M4 screws) allowing instant tool-free mounting of AMG industrial switches and media converters inside steel NEMA/Trove cabinets.",
     "keyFeatures": [
-      "High-pull neodymium magnets secure devices firmly to steel backplanes",
-      "Eliminates drilling or screw tapping into outdoor NEMA cabinets",
-      "Rubberized magnet coating prevents cabinet scratch and corrosion",
-      "Compatible with all AMG570, AMG560, and AMG350 series products"
+      "Dual heavy-duty nickel-plated N42 Neodymium magnets in corrosion-resistant stainless steel casing",
+      "Attaches directly to rear of AMG110-2X-SP, AMG150, AMG155, AMG260/265, AMG350, AMG570, AMG810 & AMGFIB housings",
+      "Eliminates drilling into NEMA weatherproof enclosure backplates"
     ],
     "image": "assets/images/products/amg-mnt-mag-04.webp"
   },
@@ -1284,7 +1355,7 @@ const RACKS_MOUNTS_DATABASE = [
     "id": "tripplite-4postrailkit",
     "sku": "4POSTRAILKIT",
     "depthInches": 20.5,
-    "weightLbs": 12.8,
+    "weightLbs": 7,
     "model": "Tripp Lite Heavy-Duty 4-Post Universal Adjustable Rackmount Shelf / Rail Kit",
     "name": "Tripp Lite 4POSTRAILKIT 4-Post Adjustable Shelf / Rail Kit (250 lbs)",
     "vendor": "Tripp Lite",
@@ -1321,7 +1392,7 @@ const RACKS_MOUNTS_DATABASE = [
     "id": "tripplite-2postrmkithd",
     "sku": "2POSTRMKITHD",
     "depthInches": 6,
-    "weightLbs": 7.5,
+    "weightLbs": 5.5,
     "model": "Tripp Lite 2-Post Heavy-Duty Rackmount Rail / Center-Mount Kit",
     "name": "Tripp Lite 2POSTRMKITHD 2-Post Center-Mount Rail Kit (500 lbs)",
     "vendor": "Tripp Lite",
@@ -1353,8 +1424,8 @@ const RACKS_MOUNTS_DATABASE = [
   {
     "id": "eaton-rk2pc",
     "sku": "RK2PC",
-    "depthInches": 6,
-    "weightLbs": 4.9,
+    "depthInches": 19,
+    "weightLbs": 7.5,
     "model": "Eaton 2-Post Mounting Rail Kit for 2U-3U UPS and EBM",
     "name": "Eaton RK2PC 2-Post Mounting Rail Kit (300 lbs)",
     "vendor": "Eaton",
@@ -1388,8 +1459,8 @@ const RACKS_MOUNTS_DATABASE = [
   {
     "id": "unifi-uacc-rj45-coupler-c6a",
     "sku": "UACC-RJ45-Coupler-C6A",
-    "depthInches": 1.4,
-    "weightLbs": 0.08,
+    "depthInches": 1.22,
+    "weightLbs": 0.16,
     "model": "UniFi Cat6A Shielded Toolless RJ45 Inline Coupler (10-Pack)",
     "name": "UniFi Cat6A Shielded RJ45 Inline Coupler Indoor (10-Pack)",
     "vendor": "UniFi",
@@ -1411,10 +1482,10 @@ const RACKS_MOUNTS_DATABASE = [
   {
     "id": "unifi-uacc-rj45-coupler-c6a-outdoor",
     "sku": "UACC-RJ45-Coupler-C6A-Outdoor",
-    "depthInches": 4.8,
-    "weightLbs": 0.22,
-    "model": "UniFi Outdoor IP67 Weatherproof Cat6A RJ45 Coupler (2-Pack)",
-    "name": "UniFi Outdoor IP67 Shielded Cat6A RJ45 Inline Coupler (2-Pack)",
+    "depthInches": 3.7,
+    "weightLbs": 0.08,
+    "model": "UniFi Cat6A Outdoor IPX6 Shielded Inline RJ45 Coupler, 2-Pack (UACC-RJ45-Coupler-C6A-Outdoor)",
+    "name": "UniFi Cat6A Outdoor IPX6 Inline RJ45 Coupler (2-Pack)",
     "vendor": "UniFi",
     "category": "cable_management",
     "type": "accessory",
@@ -1422,20 +1493,22 @@ const RACKS_MOUNTS_DATABASE = [
     "msrp": 29,
     "baseWatts": 0,
     "powerWatts": 0,
-    "description": "IP67 waterproof and dustproof outdoor shielded Cat6A RJ45 inline cable coupler with compression glands (2-Pack).",
+    "description": "Weatherproof IPX6 UV-stabilized polycarbonate shielded Cat6A inline RJ45 coupler (2-pack) with dual sealing glands for splicing or extending outdoor PoE+++ camera and wireless bridge runs.",
     "keyFeatures": [
-      "IP67 weatherproof enclosure with dual compression cable glands",
-      "Cat6A shielded 10GbE and PoE+++ 90W pass-through rating",
-      "-40°C to +85°C outdoor UV-resistant polycarbonate housing"
+      "IPX6 weatherproof polycarbonate enclosure with twist-lock rubber cable sealing glands (5–7 mm OD cable)",
+      "Shielded Cat6A 10GbE & PoE+++ rated feed-through coupler (-20°C to +60°C)",
+      "Sold as a convenient 2-pack for outdoor pole and parapet splices"
     ],
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi RJ45 Inline Coupler Outdoor, 2-Pack - Tech Specs.pdf",
-    "image": "assets/images/products/unifi_uacc_lre.webp"
+    "image": "assets/images/products/unifi_uacc_lre.webp",
+    "nemaRating": "IPX6 Weatherproof",
+    "ipRating": "IPX6"
   },
   {
     "id": "amg-160c-rp-aa",
     "sku": "AMG160C-RP-AA",
-    "depthInches": 9.5,
-    "weightLbs": 8.5,
+    "depthInches": 12.05,
+    "weightLbs": 3.44,
     "model": "AMG 160C 1U 12-Channel Extend-Net Rack Chassis (Dual AC PSU)",
     "name": "AMG 160C-RP-AA 1U 19\" 12-Unit Extend-Net Rack Mount Chassis (Dual Redundant AC)",
     "vendor": "AMG",
@@ -1444,13 +1517,13 @@ const RACKS_MOUNTS_DATABASE = [
     "mounting": "Rack (1U)",
     "rackUnits": 1,
     "msrp": 790,
-    "baseWatts": 10,
-    "powerWatts": 480,
-    "description": "1U 19-inch head-end rack chassis housing and powering up to 12 AMG160 Extend-Net EoC/UTP/2-Wire extenders with dual redundant AC power supplies.",
+    "baseWatts": 5,
+    "powerWatts": 50,
+    "description": "2U 19-inch 12-slot rackmount chassis with dual redundant 100-240VAC internal power supplies (12x 48VDC backplane outputs, 50W max total) for hot-swappable AMG160-1F-1EC Ethernet & PoE extender cards.",
     "keyFeatures": [
-      "Houses and powers up to 12x AMG160-1F-1EC / 1ET / 1EU units in 1U",
-      "Dual redundant 85-264VAC internal power supplies with fault alarm relay",
-      "Includes 12x DC power distribution leads and integrated cable management"
+      "Holds up to 12x AMG160-1F-1EC extender cards in 2U rack space (12.05\" depth, 3.44 lb chassis)",
+      "Dual redundant internal 100-240VAC power supplies delivering 12x 48VDC @ 50W max total",
+      "Passive 0 dBA cooling across -40°C to +75°C industrial temperature range"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG160C Extend-Net Rack Datasheet D37127-02.pdf",
     "image": "assets/images/products/amg-2036-rp-aa.webp"
@@ -1458,23 +1531,23 @@ const RACKS_MOUNTS_DATABASE = [
   {
     "id": "amg-210c-14-rp-aa",
     "sku": "AMG210C-14-RP-AA",
-    "depthInches": 9.2,
-    "weightLbs": 9.5,
-    "model": "AMG 210C 2U 14-Slot Mini Media Converter Rack Chassis (Dual AC)",
-    "name": "AMG 210C-14-RP-AA 2U 19\" 14-Slot Rack Chassis for AMG210M Mini Converters",
+    "depthInches": 9.57,
+    "weightLbs": 7.05,
+    "model": "AMG 210C 1U 12-Slot Commercial Media Converter Rack Chassis w/ Dual AC PSUs",
+    "name": "AMG 210C 1U 12-Slot Media Converter Chassis (Dual Redundant AC PSUs)",
     "vendor": "AMG",
     "category": "mounting",
     "type": "chassis",
-    "mounting": "Rack (2U)",
-    "rackUnits": 2,
+    "mounting": "Rack (1U)",
+    "rackUnits": 1,
     "msrp": 690,
     "baseWatts": 10,
-    "powerWatts": 120,
-    "description": "2U 19-inch 14-slot rackmount card chassis with dual redundant AC power supplies for AMG210M mini media converters.",
+    "powerWatts": 60,
+    "description": "1U 19-inch 12-slot commercial rackmount chassis (0°C to +50°C) with dual redundant 100-240VAC power supplies (12x 5VDC @ 60W max) and dual cooling fans for non-PoE AMG210M miniature media converters.",
     "keyFeatures": [
-      "Houses and powers up to 14 AMG210M non-PoE mini media converters in 2U",
-      "Dual redundant internal AC power supplies for high-availability MDF headends",
-      "Individual slot power isolation and status LEDs"
+      "High-density 12-slot media converter aggregation in 1U (9.57\" depth, 7.05 lbs)",
+      "Dual redundant hot-swappable 100-240VAC internal power supplies (60W total output)",
+      "Compatible with non-PoE AMG210M commercial media converters"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG210C Media Converter Rack Datasheet D39120-07.pdf",
     "image": "assets/images/products/amg-2015.webp"
@@ -1482,8 +1555,8 @@ const RACKS_MOUNTS_DATABASE = [
   {
     "id": "amg-mnt-iq",
     "sku": "AMGMNT-IQ",
-    "depthInches": 2.5,
-    "weightLbs": 0.35,
+    "depthInches": 3.94,
+    "weightLbs": 0.26,
     "model": "AMG Mounting Bracket Kit for Bosch / IQSight Camera Enclosures",
     "name": "AMG AMGMNT-IQ Bosch / IQSight Camera Housing Adapter Bracket",
     "vendor": "AMG",
@@ -1505,8 +1578,8 @@ const RACKS_MOUNTS_DATABASE = [
   {
     "id": "amg-2027",
     "sku": "AMG2027",
-    "depthInches": 8.5,
-    "weightLbs": 7.2,
+    "depthInches": 5.98,
+    "weightLbs": 3.31,
     "model": "AMG 2027 4U 19\" DIN-Rail Equipment Rack Chassis",
     "name": "AMG 2027 4U 19-Inch Recessed DIN-Rail Rack Mount Chassis",
     "vendor": "AMG",
@@ -1528,8 +1601,8 @@ const RACKS_MOUNTS_DATABASE = [
   {
     "id": "amg-2028",
     "sku": "AMG2028",
-    "depthInches": 8,
-    "weightLbs": 5.8,
+    "depthInches": 6.38,
+    "weightLbs": 2.65,
     "model": "AMG 2028 2U 19\" Rack Chassis for 7HP DIN-Rail Units",
     "name": "AMG 2028 2U 19-Inch Rack Mount Chassis for AMG 7HP DIN-Rail Units",
     "vendor": "AMG",
@@ -1538,12 +1611,12 @@ const RACKS_MOUNTS_DATABASE = [
     "mounting": "Rack (2U)",
     "rackUnits": 2,
     "msrp": 275,
-    "baseWatts": 0,
-    "powerWatts": 0,
-    "description": "2U 19-inch rackmount chassis designed to house AMG 7HP-wide DIN-rail Ethernet and fiber units.",
+    "baseWatts": 2,
+    "powerWatts": 30,
+    "description": "2U 19-inch DIN-rail rackmount bracket assembly holding up to four 7HP AMG DIN-rail units, complete with an integrated 100-240VAC to 15VDC (30W) power supply (0°C to +50°C).",
     "keyFeatures": [
-      "2U 19-inch rack chassis accommodating multiple 7HP DIN-rail units",
-      "Provides secure rack mounting and rear cable management"
+      "2U horizontal DIN-rail mount for up to 4x 7HP AMG DIN-rail devices (6.38\" depth, 2.65 lbs)",
+      "Integrated 100-240VAC to 15VDC @ 2A (30W) commercial power supply included"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG2028 2U Rack Datasheet D29750-00.pdf",
     "image": "assets/images/products/amg-2031.webp"
@@ -1551,8 +1624,8 @@ const RACKS_MOUNTS_DATABASE = [
   {
     "id": "amg-2034-1256-rp-ad",
     "sku": "AMG2034-1256-RP-AD",
-    "depthInches": 14.5,
-    "weightLbs": 18.5,
+    "depthInches": 13.46,
+    "weightLbs": 11.57,
     "model": "AMG 2034 4U Retractable DIN-Rail 19\" Rack Chassis w/ Dual Redundant PSU",
     "name": "AMG 2034-1256-RP-AD 4U Sliding DIN-Rail Rack Chassis (Dual 12VDC & 56VDC PSU)",
     "vendor": "AMG",
@@ -1562,12 +1635,12 @@ const RACKS_MOUNTS_DATABASE = [
     "rackUnits": 4,
     "msrp": 1290,
     "baseWatts": 15,
-    "powerWatts": 600,
-    "description": "4U retractable sliding 19-inch DIN-rail rack chassis with integrated dual redundant 12VDC and 56VDC power distribution buses.",
+    "powerWatts": 1100,
+    "description": "4U retractable sliding 19-inch DIN-rail rack chassis (13.46\" closed / 23.11\" extended) with integrated 12VDC (100W) and 56VDC (1000W) mains PSUs plus external DC redundant terminal inputs.",
     "keyFeatures": [
-      "Retractable sliding DIN-rail tray for effortless maintenance in 19-inch racks",
-      "Integrated dual redundant power supplies providing both 12VDC and 56VDC PoE buses",
-      "Supports all AMG and 3rd-party DIN-rail switches and media converters"
+      "Retractable sliding DIN-rail tray (up to 390mm DIN rail width) for effortless in-rack maintenance",
+      "Integrated 12VDC (100W) + 56VDC PoE (1000W) 90-264VAC power supplies with redundant DC backup inputs",
+      "Supports all AMG and 3rd-party DIN-rail PoE switches and media converters (-40°C to +70°C)"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG2034 4U Rack Datasheet D37121-03.pdf",
     "image": "assets/images/products/amg-2015-dr.webp"

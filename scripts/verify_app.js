@@ -647,6 +647,124 @@ vm.runInContext(`
   const revSnap2 = RevisionEngine.captureCurrentSnapshot('Rev 2', 'After +$300 Price Edit', '', 'nperkins@orionsecuritysolutions.com');
   const revDiff = RevisionEngine.diffRevisions(revSnap1, revSnap2);
   assert(revDiff.modified.length >= 1 && Math.round(revDiff.stats.baseTotalMSRP + revDiff.stats.netMSRPDelta) === Math.round(revDiff.stats.compTotalMSRP), 'RevisionEngine.diffRevisions must track pure unit-price edits and satisfy baseTotalMSRP + netMSRPDelta === compTotalMSRP');
+
+  // 5E-9. Universal Catalog Data Integrity & Datasheet Invariant Suite (All 1,690+ Parts)
+  const allDatasets = [
+    ['UNIFI_SWITCHES', UNIFI_SWITCHES],
+    ['RUCKUS_SWITCHES', RUCKUS_SWITCHES],
+    ['MERAKI_SWITCHES', MERAKI_SWITCHES],
+    ['CISCO_SWITCHES', CISCO_SWITCHES],
+    ['JUNIPER_SWITCHES', JUNIPER_SWITCHES],
+    ['AMG_SWITCHES', AMG_SWITCHES],
+    ['ALLIED_SWITCHES', ALLIED_SWITCHES],
+    ['FIREWALL_DATABASE', FIREWALL_DATABASE],
+    ['WIRELESS_DATABASE', WIRELESS_DATABASE],
+    ['OPTICS_LIST', OPTICS_LIST],
+    ['UPS_PDU_DATABASE', UPS_PDU_DATABASE],
+    ['RACKS_MOUNTS_DATABASE', RACKS_MOUNTS_DATABASE],
+    ['MEDIA_POE_DATABASE', MEDIA_POE_DATABASE],
+    ['CAMERAS_DATABASE', CAMERAS_DATABASE],
+    ['ACCESS_CONTROL_DATABASE', ACCESS_CONTROL_DATABASE],
+    ['SERVERS_DATABASE', SERVERS_DATABASE],
+    ['WORKSTATIONS_DATABASE', WORKSTATIONS_DATABASE],
+    ['SOFTWARE_VMS', SOFTWARE_DATABASE.vms || []],
+    ['SOFTWARE_OS', SOFTWARE_DATABASE.os || []],
+    ['CABLING', Object.values(CABLING_CATALOG).flat()]
+  ];
+
+  const seenCatalogIds = new Map();
+  allDatasets.forEach(([dsName, list]) => {
+    list.forEach(it => {
+      if (it.id) {
+        assert(!seenCatalogIds.has(it.id), 'Duplicate catalog ID "' + it.id + '" in ' + dsName + ' and ' + seenCatalogIds.get(it.id));
+        seenCatalogIds.set(it.id, dsName);
+      }
+      assert(it.msrp !== undefined && it.msrp !== null && Number.isFinite(Number(it.msrp)) && Number(it.msrp) >= 0, 'Invalid MSRP on ' + (it.id || it.sku) + ' in ' + dsName);
+    });
+  });
+
+  // Switches: portsBreakdown sum, PoE bounds & 100% reference integrity
+  CatalogRegistry.networking.switches.forEach(sw => {
+    const pb = sw.portsBreakdown;
+    assert(pb && typeof pb === 'object', 'Switch ' + sw.id + ' missing portsBreakdown');
+    const pbTotal = Object.entries(pb).reduce((s, [k, v]) => (/mgmt|console/i.test(k) ? s : s + (Number(v) || 0)), 0);
+    const pbCopper = Object.entries(pb).reduce((s, [k, v]) => ((/^rj45|copper|mgig/i.test(k) && !/mgmt|console/i.test(k)) ? s + (Number(v) || 0) : s), 0);
+    assert(sw.ports === pbCopper || sw.ports === pbTotal, 'Switch ' + sw.id + ' ports=' + sw.ports + ' mismatches portsBreakdown (' + pbCopper + '/' + pbTotal + ')');
+    [...(sw.supportedPrimaryPsus || []), ...(sw.supportedSecondaryPsus || []), ...(sw.defaultPsuSku ? [sw.defaultPsuSku] : [])].forEach(pSku => {
+      assert(Boolean(POWER_SUPPLY_CATALOG[pSku] || CatalogRegistry.get(pSku)), 'Switch ' + sw.id + ' references missing PSU SKU ' + pSku);
+    });
+    if (sw.modularUplink && Array.isArray(sw.modularUplink.supportedModules)) {
+      sw.modularUplink.supportedModules.forEach(mSku => {
+        assert(Boolean(MODULAR_UPLINK_CATALOG[mSku] || CatalogRegistry.get(mSku)), 'Switch ' + sw.id + ' references missing modular uplink ' + mSku);
+      });
+    }
+    if (sw.stackCableSku) {
+      assert(Boolean(POWER_SUPPLY_CATALOG[sw.stackCableSku] || CatalogRegistry.get(sw.stackCableSku)), 'Switch ' + sw.id + ' references missing stackCableSku ' + sw.stackCableSku);
+    }
+    (sw.compatibleAccessories || []).forEach(acc => {
+      assert(Boolean(POWER_SUPPLY_CATALOG[acc] || MOUNTING_CATALOG[acc] || MODULAR_UPLINK_CATALOG[acc] || CatalogRegistry.get(acc)), 'Switch ' + sw.id + ' references missing accessory ' + acc);
+    });
+  });
+
+  // Optics Matrix: 100% of matrix cells must resolve in CatalogRegistry
+  Object.entries(OPTICS_CATALOG).forEach(([vName, speeds]) => {
+    Object.entries(speeds || {}).forEach(([spd, mediums]) => {
+      Object.entries(mediums || {}).forEach(([med, cell]) => {
+        if (cell && cell.sku) {
+          assert(Boolean(CatalogRegistry.get(cell.sku)), 'OPTICS_CATALOG.' + vName + '.' + spd + '.' + med + ' SKU "' + cell.sku + '" missing from OPTICS_LIST');
+        }
+      });
+    });
+  });
+
+  // Cameras & Generic Upgrade SKUs
+  GENERIC_CAMERA_TYPES.forEach(g => {
+    (g.recommendedUpgradeSkus || []).forEach(uSku => {
+      assert(Boolean(CAMERAS_DATABASE.find(c => c.sku === uSku || c.id === uSku)), 'Generic camera ' + g.id + ' recommendedUpgradeSku "' + uSku + '" missing from CAMERAS_DATABASE');
+    });
+  });
+  CatalogRegistry.physical_security.cameras.forEach(cam => {
+    const nomW = Number(cam.powerConsumptionWatts || 0);
+    const maxW = Number(cam.maxPowerWatts || nomW);
+    assert(nomW <= maxW, 'Camera ' + cam.id + ' powerConsumptionWatts > maxPowerWatts');
+    if (cam.poeStandard === '802.3af') assert(maxW <= 15.4, 'Camera ' + cam.id + ' 802.3af exceeds 15.4W');
+    if (cam.poeStandard === '802.3at') assert(maxW <= 30.0, 'Camera ' + cam.id + ' 802.3at exceeds 30.0W');
+  });
+
+  // Servers, UPS & PDUs physics invariants
+  CatalogRegistry.compute_storage.servers.forEach(srv => {
+    if (Number(srv.rawStorageTb) > 0) {
+      assert(Number(srv.usableStorageTb || 0) <= Number(srv.rawStorageTb), 'Server ' + srv.id + ' usableStorageTb exceeds rawStorageTb');
+    }
+  });
+  CatalogRegistry.infrastructure.ups.forEach(u => {
+    if (u.isEbp || u.type === 'ebp') return;
+    if (Number(u.va) > 0) assert(Number(u.powerWatts || 0) <= Number(u.va), 'UPS ' + u.id + ' powerWatts (' + u.powerWatts + ') exceeds VA (' + u.va + ')');
+    if (Array.isArray(u.receptacleBreakdown) && u.outletsCount) {
+      const sumR = u.receptacleBreakdown.reduce((s, r) => s + (Number(r.count) || 0), 0);
+      assert(sumR === Number(u.outletsCount), 'UPS ' + u.id + ' outletsCount (' + u.outletsCount + ') != receptacleBreakdown (' + sumR + ')');
+    }
+    if (u.ebpModel && u.ebpModel !== 'None') {
+      assert(Boolean(CatalogRegistry.get(u.ebpModel)), 'UPS ' + u.id + ' ebpModel "' + u.ebpModel + '" missing from CatalogRegistry');
+    }
+  });
+  CatalogRegistry.infrastructure.pdus.forEach(p => {
+    if (Array.isArray(p.receptacleBreakdown) && p.outletsCount) {
+      const sumR = p.receptacleBreakdown.reduce((s, r) => s + (Number(r.count) || 0), 0);
+      assert(sumR === Number(p.outletsCount), 'PDU ' + p.id + ' outletsCount (' + p.outletsCount + ') != receptacleBreakdown (' + sumR + ')');
+    }
+  });
+
+  // Inline vs CATALOG_ASSETS synchronization
+  for (const [cid, cItem] of CatalogRegistry._byId.entries()) {
+    const idAsset = CATALOG_ASSETS[cid];
+    if (cItem.datasheetPath && idAsset && idAsset.datasheetPath) {
+      assert(cItem.datasheetPath === idAsset.datasheetPath, 'Inline datasheetPath on ' + cid + ' mismatches CATALOG_ASSETS');
+    }
+    if (cItem.image && idAsset && idAsset.image) {
+      assert(cItem.image === idAsset.image, 'Inline image on ' + cid + ' mismatches CATALOG_ASSETS');
+    }
+  }
 `, ctx);
 
 // 5F. Live Changelog Parser, Unread Version Badge Dot & What's New Modal Verification

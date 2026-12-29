@@ -14,12 +14,12 @@ const RUCKUS_SWITCHES = [
     "ports": 12,
     "portCategory": "compact",
     "portSpeed": "mGig",
-    "portFormFactorSummary": "8x 2.5G PoE+ + 2x 2.5G 90W PoH RJ-45 + 2x 10G SFP+ uplinks",
+    "portFormFactorSummary": "8x 2.5G RJ-45 + 2x 10G mGig RJ-45 (4x 90W PoH / 802.3bt + 6x PoE+) + 2x 10G SFP+",
     "uplinksSummary": "2x 10G / 1G SFP+ optical slots",
     "poeAfPorts": 10,
     "poeAtPorts": 10,
-    "poeBt60Ports": 2,
-    "poeBt90Ports": 2,
+    "poeBt60Ports": 4,
+    "poeBt90Ports": 4,
     "poeBudget": 240,
     "poeStandardsSupported": [
       "802.3af",
@@ -60,8 +60,8 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseSku": "CLD-SW-1YR",
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "10G",
-    "switchingCapacity": "50 Gbps",
-    "throughputMpps": 37.0,
+    "switchingCapacity": "120 Gbps",
+    "throughputMpps": 89.3,
     "packetBufferMb": 2,
     "stackCableSku": "10G-SFPP-TWX-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 7150 Switch Data Sheet.pdf",
@@ -73,7 +73,8 @@ const RUCKUS_SWITCHES = [
       "Zero acoustic noise (0 dB) for noise-sensitive workspace deployments"
     ],
     "portsBreakdown": {
-      "rj45_5g": 10,
+      "rj45_2_5g": 8,
+      "rj45_10g": 2,
       "sfp_plus_10g": 2
     }
   },
@@ -132,7 +133,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "10G",
     "switchingCapacity": "68 Gbps",
-    "throughputMpps": 51.0,
+    "throughputMpps": 51,
     "packetBufferMb": 2,
     "stackCableSku": "10G-SFPP-TWX-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 7150 Switch Data Sheet.pdf",
@@ -171,7 +172,7 @@ const RUCKUS_SWITCHES = [
     "weightLbs": 8.38,
     "depthInches": 14.5,
     "shallowDepth": false,
-    "fanless": false,
+    "fanless": true,
     "acousticNoiseDb": 41,
     "operatingTempMinC": 0,
     "operatingTempMaxC": 45,
@@ -200,7 +201,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "10G",
     "switchingCapacity": "128 Gbps",
-    "throughputMpps": 96.0,
+    "throughputMpps": 96,
     "packetBufferMb": 2,
     "stackCableSku": "10G-SFPP-TWX-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 7150 Switch Data Sheet.pdf",
@@ -271,7 +272,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "10G",
     "switchingCapacity": "128 Gbps",
-    "throughputMpps": 96.0,
+    "throughputMpps": 96,
     "packetBufferMb": 2,
     "stackCableSku": "10G-SFPP-TWX-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 7150 Switch Data Sheet.pdf",
@@ -339,7 +340,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "10G",
     "switchingCapacity": "176 Gbps",
-    "throughputMpps": 132.0,
+    "throughputMpps": 132,
     "packetBufferMb": 2,
     "stackCableSku": "10G-SFPP-TWX-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 7150 Switch Data Sheet.pdf",
@@ -410,7 +411,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "10G",
     "switchingCapacity": "176 Gbps",
-    "throughputMpps": 132.0,
+    "throughputMpps": 132,
     "packetBufferMb": 2,
     "stackCableSku": "10G-SFPP-TWX-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 7150 Switch Data Sheet.pdf",
@@ -481,7 +482,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "10G",
     "switchingCapacity": "176 Gbps",
-    "throughputMpps": 132.0,
+    "throughputMpps": 132,
     "packetBufferMb": 2,
     "stackCableSku": "10G-SFPP-TWX-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 7150 Switch Data Sheet.pdf",
@@ -506,23 +507,23 @@ const RUCKUS_SWITCHES = [
     "ports": 56,
     "portCategory": "48",
     "portSpeed": "mGig",
-    "portFormFactorSummary": "16x 2.5G PoH 90W + 32x 1G PoE+ + 8x 10G SFP+ uplinks",
+    "portFormFactorSummary": "16x 2.5G mGig RJ-45 (90W PoH / 802.3bt) + 32x 1G PoE+ RJ-45 + 8x 10G SFP+",
     "uplinksSummary": "8x 10G SFP+ or 2x 40G QSFP+ stacking/uplink ports",
     "poeAfPorts": 48,
     "poeAtPorts": 48,
     "poeBt60Ports": 16,
     "poeBt90Ports": 16,
-    "poeBudget": 1480,
+    "poeBudget": 740,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "PoH 90W"
     ],
-    "baseWatts": 95,
-    "maxPowerWatts": 1650,
+    "baseWatts": 89,
+    "maxPowerWatts": 932,
     "rackUnits": 1,
-    "weightLbs": 14.8,
-    "depthInches": 15.7,
+    "weightLbs": 14.57,
+    "depthInches": 13.07,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 48,
@@ -553,7 +554,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "10G",
     "switchingCapacity": "304 Gbps",
-    "throughputMpps": 226.0,
+    "throughputMpps": 226,
     "packetBufferMb": 4,
     "stackCableSku": "10G-SFPP-TWX-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 7150 Switch Data Sheet.pdf",
@@ -565,10 +566,11 @@ const RUCKUS_SWITCHES = [
       "High-density Wi-Fi 6/7 and surveillance aggregation engine"
     ],
     "portsBreakdown": {
-      "rj45_5g": 16,
+      "rj45_2_5g": 16,
       "rj45_1g": 32,
       "sfp_plus_10g": 8
-    }
+    },
+    "maxPoeBudget": 1480
   },
   {
     "id": "ruckus-icx7450-24",
@@ -576,7 +578,7 @@ const RUCKUS_SWITCHES = [
     "model": "Ruckus ICX 7450-24 Modular Access",
     "sku": "ICX7450-24",
     "role": "Access",
-    "ports": 24,
+    "ports": 28,
     "portCategory": "24",
     "portSpeed": "1G",
     "portFormFactorSummary": "24x 10/100/1000BASE-T RJ-45 + 3x modular uplink/stacking slots",
@@ -622,7 +624,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "40G",
     "switchingCapacity": "216 Gbps",
-    "throughputMpps": 160.0,
+    "throughputMpps": 160,
     "packetBufferMb": 4,
     "stackCableSku": "40G-QSFP-C-0101",
     "modularUplink": {
@@ -655,7 +657,8 @@ const RUCKUS_SWITCHES = [
       "hasOptions": true
     },
     "portsBreakdown": {
-      "rj45_1g": 24
+      "rj45_1g": 24,
+      "sfp_plus_10g": 4
     }
   },
   {
@@ -664,7 +667,7 @@ const RUCKUS_SWITCHES = [
     "model": "Ruckus ICX 7450-24P Modular PoE+ / PoH",
     "sku": "ICX7450-24P",
     "role": "Access",
-    "ports": 24,
+    "ports": 28,
     "portCategory": "24",
     "portSpeed": "1G",
     "portFormFactorSummary": "24x 10/100/1000BASE-T (8x PoH 90W + 16x PoE+) + 3x modular slots",
@@ -673,14 +676,14 @@ const RUCKUS_SWITCHES = [
     "poeAtPorts": 24,
     "poeBt60Ports": 8,
     "poeBt90Ports": 8,
-    "poeBudget": 1500,
+    "poeBudget": 748,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "PoH 90W"
     ],
     "baseWatts": 65,
-    "maxPowerWatts": 1680,
+    "maxPowerWatts": 900,
     "rackUnits": 1,
     "weightLbs": 10.14,
     "depthInches": 15.4,
@@ -714,7 +717,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "40G",
     "switchingCapacity": "216 Gbps",
-    "throughputMpps": 160.0,
+    "throughputMpps": 160,
     "packetBufferMb": 4,
     "stackCableSku": "40G-QSFP-C-0101",
     "modularUplink": {
@@ -747,8 +750,10 @@ const RUCKUS_SWITCHES = [
       "hasOptions": true
     },
     "portsBreakdown": {
-      "rj45_1g": 24
-    }
+      "rj45_1g": 24,
+      "sfp_plus_10g": 4
+    },
+    "maxPoeBudget": 1496
   },
   {
     "id": "ruckus-icx7450-48",
@@ -756,7 +761,7 @@ const RUCKUS_SWITCHES = [
     "model": "Ruckus ICX 7450-48 Modular Access",
     "sku": "ICX7450-48",
     "role": "Access",
-    "ports": 48,
+    "ports": 52,
     "portCategory": "48",
     "portSpeed": "1G",
     "portFormFactorSummary": "48x 10/100/1000BASE-T RJ-45 + 3x modular uplink/stacking slots",
@@ -802,7 +807,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "40G",
     "switchingCapacity": "264 Gbps",
-    "throughputMpps": 196.0,
+    "throughputMpps": 196,
     "packetBufferMb": 4,
     "stackCableSku": "40G-QSFP-C-0101",
     "modularUplink": {
@@ -835,7 +840,8 @@ const RUCKUS_SWITCHES = [
       "hasOptions": true
     },
     "portsBreakdown": {
-      "rj45_1g": 48
+      "rj45_1g": 48,
+      "sfp_plus_10g": 4
     }
   },
   {
@@ -844,7 +850,7 @@ const RUCKUS_SWITCHES = [
     "model": "Ruckus ICX 7450-48P Modular PoE+ / PoH",
     "sku": "ICX7450-48P",
     "role": "Access",
-    "ports": 48,
+    "ports": 52,
     "portCategory": "48",
     "portSpeed": "1G",
     "portFormFactorSummary": "48x 10/100/1000BASE-T (8x PoH 90W + 40x PoE+) + 3x modular slots",
@@ -853,14 +859,14 @@ const RUCKUS_SWITCHES = [
     "poeAtPorts": 48,
     "poeBt60Ports": 8,
     "poeBt90Ports": 8,
-    "poeBudget": 1500,
+    "poeBudget": 748,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "PoH 90W"
     ],
     "baseWatts": 85,
-    "maxPowerWatts": 1720,
+    "maxPowerWatts": 920,
     "rackUnits": 1,
     "weightLbs": 11.24,
     "depthInches": 15.4,
@@ -894,7 +900,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "40G",
     "switchingCapacity": "264 Gbps",
-    "throughputMpps": 196.0,
+    "throughputMpps": 196,
     "packetBufferMb": 4,
     "stackCableSku": "40G-QSFP-C-0101",
     "modularUplink": {
@@ -927,8 +933,10 @@ const RUCKUS_SWITCHES = [
       "hasOptions": true
     },
     "portsBreakdown": {
-      "rj45_1g": 48
-    }
+      "rj45_1g": 48,
+      "sfp_plus_10g": 4
+    },
+    "maxPoeBudget": 1496
   },
   {
     "id": "ruckus-icx7450-48f",
@@ -936,7 +944,7 @@ const RUCKUS_SWITCHES = [
     "model": "Ruckus ICX 7450-48F Fiber Aggregation",
     "sku": "ICX7450-48F",
     "role": "Aggregation",
-    "ports": 48,
+    "ports": 52,
     "portCategory": "48",
     "portSpeed": "1G",
     "portFormFactorSummary": "48x 100/1000BASE-X SFP fiber + 3x modular slots",
@@ -982,7 +990,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "40G",
     "switchingCapacity": "264 Gbps",
-    "throughputMpps": 196.0,
+    "throughputMpps": 196,
     "packetBufferMb": 4,
     "stackCableSku": "40G-QSFP-C-0101",
     "modularUplink": {
@@ -1015,7 +1023,8 @@ const RUCKUS_SWITCHES = [
       "hasOptions": true
     },
     "portsBreakdown": {
-      "sfp_1g": 48
+      "sfp_1g": 48,
+      "sfp_plus_10g": 4
     }
   },
   {
@@ -1024,11 +1033,11 @@ const RUCKUS_SWITCHES = [
     "model": "Ruckus ICX 7550-24 Enterprise Access",
     "sku": "ICX7550-24",
     "role": "Access",
-    "ports": 26,
+    "ports": 30,
     "portCategory": "24",
     "portSpeed": "1G",
-    "portFormFactorSummary": "24x 10/100/1000BASE-T RJ-45 + 2x 40G/100G QSFP28 + modular slot",
-    "uplinksSummary": "2x 40/100G QSFP28 stacking/uplinks + 1x modular uplink slot",
+    "portFormFactorSummary": "24x 10/100/1000BASE-T RJ-45 + 2x 40G QSFP+ + modular uplink slot",
+    "uplinksSummary": "2x 40G QSFP+ fixed + Modular Slot (4x 10G SFP+ / 2x 40G QSFP+)",
     "poeAfPorts": 0,
     "poeAtPorts": 0,
     "poeBt60Ports": 0,
@@ -1038,8 +1047,8 @@ const RUCKUS_SWITCHES = [
     "baseWatts": 55,
     "maxPowerWatts": 85,
     "rackUnits": 1,
-    "weightLbs": 13.5,
-    "depthInches": 16.0,
+    "weightLbs": 13.47,
+    "depthInches": 16,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 43,
@@ -1068,9 +1077,9 @@ const RUCKUS_SWITCHES = [
     "mgmtLabel": "FastIron CLI, SmartZone, or RUCKUS One",
     "mgmtLicenseSku": "CLD-SW-1YR",
     "mgmtLicenseMsrp": 95,
-    "maxBackboneSpeed": "100G",
-    "switchingCapacity": "448 Gbps",
-    "throughputMpps": 333.0,
+    "maxBackboneSpeed": "40G",
+    "switchingCapacity": "368 Gbps",
+    "throughputMpps": 274,
     "packetBufferMb": 12,
     "stackCableSku": "100G-QSFP28-TWX-0101",
     "modularUplink": {
@@ -1078,10 +1087,7 @@ const RUCKUS_SWITCHES = [
       "defaultModuleSku": "ICX-4X10GF",
       "supportedModules": [
         "ICX-4X10GF",
-        "ICX-2X100Q",
-        "ICX7550-4X25GF",
-        "ICX7650-2X40GQ",
-        "ICX7650-1X100GQ"
+        "ICX7650-2X40GQ"
       ]
     },
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 7550 Switch Data Sheet.pdf",
@@ -1104,7 +1110,8 @@ const RUCKUS_SWITCHES = [
     },
     "portsBreakdown": {
       "rj45_1g": 24,
-      "qsfp28_100g": 2
+      "qsfp_plus_40g": 2,
+      "sfp_plus_10g": 4
     }
   },
   {
@@ -1113,25 +1120,25 @@ const RUCKUS_SWITCHES = [
     "model": "Ruckus ICX 7550-24P PoE+ Enterprise Access",
     "sku": "ICX7550-24P",
     "role": "Access",
-    "ports": 26,
+    "ports": 30,
     "portCategory": "24",
     "portSpeed": "1G",
-    "portFormFactorSummary": "24x 10/100/1000BASE-T PoE+ + 2x 40G/100G QSFP28 + modular slot",
-    "uplinksSummary": "2x 40/100G QSFP28 stacking/uplinks + 1x modular uplink slot",
+    "portFormFactorSummary": "24x 10/100/1000BASE-T PoE+ (30W) + 2x 40G QSFP+ + modular uplink slot",
+    "uplinksSummary": "2x 40G QSFP+ fixed + Modular Slot (4x 10G SFP+ / 2x 40G QSFP+)",
     "poeAfPorts": 24,
     "poeAtPorts": 24,
     "poeBt60Ports": 0,
     "poeBt90Ports": 0,
-    "poeBudget": 2000,
+    "poeBudget": 720,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 75,
-    "maxPowerWatts": 2150,
+    "baseWatts": 69,
+    "maxPowerWatts": 1124,
     "rackUnits": 1,
-    "weightLbs": 14.1,
-    "depthInches": 16.0,
+    "weightLbs": 14.86,
+    "depthInches": 16,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 45,
@@ -1160,9 +1167,9 @@ const RUCKUS_SWITCHES = [
     "mgmtLabel": "FastIron CLI, SmartZone, or RUCKUS One",
     "mgmtLicenseSku": "CLD-SW-1YR",
     "mgmtLicenseMsrp": 95,
-    "maxBackboneSpeed": "100G",
-    "switchingCapacity": "448 Gbps",
-    "throughputMpps": 333.0,
+    "maxBackboneSpeed": "40G",
+    "switchingCapacity": "368 Gbps",
+    "throughputMpps": 274,
     "packetBufferMb": 12,
     "stackCableSku": "100G-QSFP28-TWX-0101",
     "modularUplink": {
@@ -1170,10 +1177,7 @@ const RUCKUS_SWITCHES = [
       "defaultModuleSku": "ICX-4X10GF",
       "supportedModules": [
         "ICX-4X10GF",
-        "ICX-2X100Q",
-        "ICX7550-4X25GF",
-        "ICX7650-2X40GQ",
-        "ICX7650-1X100GQ"
+        "ICX7650-2X40GQ"
       ]
     },
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 7550 Switch Data Sheet.pdf",
@@ -1196,8 +1200,10 @@ const RUCKUS_SWITCHES = [
     },
     "portsBreakdown": {
       "rj45_1g": 24,
-      "qsfp28_100g": 2
-    }
+      "qsfp_plus_40g": 2,
+      "sfp_plus_10g": 4
+    },
+    "maxPoeBudget": 720
   },
   {
     "id": "ruckus-icx7550-24zp",
@@ -1205,26 +1211,26 @@ const RUCKUS_SWITCHES = [
     "model": "Ruckus ICX 7550-24ZP Multi-Gigabit 90W 802.3bt",
     "sku": "ICX7550-24ZP",
     "role": "Access",
-    "ports": 26,
+    "ports": 30,
     "portCategory": "24",
     "portSpeed": "mGig",
-    "portFormFactorSummary": "16x 100M/1G/2.5G + 8x 100M/1G/2.5G/5G/10G 90W bt + 2x 100G QSFP28",
-    "uplinksSummary": "2x 40/100G QSFP28 stacking/uplinks + 1x modular uplink slot",
+    "portFormFactorSummary": "12x 2.5G + 12x 10G mGig RJ-45 (All 24x 90W 802.3bt) + 2x 100G QSFP28 + modular slot",
+    "uplinksSummary": "2x 40/100G QSFP28 fixed + Modular Slot (4x 10G / 4x 25G / 2x 40G / 1x 100G)",
     "poeAfPorts": 24,
     "poeAtPorts": 24,
     "poeBt60Ports": 24,
     "poeBt90Ports": 24,
-    "poeBudget": 2000,
+    "poeBudget": 1000,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "802.3bt-Type4"
     ],
-    "baseWatts": 90,
-    "maxPowerWatts": 2240,
+    "baseWatts": 99,
+    "maxPowerWatts": 1152,
     "rackUnits": 1,
-    "weightLbs": 14.8,
-    "depthInches": 16.0,
+    "weightLbs": 15.39,
+    "depthInches": 16,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 48,
@@ -1254,8 +1260,8 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseSku": "CLD-SW-1YR",
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "100G",
-    "switchingCapacity": "560 Gbps",
-    "throughputMpps": 416.0,
+    "switchingCapacity": "900 Gbps",
+    "throughputMpps": 669,
     "packetBufferMb": 12,
     "stackCableSku": "100G-QSFP28-TWX-0101",
     "modularUplink": {
@@ -1288,10 +1294,12 @@ const RUCKUS_SWITCHES = [
       "hasOptions": true
     },
     "portsBreakdown": {
-      "rj45_5g": 16,
-      "rj45_10g": 8,
-      "qsfp28_100g": 2
-    }
+      "rj45_2_5g": 12,
+      "rj45_10g": 12,
+      "qsfp28_100g": 2,
+      "sfp_plus_10g": 4
+    },
+    "maxPoeBudget": 1908
   },
   {
     "id": "ruckus-icx7550-24f",
@@ -1299,10 +1307,10 @@ const RUCKUS_SWITCHES = [
     "model": "Ruckus ICX 7550-24F 1G/10G Fiber Aggregation",
     "sku": "ICX7550-24F",
     "role": "Aggregation",
-    "ports": 26,
+    "ports": 30,
     "portCategory": "24",
     "portSpeed": "10G",
-    "portFormFactorSummary": "24x 1G/10G SFP+ optical cages + 2x 40G/100G QSFP28 + modular slot",
+    "portFormFactorSummary": "24x 1G/10G SFP+ fiber ports + 2x 100G QSFP28 + modular uplink slot",
     "uplinksSummary": "2x 40/100G QSFP28 stacking/uplinks + 1x modular uplink slot",
     "poeAfPorts": 0,
     "poeAtPorts": 0,
@@ -1310,11 +1318,11 @@ const RUCKUS_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 80,
-    "maxPowerWatts": 140,
+    "baseWatts": 67,
+    "maxPowerWatts": 143,
     "rackUnits": 1,
-    "weightLbs": 14.1,
-    "depthInches": 16.0,
+    "weightLbs": 13.32,
+    "depthInches": 16,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 45,
@@ -1344,8 +1352,8 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseSku": "CLD-SW-1YR",
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "100G",
-    "switchingCapacity": "880 Gbps",
-    "throughputMpps": 654.0,
+    "switchingCapacity": "1080 Gbps",
+    "throughputMpps": 803,
     "packetBufferMb": 12,
     "stackCableSku": "100G-QSFP28-TWX-0101",
     "modularUplink": {
@@ -1378,7 +1386,7 @@ const RUCKUS_SWITCHES = [
       "hasOptions": true
     },
     "portsBreakdown": {
-      "sfp_plus_10g": 24,
+      "sfp_plus_10g": 28,
       "qsfp28_100g": 2
     }
   },
@@ -1388,11 +1396,11 @@ const RUCKUS_SWITCHES = [
     "model": "Ruckus ICX 7550-48 Enterprise Access",
     "sku": "ICX7550-48",
     "role": "Access",
-    "ports": 50,
+    "ports": 54,
     "portCategory": "48",
     "portSpeed": "1G",
-    "portFormFactorSummary": "48x 10/100/1000BASE-T RJ-45 + 2x 40G/100G QSFP28 + modular slot",
-    "uplinksSummary": "2x 40/100G QSFP28 stacking/uplinks + 1x modular uplink slot",
+    "portFormFactorSummary": "48x 10/100/1000BASE-T RJ-45 + 2x 40G QSFP+ + modular uplink slot",
+    "uplinksSummary": "2x 40G QSFP+ fixed + Modular Slot (4x 10G SFP+ / 2x 40G QSFP+)",
     "poeAfPorts": 0,
     "poeAtPorts": 0,
     "poeBt60Ports": 0,
@@ -1402,8 +1410,8 @@ const RUCKUS_SWITCHES = [
     "baseWatts": 68,
     "maxPowerWatts": 110,
     "rackUnits": 1,
-    "weightLbs": 14.5,
-    "depthInches": 16.0,
+    "weightLbs": 13.89,
+    "depthInches": 16,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -1432,9 +1440,9 @@ const RUCKUS_SWITCHES = [
     "mgmtLabel": "FastIron CLI, SmartZone, or RUCKUS One",
     "mgmtLicenseSku": "CLD-SW-1YR",
     "mgmtLicenseMsrp": 95,
-    "maxBackboneSpeed": "100G",
-    "switchingCapacity": "496 Gbps",
-    "throughputMpps": 369.0,
+    "maxBackboneSpeed": "40G",
+    "switchingCapacity": "416 Gbps",
+    "throughputMpps": 309,
     "packetBufferMb": 12,
     "stackCableSku": "100G-QSFP28-TWX-0101",
     "modularUplink": {
@@ -1442,10 +1450,7 @@ const RUCKUS_SWITCHES = [
       "defaultModuleSku": "ICX-4X10GF",
       "supportedModules": [
         "ICX-4X10GF",
-        "ICX-2X100Q",
-        "ICX7550-4X25GF",
-        "ICX7650-2X40GQ",
-        "ICX7650-1X100GQ"
+        "ICX7650-2X40GQ"
       ]
     },
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 7550 Switch Data Sheet.pdf",
@@ -1468,7 +1473,8 @@ const RUCKUS_SWITCHES = [
     },
     "portsBreakdown": {
       "rj45_1g": 48,
-      "qsfp28_100g": 2
+      "qsfp_plus_40g": 2,
+      "sfp_plus_10g": 4
     }
   },
   {
@@ -1477,25 +1483,25 @@ const RUCKUS_SWITCHES = [
     "model": "Ruckus ICX 7550-48P PoE+ Enterprise Access",
     "sku": "ICX7550-48P",
     "role": "Access",
-    "ports": 50,
+    "ports": 54,
     "portCategory": "48",
     "portSpeed": "1G",
-    "portFormFactorSummary": "48x 10/100/1000BASE-T PoE+ + 2x 40G/100G QSFP28 + modular slot",
-    "uplinksSummary": "2x 40/100G QSFP28 stacking/uplinks + 1x modular uplink slot",
+    "portFormFactorSummary": "48x 10/100/1000BASE-T PoE+ (30W) + 2x 40G QSFP+ + modular uplink slot",
+    "uplinksSummary": "2x 40G QSFP+ fixed + Modular Slot (4x 10G SFP+ / 2x 40G QSFP+)",
     "poeAfPorts": 48,
     "poeAtPorts": 48,
     "poeBt60Ports": 0,
     "poeBt90Ports": 0,
-    "poeBudget": 2000,
+    "poeBudget": 1000,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 90,
-    "maxPowerWatts": 2240,
+    "baseWatts": 83,
+    "maxPowerWatts": 1132,
     "rackUnits": 1,
-    "weightLbs": 15.2,
-    "depthInches": 16.0,
+    "weightLbs": 15.65,
+    "depthInches": 16,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 46,
@@ -1524,9 +1530,9 @@ const RUCKUS_SWITCHES = [
     "mgmtLabel": "FastIron CLI, SmartZone, or RUCKUS One",
     "mgmtLicenseSku": "CLD-SW-1YR",
     "mgmtLicenseMsrp": 95,
-    "maxBackboneSpeed": "100G",
-    "switchingCapacity": "496 Gbps",
-    "throughputMpps": 369.0,
+    "maxBackboneSpeed": "40G",
+    "switchingCapacity": "416 Gbps",
+    "throughputMpps": 309,
     "packetBufferMb": 12,
     "stackCableSku": "100G-QSFP28-TWX-0101",
     "modularUplink": {
@@ -1534,10 +1540,7 @@ const RUCKUS_SWITCHES = [
       "defaultModuleSku": "ICX-4X10GF",
       "supportedModules": [
         "ICX-4X10GF",
-        "ICX-2X100Q",
-        "ICX7550-4X25GF",
-        "ICX7650-2X40GQ",
-        "ICX7650-1X100GQ"
+        "ICX7650-2X40GQ"
       ]
     },
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 7550 Switch Data Sheet.pdf",
@@ -1560,8 +1563,10 @@ const RUCKUS_SWITCHES = [
     },
     "portsBreakdown": {
       "rj45_1g": 48,
-      "qsfp28_100g": 2
-    }
+      "qsfp_plus_40g": 2,
+      "sfp_plus_10g": 4
+    },
+    "maxPoeBudget": 1440
   },
   {
     "id": "ruckus-icx7550-48zp",
@@ -1569,26 +1574,26 @@ const RUCKUS_SWITCHES = [
     "model": "Ruckus ICX 7550-48ZP Multi-Gigabit 90W 802.3bt",
     "sku": "ICX7550-48ZP",
     "role": "Access",
-    "ports": 50,
+    "ports": 54,
     "portCategory": "48",
     "portSpeed": "mGig",
-    "portFormFactorSummary": "36x 100M/1G/2.5G + 12x 100M/1G/2.5G/5G/10G 90W bt + 2x 100G QSFP28",
-    "uplinksSummary": "2x 40/100G QSFP28 stacking/uplinks + 1x modular uplink slot",
+    "portFormFactorSummary": "36x 2.5G + 12x 10G mGig RJ-45 (All 48x 90W 802.3bt) + 2x 100G QSFP28 + modular slot",
+    "uplinksSummary": "2x 40/100G QSFP28 fixed + Modular Slot (4x 10G / 4x 25G / 2x 40G / 1x 100G)",
     "poeAfPorts": 48,
     "poeAtPorts": 48,
     "poeBt60Ports": 48,
     "poeBt90Ports": 48,
-    "poeBudget": 2000,
+    "poeBudget": 1000,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "802.3bt-Type4"
     ],
-    "baseWatts": 125,
-    "maxPowerWatts": 2320,
+    "baseWatts": 140,
+    "maxPowerWatts": 1184,
     "rackUnits": 1,
-    "weightLbs": 16.1,
-    "depthInches": 16.0,
+    "weightLbs": 16.23,
+    "depthInches": 16,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 49,
@@ -1618,8 +1623,8 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseSku": "CLD-SW-1YR",
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "100G",
-    "switchingCapacity": "820 Gbps",
-    "throughputMpps": 610.0,
+    "switchingCapacity": "1020 Gbps",
+    "throughputMpps": 759,
     "packetBufferMb": 12,
     "stackCableSku": "100G-QSFP28-TWX-0101",
     "modularUplink": {
@@ -1652,10 +1657,12 @@ const RUCKUS_SWITCHES = [
       "hasOptions": true
     },
     "portsBreakdown": {
-      "rj45_5g": 36,
+      "rj45_2_5g": 36,
       "rj45_10g": 12,
-      "qsfp28_100g": 2
-    }
+      "qsfp28_100g": 2,
+      "sfp_plus_10g": 4
+    },
+    "maxPoeBudget": 1858
   },
   {
     "id": "ruckus-icx7550-48f",
@@ -1663,10 +1670,10 @@ const RUCKUS_SWITCHES = [
     "model": "Ruckus ICX 7550-48F 1G/10G Fiber Distribution",
     "sku": "ICX7550-48F",
     "role": "Aggregation",
-    "ports": 50,
+    "ports": 54,
     "portCategory": "48",
     "portSpeed": "10G",
-    "portFormFactorSummary": "48x 1G/10G SFP+ optical cages + 2x 40G/100G QSFP28 + modular slot",
+    "portFormFactorSummary": "36x 1G SFP + 12x 1G/10G SFP+ + 2x 100G QSFP28 + modular uplink slot",
     "uplinksSummary": "2x 40/100G QSFP28 stacking/uplinks + 1x modular uplink slot",
     "poeAfPorts": 0,
     "poeAtPorts": 0,
@@ -1674,11 +1681,11 @@ const RUCKUS_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 105,
-    "maxPowerWatts": 185,
+    "baseWatts": 81,
+    "maxPowerWatts": 167,
     "rackUnits": 1,
-    "weightLbs": 15.6,
-    "depthInches": 16.0,
+    "weightLbs": 14.15,
+    "depthInches": 16,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 46,
@@ -1708,8 +1715,8 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseSku": "CLD-SW-1YR",
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "100G",
-    "switchingCapacity": "1.36 Tbps",
-    "throughputMpps": 1010.0,
+    "switchingCapacity": "912 Gbps",
+    "throughputMpps": 678,
     "packetBufferMb": 12,
     "stackCableSku": "100G-QSFP28-TWX-0101",
     "modularUplink": {
@@ -1742,7 +1749,8 @@ const RUCKUS_SWITCHES = [
       "hasOptions": true
     },
     "portsBreakdown": {
-      "sfp_plus_10g": 48,
+      "sfp_1g": 36,
+      "sfp_plus_10g": 16,
       "qsfp28_100g": 2
     }
   },
@@ -1752,23 +1760,23 @@ const RUCKUS_SWITCHES = [
     "model": "Ruckus ICX 7650-48P Enterprise Access",
     "sku": "ICX7650-48P",
     "role": "Access",
-    "ports": 48,
+    "ports": 54,
     "portCategory": "48",
     "portSpeed": "1G",
-    "portFormFactorSummary": "48x 10/100/1000BASE-T (8x PoH 90W + 40x PoE+) + modular slot",
-    "uplinksSummary": "2x 40/100G QSFP28 rear stacking + 1x front modular uplink slot",
+    "portFormFactorSummary": "48x 10/100/1000BASE-T (40x PoE+ + 8x 90W PoH/bt) + 2x 40G QSFP+ + front modular slot",
+    "uplinksSummary": "2x 40G QSFP+ rear uplinks (+ 2x 40G dedicated stacking) + Front Slot (4x 10G / 2x 40G)",
     "poeAfPorts": 48,
     "poeAtPorts": 48,
     "poeBt60Ports": 8,
     "poeBt90Ports": 8,
-    "poeBudget": 1500,
+    "poeBudget": 748,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "PoH 90W"
     ],
     "baseWatts": 90,
-    "maxPowerWatts": 1750,
+    "maxPowerWatts": 900,
     "rackUnits": 1,
     "weightLbs": 16.5,
     "depthInches": 17.5,
@@ -1800,9 +1808,9 @@ const RUCKUS_SWITCHES = [
     "mgmtLabel": "FastIron CLI, SmartZone, or RUCKUS One",
     "mgmtLicenseSku": "CLD-SW-1YR",
     "mgmtLicenseMsrp": 95,
-    "maxBackboneSpeed": "100G",
+    "maxBackboneSpeed": "40G",
     "switchingCapacity": "560 Gbps",
-    "throughputMpps": 416.0,
+    "throughputMpps": 416,
     "packetBufferMb": 12,
     "stackCableSku": "100G-QSFP28-TWX-0101",
     "modularUplink": {
@@ -1810,9 +1818,7 @@ const RUCKUS_SWITCHES = [
       "defaultModuleSku": "ICX-4X10GF",
       "supportedModules": [
         "ICX-4X10GF",
-        "ICX-2X100Q",
-        "ICX7650-2X40GQ",
-        "ICX7650-1X100GQ"
+        "ICX7650-2X40GQ"
       ]
     },
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX Switch Family Data Sheet.pdf",
@@ -1834,8 +1840,11 @@ const RUCKUS_SWITCHES = [
       "hasOptions": true
     },
     "portsBreakdown": {
-      "rj45_1g": 48
-    }
+      "rj45_1g": 48,
+      "qsfp_plus_40g": 2,
+      "sfp_plus_10g": 4
+    },
+    "maxPoeBudget": 1500
   },
   {
     "id": "ruckus-icx7650-48zp",
@@ -1843,23 +1852,23 @@ const RUCKUS_SWITCHES = [
     "model": "Ruckus ICX 7650-48ZP Multi-Gigabit 90W PoH",
     "sku": "ICX7650-48ZP",
     "role": "Access",
-    "ports": 48,
+    "ports": 54,
     "portCategory": "48",
     "portSpeed": "mGig",
-    "portFormFactorSummary": "24x 100M/1G/2.5G/5G/10G PoH 90W + 24x 1G PoE+ + modular slot",
-    "uplinksSummary": "2x 40/100G QSFP28 rear stacking + 1x front modular uplink slot (up to 100G)",
+    "portFormFactorSummary": "24x 1G PoE+ + 24x 10G mGig (90W PoH/bt) RJ-45 + 2x 100G QSFP28 + front modular slot",
+    "uplinksSummary": "2x 100G QSFP28 rear uplinks/stacking + Front Slot (1x 100G / 2x 40G / 4x 10G)",
     "poeAfPorts": 48,
     "poeAtPorts": 48,
     "poeBt60Ports": 24,
     "poeBt90Ports": 24,
-    "poeBudget": 1500,
+    "poeBudget": 748,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "PoH 90W"
     ],
     "baseWatts": 135,
-    "maxPowerWatts": 1820,
+    "maxPowerWatts": 920,
     "rackUnits": 1,
     "weightLbs": 17.2,
     "depthInches": 17.5,
@@ -1892,8 +1901,8 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseSku": "CLD-SW-1YR",
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "100G",
-    "switchingCapacity": "904 Gbps",
-    "throughputMpps": 672.0,
+    "switchingCapacity": "1.128 Tbps",
+    "throughputMpps": 839,
     "packetBufferMb": 12,
     "stackCableSku": "100G-QSFP28-TWX-0101",
     "modularUplink": {
@@ -1925,9 +1934,12 @@ const RUCKUS_SWITCHES = [
       "hasOptions": true
     },
     "portsBreakdown": {
+      "rj45_1g": 24,
       "rj45_10g": 24,
-      "rj45_1g": 24
-    }
+      "qsfp28_100g": 2,
+      "sfp_plus_10g": 4
+    },
+    "maxPoeBudget": 1500
   },
   {
     "id": "ruckus-icx7650-48f",
@@ -1935,11 +1947,11 @@ const RUCKUS_SWITCHES = [
     "model": "Ruckus ICX 7650-48F 10G Fiber Core / Aggregation",
     "sku": "ICX7650-48F",
     "role": "Aggregation",
-    "ports": 48,
+    "ports": 54,
     "portCategory": "48",
     "portSpeed": "10G",
-    "portFormFactorSummary": "24x 1G/10G SFP+ + 24x 1G SFP fiber + modular slot",
-    "uplinksSummary": "2x 40/100G QSFP28 rear stacking + 1x front modular uplink slot (up to 100G)",
+    "portFormFactorSummary": "24x 1G SFP + 24x 10G SFP+ + 2x 100G QSFP28 + front modular slot",
+    "uplinksSummary": "2x 100G QSFP28 rear uplinks/stacking + Front Slot (1x 100G / 2x 40G / 4x 10G)",
     "poeAfPorts": 0,
     "poeAtPorts": 0,
     "poeBt60Ports": 0,
@@ -1980,8 +1992,8 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseSku": "CLD-SW-1YR",
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "100G",
-    "switchingCapacity": "1.02 Tbps",
-    "throughputMpps": 760.0,
+    "switchingCapacity": "1.128 Tbps",
+    "throughputMpps": 839,
     "packetBufferMb": 12,
     "stackCableSku": "100G-QSFP28-TWX-0101",
     "modularUplink": {
@@ -2013,8 +2025,9 @@ const RUCKUS_SWITCHES = [
       "hasOptions": true
     },
     "portsBreakdown": {
-      "sfp_plus_10g": 24,
-      "sfp_1g": 24
+      "sfp_1g": 24,
+      "sfp_plus_10g": 28,
+      "qsfp28_100g": 2
     }
   },
   {
@@ -2038,7 +2051,7 @@ const RUCKUS_SWITCHES = [
     "maxPowerWatts": 320,
     "rackUnits": 1,
     "weightLbs": 18.5,
-    "depthInches": 18.0,
+    "depthInches": 18,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 54,
@@ -2069,7 +2082,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "40G",
     "switchingCapacity": "2.56 Tbps",
-    "throughputMpps": 1900.0,
+    "throughputMpps": 1900,
     "packetBufferMb": 12,
     "stackCableSku": "40G-QSFP-C-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX Switch Family Data Sheet.pdf",
@@ -2106,7 +2119,7 @@ const RUCKUS_SWITCHES = [
     "maxPowerWatts": 290,
     "rackUnits": 1,
     "weightLbs": 18.2,
-    "depthInches": 18.0,
+    "depthInches": 18,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 53,
@@ -2137,7 +2150,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "40G",
     "switchingCapacity": "1.92 Tbps",
-    "throughputMpps": 1428.0,
+    "throughputMpps": 1428,
     "packetBufferMb": 12,
     "stackCableSku": "40G-QSFP-C-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX Switch Family Data Sheet.pdf",
@@ -2175,7 +2188,7 @@ const RUCKUS_SWITCHES = [
     "maxPowerWatts": 360,
     "rackUnits": 1,
     "weightLbs": 19.4,
-    "depthInches": 18.0,
+    "depthInches": 18,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 55,
@@ -2206,7 +2219,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "40G",
     "switchingCapacity": "1.92 Tbps",
-    "throughputMpps": 1428.0,
+    "throughputMpps": 1428,
     "packetBufferMb": 12,
     "stackCableSku": "40G-QSFP-C-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX Switch Family Data Sheet.pdf",
@@ -2240,10 +2253,10 @@ const RUCKUS_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 240,
-    "maxPowerWatts": 450,
+    "baseWatts": 337,
+    "maxPowerWatts": 480,
     "rackUnits": 1,
-    "weightLbs": 18.2,
+    "weightLbs": 20,
     "depthInches": 17.5,
     "shallowDepth": false,
     "fanless": false,
@@ -2275,7 +2288,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "100G",
     "switchingCapacity": "6.4 Tbps",
-    "throughputMpps": 2400.0,
+    "throughputMpps": 4000,
     "packetBufferMb": 32,
     "stackCableSku": "100G-QSFP28-TWX-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 7850 Switch Data Sheet.pdf",
@@ -2308,10 +2321,10 @@ const RUCKUS_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 210,
-    "maxPowerWatts": 390,
+    "baseWatts": 282,
+    "maxPowerWatts": 396,
     "rackUnits": 1,
-    "weightLbs": 18.0,
+    "weightLbs": 19.4,
     "depthInches": 17.5,
     "shallowDepth": false,
     "fanless": false,
@@ -2343,7 +2356,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "100G",
     "switchingCapacity": "4.0 Tbps",
-    "throughputMpps": 2000.0,
+    "throughputMpps": 2976,
     "packetBufferMb": 32,
     "stackCableSku": "100G-QSFP28-TWX-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 7850 Switch Data Sheet.pdf",
@@ -2377,10 +2390,10 @@ const RUCKUS_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 220,
-    "maxPowerWatts": 410,
+    "baseWatts": 337,
+    "maxPowerWatts": 443,
     "rackUnits": 1,
-    "weightLbs": 18.2,
+    "weightLbs": 20,
     "depthInches": 17.5,
     "shallowDepth": false,
     "fanless": false,
@@ -2412,7 +2425,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "100G",
     "switchingCapacity": "2.56 Tbps",
-    "throughputMpps": 1900.0,
+    "throughputMpps": 1900,
     "packetBufferMb": 32,
     "stackCableSku": "100G-QSFP28-TWX-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 7850 Switch Data Sheet.pdf",
@@ -2446,10 +2459,10 @@ const RUCKUS_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 260,
-    "maxPowerWatts": 490,
+    "baseWatts": 254,
+    "maxPowerWatts": 363,
     "rackUnits": 1,
-    "weightLbs": 19.5,
+    "weightLbs": 20,
     "depthInches": 17.5,
     "shallowDepth": false,
     "fanless": false,
@@ -2481,7 +2494,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "100G",
     "switchingCapacity": "2.56 Tbps",
-    "throughputMpps": 1900.0,
+    "throughputMpps": 1900,
     "packetBufferMb": 32,
     "stackCableSku": "100G-QSFP28-TWX-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 7850 Switch Data Sheet.pdf",
@@ -2521,8 +2534,8 @@ const RUCKUS_SWITCHES = [
     "baseWatts": 18,
     "maxPowerWatts": 150,
     "rackUnits": 0,
-    "weightLbs": 4.18,
-    "depthInches": 8.5,
+    "weightLbs": 5,
+    "depthInches": 8.42,
     "shallowDepth": true,
     "fanless": true,
     "acousticNoiseDb": 0,
@@ -2578,23 +2591,23 @@ const RUCKUS_SWITCHES = [
     "ports": 10,
     "portCategory": "compact",
     "portSpeed": "mGig",
-    "portFormFactorSummary": "4x 1G PoE+ + 4x 2.5G 90W 802.3bt + 2x 10G SFP+ uplinks",
-    "uplinksSummary": "2x 10G / 1G SFP+ optical slots",
+    "portFormFactorSummary": "4x 2.5G + 4x 10G mGig RJ-45 (All 8x 90W 802.3bt PoE++) + 2x 25G SFP28 uplinks",
+    "uplinksSummary": "2x 1G/10G/25G SFP28 optical/stacking cages",
     "poeAfPorts": 8,
     "poeAtPorts": 8,
-    "poeBt60Ports": 4,
-    "poeBt90Ports": 4,
+    "poeBt60Ports": 8,
+    "poeBt90Ports": 8,
     "poeBudget": 240,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "802.3bt-Type4"
     ],
-    "baseWatts": 28,
-    "maxPowerWatts": 285,
+    "baseWatts": 41,
+    "maxPowerWatts": 300,
     "rackUnits": 0,
-    "weightLbs": 4.62,
-    "depthInches": 8.5,
+    "weightLbs": 7.12,
+    "depthInches": 10.24,
     "shallowDepth": true,
     "fanless": true,
     "acousticNoiseDb": 0,
@@ -2623,9 +2636,9 @@ const RUCKUS_SWITCHES = [
     "mgmtLabel": "FastIron CLI, SmartZone, or RUCKUS One",
     "mgmtLicenseSku": "CLD-SW-1YR",
     "mgmtLicenseMsrp": 95,
-    "maxBackboneSpeed": "10G",
-    "switchingCapacity": "68 Gbps",
-    "throughputMpps": 50.6,
+    "maxBackboneSpeed": "25G",
+    "switchingCapacity": "200 Gbps",
+    "throughputMpps": 148,
     "packetBufferMb": 2,
     "stackCableSku": "10G-SFPP-TWX-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 8200 Data Sheet.pdf",
@@ -2637,9 +2650,9 @@ const RUCKUS_SWITCHES = [
       "Perpetual & Fast PoE keeps access points online through switch reloads"
     ],
     "portsBreakdown": {
-      "rj45_1g": 4,
-      "rj45_5g": 4,
-      "sfp_plus_10g": 2
+      "rj45_2_5g": 4,
+      "rj45_10g": 4,
+      "sfp28_25g": 2
     }
   },
   {
@@ -2659,12 +2672,12 @@ const RUCKUS_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 32,
-    "maxPowerWatts": 48,
+    "baseWatts": 31,
+    "maxPowerWatts": 38,
     "rackUnits": 1,
-    "weightLbs": 8.6,
-    "depthInches": 14.5,
-    "shallowDepth": false,
+    "weightLbs": 8.24,
+    "depthInches": 11.02,
+    "shallowDepth": true,
     "fanless": false,
     "acousticNoiseDb": 41,
     "operatingTempMinC": 0,
@@ -2730,12 +2743,12 @@ const RUCKUS_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 48,
-    "maxPowerWatts": 465,
+    "baseWatts": 36,
+    "maxPowerWatts": 445,
     "rackUnits": 1,
-    "weightLbs": 9.15,
-    "depthInches": 14.5,
-    "shallowDepth": false,
+    "weightLbs": 9.57,
+    "depthInches": 11.02,
+    "shallowDepth": true,
     "fanless": false,
     "acousticNoiseDb": 41,
     "operatingTempMinC": 0,
@@ -2790,7 +2803,7 @@ const RUCKUS_SWITCHES = [
     "ports": 28,
     "portCategory": "24",
     "portSpeed": "mGig",
-    "portFormFactorSummary": "24x 100M/1G/2.5G 90W 802.3bt + 4x 25G SFP28 uplinks",
+    "portFormFactorSummary": "24x 100M/1G/2.5G mGig RJ-45 (90W 802.3bt PoE++) + 4x 25G SFP28 uplinks",
     "uplinksSummary": "4x 25G / 10G / 1G SFP28 optical slots",
     "poeAfPorts": 24,
     "poeAtPorts": 24,
@@ -2802,12 +2815,12 @@ const RUCKUS_SWITCHES = [
       "802.3at",
       "802.3bt-Type4"
     ],
-    "baseWatts": 68,
-    "maxPowerWatts": 890,
+    "baseWatts": 69,
+    "maxPowerWatts": 920,
     "rackUnits": 1,
-    "weightLbs": 10.36,
-    "depthInches": 14.5,
-    "shallowDepth": false,
+    "weightLbs": 11.51,
+    "depthInches": 11.02,
+    "shallowDepth": true,
     "fanless": false,
     "acousticNoiseDb": 44,
     "operatingTempMinC": 0,
@@ -2837,7 +2850,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "25G",
     "switchingCapacity": "320 Gbps",
-    "throughputMpps": 238.1,
+    "throughputMpps": 237,
     "packetBufferMb": 4,
     "stackCableSku": "25G-SFP28-TWX-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 8200 Data Sheet.pdf",
@@ -2849,7 +2862,7 @@ const RUCKUS_SWITCHES = [
       "200 Gbps stacking bandwidth with up to 12 switches"
     ],
     "portsBreakdown": {
-      "rj45_5g": 24,
+      "rj45_2_5g": 24,
       "sfp28_25g": 4
     }
   },
@@ -2870,11 +2883,11 @@ const RUCKUS_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 44,
-    "maxPowerWatts": 65,
+    "baseWatts": 47,
+    "maxPowerWatts": 54,
     "rackUnits": 1,
-    "weightLbs": 9.92,
-    "depthInches": 14.5,
+    "weightLbs": 10.93,
+    "depthInches": 14.57,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 42,
@@ -2941,11 +2954,11 @@ const RUCKUS_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 62,
-    "maxPowerWatts": 490,
+    "baseWatts": 49,
+    "maxPowerWatts": 451,
     "rackUnits": 1,
-    "weightLbs": 10.58,
-    "depthInches": 14.5,
+    "weightLbs": 12.28,
+    "depthInches": 14.57,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 43,
@@ -3012,11 +3025,11 @@ const RUCKUS_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 68,
-    "maxPowerWatts": 890,
+    "baseWatts": 51,
+    "maxPowerWatts": 854,
     "rackUnits": 1,
-    "weightLbs": 11.24,
-    "depthInches": 14.5,
+    "weightLbs": 12.15,
+    "depthInches": 14.57,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 44,
@@ -3078,16 +3091,16 @@ const RUCKUS_SWITCHES = [
     "poeAtPorts": 48,
     "poeBt60Ports": 0,
     "poeBt90Ports": 0,
-    "poeBudget": 1480,
+    "poeBudget": 840,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 85,
-    "maxPowerWatts": 1690,
+    "baseWatts": 86,
+    "maxPowerWatts": 930,
     "rackUnits": 1,
-    "weightLbs": 14.1,
-    "depthInches": 16.5,
+    "weightLbs": 14.08,
+    "depthInches": 14.57,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 46,
@@ -3132,7 +3145,8 @@ const RUCKUS_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp28_25g": 4
-    }
+    },
+    "maxPoeBudget": 1480
   },
   {
     "id": "ruckus-icx8200-48zp2",
@@ -3143,23 +3157,23 @@ const RUCKUS_SWITCHES = [
     "ports": 52,
     "portCategory": "48",
     "portSpeed": "mGig",
-    "portFormFactorSummary": "24x 1G PoE+ + 24x 2.5G 90W bt + 4x 25G SFP28 uplinks",
+    "portFormFactorSummary": "32x 1G PoE+ + 16x 2.5G mGig (90W 802.3bt) RJ-45 + 4x 25G SFP28 uplinks",
     "uplinksSummary": "4x 25G / 10G / 1G SFP28 optical slots",
     "poeAfPorts": 48,
     "poeAtPorts": 48,
-    "poeBt60Ports": 24,
-    "poeBt90Ports": 24,
-    "poeBudget": 1480,
+    "poeBt60Ports": 16,
+    "poeBt90Ports": 16,
+    "poeBudget": 800,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "802.3bt-Type4"
     ],
-    "baseWatts": 110,
-    "maxPowerWatts": 1780,
+    "baseWatts": 90,
+    "maxPowerWatts": 920,
     "rackUnits": 1,
-    "weightLbs": 15.0,
-    "depthInches": 16.5,
+    "weightLbs": 14.64,
+    "depthInches": 14.57,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 48,
@@ -3189,8 +3203,8 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseSku": "CLD-SW-1YR",
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "25G",
-    "switchingCapacity": "368 Gbps",
-    "throughputMpps": 273.8,
+    "switchingCapacity": "344 Gbps",
+    "throughputMpps": 254,
     "packetBufferMb": 4,
     "stackCableSku": "25G-SFP28-TWX-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 8200 Data Sheet.pdf",
@@ -3202,10 +3216,11 @@ const RUCKUS_SWITCHES = [
       "Perpetual & Fast PoE with dual redundant hot-swappable fans"
     ],
     "portsBreakdown": {
-      "rj45_1g": 24,
-      "rj45_5g": 24,
+      "rj45_1g": 32,
+      "rj45_2_5g": 16,
       "sfp28_25g": 4
-    }
+    },
+    "maxPoeBudget": 1480
   },
   {
     "id": "ruckus-icx8200-24xp2",
@@ -3213,27 +3228,27 @@ const RUCKUS_SWITCHES = [
     "model": "Ruckus ICX 8200-24XP2 Multi-Gigabit 10G PoE Dual PSU",
     "sku": "ICX8200-24XP2",
     "role": "Access",
-    "ports": 28,
+    "ports": 30,
     "portCategory": "24",
     "portSpeed": "mGig",
-    "portFormFactorSummary": "24x 1G/2.5G/5G/10G 90W 802.3bt + 4x 25G SFP28 uplinks",
-    "uplinksSummary": "4x 25G / 10G / 1G SFP28 optical slots",
+    "portFormFactorSummary": "8x 10G mGig + 16x 2.5G mGig RJ-45 (All 24x 90W 802.3bt) + 6x 25G SFP28 uplinks",
+    "uplinksSummary": "6x 1G/10G/25G SFP28 optical/stacking cages",
     "poeAfPorts": 24,
     "poeAtPorts": 24,
     "poeBt60Ports": 24,
     "poeBt90Ports": 24,
-    "poeBudget": 1480,
+    "poeBudget": 950,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "802.3bt-Type4"
     ],
-    "baseWatts": 120,
-    "maxPowerWatts": 1750,
+    "baseWatts": 96,
+    "maxPowerWatts": 1183,
     "rackUnits": 1,
-    "weightLbs": 14.8,
-    "depthInches": 16.5,
-    "shallowDepth": false,
+    "weightLbs": 17.17,
+    "depthInches": 11.02,
+    "shallowDepth": true,
     "fanless": false,
     "acousticNoiseDb": 49,
     "operatingTempMinC": 0,
@@ -3262,8 +3277,8 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseSku": "CLD-SW-1YR",
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "25G",
-    "switchingCapacity": "680 Gbps",
-    "throughputMpps": 505.9,
+    "switchingCapacity": "540 Gbps",
+    "throughputMpps": 380,
     "packetBufferMb": 4,
     "stackCableSku": "25G-SFP28-TWX-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 8200 Data Sheet.pdf",
@@ -3275,9 +3290,11 @@ const RUCKUS_SWITCHES = [
       "High-capacity 680 Gbps non-blocking switching throughput"
     ],
     "portsBreakdown": {
-      "rj45_10g": 24,
-      "sfp28_25g": 4
-    }
+      "rj45_10g": 8,
+      "rj45_2_5g": 16,
+      "sfp28_25g": 6
+    },
+    "maxPoeBudget": 1900
   },
   {
     "id": "ruckus-icx8200-48np2",
@@ -3285,26 +3302,26 @@ const RUCKUS_SWITCHES = [
     "model": "Ruckus ICX 8200-48NP2 Multi-Gigabit Dual PSU",
     "sku": "ICX8200-48NP2",
     "role": "Access",
-    "ports": 52,
+    "ports": 56,
     "portCategory": "48",
     "portSpeed": "mGig",
-    "portFormFactorSummary": "24x 1G PoE+ + 24x 2.5G 90W bt + 4x 25G SFP28 uplinks",
-    "uplinksSummary": "4x 25G / 10G / 1G SFP28 optical slots",
+    "portFormFactorSummary": "8x 10G mGig + 40x 5G mGig RJ-45 (All 48x 90W 802.3bt) + 8x 25G SFP28 uplinks",
+    "uplinksSummary": "8x 1G/10G/25G SFP28 optical/stacking cages",
     "poeAfPorts": 48,
     "poeAtPorts": 48,
-    "poeBt60Ports": 24,
-    "poeBt90Ports": 24,
-    "poeBudget": 1480,
+    "poeBt60Ports": 48,
+    "poeBt90Ports": 48,
+    "poeBudget": 950,
     "poeStandardsSupported": [
       "802.3af",
       "802.3at",
       "802.3bt-Type4"
     ],
-    "baseWatts": 105,
-    "maxPowerWatts": 1740,
+    "baseWatts": 193,
+    "maxPowerWatts": 1180,
     "rackUnits": 1,
-    "weightLbs": 14.8,
-    "depthInches": 16.5,
+    "weightLbs": 19,
+    "depthInches": 14.57,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 47,
@@ -3334,8 +3351,8 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseSku": "CLD-SW-1YR",
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "25G",
-    "switchingCapacity": "368 Gbps",
-    "throughputMpps": 273.8,
+    "switchingCapacity": "960 Gbps",
+    "throughputMpps": 650,
     "packetBufferMb": 4,
     "stackCableSku": "25G-SFP28-TWX-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 8200 Data Sheet.pdf",
@@ -3347,10 +3364,11 @@ const RUCKUS_SWITCHES = [
       "Perpetual & Fast PoE with hitless stacking failover"
     ],
     "portsBreakdown": {
-      "rj45_1g": 24,
-      "rj45_5g": 24,
-      "sfp28_25g": 4
-    }
+      "rj45_10g": 8,
+      "rj45_5g": 40,
+      "sfp28_25g": 8
+    },
+    "maxPoeBudget": 1900
   },
   {
     "id": "ruckus-icx8200-24f",
@@ -3369,12 +3387,12 @@ const RUCKUS_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 45,
-    "maxPowerWatts": 75,
+    "baseWatts": 65,
+    "maxPowerWatts": 78,
     "rackUnits": 1,
-    "weightLbs": 9.2,
-    "depthInches": 14.5,
-    "shallowDepth": false,
+    "weightLbs": 8.31,
+    "depthInches": 11.02,
+    "shallowDepth": true,
     "fanless": false,
     "acousticNoiseDb": 41,
     "operatingTempMinC": 0,
@@ -3437,12 +3455,12 @@ const RUCKUS_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 65,
-    "maxPowerWatts": 105,
+    "baseWatts": 106,
+    "maxPowerWatts": 118,
     "rackUnits": 1,
-    "weightLbs": 10.8,
-    "depthInches": 14.5,
-    "shallowDepth": false,
+    "weightLbs": 9.48,
+    "depthInches": 11.02,
+    "shallowDepth": true,
     "fanless": false,
     "acousticNoiseDb": 43,
     "operatingTempMinC": 0,
@@ -3472,7 +3490,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "25G",
     "switchingCapacity": "296 Gbps",
-    "throughputMpps": 220.2,
+    "throughputMpps": 219,
     "packetBufferMb": 4,
     "stackCableSku": "25G-SFP28-TWX-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 8200 Data Sheet.pdf",
@@ -3494,23 +3512,23 @@ const RUCKUS_SWITCHES = [
     "model": "Ruckus ICX 8200-24FX 10G/25G Fiber Core",
     "sku": "ICX8200-24FX",
     "role": "Core",
-    "ports": 28,
+    "ports": 24,
     "portCategory": "24",
     "portSpeed": "10G",
-    "portFormFactorSummary": "24x 1G/10G SFP+ optical cages + 4x 25G SFP28 uplinks",
-    "uplinksSummary": "4x 25G / 10G / 1G SFP28 optical slots",
+    "portFormFactorSummary": "16x 1G/10G SFP+ fiber downlinks + 8x 1G/10G/25G SFP28 uplinks/stacking",
+    "uplinksSummary": "8x 1G/10G/25G SFP28 optical/stacking cages",
     "poeAfPorts": 0,
     "poeAtPorts": 0,
     "poeBt60Ports": 0,
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 60,
-    "maxPowerWatts": 98,
+    "baseWatts": 82,
+    "maxPowerWatts": 93,
     "rackUnits": 1,
-    "weightLbs": 9.5,
-    "depthInches": 14.5,
-    "shallowDepth": false,
+    "weightLbs": 8.4,
+    "depthInches": 11.02,
+    "shallowDepth": true,
     "fanless": false,
     "acousticNoiseDb": 43,
     "operatingTempMinC": 0,
@@ -3539,8 +3557,8 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseSku": "CLD-SW-1YR",
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "25G",
-    "switchingCapacity": "680 Gbps",
-    "throughputMpps": 505.9,
+    "switchingCapacity": "720 Gbps",
+    "throughputMpps": 533,
     "packetBufferMb": 4,
     "stackCableSku": "25G-SFP28-TWX-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 8200 Data Sheet.pdf",
@@ -3552,8 +3570,8 @@ const RUCKUS_SWITCHES = [
       "Full enterprise routing and cloud-managed simplicity"
     ],
     "portsBreakdown": {
-      "sfp_plus_10g": 24,
-      "sfp28_25g": 4
+      "sfp_plus_10g": 16,
+      "sfp28_25g": 8
     }
   },
   {
@@ -3577,10 +3595,10 @@ const RUCKUS_SWITCHES = [
       "802.3at"
     ],
     "baseWatts": 16,
-    "maxPowerWatts": 145,
+    "maxPowerWatts": 150,
     "rackUnits": 0,
-    "weightLbs": 3.96,
-    "depthInches": 8.0,
+    "weightLbs": 4.65,
+    "depthInches": 8.42,
     "shallowDepth": true,
     "fanless": true,
     "acousticNoiseDb": 0,
@@ -3596,7 +3614,7 @@ const RUCKUS_SWITCHES = [
     "mounting": "0U Compact / Wall",
     "stacking": true,
     "stackingBandwidthGbps": 20,
-    "maxStackUnits": 8,
+    "maxStackUnits": 4,
     "dualPsu": false,
     "evpnVxlan": false,
     "taa": true,
@@ -3625,7 +3643,8 @@ const RUCKUS_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_plus_10g": 2
-    }
+    },
+    "layer3": false
   },
   {
     "id": "ruckus-icx8100-c16p",
@@ -3634,7 +3653,7 @@ const RUCKUS_SWITCHES = [
     "sku": "ICX8100-C16P",
     "role": "Access",
     "ports": 18,
-    "portCategory": "compact",
+    "portCategory": "16",
     "portSpeed": "1G",
     "portFormFactorSummary": "16x 10/100/1000BASE-T PoE+ + 2x 1G/10G SFP+ uplinks",
     "uplinksSummary": "2x 10G / 1G SFP+ optical slots",
@@ -3648,10 +3667,10 @@ const RUCKUS_SWITCHES = [
       "802.3at"
     ],
     "baseWatts": 20,
-    "maxPowerWatts": 155,
+    "maxPowerWatts": 152,
     "rackUnits": 0,
-    "weightLbs": 4.62,
-    "depthInches": 8.0,
+    "weightLbs": 5.51,
+    "depthInches": 10.63,
     "shallowDepth": true,
     "fanless": true,
     "acousticNoiseDb": 0,
@@ -3667,7 +3686,7 @@ const RUCKUS_SWITCHES = [
     "mounting": "0U Compact / Wall",
     "stacking": true,
     "stackingBandwidthGbps": 20,
-    "maxStackUnits": 8,
+    "maxStackUnits": 4,
     "dualPsu": false,
     "evpnVxlan": false,
     "taa": true,
@@ -3696,7 +3715,8 @@ const RUCKUS_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 16,
       "sfp_plus_10g": 2
-    }
+    },
+    "layer3": false
   },
   {
     "id": "ruckus-icx8100-24",
@@ -3715,11 +3735,11 @@ const RUCKUS_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 25,
-    "maxPowerWatts": 38,
+    "baseWatts": 23,
+    "maxPowerWatts": 23,
     "rackUnits": 1,
     "weightLbs": 7.94,
-    "depthInches": 11.0,
+    "depthInches": 11.02,
     "shallowDepth": true,
     "fanless": true,
     "acousticNoiseDb": 0,
@@ -3735,7 +3755,7 @@ const RUCKUS_SWITCHES = [
     "mounting": "19\" Rackmount (1U)",
     "stacking": true,
     "stackingBandwidthGbps": 40,
-    "maxStackUnits": 8,
+    "maxStackUnits": 4,
     "dualPsu": false,
     "evpnVxlan": false,
     "taa": true,
@@ -3764,7 +3784,8 @@ const RUCKUS_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_plus_10g": 4
-    }
+    },
+    "layer3": false
   },
   {
     "id": "ruckus-icx8100-24p",
@@ -3786,11 +3807,11 @@ const RUCKUS_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 42,
-    "maxPowerWatts": 445,
+    "baseWatts": 29,
+    "maxPowerWatts": 435,
     "rackUnits": 1,
-    "weightLbs": 8.82,
-    "depthInches": 11.0,
+    "weightLbs": 9.48,
+    "depthInches": 11.02,
     "shallowDepth": true,
     "fanless": false,
     "acousticNoiseDb": 38,
@@ -3806,7 +3827,7 @@ const RUCKUS_SWITCHES = [
     "mounting": "19\" Rackmount (1U)",
     "stacking": true,
     "stackingBandwidthGbps": 40,
-    "maxStackUnits": 8,
+    "maxStackUnits": 4,
     "dualPsu": false,
     "evpnVxlan": false,
     "taa": true,
@@ -3835,7 +3856,8 @@ const RUCKUS_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_plus_10g": 4
-    }
+    },
+    "layer3": false
   },
   {
     "id": "ruckus-icx8100-48",
@@ -3854,12 +3876,12 @@ const RUCKUS_SWITCHES = [
     "poeBt90Ports": 0,
     "poeBudget": 0,
     "poeStandardsSupported": [],
-    "baseWatts": 36,
-    "maxPowerWatts": 52,
+    "baseWatts": 35,
+    "maxPowerWatts": 35,
     "rackUnits": 1,
-    "weightLbs": 8.82,
-    "depthInches": 11.0,
-    "shallowDepth": true,
+    "weightLbs": 10.16,
+    "depthInches": 14.57,
+    "shallowDepth": false,
     "fanless": true,
     "acousticNoiseDb": 0,
     "operatingTempMinC": 0,
@@ -3874,7 +3896,7 @@ const RUCKUS_SWITCHES = [
     "mounting": "19\" Rackmount (1U)",
     "stacking": true,
     "stackingBandwidthGbps": 40,
-    "maxStackUnits": 8,
+    "maxStackUnits": 4,
     "dualPsu": false,
     "evpnVxlan": false,
     "taa": true,
@@ -3889,7 +3911,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "10G",
     "switchingCapacity": "176 Gbps",
-    "throughputMpps": 131.0,
+    "throughputMpps": 131,
     "packetBufferMb": 2,
     "stackCableSku": "10G-SFPP-TWX-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 8100 Switch Data Sheet.pdf",
@@ -3903,7 +3925,8 @@ const RUCKUS_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_plus_10g": 4
-    }
+    },
+    "layer3": false
   },
   {
     "id": "ruckus-icx8100-48p",
@@ -3925,12 +3948,12 @@ const RUCKUS_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 55,
-    "maxPowerWatts": 475,
+    "baseWatts": 42,
+    "maxPowerWatts": 470,
     "rackUnits": 1,
-    "weightLbs": 9.92,
-    "depthInches": 11.0,
-    "shallowDepth": true,
+    "weightLbs": 11.79,
+    "depthInches": 14.57,
+    "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 39,
     "operatingTempMinC": 0,
@@ -3945,7 +3968,7 @@ const RUCKUS_SWITCHES = [
     "mounting": "19\" Rackmount (1U)",
     "stacking": true,
     "stackingBandwidthGbps": 40,
-    "maxStackUnits": 8,
+    "maxStackUnits": 4,
     "dualPsu": false,
     "evpnVxlan": false,
     "taa": true,
@@ -3960,7 +3983,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "10G",
     "switchingCapacity": "176 Gbps",
-    "throughputMpps": 131.0,
+    "throughputMpps": 131,
     "packetBufferMb": 2,
     "stackCableSku": "10G-SFPP-TWX-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 8100 Switch Data Sheet.pdf",
@@ -3974,7 +3997,8 @@ const RUCKUS_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_plus_10g": 4
-    }
+    },
+    "layer3": false
   },
   {
     "id": "ruckus-icx8100-48pf",
@@ -3996,11 +4020,11 @@ const RUCKUS_SWITCHES = [
       "802.3af",
       "802.3at"
     ],
-    "baseWatts": 60,
-    "maxPowerWatts": 880,
+    "baseWatts": 49,
+    "maxPowerWatts": 848,
     "rackUnits": 1,
-    "weightLbs": 10.58,
-    "depthInches": 14.5,
+    "weightLbs": 14.08,
+    "depthInches": 14.57,
     "shallowDepth": false,
     "fanless": false,
     "acousticNoiseDb": 41,
@@ -4016,7 +4040,7 @@ const RUCKUS_SWITCHES = [
     "mounting": "19\" Rackmount (1U)",
     "stacking": true,
     "stackingBandwidthGbps": 40,
-    "maxStackUnits": 8,
+    "maxStackUnits": 4,
     "dualPsu": false,
     "evpnVxlan": false,
     "taa": true,
@@ -4031,7 +4055,7 @@ const RUCKUS_SWITCHES = [
     "mgmtLicenseMsrp": 95,
     "maxBackboneSpeed": "10G",
     "switchingCapacity": "176 Gbps",
-    "throughputMpps": 131.0,
+    "throughputMpps": 131,
     "packetBufferMb": 2,
     "stackCableSku": "10G-SFPP-TWX-0101",
     "datasheet": "Datasheets/Network/Ruckus/RUCKUS ICX 8100 Switch Data Sheet.pdf",
@@ -4045,7 +4069,8 @@ const RUCKUS_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_plus_10g": 4
-    }
+    },
+    "layer3": false
   }
 ];
 
