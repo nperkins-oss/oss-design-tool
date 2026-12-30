@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.11.0-beta.19] - 2026-12-30
+
+### End-to-End Hardware & Software Licensing Parity Pass
+- **Model- & Port-Tier-Exact Switch & Firewall Subscription Resolution (`js/tools/bom.js`, `data/networking/*.js`, `data/registry.js`)**:
+  - Added `resolveDeviceManagementSubscription()`, `isManageableNetworkDevice()`, and `getApplicableMgmtProfilesForDevice()` in `bom.js`, upgrading `applyManagementSubscription()` from generic vendor-wide placeholders (`LIC-MS-1YR` `$180` / `LIC-C9350-1YR` `$460`) to exact model-and-port-tier SKUs and term-scaled MSRPs across all **111 Meraki & Cisco switches**, **42 Juniper EX/QFX switches**, **10 Meraki MX/MG/Z4 firewalls & cellular gateways**, **9 Juniper SRX firewalls**, Ruckus ICX, Allied Telesis, and AMG devices (`LIC-MS130-CMPT-*YR` through `LIC-MS450-*YR`, `LIC-C9300X-24Y-*YR`, on-prem `C9350-DNA-A-24/48-*Y`, `SUB-EX12/24/48-1S-*Y`, and `SUB-SRX*-WAN-*Y`).
+  - Populated model-specific 1-Year Enterprise (`mgmtLicenseSku`, `mgmtLicenseMsrp`) AND Advanced Security (`secLicenseSku`, `secLicenseMsrp`, `defaultMgmtProfile: "adv_security"`) SKUs and MSRPs across all 10 Meraki firewalls/gateways (`MX450-HW`, `MX250-HW`, `MX105-HW`, `MX95-HW`, `MX85-HW`, `MX75-HW`, `MX68CW-HW`, `MX67-HW`, `Z4C-HW`, `MG51-HW`), added the `"adv_security"` (`1YR`–`10YR`) subscription profile to `MGMT_SUBSCRIPTION_CATALOG.Meraki`, populated Mist WAN Assurance SKUs (`SUB-SRX300-WAN-1Y` .. `SUB-SRX4600-WAN-1Y`) on all 9 Juniper SRX models, disambiguated colliding Cisco/Meraki 25G vs. mGig subscription SKUs (`LIC-C9300X-24Y-1YR`, `LIC-C9350-24Y-1YR`, `LIC-C9300L-24/48-1YR`), and indexed all model-specific license SKUs in `CatalogRegistry`.
+  - Updated `addFirewallToBOM()` to auto-attach mandatory Meraki subscriptions (`adv_security` on MX appliances, `cloud` Enterprise on `Z4C`/`MG51`) immediately on add, and updated `checkMerakiCompliance()`, `autoFixMerakiLicenses()`, and in-place Hardware Swap (`replaceBomHardwareItem()`) to preserve Enterprise vs. Advanced Security tiers and migrate model-specific license SKUs accurately.
+- **Juniper Port-Class Feature Licenses, License Manager & Configurator Parity (`data/networking/data_juniper.js`, `js/tools/bom_views.js`, `js/tools/bom_configurator.js`, `scripts/verify_app.js`)**:
+  - Corrected 24-port Juniper `EX4400-24T`, `EX4400-24P`, `EX4400-24MP`, and `EX4400-24X` switches from 48-port Class-3 perpetual feature licenses (`S-EX-A-C3-P`, `S-EX-P-C3-P`) to 24-port **Class-2** licenses (`S-EX-A-C2-P`, `S-EX-P-C2-P`, `EX-QFX-MACSEC-ACC4`).
+  - Included `"Cellular WAN"` gateways (`MG51-HW`, `MX68CW-HW`, `Z4C-HW`, `AT-AR4050S-5G-10`, `AMG750`) in `#licenseModal`, displayed resolved per-device license SKUs and unit prices, enforced `guardWriteAccess()` on all 5 `#licenseModal` mutation handlers, expanded `#bomItemAccessoriesModal` with Management/Security Platform and Subscription Duration selectors across all 6 manageable vendors, and added permanent Section `5E-11` licensing parity assertions in `scripts/verify_app.js`.
+
+---
+
 ## [0.11.0-beta.18] - 2026-12-29
 
 ### Part-to-Accessory, Module, PSU, Mount, License & EBP Linking Validation Pass

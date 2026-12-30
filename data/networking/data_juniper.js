@@ -2465,8 +2465,8 @@ const JUNIPER_SWITCHES = [
     "fanSku": "EX4400-FAN-AFO",
     "featureLicense": {
       "supportedLicenses": [
-        "S-EX-A-C3-P",
-        "S-EX-P-C3-P",
+        "S-EX-A-C2-P",
+        "S-EX-P-C2-P",
         "EX-QFX-MACSEC-ACC4"
       ],
       "hasOptions": true
@@ -2554,8 +2554,8 @@ const JUNIPER_SWITCHES = [
     "fanSku": "EX4400-FAN-AFO",
     "featureLicense": {
       "supportedLicenses": [
-        "S-EX-A-C3-P",
-        "S-EX-P-C3-P",
+        "S-EX-A-C2-P",
+        "S-EX-P-C2-P",
         "EX-QFX-MACSEC-ACC4"
       ],
       "hasOptions": true
@@ -2645,8 +2645,8 @@ const JUNIPER_SWITCHES = [
     "fanSku": "EX4400-FAN-AFO",
     "featureLicense": {
       "supportedLicenses": [
-        "S-EX-A-C3-P",
-        "S-EX-P-C3-P",
+        "S-EX-A-C2-P",
+        "S-EX-P-C2-P",
         "EX-QFX-MACSEC-ACC4"
       ],
       "hasOptions": true
@@ -2731,8 +2731,8 @@ const JUNIPER_SWITCHES = [
     "fanSku": "EX4400-FAN-AFO",
     "featureLicense": {
       "supportedLicenses": [
-        "S-EX-A-C3-P",
-        "S-EX-P-C3-P",
+        "S-EX-A-C2-P",
+        "S-EX-P-C2-P",
         "EX-QFX-MACSEC-ACC4"
       ],
       "hasOptions": true

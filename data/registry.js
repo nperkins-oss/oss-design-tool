@@ -402,6 +402,31 @@ const CatalogRegistry = {
         });
       });
     }
+    // Index model-specific management & security subscription SKUs defined on switches and firewalls
+    const seenModelMgmtSkus = new Set();
+    [...this.networking.switches, ...this.networking.firewalls].forEach(hw => {
+      if (!hw) return;
+      const pairs = [
+        [hw.mgmtLicenseSku, hw.mgmtLicenseMsrp, "Mgmt License", `${hw.vendor} ${hw.sku} Cloud / Management Subscription (1YR)`],
+        [hw.secLicenseSku, hw.secLicenseMsrp, "Security License", `${hw.vendor} ${hw.sku} Advanced Security Subscription (1YR)`]
+      ];
+      pairs.forEach(([lSku, lMsrp, lRole, lName]) => {
+        if (!lSku || seenModelMgmtSkus.has(lSku)) return;
+        seenModelMgmtSkus.add(lSku);
+        allItems.push({
+          id: lSku,
+          sku: lSku,
+          name: lName,
+          model: lName,
+          vendor: hw.vendor || "Generic",
+          category: "licenses",
+          type: "cloud_subscription",
+          subCategory: "licenses",
+          role: lRole,
+          msrp: Number(lMsrp) || 0
+        });
+      });
+    });
     if (this.networking.accessories) {
       allItems.push(...this.networking.accessories);
     }

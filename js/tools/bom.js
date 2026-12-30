@@ -30,8 +30,18 @@ function saveBOMState() {
 // -----------------------------------------------------------
 // Meraki License Compliance
 // -----------------------------------------------------------
+function isManageableNetworkDevice(item) {
+  if (!item || item.parentInstanceId || item.isCustomWriteIn || item.isPassive) return false;
+  const role = String(item.role || "");
+  const cat = String(item.category || "").toLowerCase();
+  if (role === "Access" || role === "Core" || role === "Aggregation" || role === "Security WAN" || role === "Cellular WAN") return true;
+  if (cat === "switches" || cat === "firewall" || cat === "cellular") return true;
+  return false;
+}
+window.isManageableNetworkDevice = isManageableNetworkDevice;
+
 function checkMerakiCompliance() {
-  const merakiDevices = projectBOM.filter(i => !i.parentInstanceId && (i.vendor === "Meraki" || (i.vendor === "Cisco" && i.selectedMgmtProfile !== "standalone")));
+  const merakiDevices = projectBOM.filter(i => isManageableNetworkDevice(i) && (i.vendor === "Meraki" || (i.vendor === "Cisco" && i.selectedMgmtProfile && i.selectedMgmtProfile !== "standalone")));
   if (!merakiDevices || merakiDevices.length === 0) return { compliant: true, missingCount: 0 };
 
   let unmanagedCount = 0;
@@ -48,15 +58,19 @@ function checkMerakiCompliance() {
 
 function autoFixMerakiLicenses() {
   if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify licenses")) return;
-  const merakiDevices = projectBOM.filter(i => !i.parentInstanceId && (i.vendor === "Meraki" || (i.vendor === "Cisco" && i.selectedMgmtProfile !== "standalone")));
+  const merakiDevices = projectBOM.filter(i => isManageableNetworkDevice(i) && (i.vendor === "Meraki" || (i.vendor === "Cisco" && i.selectedMgmtProfile && i.selectedMgmtProfile !== "standalone")));
   merakiDevices.forEach(dev => {
-    dev.selectedMgmtProfile = "cloud";
+    const cat = (typeof lookupCatalogRecordForBomItem === "function" && lookupCatalogRecordForBomItem(dev)) || dev;
+    const defProf = (dev.selectedMgmtProfile && dev.selectedMgmtProfile !== "standalone")
+      ? dev.selectedMgmtProfile
+      : (cat.defaultMgmtProfile || (cat.secLicenseSku ? "adv_security" : "cloud"));
+    dev.selectedMgmtProfile = defProf;
     const term = dev.individualTerm || globalSelectedTerm || "1YR";
-    applyManagementSubscription(dev.instanceId, "cloud", term);
+    applyManagementSubscription(dev.instanceId, defProf, term);
   });
 
   FacilityStore.notifyWorkspaceChange();
-  showToast(`Attached ${globalSelectedTerm || '1YR'} Meraki Enterprise licenses.`);
+  showToast(`Attached ${globalSelectedTerm || '1YR'} model-matched Meraki licenses.`);
 }
 
 // -----------------------------------------------------------
@@ -458,6 +472,12 @@ function enrichBOMItemFromCatalog(item) {
       : (Array.isArray(catItem.featureLicense?.supportedLicenses) ? catItem.featureLicense.supportedLicenses : null);
     if ((!item.featureLicenses || item.featureLicenses.length === 0) && catFeatLics) item.featureLicenses = [...catFeatLics];
     if (!item.compatibleMounts && Array.isArray(catItem.compatibleMounts)) item.compatibleMounts = [...catItem.compatibleMounts];
+    if (!item.mgmtLicenseSku && catItem.mgmtLicenseSku) item.mgmtLicenseSku = catItem.mgmtLicenseSku;
+    if (item.mgmtLicenseMsrp === undefined && catItem.mgmtLicenseMsrp !== undefined) item.mgmtLicenseMsrp = catItem.mgmtLicenseMsrp;
+    if (!item.secLicenseSku && catItem.secLicenseSku) item.secLicenseSku = catItem.secLicenseSku;
+    if (item.secLicenseMsrp === undefined && catItem.secLicenseMsrp !== undefined) item.secLicenseMsrp = catItem.secLicenseMsrp;
+    if (!item.defaultMgmtProfile && catItem.defaultMgmtProfile) item.defaultMgmtProfile = catItem.defaultMgmtProfile;
+    if (!item.mgmtTypes && Array.isArray(catItem.mgmtTypes)) item.mgmtTypes = [...catItem.mgmtTypes];
     if (item.dualPsusIncluded === undefined && catItem.dualPsusIncluded !== undefined) {
       item.dualPsusIncluded = Boolean(catItem.dualPsusIncluded);
       if (item.dualPsusIncluded) item.hasRedundantPsu = true;
@@ -1340,6 +1360,10 @@ function addToProjectBOM(id, targetLocation = null, batchCount = 1, skipConfirm 
     portSpeed: sw.portSpeed || "1G",
     maxBackboneSpeed: sw.maxBackboneSpeed || (sw.uplinksSummary && /100g/i.test(sw.uplinksSummary) ? "100G" : (sw.uplinksSummary && /40g/i.test(sw.uplinksSummary) ? "40G" : (sw.uplinksSummary && /25g/i.test(sw.uplinksSummary) ? "25G" : (sw.uplinksSummary && /10g/i.test(sw.uplinksSummary) ? "10G" : "1G")))),
     selectedMgmtProfile: initialMgmtProfile,
+    defaultMgmtProfile: sw.defaultMgmtProfile || initialMgmtProfile,
+    mgmtTypes: Array.isArray(sw.mgmtTypes) ? [...sw.mgmtTypes] : null,
+    mgmtLicenseSku: sw.mgmtLicenseSku || null,
+    mgmtLicenseMsrp: sw.mgmtLicenseMsrp !== undefined ? Number(sw.mgmtLicenseMsrp) : undefined,
     uplinkTargetId: null,
     uplinkMode: "single",
     modularUplink: sw.modularUplink || null,
@@ -1779,35 +1803,156 @@ function cleanupMountingForHost(item, targetLocation, hostType = null) {
 }
 window.cleanupMountingForHost = cleanupMountingForHost;
 
+function getApplicableMgmtProfilesForDevice(item) {
+  if (!item || typeof MGMT_SUBSCRIPTION_CATALOG === "undefined") return {};
+  const vendorProfiles = MGMT_SUBSCRIPTION_CATALOG[item.vendor] || {};
+  const cat = lookupCatalogRecordForBomItem(item) || item;
+  const hasSecLic = Boolean(cat.secLicenseSku || item.secLicenseSku);
+  const isFw = item.role === "Security WAN" || item.role === "Cellular WAN" || item.category === "firewall" || item.category === "cellular";
+  const out = {};
+  Object.entries(vendorProfiles).forEach(([pKey, pVal]) => {
+    if (!pVal) return;
+    if (pVal.firewallOnly && (!isFw || !hasSecLic)) return;
+    // Cisco -M switches are pure Meraki cloud-managed (no Catalyst Center DNA profile unless mgmtTypes includes paid_onprem)
+    const mgmtTypes = cat.mgmtTypes || item.mgmtTypes;
+    if (item.vendor === "Cisco" && pKey === "catalyst_center" && Array.isArray(mgmtTypes) && !mgmtTypes.includes("paid_onprem")) {
+      return;
+    }
+    if (item.vendor === "Cisco" && pKey === "standalone" && Array.isArray(mgmtTypes) && !mgmtTypes.includes("standalone") && /-M$/i.test(cat.sku || item.sku || "")) {
+      return;
+    }
+    out[pKey] = pVal;
+  });
+  return out;
+}
+window.getApplicableMgmtProfilesForDevice = getApplicableMgmtProfilesForDevice;
+
+function resolveDeviceManagementSubscription(item, profileKey, term) {
+  if (!item || !profileKey || profileKey === "standalone" || profileKey === "free_central") return null;
+  if (typeof MGMT_SUBSCRIPTION_CATALOG === "undefined") return null;
+
+  const vendorProfiles = MGMT_SUBSCRIPTION_CATALOG[item.vendor];
+  if (!vendorProfiles) return null;
+
+  const cat = lookupCatalogRecordForBomItem(item) || item;
+  let effProfileKey = profileKey;
+  if (vendorProfiles[effProfileKey]?.firewallOnly && !(cat.secLicenseSku || item.secLicenseSku)) {
+    effProfileKey = "cloud";
+  }
+  const profile = vendorProfiles[effProfileKey];
+  if (!profile || !profile.terms) return null;
+
+  const effTerm = profile.terms[term] ? term : (profile.terms["1YR"] ? "1YR" : (profile.terms["PERP"] ? "PERP" : Object.keys(profile.terms)[0]));
+  const termEntry = profile.terms[effTerm];
+  if (!termEntry || Number(termEntry.msrp) <= 0) return null;
+
+  const baseTermEntry = profile.terms["1YR"] || termEntry;
+  const termRatio = (Number(baseTermEntry?.msrp) > 0 && effTerm !== "1YR" && effTerm !== "PERP")
+    ? (Number(termEntry.msrp) / Number(baseTermEntry.msrp))
+    : 1;
+
+  const replaceTermSuffix = (sku1Yr, targetTerm, shortYr = false) => {
+    const tStr = shortYr ? targetTerm.replace(/YR$/i, "Y") : targetTerm;
+    if (/-1YR$/i.test(sku1Yr)) return sku1Yr.replace(/-1YR$/i, `-${tStr}`);
+    if (/-1Y$/i.test(sku1Yr)) return sku1Yr.replace(/-1Y$/i, `-${targetTerm.replace(/YR$/i, "Y")}`);
+    if (/1$/i.test(sku1Yr) && /REC1$/i.test(sku1Yr)) return sku1Yr.replace(/1$/, targetTerm.replace(/YR$/i, ""));
+    return `${sku1Yr}-${tStr}`;
+  };
+
+  let resolvedSku = termEntry.sku;
+  let resolvedMsrp = Number(termEntry.msrp) || 0;
+  let resolvedName = `${profile.name} (${effTerm})`;
+  let resolvedRole = effProfileKey === "adv_security" ? "Security License" : "Mgmt License";
+
+  const modelMgmtSku = cat.mgmtLicenseSku || item.mgmtLicenseSku || null;
+  const modelMgmtMsrp = Number(cat.mgmtLicenseMsrp ?? item.mgmtLicenseMsrp ?? 0);
+  const modelSecSku = cat.secLicenseSku || item.secLicenseSku || null;
+  const modelSecMsrp = Number(cat.secLicenseMsrp ?? item.secLicenseMsrp ?? 0);
+
+  if (item.vendor === "Meraki") {
+    if (effProfileKey === "adv_security" && modelSecSku && modelSecMsrp > 0) {
+      resolvedSku = replaceTermSuffix(modelSecSku, effTerm, false);
+      resolvedMsrp = Math.round(modelSecMsrp * termRatio);
+      resolvedName = `Meraki ${cat.sku || item.sku} Advanced Security License (${effTerm})`;
+    } else if (modelMgmtSku && modelMgmtMsrp > 0) {
+      resolvedSku = replaceTermSuffix(modelMgmtSku, effTerm, false);
+      resolvedMsrp = Math.round(modelMgmtMsrp * termRatio);
+      resolvedName = `Meraki ${cat.sku || item.sku} Enterprise Dashboard License (${effTerm})`;
+    }
+  } else if (item.vendor === "Cisco") {
+    if (effProfileKey === "cloud" && modelMgmtSku && modelMgmtMsrp > 0) {
+      resolvedSku = replaceTermSuffix(modelMgmtSku, effTerm, false);
+      resolvedMsrp = Math.round(modelMgmtMsrp * termRatio);
+      resolvedName = `Cisco Meraki Cloud Subscription for ${cat.sku || item.sku} (${effTerm})`;
+    } else if (effProfileKey === "catalyst_center" && modelMgmtSku && modelMgmtMsrp > 0) {
+      // Transform LIC-C9350-48-1YR -> C9350-DNA-A-48-3Y (exact series + port-class DNA Advantage SKU)
+      const m = String(modelMgmtSku).match(/^LIC-([A-Z0-9]+)-([A-Z0-9]+)-1YR$/i);
+      const yrShort = effTerm.replace(/YR$/i, "Y");
+      resolvedSku = m ? `${m[1].toUpperCase()}-DNA-A-${m[2].toUpperCase()}-${yrShort}` : replaceTermSuffix(termEntry.sku, effTerm, true);
+      resolvedMsrp = Math.round(modelMgmtMsrp * termRatio);
+      resolvedName = `Cisco DNA / Catalyst Center Advantage for ${cat.sku || item.sku} (${effTerm})`;
+    }
+  } else if (item.vendor === "Juniper" && effProfileKey === "mist_wired") {
+    const isFw = item.role === "Security WAN" || item.category === "firewall" || /^SRX/i.test(cat.sku || item.sku || "");
+    const yrShort = effTerm.replace(/YR$/i, "Y");
+    if (isFw && modelMgmtSku && modelMgmtMsrp > 0) {
+      resolvedSku = replaceTermSuffix(modelMgmtSku, effTerm, true);
+      resolvedMsrp = Math.round(modelMgmtMsrp * termRatio);
+      resolvedName = `Juniper Mist WAN Assurance & Threat Cloud for ${cat.sku || item.sku} (${effTerm})`;
+    } else {
+      // Juniper EX/QFX Class 1 (<=12 downlink), Class 2 (16-24 downlink), Class 3 (32/48 downlink)
+      const skuStr = String(cat.sku || item.sku || "");
+      const is48Or32 = /-(?:48|32|36|40|64)/i.test(skuStr) || Number(cat.ports || item.ports) >= 40;
+      const is12Or8 = !is48Or32 && (/-(?:8|10|12)(?:P|T|MP|F|$)/i.test(skuStr) || Number(cat.ports || item.ports) <= 18);
+      const classBase1Yr = is48Or32 ? 310 : (is12Or8 ? 110 : 180);
+      const classPortCode = is48Or32 ? "48" : (is12Or8 ? "12" : "24");
+      resolvedSku = `SUB-EX${classPortCode}-1S-${yrShort}`;
+      resolvedMsrp = Math.round(classBase1Yr * termRatio);
+      resolvedName = `Juniper Mist Wired Assurance (${classPortCode}P Class • ${effTerm})`;
+    }
+  } else if (effTerm !== "PERP" && modelMgmtSku && modelMgmtMsrp > 0 && effProfileKey === (cat.defaultMgmtProfile || "cloud")) {
+    resolvedSku = replaceTermSuffix(modelMgmtSku, effTerm, false);
+    resolvedMsrp = Math.round(modelMgmtMsrp * termRatio);
+  }
+
+  return {
+    sku: resolvedSku,
+    msrp: resolvedMsrp,
+    name: resolvedName,
+    role: resolvedRole,
+    profileKey: effProfileKey,
+    term: effTerm
+  };
+}
+window.resolveDeviceManagementSubscription = resolveDeviceManagementSubscription;
+
 function applyManagementSubscription(instanceId, profileKey, term) {
   const sw = projectBOM.find(i => i.instanceId === instanceId);
   if (!sw) return;
 
   projectBOM = projectBOM.filter(i => !(i.parentInstanceId === instanceId && (i.role === "Mgmt License" || i.role === "Security License")));
-  sw.selectedMgmtProfile = profileKey;
+  sw.selectedMgmtProfile = profileKey || "standalone";
 
-  if (!profileKey || profileKey === "standalone") return;
+  if (!profileKey || profileKey === "standalone" || profileKey === "free_central") return;
 
-  const profile = MGMT_SUBSCRIPTION_CATALOG[sw.vendor]?.[profileKey];
-  if (profile && profile.terms) {
-    const termEntry = profile.terms[term] || profile.terms["1YR"] || profile.terms["PERP"] || Object.values(profile.terms)[0];
-    if (termEntry && termEntry.msrp > 0) {
-      projectBOM.push({
-        instanceId: `mgmt-${instanceId}`,
-        parentInstanceId: instanceId,
-        id: termEntry.sku,
-        model: `${profile.name} (${term || '1YR'})`,
-        sku: termEntry.sku,
-        role: "Mgmt License",
-        vendor: sw.vendor,
-        msrp: termEntry.msrp,
-        poeBudget: 0,
-        baseWatts: 0,
-        closetName: sw.closetName,
-        rackId: sw.rackId,
-        qty: sw.qty || 1
-      });
-    }
+  const resolved = resolveDeviceManagementSubscription(sw, profileKey, term || sw.individualTerm || globalSelectedTerm || "1YR");
+  if (resolved && resolved.msrp > 0) {
+    sw.selectedMgmtProfile = resolved.profileKey;
+    projectBOM.push({
+      instanceId: `mgmt-${instanceId}`,
+      parentInstanceId: instanceId,
+      id: resolved.sku,
+      model: resolved.name,
+      sku: resolved.sku,
+      role: resolved.role,
+      vendor: sw.vendor,
+      msrp: resolved.msrp,
+      poeBudget: 0,
+      baseWatts: 0,
+      closetName: sw.closetName,
+      rackId: sw.rackId,
+      qty: sw.qty || 1
+    });
   }
 }
 
@@ -2414,7 +2559,13 @@ function addFirewallToBOM(sku, targetLocation = null, batchCount = 1, skipConfir
     rackSlot: null,
     rackU: null,
     isDinMounted: !!fw.isDinMounted || fw.category === "cellular",
-    selectedMgmtProfile: fw.category === "cellular" ? "standalone" : (fw.vendor === "Meraki" ? "cloud" : "standalone"),
+    selectedMgmtProfile: fw.vendor === "Meraki" ? (fw.defaultMgmtProfile || (fw.secLicenseSku ? "adv_security" : "cloud")) : (fw.defaultMgmtProfile || "standalone"),
+    defaultMgmtProfile: fw.defaultMgmtProfile || (fw.vendor === "Meraki" ? (fw.secLicenseSku ? "adv_security" : "cloud") : "standalone"),
+    mgmtTypes: Array.isArray(fw.mgmtTypes) ? [...fw.mgmtTypes] : null,
+    mgmtLicenseSku: fw.mgmtLicenseSku || null,
+    mgmtLicenseMsrp: fw.mgmtLicenseMsrp !== undefined ? Number(fw.mgmtLicenseMsrp) : undefined,
+    secLicenseSku: fw.secLicenseSku || null,
+    secLicenseMsrp: fw.secLicenseMsrp !== undefined ? Number(fw.secLicenseMsrp) : undefined,
     uplinkTargetId: null,
     powerSource: fw.powerSource || "internal_psu",
     dualPsu: !!fw.dualPsu,
@@ -2438,6 +2589,10 @@ function addFirewallToBOM(sku, targetLocation = null, batchCount = 1, skipConfir
   }
 
   projectBOM.push(bomItem);
+
+  if (fw.vendor === "Meraki") {
+    applyManagementSubscription(instanceId, bomItem.selectedMgmtProfile, globalSelectedTerm || "1YR");
+  }
 
   FacilityStore.notifyWorkspaceChange();
   showToast(`Added ${fw.model} Gateway to ${defaultLoc}`);
@@ -4447,5 +4602,10 @@ async function promptEditGenericCameraBudgetaryPrice(genericTypeId) {
   return setGenericCameraTypeBudgetaryPrice(g.id, newVal);
 }
 window.promptEditGenericCameraBudgetaryPrice = promptEditGenericCameraBudgetaryPrice;
+window.isManageableNetworkDevice = isManageableNetworkDevice;
+window.getApplicableMgmtProfilesForDevice = getApplicableMgmtProfilesForDevice;
+window.resolveDeviceManagementSubscription = resolveDeviceManagementSubscription;
+window.applyManagementSubscription = applyManagementSubscription;
+
 
 

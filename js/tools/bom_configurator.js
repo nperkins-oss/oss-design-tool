@@ -469,16 +469,44 @@ function toggleBomItemFeatureLicense(instanceId, licSku, enabled) {
   if (activeBomAccessoriesInstanceId === instanceId) renderBomItemAccessoriesModalContent();
 }
 
+function setBomItemMgmtProfile(instanceId, profileKey) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify management subscription")) return;
+  const item = projectBOM.find(i => i.instanceId === instanceId);
+  if (!item) return;
+  if (!profileKey || profileKey === "standalone" || profileKey === "free_central") {
+    applyManagementSubscription(instanceId, "standalone", "PERP");
+    item.selectedMgmtTerm = "none";
+  } else {
+    const term = (item.selectedMgmtTerm && item.selectedMgmtTerm !== "none") ? item.selectedMgmtTerm : (item.individualTerm || globalSelectedTerm || "1YR");
+    item.selectedMgmtProfile = profileKey;
+    item.selectedMgmtTerm = term;
+    item.individualTerm = term;
+    applyManagementSubscription(instanceId, profileKey, term);
+  }
+  refreshAllViewsAfterBomConfigChange();
+  if (activeBomAccessoriesInstanceId === instanceId) renderBomItemAccessoriesModalContent();
+}
+
 function setBomItemMgmtTerm(instanceId, term) {
   if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify management subscription")) return;
   const item = projectBOM.find(i => i.instanceId === instanceId);
   if (!item) return;
   if (!term || term === "none") {
+    if (item.vendor === "Meraki") {
+      if (typeof showToast === "function") showToast("Meraki hardware requires an active Dashboard subscription.");
+      return;
+    }
     projectBOM = projectBOM.filter(i => !(i.parentInstanceId === instanceId && (i.role === "Mgmt License" || i.role === "Security License")));
     item.selectedMgmtTerm = "none";
+    item.selectedMgmtProfile = "standalone";
   } else {
     item.selectedMgmtTerm = term;
-    const profileKey = item.selectedMgmtProfile && item.selectedMgmtProfile !== "standalone" ? item.selectedMgmtProfile : "cloud";
+    item.individualTerm = term;
+    const applicable = (typeof getApplicableMgmtProfilesForDevice === "function") ? getApplicableMgmtProfilesForDevice(item) : {};
+    const firstPaidKey = Object.keys(applicable).find(k => k !== "standalone" && k !== "free_central") || "cloud";
+    const profileKey = (item.selectedMgmtProfile && item.selectedMgmtProfile !== "standalone" && applicable[item.selectedMgmtProfile])
+      ? item.selectedMgmtProfile
+      : (item.defaultMgmtProfile && item.defaultMgmtProfile !== "standalone" && applicable[item.defaultMgmtProfile] ? item.defaultMgmtProfile : firstPaidKey);
     applyManagementSubscription(instanceId, profileKey, term);
   }
   refreshAllViewsAfterBomConfigChange();
@@ -669,8 +697,19 @@ function renderBomItemAccessoriesModalContent() {
     ...(catItem?.licenseSku ? [catItem.licenseSku] : [])
   ].filter(Boolean);
   const featureLicSkus = Array.from(new Set(rawFeatLics));
-  const hasCloudMgmt = (item.vendor === "Cisco" || item.vendor === "Meraki") && typeof MGMT_SUBSCRIPTION_CATALOG !== "undefined" && MGMT_SUBSCRIPTION_CATALOG[item.vendor];
-  const attachedMgmt = children.find(ch => ch.role === "Mgmt License");
+  const isManageableDev = (typeof isManageableNetworkDevice === "function") ? isManageableNetworkDevice(item) : (isSwitch || item.role === "Security WAN" || item.role === "Cellular WAN");
+  const applicableMgmtProfiles = isManageableDev && typeof getApplicableMgmtProfilesForDevice === "function"
+    ? getApplicableMgmtProfilesForDevice(item)
+    : {};
+  const paidMgmtProfileKeys = Object.keys(applicableMgmtProfiles).filter(k => k !== "standalone" && k !== "free_central");
+  const hasCloudMgmt = isManageableDev && paidMgmtProfileKeys.length > 0;
+  const attachedMgmt = children.find(ch => ch.role === "Mgmt License" || ch.role === "Security License");
+  const activeMgmtProfileKey = item.selectedMgmtProfile && applicableMgmtProfiles[item.selectedMgmtProfile]
+    ? item.selectedMgmtProfile
+    : (attachedMgmt ? (paidMgmtProfileKeys[0] || "cloud") : "standalone");
+  const activeMgmtTerms = (applicableMgmtProfiles[activeMgmtProfileKey]?.terms)
+    ? Object.keys(applicableMgmtProfiles[activeMgmtProfileKey].terms).filter(t => t !== "PERP")
+    : (applicableMgmtProfiles[paidMgmtProfileKeys[0]]?.terms ? Object.keys(applicableMgmtProfiles[paidMgmtProfileKeys[0]].terms).filter(t => t !== "PERP") : ["1YR", "3YR", "5YR"]);
 
   // Additional Accessory Picker Pool & Part-Specific Verified Accessories
   const allPool = getAllCatalogAccessoriesPool();
@@ -1027,12 +1066,21 @@ function renderBomItemAccessoriesModalContent() {
               ` : ''}
               ${hasCloudMgmt ? `
                 <div>
-                  <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">${escapeHTML(item.vendor)} Subscription Term</label>
-                  <select onchange="setBomItemMgmtTerm('${item.instanceId}', this.value)" class="w-full bg-slate-900 border border-slate-700 text-slate-200 rounded-lg px-2.5 py-1.5 text-xs cursor-pointer">
-                    ${["1YR", "3YR", "5YR"].map(t => `<option value="${t}" ${(item.selectedMgmtTerm || (attachedMgmt && attachedMgmt.model.includes(t) ? t : "1YR")) === t ? 'selected' : ''}>${t} Enterprise Cloud / DNA Subscription</option>`).join('')}
-                    <option value="none" ${(!attachedMgmt && item.selectedMgmtTerm === "none") ? 'selected' : ''}>None (Hardware Only / Existing EA)</option>
+                  <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">${escapeHTML(item.vendor)} Management / Security Platform</label>
+                  <select onchange="setBomItemMgmtProfile('${item.instanceId}', this.value)" class="w-full bg-slate-900 border border-slate-700 text-slate-200 rounded-lg px-2.5 py-1.5 text-xs cursor-pointer">
+                    ${Object.entries(applicableMgmtProfiles).map(([pKey, pData]) => `<option value="${escapeHTML(pKey)}" ${activeMgmtProfileKey === pKey ? 'selected' : ''}>${escapeHTML(pData.name)}</option>`).join('')}
+                    ${item.vendor !== "Meraki" && !applicableMgmtProfiles.standalone ? `<option value="standalone" ${activeMgmtProfileKey === "standalone" ? 'selected' : ''}>Standalone / Autonomous CLI ($0)</option>` : ''}
                   </select>
                 </div>
+                ${activeMgmtProfileKey !== "standalone" && activeMgmtProfileKey !== "free_central" && activeMgmtTerms.length > 0 ? `
+                  <div>
+                    <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Subscription Duration ${attachedMgmt ? `(${escapeHTML(attachedMgmt.sku)} • $${Number(attachedMgmt.msrp || 0).toLocaleString()}/ea)` : ''}</label>
+                    <select onchange="setBomItemMgmtTerm('${item.instanceId}', this.value)" class="w-full bg-slate-900 border border-slate-700 text-slate-200 rounded-lg px-2.5 py-1.5 text-xs cursor-pointer">
+                      ${activeMgmtTerms.map(t => `<option value="${escapeHTML(t)}" ${(item.individualTerm || item.selectedMgmtTerm || globalSelectedTerm || "1YR") === t ? 'selected' : ''}>${escapeHTML(t)} Subscription Term</option>`).join('')}
+                      ${item.vendor !== "Meraki" ? `<option value="none" ${(!attachedMgmt && item.selectedMgmtTerm === "none") ? 'selected' : ''}>None (Hardware Only / Existing EA)</option>` : ''}
+                    </select>
+                  </div>
+                ` : ''}
               ` : ''}
             </div>
             ${featureLicSkus.length > 0 ? `
@@ -1549,6 +1597,7 @@ function replaceBomHardwareItem(instanceId, newCatalogKey, options = {}) {
   item.mounting = newCat.mounting || "";
   item.fanless = Boolean(newCat.fanless);
   item.dualPsu = Boolean(newCat.dualPsu);
+  item.dualPsusIncluded = Boolean(newCat.dualPsusIncluded);
   item.psuSku = newCat.psuSku || null;
   item.defaultPsuSku = newCat.defaultPsuSku || null;
   item.maxPsuBays = newCat.maxPsuBays || (newCat.dualPsu ? 2 : 1);
@@ -1577,7 +1626,16 @@ function replaceBomHardwareItem(instanceId, newCatalogKey, options = {}) {
   item.maxBackboneSpeed = newCat.maxBackboneSpeed || "10G";
   item.modularUplink = newCat.modularUplink || null;
   item.compatibleAccessories = newCat.compatibleAccessories || [];
-  item.featureLicenses = newCat.featureLicenses || [];
+  item.featureLicenses = Array.from(new Set([
+    ...(Array.isArray(newCat.featureLicenses) ? newCat.featureLicenses : []),
+    ...(Array.isArray(newCat.featureLicense?.supportedLicenses) ? newCat.featureLicense.supportedLicenses : [])
+  ]));
+  item.mgmtLicenseSku = newCat.mgmtLicenseSku || null;
+  item.mgmtLicenseMsrp = newCat.mgmtLicenseMsrp !== undefined ? Number(newCat.mgmtLicenseMsrp) : null;
+  item.secLicenseSku = newCat.secLicenseSku || null;
+  item.secLicenseMsrp = newCat.secLicenseMsrp !== undefined ? Number(newCat.secLicenseMsrp) : null;
+  item.defaultMgmtProfile = newCat.defaultMgmtProfile || null;
+  item.mgmtTypes = Array.isArray(newCat.mgmtTypes) ? [...newCat.mgmtTypes] : null;
 
   if (!hadCustomFriendly) {
     item.friendlyName = null;
@@ -1698,14 +1756,18 @@ function replaceBomHardwareItem(instanceId, newCatalogKey, options = {}) {
     }
 
     // 6. Migrate Management Subscription
+    const swMgmtProfiles = (typeof getApplicableMgmtProfilesForDevice === "function") ? getApplicableMgmtProfilesForDevice(item) : {};
     if (item.vendor === "Meraki") {
-      item.selectedMgmtProfile = "cloud";
-      applyManagementSubscription(instanceId, "cloud", oldTerm);
-    } else if (item.vendor === "Cisco") {
-      const targetProfile = oldMgmtProfile || "cloud";
+      const targetProfile = (oldMgmtProfile && swMgmtProfiles[oldMgmtProfile] && oldMgmtProfile !== "standalone")
+        ? oldMgmtProfile
+        : (item.defaultMgmtProfile && swMgmtProfiles[item.defaultMgmtProfile] ? item.defaultMgmtProfile : "cloud");
       item.selectedMgmtProfile = targetProfile;
       applyManagementSubscription(instanceId, targetProfile, oldTerm);
-    } else if (oldMgmtProfile && typeof MGMT_SUBSCRIPTION_CATALOG !== "undefined" && MGMT_SUBSCRIPTION_CATALOG[item.vendor]?.[oldMgmtProfile]) {
+    } else if (item.vendor === "Cisco") {
+      const targetProfile = (oldMgmtProfile && swMgmtProfiles[oldMgmtProfile]) ? oldMgmtProfile : "cloud";
+      item.selectedMgmtProfile = targetProfile;
+      applyManagementSubscription(instanceId, targetProfile, oldTerm);
+    } else if (oldMgmtProfile && swMgmtProfiles[oldMgmtProfile]) {
       item.selectedMgmtProfile = oldMgmtProfile;
       applyManagementSubscription(instanceId, oldMgmtProfile, oldTerm);
     } else {
@@ -1772,14 +1834,20 @@ function replaceBomHardwareItem(instanceId, newCatalogKey, options = {}) {
       }
       return false;
     });
-    if (item.vendor === "Meraki") {
-      item.selectedMgmtProfile = "cloud";
-      applyManagementSubscription(instanceId, "cloud", oldTerm);
-    } else if (item.vendor === "Cisco") {
-      const targetProfile = oldMgmtProfile || "cloud";
+    const devMgmtProfiles = (typeof getApplicableMgmtProfilesForDevice === "function") ? getApplicableMgmtProfilesForDevice(item) : {};
+    if (item.vendor === "Meraki" && Object.keys(devMgmtProfiles).length > 0) {
+      const targetProfile = (oldMgmtProfile && devMgmtProfiles[oldMgmtProfile] && oldMgmtProfile !== "standalone")
+        ? oldMgmtProfile
+        : (item.defaultMgmtProfile && devMgmtProfiles[item.defaultMgmtProfile]
+          ? item.defaultMgmtProfile
+          : (item.secLicenseSku && devMgmtProfiles.adv_security ? "adv_security" : "cloud"));
       item.selectedMgmtProfile = targetProfile;
       applyManagementSubscription(instanceId, targetProfile, oldTerm);
-    } else if (oldMgmtProfile && typeof MGMT_SUBSCRIPTION_CATALOG !== "undefined" && MGMT_SUBSCRIPTION_CATALOG[item.vendor]?.[oldMgmtProfile]) {
+    } else if (item.vendor === "Cisco" && Object.keys(devMgmtProfiles).length > 0) {
+      const targetProfile = (oldMgmtProfile && devMgmtProfiles[oldMgmtProfile]) ? oldMgmtProfile : "cloud";
+      item.selectedMgmtProfile = targetProfile;
+      applyManagementSubscription(instanceId, targetProfile, oldTerm);
+    } else if (oldMgmtProfile && devMgmtProfiles[oldMgmtProfile]) {
       item.selectedMgmtProfile = oldMgmtProfile;
       applyManagementSubscription(instanceId, oldMgmtProfile, oldTerm);
     } else {
@@ -1884,6 +1952,7 @@ window.setBomItemPatchPanelOptions = setBomItemPatchPanelOptions;
 window.toggleBomItemCableManagerBetween = toggleBomItemCableManagerBetween;
 window.toggleBomItemSpareFan = toggleBomItemSpareFan;
 window.toggleBomItemFeatureLicense = toggleBomItemFeatureLicense;
+window.setBomItemMgmtProfile = setBomItemMgmtProfile;
 window.setBomItemMgmtTerm = setBomItemMgmtTerm;
 window.addAccessoryToBomItem = addAccessoryToBomItem;
 window.changeBomChildAccessoryQty = changeBomChildAccessoryQty;

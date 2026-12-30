@@ -1253,11 +1253,15 @@ function toggleLicenseModal() {
 }
 
 function getAvailableTermsInBOM() {
-  const parentItems = projectBOM.filter(i => !i.parentInstanceId && (i.role === "Access" || i.role === "Core" || i.role === "Aggregation" || i.role === "Security WAN"));
+  const parentItems = projectBOM.filter(i => (typeof isManageableNetworkDevice === "function")
+    ? isManageableNetworkDevice(i)
+    : (!i.parentInstanceId && (i.role === "Access" || i.role === "Core" || i.role === "Aggregation" || i.role === "Security WAN" || i.role === "Cellular WAN")));
   const termSet = new Set();
 
   parentItems.forEach(item => {
-    const vendorCatalog = MGMT_SUBSCRIPTION_CATALOG[item.vendor] || {};
+    const vendorCatalog = (typeof getApplicableMgmtProfilesForDevice === "function")
+      ? getApplicableMgmtProfilesForDevice(item)
+      : (MGMT_SUBSCRIPTION_CATALOG[item.vendor] || {});
     Object.values(vendorCatalog).forEach(profile => {
       if (profile && profile.terms) {
         Object.keys(profile.terms).forEach(termKey => {
@@ -1275,7 +1279,9 @@ function renderLicenseManagerContent() {
   const container = document.getElementById("licenseManagerContent");
   if (!container) return;
 
-  const parentDevices = projectBOM.filter(i => !i.parentInstanceId && (i.role === "Access" || i.role === "Core" || i.role === "Aggregation" || i.role === "Security WAN"));
+  const parentDevices = projectBOM.filter(i => (typeof isManageableNetworkDevice === "function")
+    ? isManageableNetworkDevice(i)
+    : (!i.parentInstanceId && (i.role === "Access" || i.role === "Core" || i.role === "Aggregation" || i.role === "Security WAN" || i.role === "Cellular WAN")));
 
   if (parentDevices.length === 0) {
     container.innerHTML = `
@@ -1345,12 +1351,14 @@ function renderLicenseManagerContent() {
             </thead>
             <tbody>
               ${parentDevices.map(dev => {
-                const vendorProfiles = MGMT_SUBSCRIPTION_CATALOG[dev.vendor] || {};
+                const vendorProfiles = (typeof getApplicableMgmtProfilesForDevice === "function")
+                  ? getApplicableMgmtProfilesForDevice(dev)
+                  : (MGMT_SUBSCRIPTION_CATALOG[dev.vendor] || {});
                 const currentMgmtItem = projectBOM.find(i => i.parentInstanceId === dev.instanceId && (i.role === "Mgmt License" || i.role === "Security License"));
                 
                 let activeKey = dev.selectedMgmtProfile;
                 if (!activeKey || (!vendorProfiles[activeKey] && activeKey !== "standalone")) {
-                  activeKey = dev.vendor === "Meraki" ? "cloud" : "standalone";
+                  activeKey = dev.vendor === "Meraki" ? (vendorProfiles.adv_security ? "adv_security" : "cloud") : "standalone";
                   dev.selectedMgmtProfile = activeKey;
                 }
 
@@ -1362,10 +1370,11 @@ function renderLicenseManagerContent() {
                 return `
                   <tr class="border-b border-slate-800/70 hover:bg-slate-850/40 transition-colors">
                     <td class="py-2.5 px-3.5">
-                      <div class="flex items-center gap-2">
-                        <span class="font-bold text-white">${dev.model}</span>
-                        <span class="text-[10px] px-1.5 py-0.2 rounded bg-slate-800 border border-slate-700 text-slate-400 font-mono">${dev.vendor}</span>
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-bold text-white">${escapeHTML(dev.model)}</span>
+                        <span class="text-[10px] px-1.5 py-0.2 rounded bg-slate-800 border border-slate-700 text-slate-400 font-mono">${escapeHTML(dev.vendor)}</span>
                       </div>
+                      ${currentMgmtItem ? `<div class="text-[10px] font-mono text-cyan-400 mt-0.5">SKU: ${escapeHTML(currentMgmtItem.sku)} ($${Number(currentMgmtItem.msrp || 0).toLocaleString()}/ea)</div>` : ''}
                     </td>
                     <td class="py-2.5 px-3.5 font-mono text-[11px] text-slate-300">
                       <span class="font-bold text-white">${dev.qty}x</span> units &bull; <span class="text-slate-400">${locationLabel}</span>
@@ -1412,6 +1421,7 @@ function renderLicenseManagerContent() {
 }
 
 function setGlobalTerm(term, skipConfirm = false) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify global license term")) return;
   const defs = (typeof StorageService !== "undefined" && typeof StorageService.getProjectDefaults === "function") ? StorageService.getProjectDefaults() : null;
   const defTerm = defs?.licensing?.globalSelectedTerm || "1YR";
   if (!skipConfirm && defs && term !== defTerm && typeof confirmProjectDefaultChange === "function" && !(typeof isProjectWizardOpen === "function" && isProjectWizardOpen())) {
@@ -1435,7 +1445,9 @@ function setGlobalTerm(term, skipConfirm = false) {
     return;
   }
   globalSelectedTerm = term;
-  const parentDevices = projectBOM.filter(i => !i.parentInstanceId && (i.role === "Access" || i.role === "Core" || i.role === "Aggregation" || i.role === "Security WAN"));
+  const parentDevices = projectBOM.filter(i => (typeof isManageableNetworkDevice === "function")
+    ? isManageableNetworkDevice(i)
+    : (!i.parentInstanceId && (i.role === "Access" || i.role === "Core" || i.role === "Aggregation" || i.role === "Security WAN" || i.role === "Cellular WAN")));
 
   parentDevices.forEach(dev => {
     dev.individualTerm = null;
@@ -1450,6 +1462,7 @@ function setGlobalTerm(term, skipConfirm = false) {
 }
 
 function setIndividualDeviceTerm(instanceId, term) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify device license term")) return;
   const dev = projectBOM.find(i => i.instanceId === instanceId);
   if (!dev) return;
 
@@ -1462,11 +1475,14 @@ function setIndividualDeviceTerm(instanceId, term) {
 }
 
 function setVendorManagementProfile(vendor, profileKey) {
-  const devices = projectBOM.filter(i => !i.parentInstanceId && i.vendor === vendor);
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify vendor management profile")) return;
+  const devices = projectBOM.filter(i => ((typeof isManageableNetworkDevice === "function") ? isManageableNetworkDevice(i) : !i.parentInstanceId) && i.vendor === vendor);
   devices.forEach(dev => {
-    dev.selectedMgmtProfile = profileKey;
+    const applicable = (typeof getApplicableMgmtProfilesForDevice === "function") ? getApplicableMgmtProfilesForDevice(dev) : (MGMT_SUBSCRIPTION_CATALOG[vendor] || {});
+    const effKey = (profileKey !== "standalone" && !applicable[profileKey]) ? (applicable.cloud ? "cloud" : Object.keys(applicable)[0] || "standalone") : profileKey;
+    dev.selectedMgmtProfile = effKey;
     const term = dev.individualTerm || globalSelectedTerm;
-    applyManagementSubscription(dev.instanceId, profileKey, term);
+    applyManagementSubscription(dev.instanceId, effKey, term);
   });
 
   FacilityStore.notifyWorkspaceChange();
@@ -1475,11 +1491,13 @@ function setVendorManagementProfile(vendor, profileKey) {
 }
 
 function clearAllManagementLicenses() {
-  const parentDevices = projectBOM.filter(i => !i.parentInstanceId);
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Clear management subscriptions")) return;
+  const parentDevices = projectBOM.filter(i => (typeof isManageableNetworkDevice === "function") ? isManageableNetworkDevice(i) : !i.parentInstanceId);
   parentDevices.forEach(dev => {
     if (dev.vendor === "Meraki") {
-      dev.selectedMgmtProfile = "cloud";
-      applyManagementSubscription(dev.instanceId, "cloud", globalSelectedTerm || "1YR");
+      const defProf = dev.defaultMgmtProfile || (dev.secLicenseSku ? "adv_security" : "cloud");
+      dev.selectedMgmtProfile = defProf;
+      applyManagementSubscription(dev.instanceId, defProf, globalSelectedTerm || "1YR");
     } else {
       dev.selectedMgmtProfile = "standalone";
       applyManagementSubscription(dev.instanceId, "standalone", "PERP");
@@ -1492,6 +1510,7 @@ function clearAllManagementLicenses() {
 }
 
 function updateSwitchMgmtProfile(instanceId, profileKey) {
+  if (typeof guardWriteAccess === "function" && !guardWriteAccess("Modify device management profile")) return;
   const dev = projectBOM.find(i => i.instanceId === instanceId);
   const term = (dev && dev.individualTerm) ? dev.individualTerm : globalSelectedTerm;
   applyManagementSubscription(instanceId, profileKey, term);

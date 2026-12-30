@@ -143,6 +143,17 @@ const MGMT_SUBSCRIPTION_CATALOG = {
         "7YR": { sku: "LIC-MS-7YR", msrp: 756 },
         "10YR": { sku: "LIC-MS-10YR", msrp: 1080 }
       }
+    },
+    "adv_security": {
+      name: "Meraki MX Advanced Security (Snort IPS, AMP & Content Filtering)",
+      firewallOnly: true,
+      terms: {
+        "1YR": { sku: "LIC-MX-SEC-1YR", msrp: 995 },
+        "3YR": { sku: "LIC-MX-SEC-3YR", msrp: 1990 },
+        "5YR": { sku: "LIC-MX-SEC-5YR", msrp: 2985 },
+        "7YR": { sku: "LIC-MX-SEC-7YR", msrp: 4179 },
+        "10YR": { sku: "LIC-MX-SEC-10YR", msrp: 5970 }
+      }
     }
   },
   "Ruckus": {

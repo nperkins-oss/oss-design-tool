@@ -854,6 +854,117 @@ vm.runInContext(`
   addToProjectBOM('unifi-usw-wan', 'MDF • Rack-1', 1, true);
   const wanBomSw = projectBOM.find(i => !i.parentInstanceId && i.sku === 'USW-WAN');
   assert(wanBomSw && wanBomSw.dualPsusIncluded === true && wanBomSw.hasRedundantPsu === true && getDevicePsuSpecs(wanBomSw).psusPerChassis === 2, 'Factory-dual-PSU switch USW-WAN must preserve dualPsusIncluded and 2 active PSU feeds');
+
+  // 5E-11. End-to-End Hardware & Software Licensing Tier & Part-Number Parity
+  // (a) Every switch & firewall mgmtLicenseSku / secLicenseSku must be indexed in CatalogRegistry with matching MSRP
+  [...CatalogRegistry.networking.switches, ...CatalogRegistry.networking.firewalls].forEach(dev => {
+    if (dev.vendor === 'Meraki') {
+      assert(Boolean(dev.mgmtLicenseSku) && Number(dev.mgmtLicenseMsrp) > 0, 'Meraki device ' + dev.sku + ' missing mgmtLicenseSku/mgmtLicenseMsrp');
+      if (/^MX\d+/i.test(dev.sku)) {
+        assert(Boolean(dev.secLicenseSku) && Number(dev.secLicenseMsrp) > 0, 'Meraki MX firewall ' + dev.sku + ' missing secLicenseSku/secLicenseMsrp');
+      }
+    }
+    if (dev.mgmtLicenseSku) {
+      const mRec = CatalogRegistry.get(dev.mgmtLicenseSku);
+      assert(Boolean(mRec) && Number(mRec.msrp) === Number(dev.mgmtLicenseMsrp), 'mgmtLicenseSku ' + dev.mgmtLicenseSku + ' on ' + dev.sku + ' missing or MSRP mismatch in CatalogRegistry');
+    }
+    if (dev.secLicenseSku) {
+      const sRec = CatalogRegistry.get(dev.secLicenseSku);
+      assert(Boolean(sRec) && Number(sRec.msrp) === Number(dev.secLicenseMsrp), 'secLicenseSku ' + dev.secLicenseSku + ' on ' + dev.sku + ' missing or MSRP mismatch in CatalogRegistry');
+    }
+  });
+
+  // (b) Model-Specific Meraki Switch & Firewall Subscriptions + Hardware Swap Migration
+  addToProjectBOM('MS450-12-HW', 'MDF • Rack-1', 1, true);
+  const ms450Bom = projectBOM.find(i => !i.parentInstanceId && i.sku === 'MS450-12-HW');
+  const ms450Lic1 = projectBOM.find(ch => ch.parentInstanceId === ms450Bom?.instanceId && ch.role === 'Mgmt License');
+  assert(ms450Lic1 && ms450Lic1.sku === 'LIC-MS450-1YR' && ms450Lic1.msrp === 980, 'MS450-12-HW must attach LIC-MS450-1YR ($980), got ' + (ms450Lic1 ? ms450Lic1.sku + ' $' + ms450Lic1.msrp : 'none'));
+  applyManagementSubscription(ms450Bom.instanceId, 'cloud', '3YR');
+  const ms450Lic3 = projectBOM.find(ch => ch.parentInstanceId === ms450Bom.instanceId && ch.role === 'Mgmt License');
+  assert(ms450Lic3 && ms450Lic3.sku === 'LIC-MS450-3YR' && ms450Lic3.msrp === 1960, 'MS450-12-HW 3YR must resolve to LIC-MS450-3YR ($1,960), got ' + (ms450Lic3 ? ms450Lic3.sku + ' $' + ms450Lic3.msrp : 'none'));
+
+  addFirewallToBOM('MX250-HW', 'MDF • Rack-1', 1, true);
+  const mxBom = projectBOM.find(i => !i.parentInstanceId && i.sku === 'MX250-HW');
+  const mxSecLic = projectBOM.find(ch => ch.parentInstanceId === mxBom?.instanceId && (ch.role === 'Security License' || ch.role === 'Mgmt License'));
+  assert(mxSecLic && mxSecLic.sku === 'LIC-MX250-SEC-1YR' && mxSecLic.msrp === 9900, 'MX250-HW must auto-attach LIC-MX250-SEC-1YR ($9,900), got ' + (mxSecLic ? mxSecLic.sku + ' $' + mxSecLic.msrp : 'none'));
+  const preMissing = checkMerakiCompliance().missingCount;
+  projectBOM = projectBOM.filter(ch => ch !== mxSecLic);
+  assert(checkMerakiCompliance().missingCount === preMissing + 1, 'Removing MX250-HW Security License must increment Meraki missingCount');
+  autoFixMerakiLicenses();
+  const mxRestoredLic = projectBOM.find(ch => ch.parentInstanceId === mxBom.instanceId && (ch.role === 'Security License' || ch.role === 'Mgmt License'));
+  assert(mxRestoredLic && mxRestoredLic.sku === 'LIC-MX250-SEC-1YR' && mxRestoredLic.msrp === 9900 && checkMerakiCompliance().compliant === true, 'autoFixMerakiLicenses must restore LIC-MX250-SEC-1YR ($9,900) rather than generic LIC-MS-1YR');
+  applyManagementSubscription(mxBom.instanceId, 'cloud', '1YR');
+  const mxEntLic = projectBOM.find(ch => ch.parentInstanceId === mxBom.instanceId && (ch.role === 'Security License' || ch.role === 'Mgmt License'));
+  assert(mxEntLic && mxEntLic.sku === 'LIC-MX250-ENT-1YR' && mxEntLic.msrp === 4950, 'MX250-HW Enterprise profile must resolve to LIC-MX250-ENT-1YR ($4,950)');
+  replaceBomHardwareItem(mxBom.instanceId, 'MX450-HW', { silent: true });
+  const mx450EntLic = projectBOM.find(ch => ch.parentInstanceId === mxBom.instanceId && (ch.role === 'Security License' || ch.role === 'Mgmt License'));
+  assert(mx450EntLic && mx450EntLic.sku === 'LIC-MX450-ENT-1YR' && mx450EntLic.msrp === 9950, 'In-place swap MX250 -> MX450 must migrate subscription to LIC-MX450-ENT-1YR ($9,950), got ' + (mx450EntLic ? mx450EntLic.sku : 'none'));
+
+  addFirewallToBOM('MG51-HW', 'MDF • Rack-1', 1, true);
+  const mgBom = projectBOM.find(i => !i.parentInstanceId && i.sku === 'MG51-HW');
+  const mgLic = projectBOM.find(ch => ch.parentInstanceId === mgBom?.instanceId && ch.role === 'Mgmt License');
+  assert(mgBom && isManageableNetworkDevice(mgBom) === true && mgLic && mgLic.sku === 'LIC-MG51-ENT-1YR' && mgLic.msrp === 240, 'Cellular WAN MG51-HW must be manageable and auto-attach LIC-MG51-ENT-1YR ($240)');
+
+  // (c) Cisco Cloud (LIC-*) vs Catalyst Center DNA (*-DNA-A-*) Model & Port-Tier Parity
+  addToProjectBOM('C9350-48P', 'IDF-1 • Rack-1', 1, true);
+  const c9350Bom = projectBOM.find(i => !i.parentInstanceId && i.sku === 'C9350-48P');
+  const c9350Cloud = projectBOM.find(ch => ch.parentInstanceId === c9350Bom?.instanceId && ch.role === 'Mgmt License');
+  assert(c9350Cloud && c9350Cloud.sku === 'LIC-C9350-48-1YR' && c9350Cloud.msrp === 640, 'C9350-48P cloud 1YR must attach LIC-C9350-48-1YR ($640)');
+  applyManagementSubscription(c9350Bom.instanceId, 'catalyst_center', '3YR');
+  const c9350Dna = projectBOM.find(ch => ch.parentInstanceId === c9350Bom.instanceId && ch.role === 'Mgmt License');
+  assert(c9350Dna && c9350Dna.sku === 'C9350-DNA-A-48-3Y' && c9350Dna.msrp === 1600, 'C9350-48P catalyst_center 3YR must attach C9350-DNA-A-48-3Y ($1,600), got ' + (c9350Dna ? c9350Dna.sku + ' $' + c9350Dna.msrp : 'none'));
+
+  // (d) Juniper Downlink Port-Class Feature Licenses (C1 12P / C2 24P / C3 32-48P) & Mist Subscriptions
+  CatalogRegistry.networking.switches.filter(s => s.vendor === 'Juniper' && Array.isArray(s.featureLicense?.supportedLicenses)).forEach(jsw => {
+    const lics = jsw.featureLicense.supportedLicenses;
+    if (/^EX.*-(12[A-Z]*|16[A-Z]*)$/i.test(jsw.sku)) {
+      assert(lics.includes('JUNIPER-S-EX-A') && !lics.includes('S-EX-A-C3-P'), '12-port Juniper ' + jsw.sku + ' must link Class-1 JUNIPER-S-EX-A/P');
+    } else if (/^EX\d+-(24[A-Z0-9]*)(-|$)/i.test(jsw.sku)) {
+      assert(lics.includes('S-EX-A-C2-P') && !lics.includes('S-EX-A-C3-P'), '24-port Juniper ' + jsw.sku + ' must link Class-2 S-EX-*-C2-P (not 48P C3)');
+    } else if (/^EX\d+-(32|48)[A-Z0-9]*(-|$)/i.test(jsw.sku)) {
+      assert(lics.includes('S-EX-A-C3-P') && !lics.includes('S-EX-A-C2-P'), '32/48-port Juniper ' + jsw.sku + ' must link Class-3 S-EX-*-C3-P');
+    }
+  });
+  addToProjectBOM('EX4400-24P', 'IDF-1 • Rack-1', 1, true);
+  const ex24Bom = projectBOM.find(i => !i.parentInstanceId && i.sku === 'EX4400-24P');
+  applyManagementSubscription(ex24Bom.instanceId, 'mist_wired', '3YR');
+  const ex24Mist = projectBOM.find(ch => ch.parentInstanceId === ex24Bom.instanceId && ch.role === 'Mgmt License');
+  assert(ex24Mist && ex24Mist.sku === 'SUB-EX24-1S-3Y', 'EX4400-24P Mist 3YR must resolve to SUB-EX24-1S-3Y, got ' + (ex24Mist ? ex24Mist.sku : 'none'));
+
+  addFirewallToBOM('SRX345', 'MDF • Rack-1', 1, true);
+  const srxBom = projectBOM.find(i => !i.parentInstanceId && i.sku === 'SRX345');
+  applyManagementSubscription(srxBom.instanceId, 'mist_wired', '3YR');
+  const srxMist = projectBOM.find(ch => ch.parentInstanceId === srxBom.instanceId && ch.role === 'Mgmt License');
+  assert(srxMist && srxMist.sku === 'SUB-SRX345-WAN-3Y', 'SRX345 Mist WAN 3YR must resolve to SUB-SRX345-WAN-3Y, got ' + (srxMist ? srxMist.sku : 'none'));
+
+  // (e) VMS & Wireless Software Catalog Link Integrity
+  Object.values(MilestoneLicensingSizer.TIERS).forEach(t => {
+    ['baseCatalogId', 'deviceCatalogId', 'carePlusCatalogId', 'carePremCatalogId'].forEach(k => {
+      assert(Boolean(CatalogRegistry.get(t[k])), 'Milestone tier ' + t.label + ' ' + k + ' (' + t[k] + ') missing from CatalogRegistry');
+    });
+  });
+  addCameraToBOM('axis-p3265-lve', 'MDF • Rack-1', 8, true);
+  const msTest = MilestoneLicensingSizer.calculate(
+    projectBOM,
+    { retentionDays: 30 },
+    { tier: 'expert', careYears: 3, carePremium: true, managementServerFailover: true, enableSmartWall: true, enableIncidentManager: true, enableAccessControl: true, accessReadersOverride: 4, enableLpr: true, lprCamerasOverride: 2, lprCountryLibs: 2, enableTransact: true, transactSources: 2, enableRapidReview: true, rapidReviewCameras: 4, enableHospitalAssist: true, hospitalAssistCameras: 2 }
+  );
+  (msTest.lineItems || []).forEach(li => {
+    if (li.catalogId) {
+      assert(Boolean(CatalogRegistry.get(li.catalogId)), 'Milestone sizer lineItem catalogId ' + li.catalogId + ' missing from CatalogRegistry');
+    }
+  });
+  const genTest = GenetecLicensingSizer.calculate(projectBOM, { retentionDays: 30 }, { cameras: 32, doors: 8, lprCameras: 2, sipeliaDevices: 2, clientWorkstations: 2, advantageYears: 3, tier: 'Enterprise' });
+  (genTest.lineItems || []).forEach(li => {
+    if (li.catalogId) {
+      assert(Boolean(CatalogRegistry.get(li.catalogId)), 'Genetec sizer lineItem catalogId ' + li.catalogId + ' missing from CatalogRegistry');
+    }
+  });
+  CatalogRegistry.networking.wireless.forEach(w => {
+    if (w.licenseSku) {
+      assert(Boolean(WIRELESS_LICENSE_CATALOG[w.licenseSku] || CatalogRegistry.get(w.licenseSku)), 'Wireless radio ' + w.sku + ' licenseSku ' + w.licenseSku + ' missing');
+    }
+  });
 `, ctx);
 
 // 5F. Live Changelog Parser, Unread Version Badge Dot & What's New Modal Verification

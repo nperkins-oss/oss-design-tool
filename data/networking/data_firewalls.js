@@ -741,7 +741,16 @@ const FIREWALL_DATABASE = [
     "psuSku": "MA-PWR-250WAC",
     "compatibleAccessories": [
       "MA-PWR-250WAC"
-    ]
+    ],
+    "mgmtTypes": [
+      "paid_cloud"
+    ],
+    "mgmtLabel": "Paid Cloud-Managed (Meraki Dashboard)",
+    "defaultMgmtProfile": "adv_security",
+    "mgmtLicenseSku": "LIC-MX450-ENT-1YR",
+    "mgmtLicenseMsrp": 9950,
+    "secLicenseSku": "LIC-MX450-SEC-1YR",
+    "secLicenseMsrp": 19900
   },
   {
     "vendor": "Meraki",
@@ -790,7 +799,16 @@ const FIREWALL_DATABASE = [
     "psuSku": "MA-PWR-250WAC",
     "compatibleAccessories": [
       "MA-PWR-250WAC"
-    ]
+    ],
+    "mgmtTypes": [
+      "paid_cloud"
+    ],
+    "mgmtLabel": "Paid Cloud-Managed (Meraki Dashboard)",
+    "defaultMgmtProfile": "adv_security",
+    "mgmtLicenseSku": "LIC-MX250-ENT-1YR",
+    "mgmtLicenseMsrp": 4950,
+    "secLicenseSku": "LIC-MX250-SEC-1YR",
+    "secLicenseMsrp": 9900
   },
   {
     "vendor": "Meraki",
@@ -839,9 +857,15 @@ const FIREWALL_DATABASE = [
     "threatProtectionGbps": 2,
     "ipsecVpnThroughputGbps": 3.5,
     "dualPsusIncluded": true,
-    "featureLicenses": [
-      "LIC-MX105-SEC-1YR"
-    ]
+    "mgmtTypes": [
+      "paid_cloud"
+    ],
+    "mgmtLabel": "Paid Cloud-Managed (Meraki Dashboard)",
+    "defaultMgmtProfile": "adv_security",
+    "mgmtLicenseSku": "LIC-MX105-ENT-1YR",
+    "mgmtLicenseMsrp": 2125,
+    "secLicenseSku": "LIC-MX105-SEC-1YR",
+    "secLicenseMsrp": 4250
   },
   {
     "vendor": "Meraki",
@@ -885,7 +909,16 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 3,
     "ngfwThroughputGbps": 1.5,
     "threatProtectionGbps": 1.5,
-    "ipsecVpnThroughputGbps": 2.5
+    "ipsecVpnThroughputGbps": 2.5,
+    "mgmtTypes": [
+      "paid_cloud"
+    ],
+    "mgmtLabel": "Paid Cloud-Managed (Meraki Dashboard)",
+    "defaultMgmtProfile": "adv_security",
+    "mgmtLicenseSku": "LIC-MX95-ENT-1YR",
+    "mgmtLicenseMsrp": 1650,
+    "secLicenseSku": "LIC-MX95-SEC-1YR",
+    "secLicenseMsrp": 3300
   },
   {
     "vendor": "Meraki",
@@ -929,9 +962,15 @@ const FIREWALL_DATABASE = [
     "ngfwThroughputGbps": 0.5,
     "threatProtectionGbps": 0.5,
     "ipsecVpnThroughputGbps": 1,
-    "featureLicenses": [
-      "LIC-MX85-SEC-1YR"
-    ]
+    "mgmtTypes": [
+      "paid_cloud"
+    ],
+    "mgmtLabel": "Paid Cloud-Managed (Meraki Dashboard)",
+    "defaultMgmtProfile": "adv_security",
+    "mgmtLicenseSku": "LIC-MX85-ENT-1YR",
+    "mgmtLicenseMsrp": 1250,
+    "secLicenseSku": "LIC-MX85-SEC-1YR",
+    "secLicenseMsrp": 2495
   },
   {
     "vendor": "Meraki",
@@ -979,7 +1018,14 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 2,
     "ngfwThroughputGbps": 2,
     "threatProtectionGbps": 0,
-    "ipsecVpnThroughputGbps": 0
+    "ipsecVpnThroughputGbps": 0,
+    "mgmtTypes": [
+      "paid_cloud"
+    ],
+    "mgmtLabel": "Paid Cloud-Managed (Meraki Dashboard)",
+    "defaultMgmtProfile": "cloud",
+    "mgmtLicenseSku": "LIC-MG51-ENT-1YR",
+    "mgmtLicenseMsrp": 240
   },
   {
     "vendor": "Meraki",
@@ -1025,7 +1071,16 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 1,
     "ngfwThroughputGbps": 0.5,
     "threatProtectionGbps": 0.5,
-    "ipsecVpnThroughputGbps": 1
+    "ipsecVpnThroughputGbps": 1,
+    "mgmtTypes": [
+      "paid_cloud"
+    ],
+    "mgmtLabel": "Paid Cloud-Managed (Meraki Dashboard)",
+    "defaultMgmtProfile": "adv_security",
+    "mgmtLicenseSku": "LIC-MX75-ENT-1YR",
+    "mgmtLicenseMsrp": 650,
+    "secLicenseSku": "LIC-MX75-SEC-1YR",
+    "secLicenseMsrp": 1300
   },
   {
     "vendor": "Meraki",
@@ -1070,7 +1125,16 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 0.7,
     "ngfwThroughputGbps": 0.3,
     "threatProtectionGbps": 0.3,
-    "ipsecVpnThroughputGbps": 0.4
+    "ipsecVpnThroughputGbps": 0.4,
+    "mgmtTypes": [
+      "paid_cloud"
+    ],
+    "mgmtLabel": "Paid Cloud-Managed (Meraki Dashboard)",
+    "defaultMgmtProfile": "adv_security",
+    "mgmtLicenseSku": "LIC-MX68CW-ENT-1YR",
+    "mgmtLicenseMsrp": 595,
+    "secLicenseSku": "LIC-MX68CW-SEC-1YR",
+    "secLicenseMsrp": 1190
   },
   {
     "vendor": "Meraki",
@@ -1113,9 +1177,15 @@ const FIREWALL_DATABASE = [
     "ngfwThroughputGbps": 0.3,
     "threatProtectionGbps": 0.3,
     "ipsecVpnThroughputGbps": 0.4,
-    "featureLicenses": [
-      "LIC-MX67-SEC-1YR"
-    ]
+    "mgmtTypes": [
+      "paid_cloud"
+    ],
+    "mgmtLabel": "Paid Cloud-Managed (Meraki Dashboard)",
+    "defaultMgmtProfile": "adv_security",
+    "mgmtLicenseSku": "LIC-MX67-ENT-1YR",
+    "mgmtLicenseMsrp": 495,
+    "secLicenseSku": "LIC-MX67-SEC-1YR",
+    "secLicenseMsrp": 995
   },
   {
     "vendor": "Meraki",
@@ -1160,7 +1230,16 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 0.5,
     "ngfwThroughputGbps": 0.2,
     "threatProtectionGbps": 0.2,
-    "ipsecVpnThroughputGbps": 0.25
+    "ipsecVpnThroughputGbps": 0.25,
+    "mgmtTypes": [
+      "paid_cloud"
+    ],
+    "mgmtLabel": "Paid Cloud-Managed (Meraki Dashboard)",
+    "defaultMgmtProfile": "cloud",
+    "mgmtLicenseSku": "LIC-Z4C-ENT-1YR",
+    "mgmtLicenseMsrp": 150,
+    "secLicenseSku": "LIC-Z4C-SEC-1YR",
+    "secLicenseMsrp": 295
   },
   {
     "vendor": "Allied Telesis",
@@ -1457,7 +1536,15 @@ const FIREWALL_DATABASE = [
     "ipsecVpnThroughputGbps": 0.25,
     "compatibleMounts": [
       "SRX300-RMK0"
-    ]
+    ],
+    "mgmtTypes": [
+      "standalone",
+      "paid_cloud"
+    ],
+    "mgmtLabel": "Junos CLI / Mist WAN Assurance",
+    "defaultMgmtProfile": "standalone",
+    "mgmtLicenseSku": "SUB-SRX300-WAN-1Y",
+    "mgmtLicenseMsrp": 180
   },
   {
     "id": "juniper-srx320",
@@ -1507,7 +1594,15 @@ const FIREWALL_DATABASE = [
     "ipsecVpnThroughputGbps": 0.3,
     "compatibleMounts": [
       "SRX300-RMK0"
-    ]
+    ],
+    "mgmtTypes": [
+      "standalone",
+      "paid_cloud"
+    ],
+    "mgmtLabel": "Junos CLI / Mist WAN Assurance",
+    "defaultMgmtProfile": "standalone",
+    "mgmtLicenseSku": "SUB-SRX320-WAN-1Y",
+    "mgmtLicenseMsrp": 210
   },
   {
     "id": "juniper-srx340",
@@ -1554,7 +1649,15 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 5,
     "ngfwThroughputGbps": 0.6,
     "threatProtectionGbps": 0.6,
-    "ipsecVpnThroughputGbps": 0.4
+    "ipsecVpnThroughputGbps": 0.4,
+    "mgmtTypes": [
+      "standalone",
+      "paid_cloud"
+    ],
+    "mgmtLabel": "Junos CLI / Mist WAN Assurance",
+    "defaultMgmtProfile": "standalone",
+    "mgmtLicenseSku": "SUB-SRX340-WAN-1Y",
+    "mgmtLicenseMsrp": 360
   },
   {
     "id": "juniper-srx345",
@@ -1602,7 +1705,15 @@ const FIREWALL_DATABASE = [
     "ngfwThroughputGbps": 0.8,
     "threatProtectionGbps": 0.8,
     "ipsecVpnThroughputGbps": 0.6,
-    "dualPsusIncluded": true
+    "dualPsusIncluded": true,
+    "mgmtTypes": [
+      "standalone",
+      "paid_cloud"
+    ],
+    "mgmtLabel": "Junos CLI / Mist WAN Assurance",
+    "defaultMgmtProfile": "standalone",
+    "mgmtLicenseSku": "SUB-SRX345-WAN-1Y",
+    "mgmtLicenseMsrp": 420
   },
   {
     "id": "juniper-srx380",
@@ -1654,7 +1765,15 @@ const FIREWALL_DATABASE = [
     "ngfwThroughputGbps": 1.4,
     "threatProtectionGbps": 1.4,
     "ipsecVpnThroughputGbps": 1.2,
-    "dualPsusIncluded": true
+    "dualPsusIncluded": true,
+    "mgmtTypes": [
+      "standalone",
+      "paid_cloud"
+    ],
+    "mgmtLabel": "Junos CLI / Mist WAN Assurance",
+    "defaultMgmtProfile": "standalone",
+    "mgmtLicenseSku": "SUB-SRX380-WAN-1Y",
+    "mgmtLicenseMsrp": 680
   },
   {
     "id": "juniper-srx1500",
@@ -1707,7 +1826,15 @@ const FIREWALL_DATABASE = [
     "compatibleAccessories": [
       "JPSU-650-AC-AFO",
       "JPSU-650-AC-AFI"
-    ]
+    ],
+    "mgmtTypes": [
+      "standalone",
+      "paid_cloud"
+    ],
+    "mgmtLabel": "Junos CLI / Mist WAN Assurance",
+    "defaultMgmtProfile": "standalone",
+    "mgmtLicenseSku": "SUB-SRX1500-WAN-1Y",
+    "mgmtLicenseMsrp": 1450
   },
   {
     "id": "juniper-srx4100",
@@ -1758,7 +1885,15 @@ const FIREWALL_DATABASE = [
     "compatibleAccessories": [
       "JPSU-650-AC-AFO",
       "JPSU-650-AC-AFI"
-    ]
+    ],
+    "mgmtTypes": [
+      "standalone",
+      "paid_cloud"
+    ],
+    "mgmtLabel": "Junos CLI / Mist WAN Assurance",
+    "defaultMgmtProfile": "standalone",
+    "mgmtLicenseSku": "SUB-SRX4100-WAN-1Y",
+    "mgmtLicenseMsrp": 2900
   },
   {
     "id": "juniper-srx4200",
@@ -1809,7 +1944,15 @@ const FIREWALL_DATABASE = [
     "compatibleAccessories": [
       "JPSU-650-AC-AFO",
       "JPSU-650-AC-AFI"
-    ]
+    ],
+    "mgmtTypes": [
+      "standalone",
+      "paid_cloud"
+    ],
+    "mgmtLabel": "Junos CLI / Mist WAN Assurance",
+    "defaultMgmtProfile": "standalone",
+    "mgmtLicenseSku": "SUB-SRX4200-WAN-1Y",
+    "mgmtLicenseMsrp": 3600
   },
   {
     "id": "juniper-srx4600",
@@ -1861,7 +2004,15 @@ const FIREWALL_DATABASE = [
     "compatibleAccessories": [
       "JPSU-850-AC-AFO",
       "JPSU-850-AC-AFI"
-    ]
+    ],
+    "mgmtTypes": [
+      "standalone",
+      "paid_cloud"
+    ],
+    "mgmtLabel": "Junos CLI / Mist WAN Assurance",
+    "defaultMgmtProfile": "standalone",
+    "mgmtLicenseSku": "SUB-SRX4600-WAN-1Y",
+    "mgmtLicenseMsrp": 5400
   },
   {
     "id": "unifi-u5g-max-outdoor",

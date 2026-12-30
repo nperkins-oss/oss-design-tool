@@ -410,7 +410,7 @@ const MERAKI_SWITCHES = [
       "paid_cloud"
     ],
     "mgmtLabel": "Paid Cloud-Managed (Meraki Dashboard)",
-    "mgmtLicenseSku": "LIC-C9300X-24-1YR",
+    "mgmtLicenseSku": "LIC-C9300X-24Y-1YR",
     "mgmtLicenseMsrp": 920,
     "maxBackboneSpeed": "100G",
     "switchingCapacity": "2.0 Tbps",
@@ -510,7 +510,7 @@ const MERAKI_SWITCHES = [
       "paid_cloud"
     ],
     "mgmtLabel": "Paid Cloud-Managed (Meraki Dashboard)",
-    "mgmtLicenseSku": "LIC-C9300X-24-1YR",
+    "mgmtLicenseSku": "LIC-C9300X-24Y-1YR",
     "mgmtLicenseMsrp": 920,
     "maxBackboneSpeed": "100G",
     "switchingCapacity": "1.0 Tbps",
@@ -5949,7 +5949,7 @@ const MERAKI_SWITCHES = [
       "paid_cloud"
     ],
     "mgmtLabel": "Paid Cloud-Managed (Meraki Dashboard)",
-    "mgmtLicenseSku": "LIC-C9300-24-1YR",
+    "mgmtLicenseSku": "LIC-C9300L-24-1YR",
     "mgmtLicenseMsrp": 420,
     "maxBackboneSpeed": "10G",
     "switchingCapacity": "128 Gbps",
@@ -6035,7 +6035,7 @@ const MERAKI_SWITCHES = [
       "paid_cloud"
     ],
     "mgmtLabel": "Paid Cloud-Managed (Meraki Dashboard)",
-    "mgmtLicenseSku": "LIC-C9300-24-1YR",
+    "mgmtLicenseSku": "LIC-C9300L-24-1YR",
     "mgmtLicenseMsrp": 420,
     "maxBackboneSpeed": "10G",
     "switchingCapacity": "272 Gbps",
@@ -6118,7 +6118,7 @@ const MERAKI_SWITCHES = [
       "paid_cloud"
     ],
     "mgmtLabel": "Paid Cloud-Managed (Meraki Dashboard)",
-    "mgmtLicenseSku": "LIC-C9300-48-1YR",
+    "mgmtLicenseSku": "LIC-C9300L-48-1YR",
     "mgmtLicenseMsrp": 580,
     "maxBackboneSpeed": "10G",
     "switchingCapacity": "176 Gbps",
@@ -6202,7 +6202,7 @@ const MERAKI_SWITCHES = [
       "paid_cloud"
     ],
     "mgmtLabel": "Paid Cloud-Managed (Meraki Dashboard)",
-    "mgmtLicenseSku": "LIC-C9300-48-1YR",
+    "mgmtLicenseSku": "LIC-C9300L-48-1YR",
     "mgmtLicenseMsrp": 580,
     "maxBackboneSpeed": "10G",
     "switchingCapacity": "176 Gbps",
@@ -6286,7 +6286,7 @@ const MERAKI_SWITCHES = [
       "paid_cloud"
     ],
     "mgmtLabel": "Paid Cloud-Managed (Meraki Dashboard)",
-    "mgmtLicenseSku": "LIC-C9300-48-1YR",
+    "mgmtLicenseSku": "LIC-C9300L-48-1YR",
     "mgmtLicenseMsrp": 580,
     "maxBackboneSpeed": "10G",
     "switchingCapacity": "392 Gbps",
