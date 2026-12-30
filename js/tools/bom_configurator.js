@@ -61,12 +61,6 @@ function getAllCatalogAccessoriesPool() {
   if (typeof POWER_SUPPLY_CATALOG !== "undefined") {
     Object.values(POWER_SUPPLY_CATALOG).forEach(r => addRec(r, r.category === "Cooling & Fans" || r.category === "fan_module" ? "Cooling & Fans" : (r.category === "Power Cord" || r.category === "power_cord" ? "Power Cord" : (r.category === "Stacking & Power" ? "Stacking & Power" : "Power Supply"))));
   }
-  const isCamera = item.role === "Camera" || item.category === "camera" || item.category === "cameras";
-  const isAccessCtrl = item.role === "Access Control" || item.category === "access_control";
-  if (isCamera || isAccessCtrl) {
-    return mounts;
-  }
-
   if (typeof MOUNTING_CATALOG !== "undefined") {
     Object.values(MOUNTING_CATALOG).forEach(r => addRec(r, "Mounting Hardware"));
   }

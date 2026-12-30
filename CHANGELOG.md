@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.11.0-beta.21] - 2026-12-30
+
+### Fixed
+- **BOM & Rack Accessories Pool Hotfix (`js/tools/bom_configurator.js`, `scripts/verify_app.js`)**:
+  - Removed a stray camera/access mount guard inside zero-argument `getAllCatalogAccessoriesPool()` uncovered during the Port/Rack visualizer audit, restoring `#bomItemAccessoriesModal` launches from Rack Elevation and BOM rows and locking `getAllCatalogAccessoriesPool()` into Section `5E-12` CI checks.
+
+---
+
 ## [0.11.0-beta.20] - 2026-12-30
 
 ### Turnkey OEM Accessories, Brand-Isolated Server Options & Expanded License Tiers (1,965 Indexed Parts)

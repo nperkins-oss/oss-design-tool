@@ -978,6 +978,8 @@ vm.runInContext(`
     const camMounts = getCompatibleMountsForBomItem({ role: 'Camera', category: 'camera', sku: cam.sku, vendor: cam.vendor }, cam).map(m => m.sku);
     assert(camMounts.length === cam.compatibleMounts.length && !camMounts.includes('UACC-Rack-Shelf-SD'), 'Camera ' + cam.sku + ' mount dropdown must only contain OEM camera brackets');
   });
+  const accPoolTest = getAllCatalogAccessoriesPool();
+  assert(Array.isArray(accPoolTest) && accPoolTest.length >= 150, 'getAllCatalogAccessoriesPool() must execute cleanly and return >=150 accessories');
 
   // (b) 100% Server & Workstation Option Coverage + Strict Streamvault vs Milestone Husky vs OEM Brand Isolation
   const allCompute = [...CatalogRegistry.compute_storage.servers, ...CatalogRegistry.compute_storage.workstations];
