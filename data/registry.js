@@ -287,6 +287,7 @@ const CatalogRegistry = {
     // Ingest Physical Security, Compute & Software
     this.physical_security.cameras = typeof CAMERAS_DATABASE !== "undefined" ? CAMERAS_DATABASE : [];
     this.physical_security.genericCameras = typeof GENERIC_CAMERA_TYPES !== "undefined" ? GENERIC_CAMERA_TYPES : [];
+    this.physical_security.cameraAccessories = typeof CAMERA_ACCESSORIES_DATABASE !== "undefined" ? CAMERA_ACCESSORIES_DATABASE : [];
     this.physical_security.accessControl = typeof ACCESS_CONTROL_DATABASE !== "undefined" ? ACCESS_CONTROL_DATABASE : [];
     this.physical_security.powerEnclosures = this.infrastructure.accessories.filter(a =>
       a.type === "security_cabinet" || a.category === "security_cabinet" ||
@@ -345,6 +346,7 @@ const CatalogRegistry = {
       ...this.infrastructure.accessories,
       ...this.physical_security.cameras,
       ...this.physical_security.genericCameras,
+      ...(this.physical_security.cameraAccessories || []),
       ...this.physical_security.accessControl,
       ...this.compute_storage.servers,
       ...this.compute_storage.workstations,
@@ -408,7 +410,9 @@ const CatalogRegistry = {
       if (!hw) return;
       const pairs = [
         [hw.mgmtLicenseSku, hw.mgmtLicenseMsrp, "Mgmt License", `${hw.vendor} ${hw.sku} Cloud / Management Subscription (1YR)`],
-        [hw.secLicenseSku, hw.secLicenseMsrp, "Security License", `${hw.vendor} ${hw.sku} Advanced Security Subscription (1YR)`]
+        [hw.advMgmtLicenseSku, hw.advMgmtLicenseMsrp, "Mgmt License", `${hw.vendor} ${hw.sku} Advanced Switch Subscription (1YR)`],
+        [hw.secLicenseSku, hw.secLicenseMsrp, "Security License", `${hw.vendor} ${hw.sku} Advanced Security Subscription (1YR)`],
+        [hw.atpLicenseSku, hw.atpLicenseMsrp, "Security License", `${hw.vendor} ${hw.sku} Premium ATP Security Bundle (1YR)`]
       ];
       pairs.forEach(([lSku, lMsrp, lRole, lName]) => {
         if (!lSku || seenModelMgmtSkus.has(lSku)) return;

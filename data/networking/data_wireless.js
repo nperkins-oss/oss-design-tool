@@ -1,13 +1,9 @@
 // =========================================================================
-// DATA: WIRELESS BACKHAUL, PTP & PTMP INFRASTRUCTURE
-// Fully Calibrated Against Official Manufacturer Documentation & UI Schema
-// Supporting: Ubiquiti (UISP/UniFi), Cambium Networks, AMG Systems, Siklu
+// DATA: POINT-TO-POINT (PtP), PtMP WIRELESS BRIDGES & CELLULAR BACKHAUL
+// NetSelect Enterprise Architecture
 // =========================================================================
 
 const WIRELESS_DATABASE = [
-  // =======================================================================
-  // 1. UBIQUITI / UNIFI 60 GHZ MULTI-GIGABIT & CARRIER BACKHAUL
-  // =======================================================================
   {
     "id": "unifi-ubb-xg",
     "vendor": "UniFi",
@@ -66,7 +62,14 @@ const WIRELESS_DATABASE = [
       "Adopts and manages natively inside UniFi Network application"
     ],
     "operatingTempMinC": -40,
-    "operatingTempMaxC": 55
+    "operatingTempMaxC": 55,
+    "compatibleMounts": [
+      "UBB-XG-Mount"
+    ],
+    "compatibleAccessories": [
+      "ETH-SP-G2",
+      "UACC-RJ45-Coupler-C6A-Outdoor"
+    ]
   },
   {
     "id": "unifi-ubb",
@@ -128,7 +131,14 @@ const WIRELESS_DATABASE = [
       "Managed seamlessly inside UniFi Network application"
     ],
     "operatingTempMinC": -40,
-    "operatingTempMaxC": 70
+    "operatingTempMaxC": 70,
+    "compatibleMounts": [
+      "UBB-XG-Mount"
+    ],
+    "compatibleAccessories": [
+      "ETH-SP-G2",
+      "UACC-RJ45-Coupler-C6A-Outdoor"
+    ]
   },
   {
     "id": "ubnt-wave-ap",
@@ -189,6 +199,13 @@ const WIRELESS_DATABASE = [
       "5.4 Gbps total multi-point throughput with sub-millisecond latency",
       "Integrated 5 GHz backup coverage sector",
       "Dedicated 10G SFP+ uplink cage for high-density tower switches"
+    ],
+    "compatibleMounts": [
+      "Wave-Precision-Mount"
+    ],
+    "compatibleAccessories": [
+      "ETH-SP-G2",
+      "UACC-RJ45-Coupler-C6A-Outdoor"
     ]
   },
   {
@@ -253,6 +270,13 @@ const WIRELESS_DATABASE = [
       "Integrated 5 GHz automatic weather failover backup radio",
       "10G SFP+ cage allows direct optical handoff up towers",
       "GPS synchronization for collocated interference mitigation"
+    ],
+    "compatibleMounts": [
+      "Wave-Precision-Mount"
+    ],
+    "compatibleAccessories": [
+      "ETH-SP-G2",
+      "UACC-RJ45-Coupler-C6A-Outdoor"
     ]
   },
   {
@@ -317,6 +341,13 @@ const WIRELESS_DATABASE = [
       "Integrated 5 GHz automatic weather backup radio",
       "Compact 10\" dish form factor reduces wind loading",
       "Precision alignment mount with smartphone Bluetooth pairing"
+    ],
+    "compatibleMounts": [
+      "Wave-Precision-Mount"
+    ],
+    "compatibleAccessories": [
+      "ETH-SP-G2",
+      "UACC-RJ45-Coupler-C6A-Outdoor"
     ]
   },
   {
@@ -379,7 +410,14 @@ const WIRELESS_DATABASE = [
       "Precision alignment mount with Bluetooth smartphone aiming"
     ],
     "operatingTempMinC": -40,
-    "operatingTempMaxC": 60
+    "operatingTempMaxC": 60,
+    "compatibleMounts": [
+      "Wave-Precision-Mount"
+    ],
+    "compatibleAccessories": [
+      "ETH-SP-G2",
+      "UACC-RJ45-Coupler-C6A-Outdoor"
+    ]
   },
   {
     "id": "ubnt-af60-xr",
@@ -439,7 +477,14 @@ const WIRELESS_DATABASE = [
       "10G SFP+ cage provides direct high-speed optical connection"
     ],
     "operatingTempMinC": -40,
-    "operatingTempMaxC": 55
+    "operatingTempMaxC": 55,
+    "compatibleMounts": [
+      "Wave-Precision-Mount"
+    ],
+    "compatibleAccessories": [
+      "ETH-SP-G2",
+      "UACC-RJ45-Coupler-C6A-Outdoor"
+    ]
   },
   {
     "id": "ubnt-af60-hd",
@@ -498,7 +543,15 @@ const WIRELESS_DATABASE = [
       "Precision fine-tune elevation and azimuth mounting bracket included"
     ],
     "operatingTempMinC": -40,
-    "operatingTempMaxC": 55
+    "operatingTempMaxC": 55,
+    "precisionMountSku": "Wave-Precision-Mount",
+    "compatibleMounts": [
+      "Wave-Precision-Mount"
+    ],
+    "compatibleAccessories": [
+      "ETH-SP-G2",
+      "UACC-RJ45-Coupler-C6A-Outdoor"
+    ]
   },
   {
     "id": "ubnt-nanobeam-5ac",
@@ -559,7 +612,12 @@ const WIRELESS_DATABASE = [
       "Ideal for gate houses, parking lot call boxes, and utility connections"
     ],
     "operatingTempMinC": -40,
-    "operatingTempMaxC": 80
+    "operatingTempMaxC": 80,
+    "compatibleAccessories": [
+      "ETH-SP-G2",
+      "U-PoE+",
+      "UACC-RJ45-Coupler-C6A-Outdoor"
+    ]
   },
   {
     "id": "ubnt-pbe-5ac",
@@ -618,7 +676,12 @@ const WIRELESS_DATABASE = [
       "Excellent cross-polarization isolation and beam directivity in high-noise environments"
     ],
     "operatingTempMinC": -40,
-    "operatingTempMaxC": 70
+    "operatingTempMaxC": 70,
+    "compatibleAccessories": [
+      "ETH-SP-G2",
+      "U-PoE+",
+      "UACC-RJ45-Coupler-C6A-Outdoor"
+    ]
   },
   {
     "id": "ubnt-lbe-5ac",
@@ -679,7 +742,12 @@ const WIRELESS_DATABASE = [
       "Compact modular snap-together assembly reduces shipping footprint and installation time"
     ],
     "operatingTempMinC": -40,
-    "operatingTempMaxC": 70
+    "operatingTempMaxC": 70,
+    "compatibleAccessories": [
+      "ETH-SP-G2",
+      "U-PoE+",
+      "UACC-RJ45-Coupler-C6A-Outdoor"
+    ]
   },
   {
     "id": "unifi-5g-max",
@@ -723,7 +791,16 @@ const WIRELESS_DATABASE = [
     "maxThroughputMbps": 3400,
     "topologyRole": "station",
     "operatingTempMinC": 0,
-    "operatingTempMaxC": 40
+    "operatingTempMaxC": 40,
+    "surgeSku": "ETH-SP-G2",
+    "antennaOptions": [
+      "PRSC-BDG-4X4-5G"
+    ],
+    "compatibleAccessories": [
+      "PRSC-BDG-4X4-5G",
+      "U-PoE+",
+      "ETH-SP-G2"
+    ]
   },
   {
     "id": "unifi-udb-pro",
@@ -774,126 +851,144 @@ const WIRELESS_DATABASE = [
     "maxRangeMiles": 3.1,
     "topologyRole": "station",
     "operatingTempMinC": -40,
-    "operatingTempMaxC": 60
+    "operatingTempMaxC": 60,
+    "surgeSku": "ETH-SP-G2",
+    "compatibleAccessories": [
+      "ETH-SP-G2",
+      "U-PoE+",
+      "UACC-RJ45-Coupler-C6A-Outdoor"
+    ]
   },
-
-  // =======================================================================
-  // 2. CAMBIUM NETWORKS CNWAVE & EPMP (60 GHZ TERRAGRAPH & 5 GHZ)
-  // =======================================================================
   {
-    id: "cambium-cnwave-v5000",
-    vendor: "Cambium",
-    model: "Cambium cnWave 60 GHz V5000 Distribution Node",
-    sku: "C060084A004A",
-    category: "ptmp_ap",
-    type: "Distribution Node",
-    topology: "Terragraph Mesh",
-    topologyRole: "ap",
-    ptmpFamily: "cambium_cnwave",
-    maxStations: 30,
-    compatibleMasterSkus: [],
-    architecture: "Dual-Sector Active Phased Array",
-    band: "60 GHz",
-    frequency: "60 GHz (57 - 66 GHz)",
-    frequencyGhz: 60,
-    maxThroughput: "7.2 Gbps Aggregate (3.8 Gbps FD)",
-    throughput: "7.2 Gbps",
-    throughputGbps: 7.2,
-    maxThroughputMbps: 7200,
-    distanceKm: 1.0,
-    rangeKm: 1.0,
-    maxRangeKm: 1.0,
-    distanceMiles: 0.62,
-    rangeMiles: 0.62,
-    maxRangeMiles: 0.62,
-    antennaGainDbi: 22.5,
-    interfaces: "1x 10G SFP+ + 1x 10GbE RJ-45 (PoE-In) + 1x 1GbE RJ-45 (PoE-Out 25W)",
-    poeStandardsSupported: ["802.3bt-Type3", "54V Passive"],
-    poeStandard: "802.3bt",
-    baseWatts: 22,
-    maxPowerWatts: 35,
-    powerWatts: 35,
-    powerConsumptionWatts: 35,
-    powerSource: "poe_switch",
-    rackUnits: 0,
-    weightLbs: 8.8,
-    depthInches: 4.0,
-    shallowDepth: true,
-    fanless: true,
-    operatingTempMinC: -40,
-    operatingTempMaxC: 60,
-    weatherRating: "IP66 / IP67",
-    mounting: "Pole Mount",
-    precisionMountSku: "N000000L125A",
-    surgeSku: "C000000L065A",
-    injectorSku: "N000065L001C",
-    image: "assets/images/products/cambium-cnwave-v5000.webp",
-    datasheetPath: "Datasheets/Network/Cambium/Cambium cnWave 60 GHz V5000 - Tech Specs.pdf",
-    msrp: 2950,
-    ndaa: true,
-    keyFeatures: [
+    "id": "cambium-cnwave-v5000",
+    "vendor": "Cambium",
+    "model": "Cambium cnWave 60 GHz V5000 Distribution Node",
+    "sku": "C060084A004A",
+    "category": "ptmp_ap",
+    "type": "Distribution Node",
+    "topology": "Terragraph Mesh",
+    "topologyRole": "ap",
+    "ptmpFamily": "cambium_cnwave",
+    "maxStations": 30,
+    "compatibleMasterSkus": [],
+    "architecture": "Dual-Sector Active Phased Array",
+    "band": "60 GHz",
+    "frequency": "60 GHz (57 - 66 GHz)",
+    "frequencyGhz": 60,
+    "maxThroughput": "7.2 Gbps Aggregate (3.8 Gbps FD)",
+    "throughput": "7.2 Gbps",
+    "throughputGbps": 7.2,
+    "maxThroughputMbps": 7200,
+    "distanceKm": 1,
+    "rangeKm": 1,
+    "maxRangeKm": 1,
+    "distanceMiles": 0.62,
+    "rangeMiles": 0.62,
+    "maxRangeMiles": 0.62,
+    "antennaGainDbi": 22.5,
+    "interfaces": "1x 10G SFP+ + 1x 10GbE RJ-45 (PoE-In) + 1x 1GbE RJ-45 (PoE-Out 25W)",
+    "poeStandardsSupported": [
+      "802.3bt-Type3",
+      "54V Passive"
+    ],
+    "poeStandard": "802.3bt",
+    "baseWatts": 22,
+    "maxPowerWatts": 35,
+    "powerWatts": 35,
+    "powerConsumptionWatts": 35,
+    "powerSource": "poe_switch",
+    "rackUnits": 0,
+    "weightLbs": 8.8,
+    "depthInches": 4,
+    "shallowDepth": true,
+    "fanless": true,
+    "operatingTempMinC": -40,
+    "operatingTempMaxC": 60,
+    "weatherRating": "IP66 / IP67",
+    "mounting": "Pole Mount",
+    "precisionMountSku": "N000000L125A",
+    "surgeSku": "C000000L065A",
+    "injectorSku": "N000065L001C",
+    "image": "assets/images/products/cambium-cnwave-v5000.webp",
+    "datasheetPath": "Datasheets/Network/Cambium/Cambium cnWave 60 GHz V5000 - Tech Specs.pdf",
+    "msrp": 2950,
+    "ndaa": true,
+    "keyFeatures": [
       "Dual-sector active phased array covering 280° horizontal azimuth beamforming",
       "Terragraph-certified mesh networking supporting up to 30 subscriber clients + 4 DN mesh links",
       "Auxiliary PoE out port powers external IP surveillance cameras directly",
       "Managed via Cambium cnMaestro cloud or on-premises server"
+    ],
+    "compatibleMounts": [
+      "N000000L125A"
     ]
   },
   {
-    id: "cambium-cnwave-v3000",
-    vendor: "Cambium",
-    model: "Cambium cnWave 60 GHz V3000 High-Gain Client / PtP",
-    sku: "C060084A001A",
-    category: "ptp_60g",
-    type: "High-Gain PtP / Station",
-    topology: "PtP / Client",
-    topologyRole: "ptp",
-    ptmpFamily: "cambium_cnwave",
-    maxStations: 1,
-    compatibleMasterSkus: ["C060084A004A", "C060084A001A"],
-    architecture: "Terragraph High-Gain",
-    band: "60 GHz",
-    frequency: "60 GHz (57 - 66 GHz)",
-    frequencyGhz: 60,
-    maxThroughput: "3.8 Gbps Full-Duplex",
-    throughput: "3.8 Gbps",
-    throughputGbps: 3.8,
-    maxThroughputMbps: 3800,
-    distanceKm: 4.0,
-    rangeKm: 4.0,
-    maxRangeKm: 4.0,
-    distanceMiles: 2.5,
-    rangeMiles: 2.5,
-    maxRangeMiles: 2.5,
-    antennaGainDbi: 44.5,
-    interfaces: "1x 10G SFP+ + 1x 1 GbE RJ-45 (PoE-In)",
-    poeStandardsSupported: ["802.3at", "802.3bt", "54V Passive"],
-    poeStandard: "802.3at",
-    baseWatts: 14,
-    maxPowerWatts: 26,
-    powerWatts: 26,
-    powerConsumptionWatts: 26,
-    powerSource: "poe_switch",
-    rackUnits: 0,
-    weightLbs: 7.5,
-    depthInches: 8.5,
-    shallowDepth: true,
-    fanless: true,
-    operatingTempMinC: -40,
-    operatingTempMaxC: 60,
-    weatherRating: "IP66 / IP67",
-    mounting: "Precision Bracket",
-    precisionMountSku: "N000045L002A",
-    surgeSku: "C000000L065A",
-    injectorSku: "N000065L001C",
-    image: "assets/images/products/cambium-cnwave-v3000.webp",
-    datasheetPath: "Datasheets/Network/Cambium/Cambium cnWave 60 GHz V3000 - Tech Specs.pdf",
-    msrp: 1850,
-    ndaa: true,
-    keyFeatures: [
+    "id": "cambium-cnwave-v3000",
+    "vendor": "Cambium",
+    "model": "Cambium cnWave 60 GHz V3000 High-Gain Client / PtP",
+    "sku": "C060084A001A",
+    "category": "ptp_60g",
+    "type": "High-Gain PtP / Station",
+    "topology": "PtP / Client",
+    "topologyRole": "ptp",
+    "ptmpFamily": "cambium_cnwave",
+    "maxStations": 1,
+    "compatibleMasterSkus": [
+      "C060084A004A",
+      "C060084A001A"
+    ],
+    "architecture": "Terragraph High-Gain",
+    "band": "60 GHz",
+    "frequency": "60 GHz (57 - 66 GHz)",
+    "frequencyGhz": 60,
+    "maxThroughput": "3.8 Gbps Full-Duplex",
+    "throughput": "3.8 Gbps",
+    "throughputGbps": 3.8,
+    "maxThroughputMbps": 3800,
+    "distanceKm": 4,
+    "rangeKm": 4,
+    "maxRangeKm": 4,
+    "distanceMiles": 2.5,
+    "rangeMiles": 2.5,
+    "maxRangeMiles": 2.5,
+    "antennaGainDbi": 44.5,
+    "interfaces": "1x 10G SFP+ + 1x 1 GbE RJ-45 (PoE-In)",
+    "poeStandardsSupported": [
+      "802.3at",
+      "802.3bt",
+      "54V Passive"
+    ],
+    "poeStandard": "802.3at",
+    "baseWatts": 14,
+    "maxPowerWatts": 26,
+    "powerWatts": 26,
+    "powerConsumptionWatts": 26,
+    "powerSource": "poe_switch",
+    "rackUnits": 0,
+    "weightLbs": 7.5,
+    "depthInches": 8.5,
+    "shallowDepth": true,
+    "fanless": true,
+    "operatingTempMinC": -40,
+    "operatingTempMaxC": 60,
+    "weatherRating": "IP66 / IP67",
+    "mounting": "Precision Bracket",
+    "precisionMountSku": "N000045L002A",
+    "surgeSku": "C000000L065A",
+    "injectorSku": "N000065L001C",
+    "image": "assets/images/products/cambium-cnwave-v3000.webp",
+    "datasheetPath": "Datasheets/Network/Cambium/Cambium cnWave 60 GHz V3000 - Tech Specs.pdf",
+    "msrp": 1850,
+    "ndaa": true,
+    "keyFeatures": [
       "High-gain 44.5 dBi dish for multi-kilometer high-capacity links up to 4 km",
       "Functions as long-range station or point-to-point link pair",
       "10G SFP+ cage provides maximum wire-speed backhaul handoff",
       "Integrated heating prevents snow and ice accretion on feed horn"
+    ],
+    "compatibleMounts": [
+      "N000045L002A"
     ]
   },
   {
@@ -954,7 +1049,10 @@ const WIRELESS_DATABASE = [
       "IP67 ruggedized housing designed for street lighting poles and building façades"
     ],
     "operatingTempMinC": -30,
-    "operatingTempMaxC": 60
+    "operatingTempMaxC": 60,
+    "compatibleMounts": [
+      "N000000L125A"
+    ]
   },
   {
     "id": "cambium-epmp-force300",
@@ -1012,124 +1110,147 @@ const WIRELESS_DATABASE = [
       "Gigabit Ethernet interface with 30V passive PoE injector included"
     ],
     "operatingTempMinC": -30,
-    "operatingTempMaxC": 60
+    "operatingTempMaxC": 60,
+    "precisionMountSku": "N000000L125A",
+    "compatibleMounts": [
+      "N000000L125A"
+    ]
   },
-
-  // =======================================================================
-  // 3. AMG SYSTEMS SKYWAVE III (5 GHZ INDUSTRIAL HARDENED)
-  // =======================================================================
   {
-    id: "amg-8870f-06",
-    vendor: "AMG",
-    model: "AMG SkyWave III 5GHz 450Mbps PtP Radio (6km)",
-    sku: "AMG8870F-06",
-    category: "ptp_5g",
-    type: "PtP / Satellite",
-    topology: "PtP",
-    topologyRole: "ptp",
-    ptmpFamily: "amg_skywave",
-    maxStations: 1,
-    compatibleMasterSkus: ["AMG8870F-03-90", "AMG8870F-06"],
-    architecture: "Smart Station Coordination (SSCF)",
-    band: "5 GHz",
-    frequency: "5 GHz 802.11ac (5150 - 5875 MHz)",
-    frequencyGhz: 5,
-    maxThroughput: "450 Mbps Compressed Video Throughput",
-    throughput: "450 Mbps",
-    throughputGbps: 0.45,
-    maxThroughputMbps: 450,
-    distanceKm: 6.0,
-    rangeKm: 6.0,
-    maxRangeKm: 6.0,
-    distanceMiles: 3.7,
-    rangeMiles: 3.7,
-    maxRangeMiles: 3.7,
-    antennaGainDbi: 20,
-    interfaces: "1x 10/100/1000Base-T RJ-45 (Passive PoE)",
-    poeStandardsSupported: ["24V Passive PoE"],
-    poeStandard: "24V Passive",
-    baseWatts: 4,
-    maxPowerWatts: 8.5,
-    powerWatts: 8.5,
-    powerConsumptionWatts: 8.5,
-    powerSource: "poe_injector",
-    rackUnits: 0,
-    weightLbs: 0.91,
-    depthInches: 1.4,
-    shallowDepth: true,
-    fanless: true,
-    operatingTempMinC: -40,
-    operatingTempMaxC: 65,
-    weatherRating: "IP66 Ruggedized",
-    mounting: "Pole / Wall Mount",
-    precisionMountSku: "AMG8870F-WALL",
-    injectorSku: "AMGPSU-T24-P24",
-    image: "assets/images/products/amg-8870f-06.webp",
-    datasheetPath: "Datasheets/Network/AMG/AMG8870F-06 Datasheet D26090-04.pdf",
-    msrp: 345,
-    ndaa: true,
-    keyFeatures: [
+    "id": "amg-8870f-06",
+    "vendor": "AMG",
+    "model": "AMG SkyWave III 5GHz 450Mbps PtP Radio (6km)",
+    "sku": "AMG8870F-06",
+    "category": "ptp_5g",
+    "type": "PtP / Satellite",
+    "topology": "PtP",
+    "topologyRole": "ptp",
+    "ptmpFamily": "amg_skywave",
+    "maxStations": 1,
+    "compatibleMasterSkus": [
+      "AMG8870F-03-90",
+      "AMG8870F-06"
+    ],
+    "architecture": "Smart Station Coordination (SSCF)",
+    "band": "5 GHz",
+    "frequency": "5 GHz 802.11ac (5150 - 5875 MHz)",
+    "frequencyGhz": 5,
+    "maxThroughput": "450 Mbps Compressed Video Throughput",
+    "throughput": "450 Mbps",
+    "throughputGbps": 0.45,
+    "maxThroughputMbps": 450,
+    "distanceKm": 6,
+    "rangeKm": 6,
+    "maxRangeKm": 6,
+    "distanceMiles": 3.7,
+    "rangeMiles": 3.7,
+    "maxRangeMiles": 3.7,
+    "antennaGainDbi": 20,
+    "interfaces": "1x 10/100/1000Base-T RJ-45 (Passive PoE)",
+    "poeStandardsSupported": [
+      "24V Passive PoE"
+    ],
+    "poeStandard": "24V Passive",
+    "baseWatts": 4,
+    "maxPowerWatts": 8.5,
+    "powerWatts": 8.5,
+    "powerConsumptionWatts": 8.5,
+    "powerSource": "poe_injector",
+    "rackUnits": 0,
+    "weightLbs": 0.91,
+    "depthInches": 1.4,
+    "shallowDepth": true,
+    "fanless": true,
+    "operatingTempMinC": -40,
+    "operatingTempMaxC": 65,
+    "weatherRating": "IP66 Ruggedized",
+    "mounting": "Pole / Wall Mount",
+    "precisionMountSku": "AMG8870F-WALL",
+    "injectorSku": "AMGPSU-T24-P24",
+    "image": "assets/images/products/amg-8870f-06.webp",
+    "datasheetPath": "Datasheets/Network/AMG/AMG8870F-06 Datasheet D26090-04.pdf",
+    "msrp": 345,
+    "ndaa": true,
+    "keyFeatures": [
       "Ultra-compact 5GHz 802.11ac PtP link with integrated 20 dBi directional antenna",
       "Up to 6 km range engineered specifically for high-definition video surveillance streaming",
       "Smart Station Coordination Function (SSCF) hardware-accelerated QoS minimizes latency & jitter",
       "-40°C to +65°C wide temperature operation; UK/US NDAA compliant"
+    ],
+    "surgeSku": "AMG110M-1G-SP",
+    "compatibleMounts": [
+      "AMG8870F-WALL"
+    ],
+    "compatibleAccessories": [
+      "AMG8870F-WALL",
+      "AMG110M-1G-SP"
     ]
   },
   {
-    id: "amg-8870f-03-90",
-    vendor: "AMG",
-    model: "AMG SkyWave III 5GHz 90° PtMP Base Station",
-    sku: "AMG8870F-03-90",
-    category: "ptmp_ap",
-    type: "PtMP Base Station",
-    topology: "PtMP AP",
-    topologyRole: "ap",
-    ptmpFamily: "amg_skywave",
-    maxStations: 20,
-    compatibleMasterSkus: [],
-    architecture: "Smart Station Coordination (SSCF)",
-    band: "5 GHz",
-    frequency: "5 GHz 802.11ac (5150 - 5875 MHz)",
-    frequencyGhz: 5,
-    maxThroughput: "450 Mbps Compressed Video Throughput",
-    throughput: "450 Mbps",
-    throughputGbps: 0.45,
-    maxThroughputMbps: 450,
-    distanceKm: 3.0,
-    rangeKm: 3.0,
-    maxRangeKm: 3.0,
-    distanceMiles: 1.86,
-    rangeMiles: 1.86,
-    maxRangeMiles: 1.86,
-    antennaGainDbi: 18,
-    interfaces: "1x 10/100/1000Base-T RJ-45 (Passive PoE)",
-    poeStandardsSupported: ["24V Passive PoE"],
-    poeStandard: "24V Passive",
-    baseWatts: 5,
-    maxPowerWatts: 10,
-    powerWatts: 10,
-    powerConsumptionWatts: 10,
-    powerSource: "poe_injector",
-    rackUnits: 0,
-    weightLbs: 0.91,
-    depthInches: 1.4,
-    shallowDepth: true,
-    fanless: true,
-    operatingTempMinC: -40,
-    operatingTempMaxC: 65,
-    weatherRating: "IP66 Ruggedized",
-    mounting: "Pole / Wall Mount",
-    precisionMountSku: "AMG8870F-WALL",
-    injectorSku: "AMGPSU-T24-P24",
-    image: "assets/images/products/amg-8870f-03-90.webp",
-    datasheetPath: "Datasheets/Network/AMG/AMG8870F-03-90 Datasheet D26091-02.pdf",
-    msrp: 495,
-    ndaa: true,
-    keyFeatures: [
+    "id": "amg-8870f-03-90",
+    "vendor": "AMG",
+    "model": "AMG SkyWave III 5GHz 90° PtMP Base Station",
+    "sku": "AMG8870F-03-90",
+    "category": "ptmp_ap",
+    "type": "PtMP Base Station",
+    "topology": "PtMP AP",
+    "topologyRole": "ap",
+    "ptmpFamily": "amg_skywave",
+    "maxStations": 20,
+    "compatibleMasterSkus": [],
+    "architecture": "Smart Station Coordination (SSCF)",
+    "band": "5 GHz",
+    "frequency": "5 GHz 802.11ac (5150 - 5875 MHz)",
+    "frequencyGhz": 5,
+    "maxThroughput": "450 Mbps Compressed Video Throughput",
+    "throughput": "450 Mbps",
+    "throughputGbps": 0.45,
+    "maxThroughputMbps": 450,
+    "distanceKm": 3,
+    "rangeKm": 3,
+    "maxRangeKm": 3,
+    "distanceMiles": 1.86,
+    "rangeMiles": 1.86,
+    "maxRangeMiles": 1.86,
+    "antennaGainDbi": 18,
+    "interfaces": "1x 10/100/1000Base-T RJ-45 (Passive PoE)",
+    "poeStandardsSupported": [
+      "24V Passive PoE"
+    ],
+    "poeStandard": "24V Passive",
+    "baseWatts": 5,
+    "maxPowerWatts": 10,
+    "powerWatts": 10,
+    "powerConsumptionWatts": 10,
+    "powerSource": "poe_injector",
+    "rackUnits": 0,
+    "weightLbs": 0.91,
+    "depthInches": 1.4,
+    "shallowDepth": true,
+    "fanless": true,
+    "operatingTempMinC": -40,
+    "operatingTempMaxC": 65,
+    "weatherRating": "IP66 Ruggedized",
+    "mounting": "Pole / Wall Mount",
+    "precisionMountSku": "AMG8870F-WALL",
+    "injectorSku": "AMGPSU-T24-P24",
+    "image": "assets/images/products/amg-8870f-03-90.webp",
+    "datasheetPath": "Datasheets/Network/AMG/AMG8870F-03-90 Datasheet D26091-02.pdf",
+    "msrp": 495,
+    "ndaa": true,
+    "keyFeatures": [
       "Integrated 18 dBi 90° dual-polarized sector antenna connecting up to 20 remote satellites",
       "Up to 3 km operational radius for perimeter security and perimeter CCTV aggregation",
       "Hardware-accelerated QoS prioritizes mission-critical video streams over background data",
       "IP66 rated enclosure with -40°C to +65°C operating range; UK manufactured & NDAA compliant"
+    ],
+    "surgeSku": "AMG110M-1G-SP",
+    "compatibleMounts": [
+      "AMG8870F-WALL"
+    ],
+    "compatibleAccessories": [
+      "AMG8870F-WALL",
+      "AMG110M-1G-SP"
     ]
   },
   {
@@ -1195,126 +1316,144 @@ const WIRELESS_DATABASE = [
       "Enables ultra-long-range links up to 20+ km or specialized 360° perimeter coverage",
       "450 Mbps video transmission throughput with SSCF TDD scheduling",
       "Rugged IP66 aluminum/polycarbonate housing; -40°C to +65°C operating range"
+    ],
+    "surgeSku": "AMG110M-1G-SP",
+    "compatibleMounts": [
+      "AMG8870F-WALL"
+    ],
+    "compatibleAccessories": [
+      "AMG8870F-WALL",
+      "AMG110M-1G-SP"
     ]
   },
-
-  // =======================================================================
-  // 4. SIKLU BY CERAGON (60 GHZ TERRAGRAPH & 70/80 GHZ E-BAND)
-  // =======================================================================
   {
-    id: "siklu-mh-tg-n366",
-    vendor: "Siklu",
-    model: "Siklu MultiHaul TG Node N366 (360° Terragraph Mesh)",
-    sku: "MH-N366-CCP-PoE-B",
-    category: "ptmp_ap",
-    type: "360° Mesh Node",
-    topology: "Terragraph Mesh",
-    topologyRole: "ap",
-    ptmpFamily: "siklu_tg",
-    maxStations: 30,
-    compatibleMasterSkus: [],
-    architecture: "Terragraph 4-Sector Phased Array",
-    band: "60 GHz",
-    frequency: "60 GHz (57 - 66 GHz)",
-    frequencyGhz: 60,
-    maxThroughput: "16 Gbps System (4.6 Gbps FD Link)",
-    throughput: "4.6 Gbps",
-    throughputGbps: 4.6,
-    maxThroughputMbps: 4600,
-    distanceKm: 0.8,
-    rangeKm: 0.8,
-    maxRangeKm: 0.8,
-    distanceMiles: 0.5,
-    rangeMiles: 0.5,
-    maxRangeMiles: 0.5,
-    antennaGainDbi: 22,
-    interfaces: "1x 10G SFP+ + 1x 10GbE RJ-45 (PoE-In) + 1x 1GbE RJ-45 (PoE-Out 67W)",
-    poeStandardsSupported: ["802.3bt-Type4", "Direct DC 36-57V"],
-    poeStandard: "802.3bt",
-    baseWatts: 25,
-    maxPowerWatts: 60,
-    powerWatts: 60,
-    powerConsumptionWatts: 60,
-    powerSource: "poe_switch",
-    rackUnits: 0,
-    weightLbs: 9.2,
-    depthInches: 8.6,
-    shallowDepth: true,
-    fanless: true,
-    operatingTempMinC: -40,
-    operatingTempMaxC: 55,
-    weatherRating: "IP67 Rated",
-    mounting: "Pole / Street Light Mount",
-    precisionMountSku: "AX-MK-1FT-B",
-    surgeSku: "AX-SP-01",
-    injectorSku: "EH-POE-AC-60W",
-    image: "assets/images/products/siklu-mh-tg-n366.webp",
-    datasheetPath: "Datasheets/Network/Siklu/Siklu MultiHaul TG Node N366 - Tech Specs.pdf",
-    msrp: 3850,
-    ndaa: true,
-    keyFeatures: [
+    "id": "siklu-mh-tg-n366",
+    "vendor": "Siklu",
+    "model": "Siklu MultiHaul TG Node N366 (360° Terragraph Mesh)",
+    "sku": "MH-N366-CCP-PoE-B",
+    "category": "ptmp_ap",
+    "type": "360° Mesh Node",
+    "topology": "Terragraph Mesh",
+    "topologyRole": "ap",
+    "ptmpFamily": "siklu_tg",
+    "maxStations": 30,
+    "compatibleMasterSkus": [],
+    "architecture": "Terragraph 4-Sector Phased Array",
+    "band": "60 GHz",
+    "frequency": "60 GHz (57 - 66 GHz)",
+    "frequencyGhz": 60,
+    "maxThroughput": "16 Gbps System (4.6 Gbps FD Link)",
+    "throughput": "4.6 Gbps",
+    "throughputGbps": 4.6,
+    "maxThroughputMbps": 4600,
+    "distanceKm": 0.8,
+    "rangeKm": 0.8,
+    "maxRangeKm": 0.8,
+    "distanceMiles": 0.5,
+    "rangeMiles": 0.5,
+    "maxRangeMiles": 0.5,
+    "antennaGainDbi": 22,
+    "interfaces": "1x 10G SFP+ + 1x 10GbE RJ-45 (PoE-In) + 1x 1GbE RJ-45 (PoE-Out 67W)",
+    "poeStandardsSupported": [
+      "802.3bt-Type4",
+      "Direct DC 36-57V"
+    ],
+    "poeStandard": "802.3bt",
+    "baseWatts": 25,
+    "maxPowerWatts": 60,
+    "powerWatts": 60,
+    "powerConsumptionWatts": 60,
+    "powerSource": "poe_switch",
+    "rackUnits": 0,
+    "weightLbs": 9.2,
+    "depthInches": 8.6,
+    "shallowDepth": true,
+    "fanless": true,
+    "operatingTempMinC": -40,
+    "operatingTempMaxC": 55,
+    "weatherRating": "IP67 Rated",
+    "mounting": "Pole / Street Light Mount",
+    "precisionMountSku": "EH-MK-SM",
+    "surgeSku": "AX-SP-01",
+    "injectorSku": "EH-POE-AC-60W",
+    "image": "assets/images/products/siklu-mh-tg-n366.webp",
+    "datasheetPath": "Datasheets/Network/Siklu/Siklu MultiHaul TG Node N366 - Tech Specs.pdf",
+    "msrp": 3850,
+    "ndaa": true,
+    "keyFeatures": [
       "Terragraph-certified 360° self-healing municipal mesh node with 4 independent beamforming sectors",
       "Beamforming phased-array antennas eliminate manual mechanical alignment",
       "PoE Out pass-through (up to 67W) directly powers external high-draw PTZ cameras and APs",
       "Interference-immune V-band multi-gigabit campus distribution with sub-50ms self-rerouting"
+    ],
+    "compatibleMounts": [
+      "EH-MK-SM"
     ]
   },
   {
-    id: "siklu-mh-tg-t260",
-    vendor: "Siklu",
-    model: "Siklu MultiHaul TG Terminal Unit T260",
-    sku: "MH-T260-CCP-PoE-B",
-    category: "ptmp_station",
-    type: "Terminal Unit",
-    topology: "PtMP Station",
-    topologyRole: "station",
-    ptmpFamily: "siklu_tg",
-    maxStations: 0,
-    compatibleMasterSkus: ["MH-N366-CCP-PoE-B"],
-    architecture: "Terragraph Beamforming Phased Array",
-    band: "60 GHz",
-    frequency: "60 GHz (57 - 66 GHz)",
-    frequencyGhz: 60,
-    maxThroughput: "1.0 Gbps Full-Duplex",
-    throughput: "1.0 Gbps",
-    throughputGbps: 1.0,
-    maxThroughputMbps: 1000,
-    distanceKm: 0.6,
-    rangeKm: 0.6,
-    maxRangeKm: 0.6,
-    distanceMiles: 0.37,
-    rangeMiles: 0.37,
-    maxRangeMiles: 0.37,
-    antennaGainDbi: 28,
-    interfaces: "1x 1GbE RJ-45 (PoE-In) + 1x 1GbE RJ-45 (PoE-Out 25W)",
-    poeStandardsSupported: ["802.3at", "802.3bt"],
-    poeStandard: "802.3at",
-    baseWatts: 12,
-    maxPowerWatts: 26,
-    powerWatts: 26,
-    powerConsumptionWatts: 26,
-    powerSource: "poe_switch",
-    rackUnits: 0,
-    weightLbs: 2.8,
-    depthInches: 3.3,
-    shallowDepth: true,
-    fanless: true,
-    operatingTempMinC: -40,
-    operatingTempMaxC: 55,
-    weatherRating: "IP67 Rated / NEMA 4",
-    mounting: "Wall / Pole Mount",
-    precisionMountSku: "EH-MK-SM",
-    surgeSku: "AX-SP-01",
-    injectorSku: "EH-POE-AC-60W",
-    image: "assets/images/products/siklu-mh-tg-t260.webp",
-    datasheetPath: "Datasheets/Network/Siklu/Siklu MultiHaul TG Terminal Unit T260 - Tech Specs.pdf",
-    msrp: 1450,
-    ndaa: true,
-    keyFeatures: [
+    "id": "siklu-mh-tg-t260",
+    "vendor": "Siklu",
+    "model": "Siklu MultiHaul TG Terminal Unit T260",
+    "sku": "MH-T260-CCP-PoE-B",
+    "category": "ptmp_station",
+    "type": "Terminal Unit",
+    "topology": "PtMP Station",
+    "topologyRole": "station",
+    "ptmpFamily": "siklu_tg",
+    "maxStations": 0,
+    "compatibleMasterSkus": [
+      "MH-N366-CCP-PoE-B"
+    ],
+    "architecture": "Terragraph Beamforming Phased Array",
+    "band": "60 GHz",
+    "frequency": "60 GHz (57 - 66 GHz)",
+    "frequencyGhz": 60,
+    "maxThroughput": "1.0 Gbps Full-Duplex",
+    "throughput": "1.0 Gbps",
+    "throughputGbps": 1,
+    "maxThroughputMbps": 1000,
+    "distanceKm": 0.6,
+    "rangeKm": 0.6,
+    "maxRangeKm": 0.6,
+    "distanceMiles": 0.37,
+    "rangeMiles": 0.37,
+    "maxRangeMiles": 0.37,
+    "antennaGainDbi": 28,
+    "interfaces": "1x 1GbE RJ-45 (PoE-In) + 1x 1GbE RJ-45 (PoE-Out 25W)",
+    "poeStandardsSupported": [
+      "802.3at",
+      "802.3bt"
+    ],
+    "poeStandard": "802.3at",
+    "baseWatts": 12,
+    "maxPowerWatts": 26,
+    "powerWatts": 26,
+    "powerConsumptionWatts": 26,
+    "powerSource": "poe_switch",
+    "rackUnits": 0,
+    "weightLbs": 2.8,
+    "depthInches": 3.3,
+    "shallowDepth": true,
+    "fanless": true,
+    "operatingTempMinC": -40,
+    "operatingTempMaxC": 55,
+    "weatherRating": "IP67 Rated / NEMA 4",
+    "mounting": "Wall / Pole Mount",
+    "precisionMountSku": "EH-MK-SM",
+    "surgeSku": "AX-SP-01",
+    "injectorSku": "EH-POE-AC-60W",
+    "image": "assets/images/products/siklu-mh-tg-t260.webp",
+    "datasheetPath": "Datasheets/Network/Siklu/Siklu MultiHaul TG Terminal Unit T260 - Tech Specs.pdf",
+    "msrp": 1450,
+    "ndaa": true,
+    "keyFeatures": [
       "Compact client node that connects to N366 distribution meshes with autonomous beam-steering",
       "Built-in PoE pass-through output directly powers an exterior IP camera",
       "Automatic software beam-steering locks onto parent node without mechanical aiming",
       "Sub-millisecond latency for real-time video surveillance streaming"
+    ],
+    "compatibleMounts": [
+      "EH-MK-SM"
     ]
   },
   {
@@ -1361,7 +1500,7 @@ const WIRELESS_DATABASE = [
     "depthInches": 4.3,
     "weatherRating": "IP67 Rated",
     "mounting": "Precision Pole Mount",
-    "precisionMountSku": "AX-MK-1FT-B",
+    "precisionMountSku": "EH-MK-SM",
     "surgeSku": "AX-SP-01",
     "injectorSku": "EH-POE-AC-60W",
     "licenseSku": "AX-LIC-2.5G-T280",
@@ -1376,66 +1515,80 @@ const WIRELESS_DATABASE = [
       "High-power PoE-Out port to supply power to CCTV surveillance cameras"
     ],
     "operatingTempMinC": -40,
-    "operatingTempMaxC": 55
+    "operatingTempMaxC": 55,
+    "compatibleMounts": [
+      "EH-MK-SM"
+    ]
   },
   {
-    id: "siklu-eh-8010fx",
-    vendor: "Siklu",
-    model: "Siklu EtherHaul 8010FX 10G E-Band PtP",
-    sku: "EH-8010FX-ODU-H-EXT",
-    category: "ptp_70_80g",
-    type: "10G E-Band PtP",
-    topology: "PtP",
-    topologyRole: "ptp",
-    ptmpFamily: "siklu_eh",
-    maxStations: 1,
-    compatibleMasterSkus: ["EH-8010FX-ODU-H-EXT"],
-    architecture: "Carrier E-Band FDD",
-    band: "70/80 GHz",
-    frequency: "71 - 76 GHz / 81 - 86 GHz (E-Band)",
-    frequencyGhz: 80,
-    maxThroughput: "10 Gbps Full-Duplex (20 Gbps Aggregate)",
-    throughput: "10 Gbps",
-    throughputGbps: 10.0,
-    maxThroughputMbps: 10000,
-    distanceKm: 7.2,
-    rangeKm: 7.2,
-    maxRangeKm: 7.2,
-    distanceMiles: 4.5,
-    rangeMiles: 4.5,
-    maxRangeMiles: 4.5,
-    antennaGainDbi: 50,
-    antennaOptions: ["EH-ANT-1FT-80GHz", "EH-ANT-2FT-80GHz"],
-    interfaces: "2x 10G SFP+ Cages + 1x 10GbE RJ-45 Copper",
-    poeStandardsSupported: ["802.3bt-Type4", "Direct DC 36-57V"],
-    poeStandard: "802.3bt",
-    baseWatts: 30,
-    maxPowerWatts: 50,
-    powerWatts: 50,
-    powerConsumptionWatts: 50,
-    powerSource: "poe_switch",
-    rackUnits: 0,
-    weightLbs: 11.0,
-    depthInches: 4.3,
-    shallowDepth: true,
-    fanless: true,
-    operatingTempMinC: -45,
-    operatingTempMaxC: 55,
-    weatherRating: "IP67 Carrier Grade",
-    mounting: "Precision Tower / Mast Mount",
-    precisionMountSku: "AX-MK-1FT-B",
-    surgeSku: "AX-SP-01",
-    injectorSku: "EH-POE-AC-60W",
-    licenseSku: "AX-LIC-10G-EH8010",
-    image: "assets/images/products/siklu-eh-8010fx.webp",
-    datasheetPath: "Datasheets/Network/Siklu/Siklu EtherHaul 8010FX - Tech Specs.pdf",
-    msrp: 9800,
-    ndaa: true,
-    keyFeatures: [
+    "id": "siklu-eh-8010fx",
+    "vendor": "Siklu",
+    "model": "Siklu EtherHaul 8010FX 10G E-Band PtP",
+    "sku": "EH-8010FX-ODU-H-EXT",
+    "category": "ptp_70_80g",
+    "type": "10G E-Band PtP",
+    "topology": "PtP",
+    "topologyRole": "ptp",
+    "ptmpFamily": "siklu_eh",
+    "maxStations": 1,
+    "compatibleMasterSkus": [
+      "EH-8010FX-ODU-H-EXT"
+    ],
+    "architecture": "Carrier E-Band FDD",
+    "band": "70/80 GHz",
+    "frequency": "71 - 76 GHz / 81 - 86 GHz (E-Band)",
+    "frequencyGhz": 80,
+    "maxThroughput": "10 Gbps Full-Duplex (20 Gbps Aggregate)",
+    "throughput": "10 Gbps",
+    "throughputGbps": 10,
+    "maxThroughputMbps": 10000,
+    "distanceKm": 7.2,
+    "rangeKm": 7.2,
+    "maxRangeKm": 7.2,
+    "distanceMiles": 4.5,
+    "rangeMiles": 4.5,
+    "maxRangeMiles": 4.5,
+    "antennaGainDbi": 50,
+    "antennaOptions": [
+      "EH-ANT-1FT-80GHz",
+      "EH-ANT-2FT-80GHz"
+    ],
+    "interfaces": "2x 10G SFP+ Cages + 1x 10GbE RJ-45 Copper",
+    "poeStandardsSupported": [
+      "802.3bt-Type4",
+      "Direct DC 36-57V"
+    ],
+    "poeStandard": "802.3bt",
+    "baseWatts": 30,
+    "maxPowerWatts": 50,
+    "powerWatts": 50,
+    "powerConsumptionWatts": 50,
+    "powerSource": "poe_switch",
+    "rackUnits": 0,
+    "weightLbs": 11,
+    "depthInches": 4.3,
+    "shallowDepth": true,
+    "fanless": true,
+    "operatingTempMinC": -45,
+    "operatingTempMaxC": 55,
+    "weatherRating": "IP67 Carrier Grade",
+    "mounting": "Precision Tower / Mast Mount",
+    "precisionMountSku": "AX-MK-1FT-B",
+    "surgeSku": "AX-SP-01",
+    "injectorSku": "EH-POE-AC-60W",
+    "licenseSku": "AX-LIC-10G-EH8010",
+    "image": "assets/images/products/siklu-eh-8010fx.webp",
+    "datasheetPath": "Datasheets/Network/Siklu/Siklu EtherHaul 8010FX - Tech Specs.pdf",
+    "msrp": 9800,
+    "ndaa": true,
+    "keyFeatures": [
       "Carrier-grade 10 Gbps symmetrical full-duplex wire-speed throughput (20 Gbps aggregate)",
       "Lightly-licensed 70/80 GHz E-Band pencil beam completely immune to RF interference",
       "Adaptive Coding & Modulation (ACM) maintains link connectivity during severe rainstorms",
       "Dual 10G SFP+ cages allow failover ring integration or direct redundant core handoffs"
+    ],
+    "compatibleMounts": [
+      "AX-MK-1FT-B"
     ]
   },
   {
@@ -1482,7 +1635,7 @@ const WIRELESS_DATABASE = [
     "depthInches": 3.5,
     "weatherRating": "IP67 Rated / NEMA 4",
     "mounting": "Precision Tower / Mast Mount",
-    "precisionMountSku": "AX-MK-1FT-B",
+    "precisionMountSku": "EH-MK-SM",
     "surgeSku": "AX-SP-01",
     "injectorSku": "EH-POE-AC-60W",
     "image": "assets/images/products/siklu-eh-1200fx.webp",
@@ -1496,8 +1649,11 @@ const WIRELESS_DATABASE = [
       "Integrated Gigabit switch with 2x SFP cages and 2x RJ-45 ports"
     ],
     "operatingTempMinC": -45,
-    "operatingTempMaxC": 55
-  },
+    "operatingTempMaxC": 55,
+    "compatibleMounts": [
+      "EH-MK-SM"
+    ]
+  },
   {
     "id": "unifi-udb-iot",
     "vendor": "UniFi",
@@ -1551,7 +1707,14 @@ const WIRELESS_DATABASE = [
       "Includes external magnetic base RP-SMA antenna, DIN-rail clip, and wall mount"
     ],
     "operatingTempMinC": -10,
-    "operatingTempMaxC": 50
+    "operatingTempMaxC": 50,
+    "compatibleMounts": [
+      "UACC-DIN-Rail"
+    ],
+    "compatibleAccessories": [
+      "NDR-120-48",
+      "UACC-DIN-Rail"
+    ]
   },
   {
     "id": "unifi-udb-pro-sector",
@@ -1611,194 +1774,193 @@ const WIRELESS_DATABASE = [
       "Includes Gigabit PoE injector (48V, 0.32A) and supports standard UniFi PoE switches"
     ],
     "operatingTempMinC": -40,
-    "operatingTempMaxC": 60
+    "operatingTempMaxC": 60,
+    "surgeSku": "ETH-SP-G2",
+    "compatibleAccessories": [
+      "ETH-SP-G2",
+      "U-PoE+",
+      "UACC-RJ45-Coupler-C6A-Outdoor"
+    ]
   }
 ];
 
-// =========================================================================
-// WIRELESS ACCESSORIES CATALOG (MOUNTS, SURGE PROTECTORS, INJECTORS, ANTENNAS)
-// =========================================================================
 const WIRELESS_ACCESSORY_CATALOG = {
-  // Mounting Brackets
   "Wave-Precision-Mount": {
-    sku: "Wave-Precision-Mount",
-    weightLbs: 1.2,
-    depthInches: 4.2,
-    name: "Ubiquiti Wave Precision Alignment Mount",
-    msrp: 99,
-    category: "mounting",
-    vendor: "Ubiquiti"
+    "sku": "Wave-Precision-Mount",
+    "weightLbs": 1.2,
+    "depthInches": 4.2,
+    "name": "Ubiquiti Wave Precision Alignment Mount",
+    "msrp": 99,
+    "category": "mounting",
+    "vendor": "Ubiquiti"
   },
   "UBB-XG-Mount": {
-    sku: "UBB-XG-Mount",
-    weightLbs: 1.2,
-    depthInches: 4.2,
-    name: "UniFi Building Bridge Precision Alignment Bracket",
-    msrp: 79, image: "assets/images/products/unifi_ubb_xg_mount.webp",
-    category: "mounting",
-    vendor: "UniFi"
+    "sku": "UBB-XG-Mount",
+    "weightLbs": 1.2,
+    "depthInches": 4.2,
+    "name": "UniFi Building Bridge Precision Alignment Bracket",
+    "msrp": 79,
+    "image": "assets/images/products/unifi_ubb_xg_mount.webp",
+    "category": "mounting",
+    "vendor": "UniFi"
   },
   "N000045L002A": {
-    sku: "N000045L002A",
-    weightLbs: 0.85,
-    depthInches: 3.8,
-    name: "Cambium cnWave V3000 Precision Fine-Adjustment Bracket",
-    msrp: 165,
-    category: "mounting",
-    vendor: "Cambium"
+    "sku": "N000045L002A",
+    "weightLbs": 0.85,
+    "depthInches": 3.8,
+    "name": "Cambium cnWave V3000 Precision Fine-Adjustment Bracket",
+    "msrp": 165,
+    "category": "mounting",
+    "vendor": "Cambium"
   },
   "N000000L125A": {
-    sku: "N000000L125A",
-    weightLbs: 0.85,
-    depthInches: 3.8,
-    name: "Cambium cnWave V1000 / V5000 Adjustable Tilt Bracket Mount",
-    msrp: 49,
-    category: "mounting",
-    vendor: "Cambium"
+    "sku": "N000000L125A",
+    "weightLbs": 0.85,
+    "depthInches": 3.8,
+    "name": "Cambium cnWave V1000 / V5000 Adjustable Tilt Bracket Mount",
+    "msrp": 49,
+    "category": "mounting",
+    "vendor": "Cambium"
   },
   "AX-MK-1FT-B": {
-    sku: "AX-MK-1FT-B",
-    weightLbs: 1.2,
-    depthInches: 4.2,
-    name: "Siklu Precision Fine-Tune Pole / Tower Mount Kit (1ft/2ft)",
-    msrp: 280,
-    category: "mounting",
-    vendor: "Siklu"
+    "sku": "AX-MK-1FT-B",
+    "weightLbs": 1.2,
+    "depthInches": 4.2,
+    "name": "Siklu Precision Fine-Tune Pole / Tower Mount Kit (1ft/2ft)",
+    "msrp": 280,
+    "category": "mounting",
+    "vendor": "Siklu"
   },
   "EH-MK-SM": {
-    sku: "EH-MK-SM",
-    weightLbs: 1.2,
-    depthInches: 4.2,
-    name: "Siklu Compact Wall & Pole Mounting Bracket (T260 / EH-600)",
-    msrp: 95,
-    category: "mounting",
-    vendor: "Siklu"
+    "sku": "EH-MK-SM",
+    "weightLbs": 1.2,
+    "depthInches": 4.2,
+    "name": "Siklu Compact Wall & Pole Mounting Bracket (T260 / EH-600)",
+    "msrp": 95,
+    "category": "mounting",
+    "vendor": "Siklu"
   },
   "AMG8870F-WALL": {
-    sku: "AMG8870F-WALL",
-    weightLbs: 0.85,
-    depthInches: 3.8,
-    name: "AMG SkyWave Heavy-Duty Wall Mounting Bracket",
-    msrp: 45,
-    category: "mounting",
-    vendor: "AMG"
+    "sku": "AMG8870F-WALL",
+    "weightLbs": 0.85,
+    "depthInches": 3.8,
+    "name": "AMG SkyWave Heavy-Duty Wall Mounting Bracket",
+    "msrp": 45,
+    "category": "mounting",
+    "vendor": "AMG"
   },
-
-  // Outdoor PoE Surge Suppressors
   "ETH-SP-G2": {
-    sku: "ETH-SP-G2",
-    weightLbs: 0.25,
-    depthInches: 1.5,
-    name: "Ubiquiti Ethernet Surge Protector Gen2",
-    msrp: 19,
-    category: "surge_protector",
-    vendor: "Ubiquiti"
+    "sku": "ETH-SP-G2",
+    "weightLbs": 0.25,
+    "depthInches": 1.5,
+    "name": "Ubiquiti Ethernet Surge Protector Gen2",
+    "msrp": 19,
+    "category": "surge_protector",
+    "vendor": "Ubiquiti"
   },
   "C000000L065A": {
-    sku: "C000000L065A",
-    weightLbs: 0.85,
-    depthInches: 3.8,
-    name: "Cambium Outdoor Gigabit 56V Surge Suppressor",
-    msrp: 75,
-    category: "surge_protector",
-    vendor: "Cambium"
+    "sku": "C000000L065A",
+    "weightLbs": 0.85,
+    "depthInches": 3.8,
+    "name": "Cambium Outdoor Gigabit 56V Surge Suppressor",
+    "msrp": 75,
+    "category": "surge_protector",
+    "vendor": "Cambium"
   },
   "AX-SP-01": {
-    sku: "AX-SP-01",
-    weightLbs: 0.25,
-    depthInches: 1.5,
-    name: "Siklu Outdoor Gigabit PoE Surge Protector",
-    msrp: 85,
-    category: "surge_protector",
-    vendor: "Siklu"
+    "sku": "AX-SP-01",
+    "weightLbs": 0.25,
+    "depthInches": 1.5,
+    "name": "Siklu Outdoor Gigabit PoE Surge Protector",
+    "msrp": 85,
+    "category": "surge_protector",
+    "vendor": "Siklu"
   },
-
-  // High-Power Outdoor PoE Injectors
   "U-POE++": {
-    sku: "U-POE++",
-    weightLbs: 0.46,
-    depthInches: 4.2,
-    name: "Ubiquiti 60W PoE++ Gigabit Power Adapter (48VDC / 1.25A)",
-    msrp: 29,
-    datasheetPath: "Datasheets/Network/Ubiquiti/UniFi PoE++ Injector 60W - Tech Specs.pdf",
-    image: "assets/images/products/unifi_uacc_poe_bt.webp",
-    category: "power_injector",
-    vendor: "Ubiquiti"
+    "sku": "U-POE++",
+    "weightLbs": 0.46,
+    "depthInches": 4.2,
+    "name": "Ubiquiti 60W PoE++ Gigabit Power Adapter (48VDC / 1.25A)",
+    "msrp": 29,
+    "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi PoE++ Injector 60W - Tech Specs.pdf",
+    "image": "assets/images/products/unifi_uacc_poe_bt.webp",
+    "category": "power_injector",
+    "vendor": "Ubiquiti"
   },
   "POE-48-24W-G": {
-    sku: "POE-48-24W-G",
-    weightLbs: 0.85,
-    depthInches: 3.8,
-    name: "Ubiquiti 48VDC 24W Gigabit Passive PoE Injector",
-    msrp: 19, image: "assets/images/products/unifi_uacc_poe_at.webp",
-    category: "power_injector",
-    vendor: "Ubiquiti"
+    "sku": "POE-48-24W-G",
+    "weightLbs": 0.85,
+    "depthInches": 3.8,
+    "name": "Ubiquiti 48VDC 24W Gigabit Passive PoE Injector",
+    "msrp": 19,
+    "image": "assets/images/products/unifi_uacc_poe_at.webp",
+    "category": "power_injector",
+    "vendor": "Ubiquiti"
   },
   "POE-24-12W-G": {
-    sku: "POE-24-12W-G",
-    weightLbs: 0.35,
-    depthInches: 3.4,
-    name: "Ubiquiti 24VDC 12W Gigabit Passive PoE Injector",
-    msrp: 15,
-    category: "power_injector",
-    vendor: "Ubiquiti"
+    "sku": "POE-24-12W-G",
+    "weightLbs": 0.35,
+    "depthInches": 3.4,
+    "name": "Ubiquiti 24VDC 12W Gigabit Passive PoE Injector",
+    "msrp": 15,
+    "category": "power_injector",
+    "vendor": "Ubiquiti"
   },
   "N000065L001C": {
-    sku: "N000065L001C",
-    weightLbs: 0.85,
-    depthInches: 3.8,
-    name: "Cambium 60W Gigabit Passive PoE Injector (54VDC)",
-    msrp: 85,
-    category: "power_injector",
-    vendor: "Cambium"
+    "sku": "N000065L001C",
+    "weightLbs": 0.85,
+    "depthInches": 3.8,
+    "name": "Cambium 60W Gigabit Passive PoE Injector (54VDC)",
+    "msrp": 85,
+    "category": "power_injector",
+    "vendor": "Cambium"
   },
   "AMGPSU-T24-P24": {
-    sku: "AMGPSU-T24-P24",
-    weightLbs: 0.85,
-    depthInches: 3.8,
-    name: "AMG 24VDC 24W Passive Gigabit PoE Injector",
-    msrp: 35, image: "assets/images/products/amgpsu_t24_p24.webp",
-    category: "power_injector",
-    vendor: "AMG"
+    "sku": "AMGPSU-T24-P24",
+    "weightLbs": 0.85,
+    "depthInches": 3.8,
+    "name": "AMG 24VDC 24W Passive Gigabit PoE Injector",
+    "msrp": 35,
+    "image": "assets/images/products/amgpsu_t24_p24.webp",
+    "category": "power_injector",
+    "vendor": "AMG"
   },
   "EH-POE-AC-60W": {
-    sku: "EH-POE-AC-60W",
-    weightLbs: 0.85,
-    depthInches: 3.8,
-    name: "Siklu 60W Outdoor 802.3bt PoE Power Injector (100-240VAC)",
-    msrp: 145,
-    category: "power_injector",
-    vendor: "Siklu"
+    "sku": "EH-POE-AC-60W",
+    "weightLbs": 0.85,
+    "depthInches": 3.8,
+    "name": "Siklu 60W Outdoor 802.3bt PoE Power Injector (100-240VAC)",
+    "msrp": 145,
+    "category": "power_injector",
+    "vendor": "Siklu"
   },
-
-  // Specialized Antennas
   "AMGANT-W1-ODA9": {
-    sku: "AMGANT-W1-ODA9",
-    weightLbs: 0.85,
-    depthInches: 3.8,
-    name: "AMG Outdoor 5GHz 9dBi Dual-Polarized Omni Antenna",
-    msrp: 125,
-    category: "antenna",
-    vendor: "AMG"
+    "sku": "AMGANT-W1-ODA9",
+    "weightLbs": 0.85,
+    "depthInches": 3.8,
+    "name": "AMG Outdoor 5GHz 9dBi Dual-Polarized Omni Antenna",
+    "msrp": 125,
+    "category": "antenna",
+    "vendor": "AMG"
   },
   "EH-ANT-1FT-80GHz": {
-    sku: "EH-ANT-1FT-80GHz",
-    weightLbs: 0.85,
-    depthInches: 3.8,
-    name: "Siklu 1-Foot High-Gain Directional Dish Antenna (43 dBi)",
-    msrp: 650,
-    category: "antenna",
-    vendor: "Siklu"
+    "sku": "EH-ANT-1FT-80GHz",
+    "weightLbs": 0.85,
+    "depthInches": 3.8,
+    "name": "Siklu 1-Foot High-Gain Directional Dish Antenna (43 dBi)",
+    "msrp": 650,
+    "category": "antenna",
+    "vendor": "Siklu"
   },
   "EH-ANT-2FT-80GHz": {
-    sku: "EH-ANT-2FT-80GHz",
-    weightLbs: 0.85,
-    depthInches: 3.8,
-    name: "Siklu 2-Foot Ultra-High-Gain Directional Dish Antenna (50 dBi)",
-    msrp: 1150,
-    category: "antenna",
-    vendor: "Siklu"
-  },
+    "sku": "EH-ANT-2FT-80GHz",
+    "weightLbs": 0.85,
+    "depthInches": 3.8,
+    "name": "Siklu 2-Foot Ultra-High-Gain Directional Dish Antenna (50 dBi)",
+    "msrp": 1150,
+    "category": "antenna",
+    "vendor": "Siklu"
+  },
   "AMGANT-C2-ODA4-1W": {
     "sku": "AMGANT-C2-ODA4-1W",
     "weightLbs": 0.65,
@@ -1853,44 +2015,53 @@ const WIRELESS_ACCESSORY_CATALOG = {
     "vendor": "AMG",
     "datasheetPath": "Datasheets/Network/AMG/AMGMNT-ANT Series Datasheet D39335-00.pdf",
     "image": "assets/images/products/amg-8870f-wall.webp"
+  },
+  "MA-ANT-C1-B": {
+    "sku": "MA-ANT-C1-B",
+    "weightLbs": 0.9,
+    "depthInches": 3.5,
+    "name": "Cisco Meraki Dual-Band 5G/LTE External Cellular Antenna Kit (MA-ANT-C1-B)",
+    "msrp": 195,
+    "category": "antenna",
+    "vendor": "Meraki"
+  },
+  "PRSC-BDG-4X4-5G": {
+    "sku": "PRSC-BDG-4X4-5G",
+    "weightLbs": 2.8,
+    "depthInches": 5.5,
+    "name": "Parsec Husky Pro 4x4 MIMO 5G NR Outdoor IP67 Low-Profile Dome Antenna w/ 15ft LMR-200",
+    "msrp": 395,
+    "category": "antenna",
+    "vendor": "Parsec"
   }
 };
 
-// =========================================================================
-// WIRELESS CAPACITY & FEATURE LICENSE CATALOG
-// =========================================================================
 const WIRELESS_LICENSE_CATALOG = {
   "AX-LIC-10G-EH8010": {
-    sku: "AX-LIC-10G-EH8010",
-    weightLbs: 0.85,
-    depthInches: 3.8,
-    name: "Siklu EtherHaul 8010FX 10 Gbps Symmetrical Capacity Upgrade License",
-    msrp: 2450,
-    category: "wireless_license",
-    vendor: "Siklu"
+    "sku": "AX-LIC-10G-EH8010",
+    "weightLbs": 0.85,
+    "depthInches": 3.8,
+    "name": "Siklu EtherHaul 8010FX 10 Gbps Symmetrical Capacity Upgrade License",
+    "msrp": 2450,
+    "category": "wireless_license",
+    "vendor": "Siklu"
   },
   "AX-LIC-2.5G-T280": {
-    sku: "AX-LIC-2.5G-T280",
-    weightLbs: 0.85,
-    depthInches: 3.8,
-    name: "Siklu MultiHaul TG T280 2.5 Gbps Full-Duplex Speed Upgrade License",
-    msrp: 650,
-    category: "wireless_license",
-    vendor: "Siklu"
+    "sku": "AX-LIC-2.5G-T280",
+    "weightLbs": 0.85,
+    "depthInches": 3.8,
+    "name": "Siklu MultiHaul TG T280 2.5 Gbps Full-Duplex Speed Upgrade License",
+    "msrp": 650,
+    "category": "wireless_license",
+    "vendor": "Siklu"
   }
 };
 
-// Expose globally for browser runtime & BOM calculations
 if (typeof window !== "undefined") {
   window.WIRELESS_DATABASE = WIRELESS_DATABASE;
   window.WIRELESS_ACCESSORY_CATALOG = WIRELESS_ACCESSORY_CATALOG;
   window.WIRELESS_LICENSE_CATALOG = WIRELESS_LICENSE_CATALOG;
 }
-
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = {
-    WIRELESS_DATABASE,
-    WIRELESS_ACCESSORY_CATALOG,
-    WIRELESS_LICENSE_CATALOG
-  };
+  module.exports = { WIRELESS_DATABASE, WIRELESS_ACCESSORY_CATALOG, WIRELESS_LICENSE_CATALOG };
 }

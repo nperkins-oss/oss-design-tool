@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.11.0-beta.20] - 2026-12-30
+
+### Turnkey OEM Accessories, Brand-Isolated Server Options & Expanded License Tiers (1,965 Indexed Parts)
+- **Camera OEM Mounts, Access Control Batteries/Sub-Boards, Rack Dress & DIN PSUs (`data/physical_security/*.js`, `data/infrastructure/*.js`, `data/networking/*.js`)**:
+  - Created `CAMERA_ACCESSORIES_DATABASE` (`38` OEM SKUs) in `data_cameras.js` and indexed it into `CatalogRegistry.physical_security.cameraAccessories`: linked all 14 Axis, Hanwha, Avigilon, and Bosch cameras to exact datasheet wall arms, ceiling pendant mounts, pole/corner/parapet adapters, pendant caps, conduit back boxes, industrial health-monitored `128GB–512GB microSDXC` cards, and edge analytics/FIPS licenses (`AXIS-PD-1CH`, `AXIS-LPV-LIC`, `MVC-IVA-PER`, `MVC-IVA-TRA`, `CAM-FIPS`), while syncing camera `mountMethod` on mount selection and preventing 19" rack-shelf bleed.
+  - Added `10` Access Control power, battery, and credential items (`BT126` 12V 7Ah & `BT1212` 12V 12Ah SLA standby batteries, `AL1024ULXB2`, `ACM8`, `PD8UL`, `LSP-C8`, `LSP-D8P`, `Mercury MR50-S3` 1-door module, `HID Seos 5006` 25-pack, and `HID Mobile Access` 25-pack) and linked them across controllers, readers, Altronix Trove enclosures, and LifeSafety Power `FPO75/150` enclosures.
+  - Added `13` Enterprise Rack Dress & Cooling SKUs (`Panduit WMPFSE / WMP1E / CMPHHF1 / CAGENUT-M6-50`, `APC AR8136BLK / AR8602A / AR8122BLK / ACF501`, `Tripp Lite SRFANROOF / SRCABLEDUCT1U / SR1UBRUSH`, `Chatsworth CPI-30130-719 / CPI-40153-019`) across all 19" equipment racks; linked all standalone AMG DIN media converters & PoEbt injectors to voltage/wattage-matched `AMGPSU-*` DIN PSUs; linked all 27 wireless radios to precision mounts; added `MA-ANT-C1-B` & `PRSC-BDG-4X4-5G` 5G outdoor MIMO antennas on cellular gateways; and added compact switch 19" rack kits (`EX2300-C-RMK`, `EX4100-F-12-RMK`, `ICX-RMK-C`, `AT-RKMT-J14`).
+- **Strict Brand-Isolated Server Options (Streamvault vs. Milestone Husky vs. OEM) & Expanded License Tiers (`data/compute_storage/data_servers.js`, `js/tools/bom.js`, `scripts/verify_app.js`)**:
+  - Achieved `100%` verified option coverage across all **53 servers & workstations** with strict OEM brand isolation: Genetec Streamvault (`SVA-100-VESA`, `SVA-1000E-RAILS`, `SV-RAILS-1U/2U`, `SV-IDRAC9-ENT`, `SV-NIC-10G-SFP`, `SVR-ACC-WIFI/GPS/ANTIVIBE/WIDETEMP-SSD`, `SVW-MDP-HDMI-4K`), Milestone Husky (`HEMS-GWD/GWR/XA20T/XA20R/XA50R/XE700R-5Y-KYHD`, `HUSKY-RAILS-1U/2U`, `HUSKY-IDRAC9-ENT`, `HUSKY-BEZEL-1U/2U`, `HUSKY-NIC-2X25GSFP28`, `HGW-SFF-WALLMNT`, `HUSKY-VS-MDP-HDMI`), Dell (`DELL-IDRAC9-ENT/DC`, `DELL-770-BBIC`, `DELL-BCM57414-25G`, `DELL-P3680-RMK`), HPE (`BD505A` iLO Adv, `P52341-B21`, `P26262-B21`), Supermicro (`SFT-OOB-LIC`, `SFT-DCMS-Single`, `BTR-TFM8G-LSICVM02` SuperCap, `MCP-290-00057-0N`), and BCDVideo (`BCD-IDRAC9-ENT`, `BCD-RAILS-1U/2U`, `BCD-NIC-2X10GSFP`).
+  - Added Juniper SRX NGFW **Advanced1 Threat Prevention** (`S-SRX*-A1-1/3/5`) and **Premium1 ATP** (`S-SRX*-P1-1/3/5`), Cisco Catalyst **DNA Essentials** (`C9*-DNA-E-24/48-1Y/3Y/5Y`), Meraki `MS390` & `C9300-M` **Advanced Switch** (`LIC-*-24A/48A-*YR` for Adaptive Policy), **UniFi CyberSecure** (`U-CYBERSECURE-*Y` / `U-CYBERSECURE-ENT-*Y`), Microsoft Windows Server `2-Core Add-On` (`9EM-00653`), `Datacenter 16-Core` (`9EA-01288`), `5-Device / 5-User CALs` (`R18-06466`, `R18-06498`), and `SQL Server 5-CAL` (`359-07120`), plus permanent Section `5E-12` CI checks in `scripts/verify_app.js`.
+
+---
+
 ## [0.11.0-beta.19] - 2026-12-30
 
 ### End-to-End Hardware & Software Licensing Parity Pass

@@ -1,6 +1,8 @@
 // =========================================================================
-// DATA: INDUSTRIAL MEDIA CONVERTERS, PoE INJECTORS, SURGE & FIBER MUX
+// DATA: MEDIA CONVERTERS, POE INJECTORS, SPLITTERS, SURGE & TIME SERVERS
+// NetSelect Enterprise Architecture
 // =========================================================================
+
 const MEDIA_POE_DATABASE = [
   {
     "id": "amg-eoc-7501",
@@ -23,7 +25,12 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C Industrial Operating Temp",
       "DIN-Rail & Surface Mounting Brackets Included"
     ],
-    "image": "assets/images/products/amg-eoc-7501.webp"
+    "image": "assets/images/products/amg-eoc-7501.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-sfp-conv-7111",
@@ -46,7 +53,12 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C Industrial Operating Temp",
       "DIN-Rail Mountable"
     ],
-    "image": "assets/images/products/amg-250-1g-1s.webp"
+    "image": "assets/images/products/amg-250-1g-1s.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-140-1gr",
@@ -92,7 +104,12 @@ const MEDIA_POE_DATABASE = [
       "Line/PoE powered (1.5W max self-consumption) with IEEE 802.3af/at PoE+ passthrough",
       "-40°C to +75°C hardened housing; standalone wall-mount or AMG160C rackmount"
     ],
-    "image": "assets/images/products/amg-160-1f-1ec.webp"
+    "image": "assets/images/products/amg-160-1f-1ec.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-172-1g-1v",
@@ -115,7 +132,12 @@ const MEDIA_POE_DATABASE = [
       "Extends Ethernet up to 2,700m over UTP or 2,000m over Coax (9-30VDC input, 4.5W max)",
       "-20°C to +65°C hardened DIN-rail / wall-mount metal housing"
     ],
-    "image": "assets/images/products/amg-172-1g-1v.webp"
+    "image": "assets/images/products/amg-172-1g-1v.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-210m-1g-1s",
@@ -138,7 +160,12 @@ const MEDIA_POE_DATABASE = [
       "Includes plug-in 100-240VAC to 5-12VDC power adapter (2.5W max draw)",
       "Commercial 0°C to +50°C rating; standalone wall-mount or AMG210C 1U 12-slot chassis"
     ],
-    "image": "assets/images/products/amg-210m-1g-1s.webp"
+    "image": "assets/images/products/amg-210m-1g-1s.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-260m-1g-1s",
@@ -161,7 +188,12 @@ const MEDIA_POE_DATABASE = [
       "Ultra-miniature 2.24\" x 2.24\" x 1.22\" footprint fits tight camera junction boxes (2.5W max)",
       "-40°C to +75°C industrial rating with DIN-rail, wall, and AMGMNT-MAG-04 magnetic mount support"
     ],
-    "image": "assets/images/products/amg-210m-1g-1s.webp"
+    "image": "assets/images/products/amg-210m-1g-1s.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-260m-1gbt-1s-p90",
@@ -185,7 +217,14 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C ultra-miniature aluminum housing for outdoor PTZ pole enclosures"
     ],
     "image": "assets/images/products/amg-210m-1g-1s.webp",
-    "poeBudget": 90
+    "poeBudget": 90,
+    "psuSku": "AMGPSU-I48-P120",
+    "compatibleAccessories": [
+      "AMGPSU-I48-P120",
+      "AMGPSU-I48-P240",
+      "AMG2035",
+      "AMG110M-1G-SP"
+    ]
   },
   {
     "id": "amg-265m-1g-1s",
@@ -208,7 +247,12 @@ const MEDIA_POE_DATABASE = [
       "1x 10/100/1000Base-T RJ45 + 1x 100/1000Base-X SFP w/ Link Fault Pass-Through",
       "-30°C to +70°C hardened aluminum housing with DIN-rail and wall brackets"
     ],
-    "image": "assets/images/products/amg-210m-1g-1s.webp"
+    "image": "assets/images/products/amg-210m-1g-1s.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-250-1g-1s",
@@ -232,7 +276,12 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C fanless hardened industrial operation",
       "Link Fault Pass-Through (LFPT) and 9.2KB jumbo frames"
     ],
-    "image": "assets/images/products/amg-250-1g-1s.webp"
+    "image": "assets/images/products/amg-250-1g-1s.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-250-1gat-1s",
@@ -257,7 +306,13 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C fanless passive cooling"
     ],
     "image": "assets/images/products/amg-250-1g-1s.webp",
-    "poeBudget": 30
+    "poeBudget": 30,
+    "psuSku": "AMGPSU-I48-P60",
+    "compatibleAccessories": [
+      "AMGPSU-I48-P60",
+      "AMGPSU-I48-P120",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-250-1gbt-1s",
@@ -282,7 +337,14 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C extreme temperature hardened IP40 aluminum casing"
     ],
     "image": "assets/images/products/amg-250-1g-1s.webp",
-    "poeBudget": 90
+    "poeBudget": 90,
+    "psuSku": "AMGPSU-I48-P120",
+    "compatibleAccessories": [
+      "AMGPSU-I48-P120",
+      "AMGPSU-I48-P240",
+      "AMG2035",
+      "AMG110M-1G-SP"
+    ]
   },
   {
     "id": "amg-250-1xbt-1xs",
@@ -307,7 +369,14 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C fanless industrial rated"
     ],
     "image": "assets/images/products/amg-250-1xbt-1xs.webp",
-    "poeBudget": 90
+    "poeBudget": 90,
+    "psuSku": "AMGPSU-I48-P120",
+    "compatibleAccessories": [
+      "AMGPSU-I48-P120",
+      "AMGPSU-I48-P240",
+      "AMG2035",
+      "AMG110M-1G-SP"
+    ]
   },
   {
     "id": "amg-250-2g-1s",
@@ -331,7 +400,12 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C fanless passive cooling",
       "Dual redundant 10-36VDC power inputs"
     ],
-    "image": "assets/images/products/amg-250-2g-1s.webp"
+    "image": "assets/images/products/amg-250-2g-1s.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-250-2g-2s",
@@ -355,7 +429,12 @@ const MEDIA_POE_DATABASE = [
       "Dual redundant 10-36VDC power inputs with fault alarm relay",
       "-40°C to +75°C industrial temperature rated"
     ],
-    "image": "assets/images/products/amg-250-2g-2s.webp"
+    "image": "assets/images/products/amg-250-2g-2s.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-250r-1g-1s",
@@ -379,7 +458,11 @@ const MEDIA_POE_DATABASE = [
       "Hot-swappable into AMG2015/AMG2015-DR 3U 12-slot or AMG2031 1U 3-slot chassis",
       "-40°C to +75°C hardened industrial design (2W max draw)"
     ],
-    "image": "assets/images/products/amg-250r-1g-1s.webp"
+    "image": "assets/images/products/amg-250r-1g-1s.webp",
+    "compatibleAccessories": [
+      "AMG2015-DR",
+      "AMG2031"
+    ]
   },
   {
     "id": "amg-250r-4g-4s",
@@ -403,7 +486,11 @@ const MEDIA_POE_DATABASE = [
       "Hot-swappable in AMG2015 / AMG2015-DR 3U (12-slot) and AMG2031 1U (3-slot) chassis",
       "-40°C to +75°C industrial operating temperature (8W max)"
     ],
-    "image": "assets/images/products/amg-250r-1g-1s.webp"
+    "image": "assets/images/products/amg-250r-1g-1s.webp",
+    "compatibleAccessories": [
+      "AMG2015-DR",
+      "AMG2031"
+    ]
   },
   {
     "id": "amg-255-2gbt-1s",
@@ -427,7 +514,11 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C hardened DIN-rail / wall-mount enclosure"
     ],
     "image": "assets/images/products/amg-255-2gbt-1s.webp",
-    "poeBudget": 120
+    "poeBudget": 120,
+    "compatibleAccessories": [
+      "AMG2035",
+      "AMG110M-1G-SP"
+    ]
   },
   {
     "id": "unifi-uacc-lre",
@@ -450,7 +541,11 @@ const MEDIA_POE_DATABASE = [
       "IPX5 weatherproof outdoor housing rated -40°C to +80°C",
       "Cascadable up to 1,000m for long perimeter camera runs"
     ],
-    "image": "assets/images/products/unifi_uacc_lre.webp"
+    "image": "assets/images/products/unifi_uacc_lre.webp",
+    "compatibleAccessories": [
+      "ETH-SP-G2",
+      "UACC-RJ45-Coupler-C6A-Outdoor"
+    ]
   },
   {
     "id": "unifi-uacc-poe-plus-plus-10g",
@@ -585,7 +680,13 @@ const MEDIA_POE_DATABASE = [
       "Integrated 6kV surge and ESD protection"
     ],
     "image": "assets/images/products/amg-150-1gat-p30.webp",
-    "poeBudget": 30
+    "poeBudget": 30,
+    "psuSku": "AMGPSU-I48-P60",
+    "compatibleAccessories": [
+      "AMGPSU-I48-P60",
+      "AMGPSU-I48-P120",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-150-1gbt-p90",
@@ -609,7 +710,14 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C DIN-rail / wall-mount hardened housing"
     ],
     "image": "assets/images/products/amg-150-1gat-p30.webp",
-    "poeBudget": 90
+    "poeBudget": 90,
+    "psuSku": "AMGPSU-I48-P120",
+    "compatibleAccessories": [
+      "AMGPSU-I48-P120",
+      "AMGPSU-I48-P240",
+      "AMG2035",
+      "AMG110M-1G-SP"
+    ]
   },
   {
     "id": "amg-150-1xbt-p90",
@@ -634,7 +742,14 @@ const MEDIA_POE_DATABASE = [
       "Dual 52-56VDC terminal block inputs"
     ],
     "image": "assets/images/products/amg-150-1gat-p30.webp",
-    "poeBudget": 90
+    "poeBudget": 90,
+    "psuSku": "AMGPSU-I48-P120",
+    "compatibleAccessories": [
+      "AMGPSU-I48-P120",
+      "AMGPSU-I48-P240",
+      "AMG2035",
+      "AMG110M-1G-SP"
+    ]
   },
   {
     "id": "amg-150-2gbt-p180",
@@ -658,7 +773,13 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C hardened DIN-rail / wall-mount housing"
     ],
     "image": "assets/images/products/amg-150-2gbt-p180.webp",
-    "poeBudget": 180
+    "poeBudget": 180,
+    "psuSku": "AMGPSU-I48-P240",
+    "compatibleAccessories": [
+      "AMGPSU-I48-P240",
+      "AMG2035",
+      "AMG110M-1G-SP"
+    ]
   },
   {
     "id": "amg-150-4gat-p120",
@@ -683,7 +804,13 @@ const MEDIA_POE_DATABASE = [
       "Dual 48-56VDC terminal inputs"
     ],
     "image": "assets/images/products/amg-150-4gat-p120.webp",
-    "poeBudget": 120
+    "poeBudget": 120,
+    "psuSku": "AMGPSU-I48-P240",
+    "compatibleAccessories": [
+      "AMGPSU-I48-P240",
+      "AMG2035",
+      "AMG110M-1G-SP"
+    ]
   },
   {
     "id": "amg-150-8gat-p240",
@@ -708,7 +835,13 @@ const MEDIA_POE_DATABASE = [
       "Per-port LED status indicators and surge protection"
     ],
     "image": "assets/images/products/amg-150-8gat-p240.webp",
-    "poeBudget": 240
+    "poeBudget": 240,
+    "psuSku": "AMGPSU-I48-P480",
+    "compatibleAccessories": [
+      "AMGPSU-I48-P480",
+      "AMGPSU-I48-P290",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-150-1gbt-p90-lv",
@@ -731,7 +864,14 @@ const MEDIA_POE_DATABASE = [
       "1x GbE Data In + 1x GbE 90W PoE++ Out (-40°C to +75°C)"
     ],
     "image": "assets/images/products/amg-150-1gbt-p90-lv.webp",
-    "poeBudget": 90
+    "poeBudget": 90,
+    "psuSku": "AMGPSU-I48-P120",
+    "compatibleAccessories": [
+      "AMGPSU-I48-P120",
+      "AMGPSU-I48-P240",
+      "AMG2035",
+      "AMG110M-1G-SP"
+    ]
   },
   {
     "id": "amg-155-1gat-p30",
@@ -755,7 +895,11 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C hardened DIN-rail / wall-mount aluminum housing"
     ],
     "image": "assets/images/products/amg-155-1gat-p30.webp",
-    "poeBudget": 30
+    "poeBudget": 30,
+    "compatibleAccessories": [
+      "AMG2035",
+      "AMG110M-1G-SP"
+    ]
   },
   {
     "id": "amg-156-1gbt-p90",
@@ -778,7 +922,14 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C fanless passive cooling",
       "High EMI immunity for industrial automation"
     ],
-    "image": "assets/images/products/amg-156-1gbt-p90.webp"
+    "image": "assets/images/products/amg-156-1gbt-p90.webp",
+    "psuSku": "AMGPSU-I48-P120",
+    "compatibleAccessories": [
+      "AMGPSU-I48-P120",
+      "AMGPSU-I48-P240",
+      "AMG2035",
+      "AMG110M-1G-SP"
+    ]
   },
   {
     "id": "amg-2015",
@@ -826,7 +977,11 @@ const MEDIA_POE_DATABASE = [
       "Dual redundant internal 90-264VAC mains PSUs (55W total output) with Form A fault relay",
       "Silent 0 dBA passive cooling rated -30°C to +75°C"
     ],
-    "image": "assets/images/products/amg-2036-rp-aa.webp"
+    "image": "assets/images/products/amg-2036-rp-aa.webp",
+    "compatibleAccessories": [
+      "AMG2035",
+      "AMG110M-1G-SP"
+    ]
   },
   {
     "id": "amg-816-1f-rp-ad",
@@ -857,7 +1012,12 @@ const MEDIA_POE_DATABASE = [
       "1U 19-inch rackmount chassis (6.34\" depth, 2.82 lbs) with dual redundant 90-264VAC + 11-36VDC inputs (5W max)"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG816 Series Datasheet D35161-02.pdf",
-    "image": "assets/images/products/amg-816-1f-rp-ad.webp"
+    "image": "assets/images/products/amg-816-1f-rp-ad.webp",
+    "compatibleAccessories": [
+      "AMGANT-G1-ODA5-4",
+      "AMGANT-G1-ODA2.5",
+      "AMGMNT-ANT-01"
+    ]
   },
   {
     "id": "cambium-surge-c000000l065a",
@@ -990,7 +1150,11 @@ const MEDIA_POE_DATABASE = [
       "Compact aluminum enclosure (-10°C to +50°C)"
     ],
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Media Converter - Tech Specs.pdf",
-    "image": "assets/images/products/unifi_uacc_lre.webp"
+    "image": "assets/images/products/unifi_uacc_lre.webp",
+    "compatibleAccessories": [
+      "ETH-SP-G2",
+      "UACC-RJ45-Coupler-C6A-Outdoor"
+    ]
   },
   {
     "id": "ubnt-f-poe-g2",
@@ -1013,7 +1177,11 @@ const MEDIA_POE_DATABASE = [
       "Integrated high-energy surge protection and outdoor UV-stabilized enclosure"
     ],
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi Optical Data Transport - Tech Specs.pdf",
-    "image": "assets/images/products/unifi_uacc_lre.webp"
+    "image": "assets/images/products/unifi_uacc_lre.webp",
+    "compatibleAccessories": [
+      "ETH-SP-G2",
+      "UACC-RJ45-Coupler-C6A-Outdoor"
+    ]
   },
   {
     "id": "unifi-uacc-cwdm-4",
@@ -1176,7 +1344,11 @@ const MEDIA_POE_DATABASE = [
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG155 120W Series Datasheet D33466-03.pdf",
     "image": "assets/images/products/amg-155-1gat-p30.webp",
-    "poeBudget": 120
+    "poeBudget": 120,
+    "compatibleAccessories": [
+      "AMG2035",
+      "AMG110M-1G-SP"
+    ]
   },
   {
     "id": "amg-155-2gat-p60",
@@ -1199,7 +1371,11 @@ const MEDIA_POE_DATABASE = [
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG155 Series Datasheet D33278-01.pdf",
     "image": "assets/images/products/amg-155-1gat-p30.webp",
-    "poeBudget": 60
+    "poeBudget": 60,
+    "compatibleAccessories": [
+      "AMG2035",
+      "AMG110M-1G-SP"
+    ]
   },
   {
     "id": "amg-160-1f-1et",
@@ -1222,7 +1398,12 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C industrial aluminum housing"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG160-1F-1ET Datasheet D37126-04.pdf",
-    "image": "assets/images/products/amg-160-1f-1ec.webp"
+    "image": "assets/images/products/amg-160-1f-1ec.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-160-1f-1eu",
@@ -1245,7 +1426,12 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C industrial operating temperature"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG160-1F-1EU Datasheet D37140-04.pdf",
-    "image": "assets/images/products/amg-160-1f-1ec.webp"
+    "image": "assets/images/products/amg-160-1f-1ec.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-173-1g-1v",
@@ -1268,7 +1454,12 @@ const MEDIA_POE_DATABASE = [
       "-20°C to +65°C operating temperature range"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG173 Series Datasheet D39292-03.pdf",
-    "image": "assets/images/products/amg-172-1g-1v.webp"
+    "image": "assets/images/products/amg-172-1g-1v.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-210m-1gat-1s-p30",
@@ -1292,7 +1483,13 @@ const MEDIA_POE_DATABASE = [
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG210M PoE Series Datasheet D39137-04.pdf",
     "image": "assets/images/products/amg-210m-1g-1s.webp",
-    "poeBudget": 30
+    "poeBudget": 30,
+    "psuSku": "AMGPSU-I48-P60",
+    "compatibleAccessories": [
+      "AMGPSU-I48-P60",
+      "AMGPSU-I48-P120",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-255-1gat-1s-p30",
@@ -1316,7 +1513,11 @@ const MEDIA_POE_DATABASE = [
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG255 Series Datasheet D33279-01.pdf",
     "image": "assets/images/products/amg-255-2gbt-1s.webp",
-    "poeBudget": 30
+    "poeBudget": 30,
+    "compatibleAccessories": [
+      "AMG2035",
+      "AMG110M-1G-SP"
+    ]
   },
   {
     "id": "amg-260-1gat-1s-p30",
@@ -1340,7 +1541,13 @@ const MEDIA_POE_DATABASE = [
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG260 1_1 Series Datasheet D33638-05.pdf",
     "image": "assets/images/products/amg-250-1g-1s.webp",
-    "poeBudget": 30
+    "poeBudget": 30,
+    "psuSku": "AMGPSU-I48-P60",
+    "compatibleAccessories": [
+      "AMGPSU-I48-P60",
+      "AMGPSU-I48-P120",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-260-2gat-1s-p60",
@@ -1364,7 +1571,14 @@ const MEDIA_POE_DATABASE = [
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG260 2_1 Series Datasheet D33882-01.pdf",
     "image": "assets/images/products/amg-250-2g-1s.webp",
-    "poeBudget": 60
+    "poeBudget": 60,
+    "psuSku": "AMGPSU-I48-P120",
+    "compatibleAccessories": [
+      "AMGPSU-I48-P120",
+      "AMGPSU-I48-P240",
+      "AMG2035",
+      "AMG110M-1G-SP"
+    ]
   },
   {
     "id": "amg-260-2gat-2s-p60",
@@ -1388,7 +1602,14 @@ const MEDIA_POE_DATABASE = [
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG260 2_2 Series Datasheet D33883-01.pdf",
     "image": "assets/images/products/amg-250-2g-2s.webp",
-    "poeBudget": 60
+    "poeBudget": 60,
+    "psuSku": "AMGPSU-I48-P120",
+    "compatibleAccessories": [
+      "AMGPSU-I48-P120",
+      "AMGPSU-I48-P240",
+      "AMG2035",
+      "AMG110M-1G-SP"
+    ]
   },
   {
     "id": "amg-260b-1g-1s",
@@ -1411,7 +1632,10 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C industrial rating with Link Fault Pass-Through"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG260B Series Datasheet D33817-04.pdf",
-    "image": "assets/images/products/amg-250r-1g-1s.webp"
+    "image": "assets/images/products/amg-250r-1g-1s.webp",
+    "compatibleAccessories": [
+      "AMG2036-RP-AA"
+    ]
   },
   {
     "id": "amg-260p-1g-1s-iq",
@@ -1434,7 +1658,12 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C industrial operation"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG260P_IQ Series Datasheet D35266-03.pdf",
-    "image": "assets/images/products/amg-210m-1g-1s.webp"
+    "image": "assets/images/products/amg-210m-1g-1s.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-9hmec-1gh-1s-p30",
@@ -1458,7 +1687,13 @@ const MEDIA_POE_DATABASE = [
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG9HMEC Series Datasheet D29427-07.pdf",
     "image": "assets/images/products/amg-250-1g-1s.webp",
-    "poeBudget": 30
+    "poeBudget": 30,
+    "psuSku": "AMGPSU-I48-P60",
+    "compatibleAccessories": [
+      "AMGPSU-I48-P60",
+      "AMGPSU-I48-P120",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-810-1f-pd",
@@ -1510,7 +1745,12 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C industrial DIN-rail housing"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMGFIB-3CC Series Datasheet D31075-02.pdf",
-    "image": "assets/images/products/amg-140-1gr.webp"
+    "image": "assets/images/products/amg-140-1gr.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-fib-1sd-3cc-s1a",
@@ -1533,7 +1773,12 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C hardened industrial operation"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMGFIB-1SD-3CC Series Datasheet D31076-02.pdf",
-    "image": "assets/images/products/amg-140-1gr.webp"
+    "image": "assets/images/products/amg-140-1gr.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-fib-1vt-s1a",
@@ -1555,7 +1800,12 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C compact DIN-rail / wall-mount enclosure"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMGFIB-1V Series Datasheet D31077-02.pdf",
-    "image": "assets/images/products/amg-140-1gr.webp"
+    "image": "assets/images/products/amg-140-1gr.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-fib-1vt-3cc-s1a",
@@ -1577,7 +1827,12 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C industrial DIN-rail enclosure"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMGFIB-1V-3CC[-D] Series Datasheet D31078-02.pdf",
-    "image": "assets/images/products/amg-140-1gr.webp"
+    "image": "assets/images/products/amg-140-1gr.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-fib-1vt-1sd-3cc-s1a",
@@ -1599,7 +1854,12 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C industrial DIN-rail enclosure"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMGFIB-1V-1SD-3CC Series Datasheet D31079-02.pdf",
-    "image": "assets/images/products/amg-140-1gr.webp"
+    "image": "assets/images/products/amg-140-1gr.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-fib-2vt-s1a",
@@ -1621,7 +1881,12 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C industrial DIN-rail enclosure"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMGFIB-2V Series Datasheet D31080-02.pdf",
-    "image": "assets/images/products/amg-140-1gr.webp"
+    "image": "assets/images/products/amg-140-1gr.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-fib-2vt-3cc-s1a",
@@ -1643,7 +1908,12 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C industrial DIN-rail enclosure"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMGFIB-2V-3CC[-D] Series Datasheet D31081-02.pdf",
-    "image": "assets/images/products/amg-140-1gr.webp"
+    "image": "assets/images/products/amg-140-1gr.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-fib-2vt-1sd-3cc-s1a",
@@ -1665,7 +1935,12 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +75°C industrial DIN-rail enclosure"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMGFIB-2V-1SD-3CC Series Datasheet D31082-02.pdf",
-    "image": "assets/images/products/amg-140-1gr.webp"
+    "image": "assets/images/products/amg-140-1gr.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2035"
+    ]
   },
   {
     "id": "amg-5122",
@@ -1687,7 +1962,12 @@ const MEDIA_POE_DATABASE = [
       "4W max power consumption (-40°C to +74°C hardened housing)"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG5122 Datasheet D35084-00.pdf",
-    "image": "assets/images/products/amg-140-1gr.webp"
+    "image": "assets/images/products/amg-140-1gr.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2015-DR"
+    ]
   },
   {
     "id": "amg-4600",
@@ -1709,7 +1989,12 @@ const MEDIA_POE_DATABASE = [
       "Compatible with AMG2015 3U rack chassis or standalone wall mount"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG4000 datasheet D14392.pdf",
-    "image": "assets/images/products/amg-250r-1g-1s.webp"
+    "image": "assets/images/products/amg-250r-1g-1s.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2015-DR"
+    ]
   },
   {
     "id": "amg-5400",
@@ -1731,7 +2016,12 @@ const MEDIA_POE_DATABASE = [
       "Available as mini standalone units or 7HP rack cards for AMG2015"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG5400  AMG5500 data sheet (D17359).pdf",
-    "image": "assets/images/products/amg-250r-1g-1s.webp"
+    "image": "assets/images/products/amg-250r-1g-1s.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2015-DR"
+    ]
   },
   {
     "id": "amg-5600",
@@ -1753,7 +2043,12 @@ const MEDIA_POE_DATABASE = [
       "Compatible with AMG2015 3U rack chassis"
     ],
     "datasheetPath": "Datasheets/Network/AMG/ANG5600 5700 Datasheet D14475.pdf",
-    "image": "assets/images/products/amg-250r-1g-1s.webp"
+    "image": "assets/images/products/amg-250r-1g-1s.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2015-DR"
+    ]
   },
   {
     "id": "amg-5800",
@@ -1775,7 +2070,12 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +74°C industrial standalone or AMG2015 3U rack-card architecture (3W max)"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG5800 datasheet D22158.pdf",
-    "image": "assets/images/products/amg-250r-1g-1s.webp"
+    "image": "assets/images/products/amg-250r-1g-1s.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2015-DR"
+    ]
   },
   {
     "id": "amg-5900",
@@ -1797,7 +2097,12 @@ const MEDIA_POE_DATABASE = [
       "-40°C to +74°C hardened ITS & highway perimeter transceiver (3W max)"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG5900 datasheet D22014.pdf",
-    "image": "assets/images/products/amg-250r-1g-1s.webp"
+    "image": "assets/images/products/amg-250r-1g-1s.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2015-DR"
+    ]
   },
   {
     "id": "amg-6100",
@@ -1819,7 +2124,12 @@ const MEDIA_POE_DATABASE = [
       "Compatible with AMG2015 3U rack chassis"
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG6100 datasheet D18098.pdf",
-    "image": "assets/images/products/amg-250r-1g-1s.webp"
+    "image": "assets/images/products/amg-250r-1g-1s.webp",
+    "psuSku": "AMGPSU-I12-P24",
+    "compatibleAccessories": [
+      "AMGPSU-I12-P24",
+      "AMG2015-DR"
+    ]
   }
 ];
 

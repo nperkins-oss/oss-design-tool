@@ -1364,6 +1364,8 @@ function addToProjectBOM(id, targetLocation = null, batchCount = 1, skipConfirm 
     mgmtTypes: Array.isArray(sw.mgmtTypes) ? [...sw.mgmtTypes] : null,
     mgmtLicenseSku: sw.mgmtLicenseSku || null,
     mgmtLicenseMsrp: sw.mgmtLicenseMsrp !== undefined ? Number(sw.mgmtLicenseMsrp) : undefined,
+    advMgmtLicenseSku: sw.advMgmtLicenseSku || null,
+    advMgmtLicenseMsrp: sw.advMgmtLicenseMsrp !== undefined ? Number(sw.advMgmtLicenseMsrp) : undefined,
     uplinkTargetId: null,
     uplinkMode: "single",
     modularUplink: sw.modularUplink || null,
@@ -1808,14 +1810,19 @@ function getApplicableMgmtProfilesForDevice(item) {
   const vendorProfiles = MGMT_SUBSCRIPTION_CATALOG[item.vendor] || {};
   const cat = lookupCatalogRecordForBomItem(item) || item;
   const hasSecLic = Boolean(cat.secLicenseSku || item.secLicenseSku);
+  const hasAtpLic = Boolean(cat.atpLicenseSku || item.atpLicenseSku);
+  const hasAdvSwLic = Boolean(cat.advMgmtLicenseSku || item.advMgmtLicenseSku);
   const isFw = item.role === "Security WAN" || item.role === "Cellular WAN" || item.category === "firewall" || item.category === "cellular";
   const out = {};
   Object.entries(vendorProfiles).forEach(([pKey, pVal]) => {
     if (!pVal) return;
     if (pVal.firewallOnly && (!isFw || !hasSecLic)) return;
+    if (pVal.switchOnly && isFw) return;
+    if (pVal.adaptivePolicyOnly && (isFw || !hasAdvSwLic)) return;
+    if (pKey === "srx_adv_atp" && !hasAtpLic) return;
     // Cisco -M switches are pure Meraki cloud-managed (no Catalyst Center DNA profile unless mgmtTypes includes paid_onprem)
     const mgmtTypes = cat.mgmtTypes || item.mgmtTypes;
-    if (item.vendor === "Cisco" && pKey === "catalyst_center" && Array.isArray(mgmtTypes) && !mgmtTypes.includes("paid_onprem")) {
+    if (item.vendor === "Cisco" && (pKey === "catalyst_center" || pKey === "catalyst_essentials") && Array.isArray(mgmtTypes) && !mgmtTypes.includes("paid_onprem")) {
       return;
     }
     if (item.vendor === "Cisco" && pKey === "standalone" && Array.isArray(mgmtTypes) && !mgmtTypes.includes("standalone") && /-M$/i.test(cat.sku || item.sku || "")) {
@@ -1837,8 +1844,12 @@ function resolveDeviceManagementSubscription(item, profileKey, term) {
   const cat = lookupCatalogRecordForBomItem(item) || item;
   let effProfileKey = profileKey;
   if (vendorProfiles[effProfileKey]?.firewallOnly && !(cat.secLicenseSku || item.secLicenseSku)) {
+    effProfileKey = vendorProfiles.cloud ? "cloud" : (vendorProfiles.mist_wired ? "mist_wired" : "standalone");
+  }
+  if (vendorProfiles[effProfileKey]?.adaptivePolicyOnly && !(cat.advMgmtLicenseSku || item.advMgmtLicenseSku)) {
     effProfileKey = "cloud";
   }
+  if (effProfileKey === "standalone" || effProfileKey === "free_central") return null;
   const profile = vendorProfiles[effProfileKey];
   if (!profile || !profile.terms) return null;
 
@@ -1853,6 +1864,7 @@ function resolveDeviceManagementSubscription(item, profileKey, term) {
 
   const replaceTermSuffix = (sku1Yr, targetTerm, shortYr = false) => {
     const tStr = shortYr ? targetTerm.replace(/YR$/i, "Y") : targetTerm;
+    if (/-(A1|P1)-1$/i.test(sku1Yr)) return sku1Yr.replace(/-1$/, `-${targetTerm.replace(/YR$/i, "")}`);
     if (/-1YR$/i.test(sku1Yr)) return sku1Yr.replace(/-1YR$/i, `-${tStr}`);
     if (/-1Y$/i.test(sku1Yr)) return sku1Yr.replace(/-1Y$/i, `-${targetTerm.replace(/YR$/i, "Y")}`);
     if (/1$/i.test(sku1Yr) && /REC1$/i.test(sku1Yr)) return sku1Yr.replace(/1$/, targetTerm.replace(/YR$/i, ""));
@@ -1862,18 +1874,27 @@ function resolveDeviceManagementSubscription(item, profileKey, term) {
   let resolvedSku = termEntry.sku;
   let resolvedMsrp = Number(termEntry.msrp) || 0;
   let resolvedName = `${profile.name} (${effTerm})`;
-  let resolvedRole = effProfileKey === "adv_security" ? "Security License" : "Mgmt License";
+  const isSecurityTier = effProfileKey === "adv_security" || effProfileKey === "srx_standard_sec" || effProfileKey === "srx_adv_atp" || effProfileKey === "cybersecure";
+  let resolvedRole = isSecurityTier ? "Security License" : "Mgmt License";
 
   const modelMgmtSku = cat.mgmtLicenseSku || item.mgmtLicenseSku || null;
   const modelMgmtMsrp = Number(cat.mgmtLicenseMsrp ?? item.mgmtLicenseMsrp ?? 0);
+  const modelAdvMgmtSku = cat.advMgmtLicenseSku || item.advMgmtLicenseSku || null;
+  const modelAdvMgmtMsrp = Number(cat.advMgmtLicenseMsrp ?? item.advMgmtLicenseMsrp ?? 0);
   const modelSecSku = cat.secLicenseSku || item.secLicenseSku || null;
   const modelSecMsrp = Number(cat.secLicenseMsrp ?? item.secLicenseMsrp ?? 0);
+  const modelAtpSku = cat.atpLicenseSku || item.atpLicenseSku || null;
+  const modelAtpMsrp = Number(cat.atpLicenseMsrp ?? item.atpLicenseMsrp ?? 0);
 
   if (item.vendor === "Meraki") {
     if (effProfileKey === "adv_security" && modelSecSku && modelSecMsrp > 0) {
       resolvedSku = replaceTermSuffix(modelSecSku, effTerm, false);
       resolvedMsrp = Math.round(modelSecMsrp * termRatio);
       resolvedName = `Meraki ${cat.sku || item.sku} Advanced Security License (${effTerm})`;
+    } else if (effProfileKey === "adv_switch" && modelAdvMgmtSku && modelAdvMgmtMsrp > 0) {
+      resolvedSku = replaceTermSuffix(modelAdvMgmtSku, effTerm, false);
+      resolvedMsrp = Math.round(modelAdvMgmtMsrp * termRatio);
+      resolvedName = `Meraki ${cat.sku || item.sku} Advanced Switch License (${effTerm})`;
     } else if (modelMgmtSku && modelMgmtMsrp > 0) {
       resolvedSku = replaceTermSuffix(modelMgmtSku, effTerm, false);
       resolvedMsrp = Math.round(modelMgmtMsrp * termRatio);
@@ -1891,25 +1912,46 @@ function resolveDeviceManagementSubscription(item, profileKey, term) {
       resolvedSku = m ? `${m[1].toUpperCase()}-DNA-A-${m[2].toUpperCase()}-${yrShort}` : replaceTermSuffix(termEntry.sku, effTerm, true);
       resolvedMsrp = Math.round(modelMgmtMsrp * termRatio);
       resolvedName = `Cisco DNA / Catalyst Center Advantage for ${cat.sku || item.sku} (${effTerm})`;
+    } else if (effProfileKey === "catalyst_essentials" && modelMgmtSku && modelMgmtMsrp > 0) {
+      // Transform LIC-C9350-48-1YR -> C9350-DNA-E-48-3Y (DNA Essentials L2/PoE tier at ~42% of DNA Advantage)
+      const m = String(modelMgmtSku).match(/^LIC-([A-Z0-9]+)-([A-Z0-9]+)-1YR$/i);
+      const yrShort = effTerm.replace(/YR$/i, "Y");
+      resolvedSku = m ? `${m[1].toUpperCase()}-DNA-E-${m[2].toUpperCase()}-${yrShort}` : replaceTermSuffix(termEntry.sku, effTerm, true);
+      resolvedMsrp = Math.round(modelMgmtMsrp * 0.42 * termRatio);
+      resolvedName = `Cisco DNA / Catalyst Center Essentials for ${cat.sku || item.sku} (${effTerm})`;
     }
-  } else if (item.vendor === "Juniper" && effProfileKey === "mist_wired") {
+  } else if (item.vendor === "Juniper") {
     const isFw = item.role === "Security WAN" || item.category === "firewall" || /^SRX/i.test(cat.sku || item.sku || "");
     const yrShort = effTerm.replace(/YR$/i, "Y");
-    if (isFw && modelMgmtSku && modelMgmtMsrp > 0) {
-      resolvedSku = replaceTermSuffix(modelMgmtSku, effTerm, true);
-      resolvedMsrp = Math.round(modelMgmtMsrp * termRatio);
-      resolvedName = `Juniper Mist WAN Assurance & Threat Cloud for ${cat.sku || item.sku} (${effTerm})`;
-    } else {
-      // Juniper EX/QFX Class 1 (<=12 downlink), Class 2 (16-24 downlink), Class 3 (32/48 downlink)
-      const skuStr = String(cat.sku || item.sku || "");
-      const is48Or32 = /-(?:48|32|36|40|64)/i.test(skuStr) || Number(cat.ports || item.ports) >= 40;
-      const is12Or8 = !is48Or32 && (/-(?:8|10|12)(?:P|T|MP|F|$)/i.test(skuStr) || Number(cat.ports || item.ports) <= 18);
-      const classBase1Yr = is48Or32 ? 310 : (is12Or8 ? 110 : 180);
-      const classPortCode = is48Or32 ? "48" : (is12Or8 ? "12" : "24");
-      resolvedSku = `SUB-EX${classPortCode}-1S-${yrShort}`;
-      resolvedMsrp = Math.round(classBase1Yr * termRatio);
-      resolvedName = `Juniper Mist Wired Assurance (${classPortCode}P Class • ${effTerm})`;
+    if (effProfileKey === "srx_standard_sec" && modelSecSku && modelSecMsrp > 0) {
+      resolvedSku = replaceTermSuffix(modelSecSku, effTerm, false);
+      resolvedMsrp = Math.round(modelSecMsrp * termRatio);
+      resolvedName = `Juniper ${cat.sku || item.sku} Advanced1 Threat Prevention (${effTerm})`;
+    } else if (effProfileKey === "srx_adv_atp" && modelAtpSku && modelAtpMsrp > 0) {
+      resolvedSku = replaceTermSuffix(modelAtpSku, effTerm, false);
+      resolvedMsrp = Math.round(modelAtpMsrp * termRatio);
+      resolvedName = `Juniper ${cat.sku || item.sku} Premium1 ATP Security Bundle (${effTerm})`;
+    } else if (effProfileKey === "mist_wired") {
+      if (isFw && modelMgmtSku && modelMgmtMsrp > 0) {
+        resolvedSku = replaceTermSuffix(modelMgmtSku, effTerm, true);
+        resolvedMsrp = Math.round(modelMgmtMsrp * termRatio);
+        resolvedName = `Juniper Mist WAN Assurance & Threat Cloud for ${cat.sku || item.sku} (${effTerm})`;
+      } else {
+        // Juniper EX/QFX Class 1 (<=12 downlink), Class 2 (16-24 downlink), Class 3 (32/48 downlink)
+        const skuStr = String(cat.sku || item.sku || "");
+        const is48Or32 = /-(?:48|32|36|40|64)/i.test(skuStr) || Number(cat.ports || item.ports) >= 40;
+        const is12Or8 = !is48Or32 && (/-(?:8|10|12)(?:P|T|MP|F|$)/i.test(skuStr) || Number(cat.ports || item.ports) <= 18);
+        const classBase1Yr = is48Or32 ? 310 : (is12Or8 ? 110 : 180);
+        const classPortCode = is48Or32 ? "48" : (is12Or8 ? "12" : "24");
+        resolvedSku = `SUB-EX${classPortCode}-1S-${yrShort}`;
+        resolvedMsrp = Math.round(classBase1Yr * termRatio);
+        resolvedName = `Juniper Mist Wired Assurance (${classPortCode}P Class • ${effTerm})`;
+      }
     }
+  } else if (item.vendor === "UniFi" && effProfileKey === "cybersecure" && modelSecSku && modelSecMsrp > 0) {
+    resolvedSku = replaceTermSuffix(modelSecSku, effTerm, true);
+    resolvedMsrp = Math.round(modelSecMsrp * termRatio);
+    resolvedName = `UniFi CyberSecure IDS/IPS Subscription for ${cat.sku || item.sku} (${effTerm})`;
   } else if (effTerm !== "PERP" && modelMgmtSku && modelMgmtMsrp > 0 && effProfileKey === (cat.defaultMgmtProfile || "cloud")) {
     resolvedSku = replaceTermSuffix(modelMgmtSku, effTerm, false);
     resolvedMsrp = Math.round(modelMgmtMsrp * termRatio);
@@ -2566,6 +2608,8 @@ function addFirewallToBOM(sku, targetLocation = null, batchCount = 1, skipConfir
     mgmtLicenseMsrp: fw.mgmtLicenseMsrp !== undefined ? Number(fw.mgmtLicenseMsrp) : undefined,
     secLicenseSku: fw.secLicenseSku || null,
     secLicenseMsrp: fw.secLicenseMsrp !== undefined ? Number(fw.secLicenseMsrp) : undefined,
+    atpLicenseSku: fw.atpLicenseSku || null,
+    atpLicenseMsrp: fw.atpLicenseMsrp !== undefined ? Number(fw.atpLicenseMsrp) : undefined,
     uplinkTargetId: null,
     powerSource: fw.powerSource || "internal_psu",
     dualPsu: !!fw.dualPsu,
@@ -3051,6 +3095,9 @@ function addCameraToBOM(cameraId, targetLocation = null, uplinkTargetId = null, 
       resolution: cam.resolution || "2MP",
       formFactor: cam.formFactor || "dome",
       recommendedUpgradeSkus: Array.isArray(cam.recommendedUpgradeSkus) ? [...cam.recommendedUpgradeSkus] : [],
+      compatibleMounts: Array.isArray(cam.compatibleMounts) ? [...cam.compatibleMounts] : [],
+      compatibleAccessories: Array.isArray(cam.compatibleAccessories) ? [...cam.compatibleAccessories] : [],
+      featureLicenses: Array.isArray(cam.featureLicenses) ? [...cam.featureLicenses] : [],
       qty: 1,
       closetName: assignedLoc,
       rackId: assignedLoc,

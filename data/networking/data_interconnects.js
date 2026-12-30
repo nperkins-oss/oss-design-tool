@@ -101,7 +101,14 @@ const FEATURE_LICENSE_CATALOG = {
   "LIC-MX85-SEC-1YR": { sku: "LIC-MX85-SEC-1YR", name: "Meraki MX85 Advanced Security License (1-Year)", vendor: "Meraki", compatibleVendors: ["Meraki", "Cisco"], msrp: 2495, category: "firewall_utm" },
   "LIC-MX105-SEC-1YR": { sku: "LIC-MX105-SEC-1YR", name: "Meraki MX105 Advanced Security License (1-Year)", vendor: "Meraki", compatibleVendors: ["Meraki", "Cisco"], msrp: 4250, category: "firewall_utm" },
   "AT-FL-AR4-UTM-1YR": { sku: "AT-FL-AR4-UTM-1YR", name: "Allied Telesis AR4050S UTM Threat Protection (1-Year)", vendor: "Allied Telesis", msrp: 650, category: "firewall_utm" },
-  "AT-FL-AR3-UTM-1YR": { sku: "AT-FL-AR3-UTM-1YR", name: "Allied Telesis AR3050S UTM Threat Protection (1-Year)", vendor: "Allied Telesis", msrp: 480, category: "firewall_utm" }
+  "AT-FL-AR3-UTM-1YR": { sku: "AT-FL-AR3-UTM-1YR", name: "Allied Telesis AR3050S UTM Threat Protection (1-Year)", vendor: "Allied Telesis", msrp: 480, category: "firewall_utm" },
+
+  // IP Camera Edge Analytics & Cryptographic Feature Licenses
+  "AXIS-PD-1CH": { sku: "AXIS-PD-1CH", name: "AXIS Perimeter Defender Edge Intrusion Analytics E-License (0333-606)", vendor: "Axis Communications", msrp: 359, category: "camera_analytics" },
+  "AXIS-LPV-LIC": { sku: "AXIS-LPV-LIC", name: "AXIS License Plate Verifier Standalone ACAP E-License (01592-001)", vendor: "Axis Communications", msrp: 349, category: "camera_analytics" },
+  "MVC-IVA-PER": { sku: "MVC-IVA-PER", name: "Bosch IVA Pro Perimeter Mission-Critical Camera Analytics License", vendor: "Bosch", msrp: 345, category: "camera_analytics" },
+  "MVC-IVA-TRA": { sku: "MVC-IVA-TRA", name: "Bosch IVA Pro Traffic Neural-Network Camera Analytics License", vendor: "Bosch", msrp: 345, category: "camera_analytics" },
+  "CAM-FIPS": { sku: "CAM-FIPS", name: "Avigilon H5A FIPS 140-2 Level 1 Cryptographic Camera License", vendor: "Avigilon", msrp: 55, category: "camera_security" }
 };
 window.FEATURE_LICENSE_CATALOG = FEATURE_LICENSE_CATALOG;
 
@@ -121,11 +128,21 @@ const MGMT_SUBSCRIPTION_CATALOG = {
       }
     },
     "catalyst_center": {
-      name: "Cisco Networking Subscription - Catalyst Center On-Premises",
+      name: "Cisco Networking Subscription - Catalyst Center DNA Advantage (On-Prem)",
+      switchOnly: true,
       terms: {
         "1YR": { sku: "C9350-DNA-A-1Y", msrp: 460 },
         "3YR": { sku: "C9350-DNA-A-3Y", msrp: 1150 },
         "5YR": { sku: "C9350-DNA-A-5Y", msrp: 1750 }
+      }
+    },
+    "catalyst_essentials": {
+      name: "Cisco Networking Subscription - Catalyst Center DNA Essentials (On-Prem L2/PoE)",
+      switchOnly: true,
+      terms: {
+        "1YR": { sku: "C9350-DNA-E-1Y", msrp: 195 },
+        "3YR": { sku: "C9350-DNA-E-3Y", msrp: 485 },
+        "5YR": { sku: "C9350-DNA-E-5Y", msrp: 745 }
       }
     },
     "standalone": {
@@ -142,6 +159,17 @@ const MGMT_SUBSCRIPTION_CATALOG = {
         "5YR": { sku: "LIC-MS-5YR", msrp: 540 },
         "7YR": { sku: "LIC-MS-7YR", msrp: 756 },
         "10YR": { sku: "LIC-MS-10YR", msrp: 1080 }
+      }
+    },
+    "adv_switch": {
+      name: "Meraki Advanced Switch License (Adaptive Policy SGT & ThousandEyes)",
+      adaptivePolicyOnly: true,
+      terms: {
+        "1YR": { sku: "LIC-MS390-24A-1YR", msrp: 1015 },
+        "3YR": { sku: "LIC-MS390-24A-3YR", msrp: 2030 },
+        "5YR": { sku: "LIC-MS390-24A-5YR", msrp: 3045 },
+        "7YR": { sku: "LIC-MS390-24A-7YR", msrp: 4263 },
+        "10YR": { sku: "LIC-MS390-24A-10YR", msrp: 6090 }
       }
     },
     "adv_security": {
@@ -192,11 +220,29 @@ const MGMT_SUBSCRIPTION_CATALOG = {
   },
   "Juniper": {
     "mist_wired": {
-      name: "Juniper Mist Wired Assurance Cloud",
+      name: "Juniper Mist Wired / WAN Assurance Cloud",
       terms: {
         "1YR": { sku: "SUB-EX-1YR", msrp: 180 },
         "3YR": { sku: "SUB-EX-3YR", msrp: 480 },
         "5YR": { sku: "SUB-EX-5YR", msrp: 720 }
+      }
+    },
+    "srx_standard_sec": {
+      name: "Juniper SRX Advanced1 Threat Prevention (IPS & AppSecure NGFW)",
+      firewallOnly: true,
+      terms: {
+        "1YR": { sku: "S-SRX-A1-1", msrp: 550 },
+        "3YR": { sku: "S-SRX-A1-3", msrp: 1430 },
+        "5YR": { sku: "S-SRX-A1-5", msrp: 2200 }
+      }
+    },
+    "srx_adv_atp": {
+      name: "Juniper SRX Premium1 ATP Security Bundle (IPS, SecIntel & Sky ATP)",
+      firewallOnly: true,
+      terms: {
+        "1YR": { sku: "S-SRX-P1-1", msrp: 920 },
+        "3YR": { sku: "S-SRX-P1-3", msrp: 2390 },
+        "5YR": { sku: "S-SRX-P1-5", msrp: 3680 }
       }
     },
     "standalone": {
@@ -221,6 +267,15 @@ const MGMT_SUBSCRIPTION_CATALOG = {
     "free_central": {
       name: "UniFi OS (Free Controller / $0)",
       terms: { "PERP": { sku: "UNIFI-OS-FREE", msrp: 0 } }
+    },
+    "cybersecure": {
+      name: "UniFi CyberSecure by Proofpoint (Enhanced IDS/IPS Threat Signatures)",
+      firewallOnly: true,
+      terms: {
+        "1YR": { sku: "U-CYBERSECURE-1Y", msrp: 99 },
+        "3YR": { sku: "U-CYBERSECURE-3Y", msrp: 297 },
+        "5YR": { sku: "U-CYBERSECURE-5Y", msrp: 495 }
+      }
     }
   },
   "AMG": {
@@ -1391,7 +1446,59 @@ const MOUNTING_CATALOG = {
     description: "FRU Universal 4-post fixed rack mount kit for ICX 7450, 7550, 7650, and 7750",
         datasheetPath: "Datasheets/Network/Ruckus/RUCKUS ICX 7450 Switch Data Sheet.pdf",
         image: "assets/images/products/unifi_uacc_rack_rails_slide.webp"
-    }
+    },
+  "EX2300-C-RMK": {
+    sku: "EX2300-C-RMK",
+    depthInches: 1.2,
+    name: "Juniper EX2300-C Compact Switch 19-Inch 1U Rack Mount Kit",
+    vendor: "Juniper",
+    compatibleModels: ["EX2300-C-12T", "EX2300-C-12P"],
+    msrp: 85,
+    category: "mounting",
+    type: "rack_kit",
+    rackUnits: 1,
+    weightLbs: 1.4,
+    description: "19-inch 1U rack-mount adapter ears for fanless compact Juniper EX2300-C-12T and EX2300-C-12P switches"
+  },
+  "EX4100-F-12-RMK": {
+    sku: "EX4100-F-12-RMK",
+    depthInches: 1.2,
+    name: "Juniper EX4100-F-12 Compact Switch 19-Inch 1U Rack Mount Kit",
+    vendor: "Juniper",
+    compatibleModels: ["EX4100-F-12T", "EX4100-F-12P"],
+    msrp: 105,
+    category: "mounting",
+    type: "rack_kit",
+    rackUnits: 1,
+    weightLbs: 1.5,
+    description: "19-inch 1U rack-mount kit for compact Juniper EX4100-F-12T and EX4100-F-12P switches"
+  },
+  "ICX-RMK-C": {
+    sku: "ICX-RMK-C",
+    depthInches: 1.2,
+    name: "Ruckus ICX Compact Switch 19-Inch 1U Universal Rack Mount Kit",
+    vendor: "Ruckus",
+    compatibleModels: ["ICX7150-C10ZP", "ICX7150-C12P", "ICX8200-C08PF", "ICX8200-C08ZP", "ICX8100-C08PF", "ICX8100-C16P"],
+    msrp: 95,
+    category: "mounting",
+    type: "rack_kit",
+    rackUnits: 1,
+    weightLbs: 1.6,
+    description: "19-inch 1U rack-mount bracket kit for compact fanless Ruckus ICX 7150-C, 8100-C, and 8200-C switches"
+  },
+  "AT-RKMT-J14": {
+    sku: "AT-RKMT-J14",
+    depthInches: 1.2,
+    name: "Allied Telesis 19-Inch 1U Half-Width Switch Rack Mount Kit",
+    vendor: "Allied Telesis",
+    compatibleModels: ["AT-x230-10GP", "AT-x230-10GT", "AT-GS980MX/10HSm", "AT-GS970EMX/10"],
+    msrp: 85,
+    category: "mounting",
+    type: "rack_kit",
+    rackUnits: 1,
+    weightLbs: 1.5,
+    description: "19-inch 1U rack-mount shelf/ear kit for compact 10-port Allied Telesis x230, GS970EMX, and GS980MX switches"
+  }
 };
 window.MOUNTING_CATALOG = MOUNTING_CATALOG;
 

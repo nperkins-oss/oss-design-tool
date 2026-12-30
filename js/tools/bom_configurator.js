@@ -61,6 +61,12 @@ function getAllCatalogAccessoriesPool() {
   if (typeof POWER_SUPPLY_CATALOG !== "undefined") {
     Object.values(POWER_SUPPLY_CATALOG).forEach(r => addRec(r, r.category === "Cooling & Fans" || r.category === "fan_module" ? "Cooling & Fans" : (r.category === "Power Cord" || r.category === "power_cord" ? "Power Cord" : (r.category === "Stacking & Power" ? "Stacking & Power" : "Power Supply"))));
   }
+  const isCamera = item.role === "Camera" || item.category === "camera" || item.category === "cameras";
+  const isAccessCtrl = item.role === "Access Control" || item.category === "access_control";
+  if (isCamera || isAccessCtrl) {
+    return mounts;
+  }
+
   if (typeof MOUNTING_CATALOG !== "undefined") {
     Object.values(MOUNTING_CATALOG).forEach(r => addRec(r, "Mounting Hardware"));
   }
@@ -104,7 +110,14 @@ function getAllCatalogAccessoriesPool() {
     (CABLING_CATALOG.fiberEnclosures || []).forEach(r => addRec(r, "Fiber Infrastructure"));
   }
   if (typeof CAMERA_ACCESSORIES_DATABASE !== "undefined" && Array.isArray(CAMERA_ACCESSORIES_DATABASE)) {
-    CAMERA_ACCESSORIES_DATABASE.forEach(r => addRec(r, "Camera Mount / Accessory"));
+    CAMERA_ACCESSORIES_DATABASE.forEach(r => addRec(r, r.role || "Camera Mount / Accessory"));
+  }
+  if (typeof ACCESS_CONTROL_DATABASE !== "undefined" && Array.isArray(ACCESS_CONTROL_DATABASE)) {
+    ACCESS_CONTROL_DATABASE.forEach(r => {
+      if (r && (r.role === "Access Control Accessory" || r.controllerType === "sub_controller" || r.controllerType === "reader" || r.controllerType === "door_lock" || r.controllerType === "rex_sensor" || r.controllerType === "dps_contact")) {
+        addRec(r, r.role || "Access Control Accessory");
+      }
+    });
   }
   return Array.from(poolMap.values());
 }
@@ -148,6 +161,12 @@ function getCompatibleMountsForBomItem(item, catItem) {
       (typeof CatalogRegistry !== "undefined" && CatalogRegistry.get(mSku));
     if (m) pushMount(mSku, m);
   });
+
+  const isCamera = item.role === "Camera" || item.category === "camera" || item.category === "cameras";
+  const isAccessCtrl = item.role === "Access Control" || item.category === "access_control";
+  if (isCamera || isAccessCtrl) {
+    return mounts;
+  }
 
   if (typeof MOUNTING_CATALOG !== "undefined") {
     Object.entries(MOUNTING_CATALOG).forEach(([mSku, m]) => {
@@ -271,6 +290,9 @@ function setBomItemMount(instanceId, mountSku) {
       (typeof POWER_SUPPLY_CATALOG !== "undefined" && POWER_SUPPLY_CATALOG[mountSku]) ||
       (typeof CatalogRegistry !== "undefined" && CatalogRegistry.get(mountSku));
     if (m) {
+      if (item.role === "Camera" && m.mountType && ["wall", "ceiling", "pole", "corner", "parapet"].includes(m.mountType)) {
+        item.mountMethod = m.mountType;
+      }
       projectBOM.push({
         instanceId: `mount-${instanceId}`,
         parentInstanceId: instanceId,
@@ -723,6 +745,7 @@ function renderBomItemAccessoriesModalContent() {
   };
   if (catItem?.ebpModel && catItem.ebpModel !== "None") pushLinkedSku(catItem.ebpModel);
   (catItem?.compatibleEbpModels || []).forEach(pushLinkedSku);
+  if (catItem?.psuSku && !catItem?.dualPsu) pushLinkedSku(catItem.psuSku);
   (catItem?.compatibleAccessories || item?.compatibleAccessories || []).forEach(pushLinkedSku);
   if (catItem?.injectorSku) pushLinkedSku(catItem.injectorSku);
   if (catItem?.surgeSku) pushLinkedSku(catItem.surgeSku);
@@ -1632,8 +1655,12 @@ function replaceBomHardwareItem(instanceId, newCatalogKey, options = {}) {
   ]));
   item.mgmtLicenseSku = newCat.mgmtLicenseSku || null;
   item.mgmtLicenseMsrp = newCat.mgmtLicenseMsrp !== undefined ? Number(newCat.mgmtLicenseMsrp) : null;
+  item.advMgmtLicenseSku = newCat.advMgmtLicenseSku || null;
+  item.advMgmtLicenseMsrp = newCat.advMgmtLicenseMsrp !== undefined ? Number(newCat.advMgmtLicenseMsrp) : null;
   item.secLicenseSku = newCat.secLicenseSku || null;
   item.secLicenseMsrp = newCat.secLicenseMsrp !== undefined ? Number(newCat.secLicenseMsrp) : null;
+  item.atpLicenseSku = newCat.atpLicenseSku || null;
+  item.atpLicenseMsrp = newCat.atpLicenseMsrp !== undefined ? Number(newCat.atpLicenseMsrp) : null;
   item.defaultMgmtProfile = newCat.defaultMgmtProfile || null;
   item.mgmtTypes = Array.isArray(newCat.mgmtTypes) ? [...newCat.mgmtTypes] : null;
 

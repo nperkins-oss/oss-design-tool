@@ -1,7 +1,6 @@
 // =========================================================================
 // DATA: FIREWALLS, ENTERPRISE GATEWAYS & CELLULAR ROUTERS
 // Standardized for NetSelect Enterprise (Fully Manufacturer-Verified)
-// Includes complete interface definitions, role assignments, and optical uplinks
 // =========================================================================
 
 const FIREWALL_DATABASE = [
@@ -53,7 +52,10 @@ const FIREWALL_DATABASE = [
     "compatibleAccessories": [
       "UACC-Rack-Rails-Slide",
       "UACC-PSU-12V-150W"
-    ]
+    ],
+    "secLicenseSku": "U-CYBERSECURE-ENT-1Y",
+    "secLicenseMsrp": 499,
+    "defaultMgmtProfile": "free_central"
   },
   {
     "vendor": "UniFi",
@@ -101,7 +103,10 @@ const FIREWALL_DATABASE = [
     "compatibleAccessories": [
       "UACC-Rack-Rails-Slide",
       "UACC-PSU-12V-150W"
-    ]
+    ],
+    "secLicenseSku": "U-CYBERSECURE-ENT-1Y",
+    "secLicenseMsrp": 499,
+    "defaultMgmtProfile": "free_central"
   },
   {
     "vendor": "UniFi",
@@ -149,7 +154,10 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 3.5,
     "ngfwThroughputGbps": 3.5,
     "threatProtectionGbps": 3.5,
-    "ipsecVpnThroughputGbps": 2.5
+    "ipsecVpnThroughputGbps": 2.5,
+    "secLicenseSku": "U-CYBERSECURE-1Y",
+    "secLicenseMsrp": 99,
+    "defaultMgmtProfile": "free_central"
   },
   {
     "vendor": "UniFi",
@@ -195,7 +203,10 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 25,
     "ngfwThroughputGbps": 25,
     "threatProtectionGbps": 25,
-    "ipsecVpnThroughputGbps": 12
+    "ipsecVpnThroughputGbps": 12,
+    "secLicenseSku": "U-CYBERSECURE-1Y",
+    "secLicenseMsrp": 99,
+    "defaultMgmtProfile": "free_central"
   },
   {
     "vendor": "UniFi",
@@ -240,7 +251,10 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 5,
     "ngfwThroughputGbps": 5,
     "threatProtectionGbps": 5,
-    "ipsecVpnThroughputGbps": 3.5
+    "ipsecVpnThroughputGbps": 3.5,
+    "secLicenseSku": "U-CYBERSECURE-1Y",
+    "secLicenseMsrp": 99,
+    "defaultMgmtProfile": "free_central"
   },
   {
     "vendor": "UniFi",
@@ -284,7 +298,10 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 3.5,
     "ngfwThroughputGbps": 3.5,
     "threatProtectionGbps": 3.5,
-    "ipsecVpnThroughputGbps": 2.5
+    "ipsecVpnThroughputGbps": 2.5,
+    "secLicenseSku": "U-CYBERSECURE-1Y",
+    "secLicenseMsrp": 99,
+    "defaultMgmtProfile": "free_central"
   },
   {
     "vendor": "UniFi",
@@ -328,7 +345,10 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 3.5,
     "ngfwThroughputGbps": 3.5,
     "threatProtectionGbps": 3.5,
-    "ipsecVpnThroughputGbps": 2.5
+    "ipsecVpnThroughputGbps": 2.5,
+    "secLicenseSku": "U-CYBERSECURE-1Y",
+    "secLicenseMsrp": 99,
+    "defaultMgmtProfile": "free_central"
   },
   {
     "vendor": "UniFi",
@@ -374,7 +394,10 @@ const FIREWALL_DATABASE = [
     "ipsecVpnThroughputGbps": 1,
     "compatibleMounts": [
       "UACC-Rack-Shelf-SD"
-    ]
+    ],
+    "secLicenseSku": "U-CYBERSECURE-1Y",
+    "secLicenseMsrp": 99,
+    "defaultMgmtProfile": "free_central"
   },
   {
     "vendor": "UniFi",
@@ -421,7 +444,10 @@ const FIREWALL_DATABASE = [
     "ipsecVpnThroughputGbps": 0.8,
     "compatibleMounts": [
       "UACC-Rack-Shelf-SD"
-    ]
+    ],
+    "secLicenseSku": "U-CYBERSECURE-1Y",
+    "secLicenseMsrp": 99,
+    "defaultMgmtProfile": "free_central"
   },
   {
     "vendor": "UniFi",
@@ -475,7 +501,10 @@ const FIREWALL_DATABASE = [
     "ngfwThroughputGbps": 79,
     "threatProtectionGbps": 79,
     "ipsecVpnThroughputGbps": 25,
-    "dualPsusIncluded": true
+    "dualPsusIncluded": true,
+    "secLicenseSku": "U-CYBERSECURE-ENT-1Y",
+    "secLicenseMsrp": 499,
+    "defaultMgmtProfile": "free_central"
   },
   {
     "vendor": "UniFi",
@@ -528,7 +557,10 @@ const FIREWALL_DATABASE = [
     "ipsecVpnThroughputGbps": 3.5,
     "compatibleMounts": [
       "UACC-Rack-Shelf-SD"
-    ]
+    ],
+    "secLicenseSku": "U-CYBERSECURE-1Y",
+    "secLicenseMsrp": 99,
+    "defaultMgmtProfile": "free_central"
   },
   {
     "vendor": "UniFi",
@@ -591,7 +623,10 @@ const FIREWALL_DATABASE = [
     "supportedSecondaryPsus": [
       "NDR-120-48",
       "NDR-240-48"
-    ]
+    ],
+    "secLicenseSku": "U-CYBERSECURE-1Y",
+    "secLicenseMsrp": 99,
+    "defaultMgmtProfile": "free_central"
   },
   {
     "vendor": "UniFi",
@@ -692,7 +727,10 @@ const FIREWALL_DATABASE = [
     "psuSku": "UACC-PSU-UDW",
     "supportedSecondaryPsus": [
       "UACC-PSU-UDW"
-    ]
+    ],
+    "secLicenseSku": "U-CYBERSECURE-1Y",
+    "secLicenseMsrp": 99,
+    "defaultMgmtProfile": "free_central"
   },
   {
     "vendor": "Meraki",
@@ -1025,7 +1063,11 @@ const FIREWALL_DATABASE = [
     "mgmtLabel": "Paid Cloud-Managed (Meraki Dashboard)",
     "defaultMgmtProfile": "cloud",
     "mgmtLicenseSku": "LIC-MG51-ENT-1YR",
-    "mgmtLicenseMsrp": 240
+    "mgmtLicenseMsrp": 240,
+    "compatibleAccessories": [
+      "MA-ANT-C1-B",
+      "PRSC-BDG-4X4-5G"
+    ]
   },
   {
     "vendor": "Meraki",
@@ -1134,7 +1176,11 @@ const FIREWALL_DATABASE = [
     "mgmtLicenseSku": "LIC-MX68CW-ENT-1YR",
     "mgmtLicenseMsrp": 595,
     "secLicenseSku": "LIC-MX68CW-SEC-1YR",
-    "secLicenseMsrp": 1190
+    "secLicenseMsrp": 1190,
+    "compatibleAccessories": [
+      "MA-ANT-C1-B",
+      "PRSC-BDG-4X4-5G"
+    ]
   },
   {
     "vendor": "Meraki",
@@ -1239,7 +1285,11 @@ const FIREWALL_DATABASE = [
     "mgmtLicenseSku": "LIC-Z4C-ENT-1YR",
     "mgmtLicenseMsrp": 150,
     "secLicenseSku": "LIC-Z4C-SEC-1YR",
-    "secLicenseMsrp": 295
+    "secLicenseMsrp": 295,
+    "compatibleAccessories": [
+      "MA-ANT-C1-B",
+      "PRSC-BDG-4X4-5G"
+    ]
   },
   {
     "vendor": "Allied Telesis",
@@ -1332,6 +1382,9 @@ const FIREWALL_DATABASE = [
     "ipsecVpnThroughputGbps": 1,
     "featureLicenses": [
       "AT-FL-AR4-UTM-1YR"
+    ],
+    "compatibleAccessories": [
+      "PRSC-BDG-4X4-5G"
     ]
   },
   {
@@ -1544,7 +1597,11 @@ const FIREWALL_DATABASE = [
     "mgmtLabel": "Junos CLI / Mist WAN Assurance",
     "defaultMgmtProfile": "standalone",
     "mgmtLicenseSku": "SUB-SRX300-WAN-1Y",
-    "mgmtLicenseMsrp": 180
+    "mgmtLicenseMsrp": 180,
+    "secLicenseSku": "S-SRX300-A1-1",
+    "secLicenseMsrp": 250,
+    "atpLicenseSku": "S-SRX300-P1-1",
+    "atpLicenseMsrp": 420
   },
   {
     "id": "juniper-srx320",
@@ -1602,7 +1659,11 @@ const FIREWALL_DATABASE = [
     "mgmtLabel": "Junos CLI / Mist WAN Assurance",
     "defaultMgmtProfile": "standalone",
     "mgmtLicenseSku": "SUB-SRX320-WAN-1Y",
-    "mgmtLicenseMsrp": 210
+    "mgmtLicenseMsrp": 210,
+    "secLicenseSku": "S-SRX320-A1-1",
+    "secLicenseMsrp": 340,
+    "atpLicenseSku": "S-SRX320-P1-1",
+    "atpLicenseMsrp": 560
   },
   {
     "id": "juniper-srx340",
@@ -1657,7 +1718,11 @@ const FIREWALL_DATABASE = [
     "mgmtLabel": "Junos CLI / Mist WAN Assurance",
     "defaultMgmtProfile": "standalone",
     "mgmtLicenseSku": "SUB-SRX340-WAN-1Y",
-    "mgmtLicenseMsrp": 360
+    "mgmtLicenseMsrp": 360,
+    "secLicenseSku": "S-SRX340-A1-1",
+    "secLicenseMsrp": 590,
+    "atpLicenseSku": "S-SRX340-P1-1",
+    "atpLicenseMsrp": 980
   },
   {
     "id": "juniper-srx345",
@@ -1713,7 +1778,11 @@ const FIREWALL_DATABASE = [
     "mgmtLabel": "Junos CLI / Mist WAN Assurance",
     "defaultMgmtProfile": "standalone",
     "mgmtLicenseSku": "SUB-SRX345-WAN-1Y",
-    "mgmtLicenseMsrp": 420
+    "mgmtLicenseMsrp": 420,
+    "secLicenseSku": "S-SRX345-A1-1",
+    "secLicenseMsrp": 750,
+    "atpLicenseSku": "S-SRX345-P1-1",
+    "atpLicenseMsrp": 1250
   },
   {
     "id": "juniper-srx380",
@@ -1773,7 +1842,11 @@ const FIREWALL_DATABASE = [
     "mgmtLabel": "Junos CLI / Mist WAN Assurance",
     "defaultMgmtProfile": "standalone",
     "mgmtLicenseSku": "SUB-SRX380-WAN-1Y",
-    "mgmtLicenseMsrp": 680
+    "mgmtLicenseMsrp": 680,
+    "secLicenseSku": "S-SRX380-A1-1",
+    "secLicenseMsrp": 1650,
+    "atpLicenseSku": "S-SRX380-P1-1",
+    "atpLicenseMsrp": 2750
   },
   {
     "id": "juniper-srx1500",
@@ -1834,7 +1907,11 @@ const FIREWALL_DATABASE = [
     "mgmtLabel": "Junos CLI / Mist WAN Assurance",
     "defaultMgmtProfile": "standalone",
     "mgmtLicenseSku": "SUB-SRX1500-WAN-1Y",
-    "mgmtLicenseMsrp": 1450
+    "mgmtLicenseMsrp": 1450,
+    "secLicenseSku": "S-SRX1500-A1-1",
+    "secLicenseMsrp": 3200,
+    "atpLicenseSku": "S-SRX1500-P1-1",
+    "atpLicenseMsrp": 5400
   },
   {
     "id": "juniper-srx4100",
@@ -1893,7 +1970,11 @@ const FIREWALL_DATABASE = [
     "mgmtLabel": "Junos CLI / Mist WAN Assurance",
     "defaultMgmtProfile": "standalone",
     "mgmtLicenseSku": "SUB-SRX4100-WAN-1Y",
-    "mgmtLicenseMsrp": 2900
+    "mgmtLicenseMsrp": 2900,
+    "secLicenseSku": "S-SRX4100-A1-1",
+    "secLicenseMsrp": 5800,
+    "atpLicenseSku": "S-SRX4100-P1-1",
+    "atpLicenseMsrp": 9600
   },
   {
     "id": "juniper-srx4200",
@@ -1952,7 +2033,11 @@ const FIREWALL_DATABASE = [
     "mgmtLabel": "Junos CLI / Mist WAN Assurance",
     "defaultMgmtProfile": "standalone",
     "mgmtLicenseSku": "SUB-SRX4200-WAN-1Y",
-    "mgmtLicenseMsrp": 3600
+    "mgmtLicenseMsrp": 3600,
+    "secLicenseSku": "S-SRX4200-A1-1",
+    "secLicenseMsrp": 7900,
+    "atpLicenseSku": "S-SRX4200-P1-1",
+    "atpLicenseMsrp": 12900
   },
   {
     "id": "juniper-srx4600",
@@ -2012,7 +2097,11 @@ const FIREWALL_DATABASE = [
     "mgmtLabel": "Junos CLI / Mist WAN Assurance",
     "defaultMgmtProfile": "standalone",
     "mgmtLicenseSku": "SUB-SRX4600-WAN-1Y",
-    "mgmtLicenseMsrp": 5400
+    "mgmtLicenseMsrp": 5400,
+    "secLicenseSku": "S-SRX4600-A1-1",
+    "secLicenseMsrp": 9500,
+    "atpLicenseSku": "S-SRX4600-P1-1",
+    "atpLicenseMsrp": 14800
   },
   {
     "id": "unifi-u5g-max-outdoor",
@@ -2059,7 +2148,10 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 2.5,
     "ngfwThroughputGbps": 2.5,
     "threatProtectionGbps": 2.5,
-    "ipsecVpnThroughputGbps": 1.5
+    "ipsecVpnThroughputGbps": 1.5,
+    "compatibleAccessories": [
+      "PRSC-BDG-4X4-5G"
+    ]
   },
   {
     "id": "unifi-u5g-backup",
@@ -2106,7 +2198,10 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 1,
     "ngfwThroughputGbps": 1,
     "threatProtectionGbps": 1,
-    "ipsecVpnThroughputGbps": 0.5
+    "ipsecVpnThroughputGbps": 0.5,
+    "compatibleAccessories": [
+      "PRSC-BDG-4X4-5G"
+    ]
   },
   {
     "id": "unifi-u-lte",
@@ -2200,6 +2295,13 @@ const FIREWALL_DATABASE = [
     "firewallThroughputGbps": 1,
     "ngfwThroughputGbps": 1,
     "threatProtectionGbps": 1,
-    "ipsecVpnThroughputGbps": 0.3
+    "ipsecVpnThroughputGbps": 0.3,
+    "compatibleAccessories": [
+      "PRSC-BDG-4X4-5G"
+    ]
   }
 ];
+
+if (typeof window !== "undefined") {
+  window.FIREWALL_DATABASE = FIREWALL_DATABASE;
+}

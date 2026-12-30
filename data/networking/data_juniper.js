@@ -72,7 +72,10 @@ const JUNIPER_SWITCHES = [
       "supportedLicenses": [
         "JUNIPER-S-EX-A"
       ]
-    }
+    },
+    "compatibleMounts": [
+      "EX2300-C-RMK"
+    ]
   },
   {
     "id": "juniper-ex2300-c-12p",
@@ -145,7 +148,10 @@ const JUNIPER_SWITCHES = [
       "supportedLicenses": [
         "JUNIPER-S-EX-A"
       ]
-    }
+    },
+    "compatibleMounts": [
+      "EX2300-C-RMK"
+    ]
   },
   {
     "id": "juniper-ex2300-24t",
@@ -887,7 +893,10 @@ const JUNIPER_SWITCHES = [
         "JUNIPER-S-EX-A",
         "JUNIPER-S-EX-P"
       ]
-    }
+    },
+    "compatibleMounts": [
+      "EX4100-F-12-RMK"
+    ]
   },
   {
     "id": "juniper-ex4100-f-12p",
@@ -962,7 +971,10 @@ const JUNIPER_SWITCHES = [
         "JUNIPER-S-EX-A",
         "JUNIPER-S-EX-P"
       ]
-    }
+    },
+    "compatibleMounts": [
+      "EX4100-F-12-RMK"
+    ]
   },
   {
     "id": "juniper-ex4100-f-24t",

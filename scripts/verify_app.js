@@ -965,6 +965,76 @@ vm.runInContext(`
       assert(Boolean(WIRELESS_LICENSE_CATALOG[w.licenseSku] || CatalogRegistry.get(w.licenseSku)), 'Wireless radio ' + w.sku + ' licenseSku ' + w.licenseSku + ' missing');
     }
   });
+
+  // 5E-12. Turnkey Camera Mounts, Brand-Isolated Server Options (Streamvault vs Husky vs OEM), Rack Dress, DIN PSUs & Expanded License Tiers
+  // (a) 100% Camera OEM Mount, Junction/Pendant & Edge Storage Coverage (0 rack-shelf bleed)
+  assert(Array.isArray(CAMERA_ACCESSORIES_DATABASE) && CAMERA_ACCESSORIES_DATABASE.length >= 34, 'CAMERA_ACCESSORIES_DATABASE must contain >=34 OEM mounts & edge accessories');
+  CatalogRegistry.physical_security.cameras.forEach(cam => {
+    assert(Array.isArray(cam.compatibleMounts) && cam.compatibleMounts.length >= 2, 'Camera ' + cam.sku + ' missing OEM compatibleMounts');
+    assert(Array.isArray(cam.compatibleAccessories) && cam.compatibleAccessories.length >= 1, 'Camera ' + cam.sku + ' missing compatibleAccessories');
+    [...cam.compatibleMounts, ...cam.compatibleAccessories, ...(cam.featureLicenses || [])].forEach(aSku => {
+      assert(Boolean(CatalogRegistry.get(aSku) || FEATURE_LICENSE_CATALOG[aSku]), 'Camera ' + cam.sku + ' references missing accessory/license ' + aSku);
+    });
+    const camMounts = getCompatibleMountsForBomItem({ role: 'Camera', category: 'camera', sku: cam.sku, vendor: cam.vendor }, cam).map(m => m.sku);
+    assert(camMounts.length === cam.compatibleMounts.length && !camMounts.includes('UACC-Rack-Shelf-SD'), 'Camera ' + cam.sku + ' mount dropdown must only contain OEM camera brackets');
+  });
+
+  // (b) 100% Server & Workstation Option Coverage + Strict Streamvault vs Milestone Husky vs OEM Brand Isolation
+  const allCompute = [...CatalogRegistry.compute_storage.servers, ...CatalogRegistry.compute_storage.workstations];
+  allCompute.forEach(srv => {
+    assert(Array.isArray(srv.compatibleAccessories) && srv.compatibleAccessories.length >= 1, 'Server/Workstation ' + srv.sku + ' must have verified compatibleAccessories');
+    srv.compatibleAccessories.forEach(acc => {
+      const aSku = typeof acc === 'object' ? acc.sku : acc;
+      assert(Boolean(CatalogRegistry.get(aSku)), 'Server/Workstation ' + srv.sku + ' option ' + aSku + ' missing from CatalogRegistry');
+      if (srv.vendor === 'Genetec') {
+        assert(!/^(HEMS-|HIVO-|HGW|HXA|HXE|HUSKY-|DELL-|BD505A|P52341|SFT-|BCD-)/i.test(aSku), 'Genetec Streamvault ' + srv.sku + ' contaminated with non-Streamvault SKU ' + aSku);
+      } else if (srv.vendor === 'Milestone Systems') {
+        assert(!/^(SV-|SVA-|SVR-|SVW-|DELL-|BD505A|P52341|SFT-|BCD-)/i.test(aSku), 'Milestone Husky ' + srv.sku + ' contaminated with non-Husky SKU ' + aSku);
+      } else {
+        assert(!/^(SV-|SVA-|SVR-|SVW-|HEMS-|HIVO-|HGW|HXA|HXE|HUSKY-)/i.test(aSku), 'OEM server ' + srv.sku + ' (' + srv.vendor + ') contaminated with Streamvault/Husky SKU ' + aSku);
+      }
+    });
+  });
+
+  // (c) Access Control Batteries/Modules, Rack Dress, Wireless Mounts & Media Converter DIN PSUs
+  ['BT126', 'BT1212', 'AL1024ULXB2', 'ACM8', 'PD8UL', 'LSP-C8', 'LSP-D8P', 'MR50-S3', '5006PGGMN-25', 'MID-SUB-100',
+   'WMPFSE', 'WMP1E', 'CMPHHF1', 'AR8136BLK', 'ACF501', 'SRFANROOF', 'CPI-30130-719', 'CPI-40153-019', 'CAGENUT-M6-50',
+   '9EM-00653', '9EA-01288', 'R18-06466', 'R18-06498', '359-07120'].forEach(reqSku => {
+    assert(Boolean(CatalogRegistry.get(reqSku)), 'Required turnkey accessory/license SKU ' + reqSku + ' missing from CatalogRegistry');
+  });
+  RACKS_MOUNTS_DATABASE.filter(r => r.type === 'equipment_rack' || r.type === 'security_cabinet').forEach(rk => {
+    assert(Array.isArray(rk.compatibleAccessories) && rk.compatibleAccessories.length >= 2, 'Rack/Enclosure ' + rk.sku + ' missing compatibleAccessories');
+    rk.compatibleAccessories.forEach(aSku => assert(Boolean(CatalogRegistry.get(aSku)), 'Rack/Enclosure ' + rk.sku + ' accessory ' + aSku + ' missing'));
+  });
+  const amgPoEMc = MEDIA_POE_DATABASE.find(m => m.sku === 'AMG250-1GAT-1S-P30');
+  assert(amgPoEMc && amgPoEMc.psuSku === 'AMGPSU-I48-P60' && amgPoEMc.compatibleAccessories.includes('AMGPSU-I48-P60'), 'AMG250-1GAT-1S-P30 must link AMGPSU-I48-P60 DIN PSU');
+
+  // (d) New Subscription Tiers: Juniper SRX Threat/ATP, Cisco DNA Essentials, Meraki MS390 Adv Switch & UniFi CyberSecure
+  applyManagementSubscription(srxBom.instanceId, 'srx_standard_sec', '3YR');
+  const srxThreat = projectBOM.find(ch => ch.parentInstanceId === srxBom.instanceId && ch.role === 'Security License');
+  assert(srxThreat && srxThreat.sku === 'S-SRX345-A1-3' && srxThreat.msrp > 0, 'SRX345 srx_standard_sec 3YR must resolve to S-SRX345-A1-3, got ' + (srxThreat ? srxThreat.sku : 'none'));
+  applyManagementSubscription(srxBom.instanceId, 'srx_adv_atp', '5YR');
+  const srxAtp = projectBOM.find(ch => ch.parentInstanceId === srxBom.instanceId && ch.role === 'Security License');
+  assert(srxAtp && srxAtp.sku === 'S-SRX345-P1-5' && srxAtp.msrp > srxThreat.msrp, 'SRX345 srx_adv_atp 5YR must resolve to S-SRX345-P1-5');
+
+  applyManagementSubscription(c9350Bom.instanceId, 'catalyst_essentials', '3YR');
+  const c9350Ess = projectBOM.find(ch => ch.parentInstanceId === c9350Bom.instanceId && ch.role === 'Mgmt License');
+  assert(c9350Ess && c9350Ess.sku === 'C9350-DNA-E-48-3Y' && c9350Ess.msrp < 1000, 'C9350-48P catalyst_essentials 3YR must resolve to C9350-DNA-E-48-3Y (<$1,000), got ' + (c9350Ess ? c9350Ess.sku + ' $' + c9350Ess.msrp : 'none'));
+
+  addToProjectBOM('MS390-24P-HW', 'IDF-1 • Rack-1', 1, true);
+  const ms390Bom = projectBOM.find(i => !i.parentInstanceId && i.sku === 'MS390-24P-HW');
+  assert(Boolean(getApplicableMgmtProfilesForDevice(ms390Bom).adv_switch), 'MS390-24P-HW must offer Meraki adv_switch Adaptive Policy profile');
+  assert(!getApplicableMgmtProfilesForDevice(ms450Bom).adv_switch, 'Non-Adaptive-Policy MS450-12-HW must NOT offer adv_switch profile');
+  applyManagementSubscription(ms390Bom.instanceId, 'adv_switch', '3YR');
+  const ms390Adv = projectBOM.find(ch => ch.parentInstanceId === ms390Bom.instanceId && ch.role === 'Mgmt License');
+  assert(ms390Adv && ms390Adv.sku === 'LIC-MS390-24A-3YR' && ms390Adv.msrp === 2030, 'MS390-24P-HW adv_switch 3YR must resolve to LIC-MS390-24A-3YR ($2,030)');
+
+  addFirewallToBOM('EFG', 'MDF • Rack-1', 1, true);
+  const efgBom = projectBOM.find(i => !i.parentInstanceId && i.sku === 'EFG');
+  assert(!projectBOM.some(ch => ch.parentInstanceId === efgBom.instanceId && ch.role === 'Security License'), 'UniFi EFG must default to $0 free_central on add');
+  applyManagementSubscription(efgBom.instanceId, 'cybersecure', '3YR');
+  const efgCyber = projectBOM.find(ch => ch.parentInstanceId === efgBom.instanceId && ch.role === 'Security License');
+  assert(efgCyber && efgCyber.sku === 'U-CYBERSECURE-ENT-3Y' && efgCyber.msrp === 1497, 'UniFi EFG cybersecure 3YR must resolve to U-CYBERSECURE-ENT-3Y ($1,497)');
 `, ctx);
 
 // 5F. Live Changelog Parser, Unread Version Badge Dot & What's New Modal Verification

@@ -2075,7 +2075,10 @@ const ALLIED_SWITCHES = [
       "rj45_1g": 8,
       "sfp_1g": 2
     },
-    "poeStandard": "802.3at"
+    "poeStandard": "802.3at",
+    "compatibleMounts": [
+      "AT-RKMT-J14"
+    ]
   },
   {
     "id": "at-x230-10gt",
@@ -2136,7 +2139,10 @@ const ALLIED_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_1g": 2
-    }
+    },
+    "compatibleMounts": [
+      "AT-RKMT-J14"
+    ]
   },
   {
     "id": "at-x230-18gp",
@@ -2590,7 +2596,10 @@ const ALLIED_SWITCHES = [
       "rj45_5g": 8,
       "sfp_plus_10g": 2
     },
-    "poeStandard": "802.3bt"
+    "poeStandard": "802.3bt",
+    "compatibleMounts": [
+      "AT-RKMT-J14"
+    ]
   },
   {
     "id": "at-gs980mx-18hsm",
@@ -2799,7 +2808,11 @@ const ALLIED_SWITCHES = [
       "sfp_1g": 2
     },
     "poeStandard": "802.3at",
-    "poePowered": true
+    "poePowered": true,
+    "compatibleAccessories": [
+      "AT-PWR05",
+      "NDR-240-48"
+    ]
   },
   {
     "id": "at-ie340-12gp",
@@ -3436,7 +3449,10 @@ const ALLIED_SWITCHES = [
       "rj45_1g": 8,
       "rj45_10g": 1,
       "sfp_plus_10g": 1
-    }
+    },
+    "compatibleMounts": [
+      "AT-RKMT-J14"
+    ]
   },
   {
     "id": "at-gs970emx-20",

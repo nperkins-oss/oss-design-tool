@@ -1,6 +1,8 @@
 // =========================================================================
-// DATA: EQUIPMENT RACKS, NEMA ENCLOSURES, SECURITY CABINETS & MOUNTS
+// DATA: RACKS, ENCLOSURES, SECURITY CABINETS, PATHWAYS & RACK DRESS
+// NetSelect Enterprise Architecture
 // =========================================================================
+
 const RACKS_MOUNTS_DATABASE = [
   {
     "id": "unifi-rack-42u-800-g",
@@ -28,7 +30,15 @@ const RACKS_MOUNTS_DATABASE = [
     "image": "assets/images/products/unifi_rack_42u_800_g.webp",
     "weightCapacityLbs": 1764,
     "rollingWeightCapacityLbs": 705,
-    "maxDepthInches": 26.9
+    "maxDepthInches": 26.9,
+    "compatibleAccessories": [
+      "UACC-Rack-HCM",
+      "UACC-Rack-42U-VCM",
+      "UACC-Rack-Panel-OCD",
+      "UACC-Rack-Shelf-FD",
+      "UACC-Rack-Shelf-SD",
+      "CAGENUT-M6-50"
+    ]
   },
   {
     "id": "unifi-rack-42u-1000-p",
@@ -56,7 +66,15 @@ const RACKS_MOUNTS_DATABASE = [
     "image": "assets/images/products/unifi_rack_42u_1000_p.webp",
     "weightCapacityLbs": 1764,
     "rollingWeightCapacityLbs": 705,
-    "maxDepthInches": 34.5
+    "maxDepthInches": 34.5,
+    "compatibleAccessories": [
+      "UACC-Rack-HCM",
+      "UACC-Rack-42U-VCM",
+      "UACC-Rack-Panel-OCD",
+      "UACC-Rack-Shelf-FD",
+      "UACC-Rack-Shelf-SD",
+      "CAGENUT-M6-50"
+    ]
   },
   {
     "id": "unifi-rack-12u-wall-sw-g",
@@ -82,7 +100,14 @@ const RACKS_MOUNTS_DATABASE = [
     "datasheetPath": "Datasheets/Network/Ubiquiti/UniFi 12U Wall Swing-Out Cabinet Glass - Tech Specs.pdf",
     "image": "assets/images/products/unifi_rack_12u_wall_sw_g.webp",
     "weightCapacityLbs": 176,
-    "maxDepthInches": 22
+    "maxDepthInches": 22,
+    "compatibleAccessories": [
+      "UACC-Rack-HCM",
+      "UACC-Rack-Panel-OCD",
+      "UACC-Rack-Shelf-FD",
+      "UACC-Rack-Shelf-SD",
+      "CAGENUT-M6-50"
+    ]
   },
   {
     "id": "unifi-rack-12u-wall-sw-p",
@@ -108,6 +133,13 @@ const RACKS_MOUNTS_DATABASE = [
       "Perforated mesh front door maximizes passive convective cooling",
       "Rear swing-out section simplifies punch-down and patching (176 lb / 80 kg capacity)",
       "27.6-inch overall depth with up to 22-inch usable mounting rail depth"
+    ],
+    "compatibleAccessories": [
+      "UACC-Rack-HCM",
+      "UACC-Rack-Panel-OCD",
+      "UACC-Rack-Shelf-FD",
+      "UACC-Rack-Shelf-SD",
+      "CAGENUT-M6-50"
     ]
   },
   {
@@ -134,7 +166,14 @@ const RACKS_MOUNTS_DATABASE = [
     ],
     "image": "assets/images/products/unifi_toolless_mini_rack.webp",
     "weightCapacityLbs": 176,
-    "rollingWeightCapacityLbs": 99
+    "rollingWeightCapacityLbs": 99,
+    "compatibleAccessories": [
+      "UACC-Rack-HCM",
+      "UACC-Rack-Panel-OCD",
+      "UACC-Rack-Shelf-FD",
+      "UACC-Rack-Shelf-SD",
+      "CAGENUT-M6-50"
+    ]
   },
   {
     "id": "unifi-uacc-rack-rails-slide",
@@ -383,7 +422,12 @@ const RACKS_MOUNTS_DATABASE = [
     "image": "assets/images/products/altelix_nf141208.webp",
     "tareWeightLbs": 10.8,
     "nemaRating": "NEMA Type 4, 4X / IP66",
-    "ipRating": "IP66"
+    "ipRating": "IP66",
+    "compatibleAccessories": [
+      "NDR-120-48",
+      "NDR-240-48",
+      "ETH-SP-G2"
+    ]
   },
   {
     "id": "altronix-trove1wp1",
@@ -412,7 +456,14 @@ const RACKS_MOUNTS_DATABASE = [
     "nemaRating": "NEMA 4 / IP66",
     "ipRating": "IP66",
     "doorCapacity": 4,
-    "panelCapacity": 2
+    "panelCapacity": 2,
+    "compatibleAccessories": [
+      "AL1024ULXB2",
+      "ACM8",
+      "PD8UL",
+      "BT126",
+      "BT1212"
+    ]
   },
   {
     "id": "cpi-rack-45u-2post",
@@ -438,7 +489,14 @@ const RACKS_MOUNTS_DATABASE = [
     ],
     "datasheetPath": "Datasheets/Infrastructure/Chatsworth/Chatsworth 55053-703 Standard Rack - Datasheet.pdf",
     "image": "assets/images/products/chatsworth_55053_703.webp",
-    "weightCapacityLbs": 1000
+    "weightCapacityLbs": 1000,
+    "compatibleAccessories": [
+      "CPI-30130-719",
+      "WMP1E",
+      "WMPFSE",
+      "CMPHHF1",
+      "CPI-40153-019"
+    ]
   },
   {
     "id": "tripplite-srw12us-12u",
@@ -465,7 +523,14 @@ const RACKS_MOUNTS_DATABASE = [
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite SRW12US - Datasheet.pdf",
     "image": "assets/images/products/tripplite_srw12us.webp",
     "weightCapacityLbs": 200,
-    "maxDepthInches": 20.5
+    "maxDepthInches": 20.5,
+    "compatibleAccessories": [
+      "SRCABLEDUCT1U",
+      "SR1UBRUSH",
+      "WMPFSE",
+      "CPI-40153-019",
+      "CAGENUT-M6-50"
+    ]
   },
   {
     "id": "middle-atlantic-dwr-18-26",
@@ -491,7 +556,14 @@ const RACKS_MOUNTS_DATABASE = [
     "datasheetPath": "Datasheets/Infrastructure/Middle Atlantic/Middle Atlantic DWR Series - Datasheet.pdf",
     "image": "assets/images/products/middle_atlantic_dwr.webp",
     "weightCapacityLbs": 250,
-    "maxDepthInches": 24
+    "maxDepthInches": 24,
+    "compatibleAccessories": [
+      "WMPFSE",
+      "CMPHHF1",
+      "AR8122BLK",
+      "CPI-40153-019",
+      "CAGENUT-M6-50"
+    ]
   },
   {
     "id": "apc-netshelter-42u",
@@ -519,7 +591,17 @@ const RACKS_MOUNTS_DATABASE = [
     "image": "assets/images/products/apc_ar3100.webp",
     "weightCapacityLbs": 3750,
     "rollingWeightCapacityLbs": 2250,
-    "maxDepthInches": 36.02
+    "maxDepthInches": 36.02,
+    "compatibleAccessories": [
+      "ACF501",
+      "AR8602A",
+      "AR8136BLK",
+      "AR8122BLK",
+      "WMPFSE",
+      "CMPHHF1",
+      "CPI-40153-019",
+      "CAGENUT-M6-50"
+    ]
   },
   {
     "id": "apc-netshelter-24u",
@@ -546,7 +628,17 @@ const RACKS_MOUNTS_DATABASE = [
     ],
     "weightCapacityLbs": 3000,
     "rollingWeightCapacityLbs": 2250,
-    "maxDepthInches": 36.02
+    "maxDepthInches": 36.02,
+    "compatibleAccessories": [
+      "ACF501",
+      "AR8602A",
+      "AR8136BLK",
+      "AR8122BLK",
+      "WMPFSE",
+      "CMPHHF1",
+      "CPI-40153-019",
+      "CAGENUT-M6-50"
+    ]
   },
   {
     "id": "apc-netshelter-48u",
@@ -573,7 +665,17 @@ const RACKS_MOUNTS_DATABASE = [
     ],
     "weightCapacityLbs": 3750,
     "rollingWeightCapacityLbs": 2250,
-    "maxDepthInches": 36.02
+    "maxDepthInches": 36.02,
+    "compatibleAccessories": [
+      "ACF501",
+      "AR8602A",
+      "AR8136BLK",
+      "AR8122BLK",
+      "WMPFSE",
+      "CMPHHF1",
+      "CPI-40153-019",
+      "CAGENUT-M6-50"
+    ]
   },
   {
     "id": "tripplite-sr42ub",
@@ -602,7 +704,15 @@ const RACKS_MOUNTS_DATABASE = [
     "image": "assets/images/products/tripplite_sr42ub.webp",
     "weightCapacityLbs": 3500,
     "rollingWeightCapacityLbs": 2250,
-    "maxDepthInches": 37
+    "maxDepthInches": 37,
+    "compatibleAccessories": [
+      "SRFANROOF",
+      "SRCABLEDUCT1U",
+      "SR1UBRUSH",
+      "WMPFSE",
+      "CPI-40153-019",
+      "CAGENUT-M6-50"
+    ]
   },
   {
     "id": "tripplite-sr24ub",
@@ -630,7 +740,15 @@ const RACKS_MOUNTS_DATABASE = [
     "image": "assets/images/products/tripplite_sr24ub.webp",
     "weightCapacityLbs": 1000,
     "rollingWeightCapacityLbs": 1000,
-    "maxDepthInches": 32.5
+    "maxDepthInches": 32.5,
+    "compatibleAccessories": [
+      "SRFANROOF",
+      "SRCABLEDUCT1U",
+      "SR1UBRUSH",
+      "WMPFSE",
+      "CPI-40153-019",
+      "CAGENUT-M6-50"
+    ]
   },
   {
     "id": "tripplite-srw6us",
@@ -655,7 +773,14 @@ const RACKS_MOUNTS_DATABASE = [
       "140 lb stationary load capacity in heavy-duty cold-rolled steel"
     ],
     "weightCapacityLbs": 140,
-    "maxDepthInches": 16.5
+    "maxDepthInches": 16.5,
+    "compatibleAccessories": [
+      "SRCABLEDUCT1U",
+      "SR1UBRUSH",
+      "WMPFSE",
+      "CPI-40153-019",
+      "CAGENUT-M6-50"
+    ]
   },
   {
     "id": "tripplite-srw18us",
@@ -683,7 +808,14 @@ const RACKS_MOUNTS_DATABASE = [
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite SRW18US - Datasheet.pdf",
     "image": "assets/images/products/tripplite_srw18us.webp",
     "weightCapacityLbs": 250,
-    "maxDepthInches": 20.5
+    "maxDepthInches": 20.5,
+    "compatibleAccessories": [
+      "SRCABLEDUCT1U",
+      "SR1UBRUSH",
+      "WMPFSE",
+      "CPI-40153-019",
+      "CAGENUT-M6-50"
+    ]
   },
   {
     "id": "tripplite-srw26us",
@@ -711,7 +843,14 @@ const RACKS_MOUNTS_DATABASE = [
     "datasheetPath": "Datasheets/Infrastructure/Tripp Lite/Tripp Lite SRW26US - Datasheet.pdf",
     "image": "assets/images/products/tripplite_srw26us.webp",
     "weightCapacityLbs": 250,
-    "maxDepthInches": 20.5
+    "maxDepthInches": 20.5,
+    "compatibleAccessories": [
+      "SRCABLEDUCT1U",
+      "SR1UBRUSH",
+      "WMPFSE",
+      "CPI-40153-019",
+      "CAGENUT-M6-50"
+    ]
   },
   {
     "id": "cpi-rack-45u-4post",
@@ -736,7 +875,14 @@ const RACKS_MOUNTS_DATABASE = [
       "2,000 lb static load capacity with floor mounting anchors",
       "Unrestricted open-air cooling for switches and modular headends"
     ],
-    "weightCapacityLbs": 2000
+    "weightCapacityLbs": 2000,
+    "compatibleAccessories": [
+      "CPI-30130-719",
+      "WMP1E",
+      "WMPFSE",
+      "CMPHHF1",
+      "CPI-40153-019"
+    ]
   },
   {
     "id": "middle-atlantic-dwr-24-26",
@@ -764,7 +910,14 @@ const RACKS_MOUNTS_DATABASE = [
     "datasheetPath": "Datasheets/Infrastructure/Middle Atlantic/Middle Atlantic DWR Series - Datasheet.pdf",
     "image": "assets/images/products/middle_atlantic_dwr.webp",
     "weightCapacityLbs": 300,
-    "maxDepthInches": 24
+    "maxDepthInches": 24,
+    "compatibleAccessories": [
+      "WMPFSE",
+      "CMPHHF1",
+      "AR8122BLK",
+      "CPI-40153-019",
+      "CAGENUT-M6-50"
+    ]
   },
   {
     "id": "altronix-trove1v1",
@@ -792,7 +945,14 @@ const RACKS_MOUNTS_DATABASE = [
     "image": "assets/images/products/altronix_trove1.webp",
     "doorCapacity": 4,
     "panelCapacity": 2,
-    "nemaRating": "NEMA 1 (Indoor)"
+    "nemaRating": "NEMA 1 (Indoor)",
+    "compatibleAccessories": [
+      "AL1024ULXB2",
+      "ACM8",
+      "PD8UL",
+      "BT126",
+      "BT1212"
+    ]
   },
   {
     "id": "altronix-trove2v2",
@@ -820,7 +980,14 @@ const RACKS_MOUNTS_DATABASE = [
     "image": "assets/images/products/altronix_trove2.webp",
     "doorCapacity": 8,
     "panelCapacity": 4,
-    "nemaRating": "NEMA 1 (Indoor)"
+    "nemaRating": "NEMA 1 (Indoor)",
+    "compatibleAccessories": [
+      "AL1024ULXB2",
+      "ACM8",
+      "PD8UL",
+      "BT126",
+      "BT1212"
+    ]
   },
   {
     "id": "altronix-trove3v3",
@@ -848,7 +1015,14 @@ const RACKS_MOUNTS_DATABASE = [
     "image": "assets/images/products/altronix_trove3.webp",
     "doorCapacity": 16,
     "panelCapacity": 12,
-    "nemaRating": "NEMA 1 (Indoor)"
+    "nemaRating": "NEMA 1 (Indoor)",
+    "compatibleAccessories": [
+      "AL1024ULXB2",
+      "ACM8",
+      "PD8UL",
+      "BT126",
+      "BT1212"
+    ]
   },
   {
     "id": "lsp-fpo75-2e2",
@@ -874,7 +1048,13 @@ const RACKS_MOUNTS_DATABASE = [
     ],
     "doorCapacity": 8,
     "panelCapacity": 4,
-    "nemaRating": "NEMA 1 (Indoor)"
+    "nemaRating": "NEMA 1 (Indoor)",
+    "compatibleAccessories": [
+      "LSP-C8",
+      "LSP-D8P",
+      "BT126",
+      "BT1212"
+    ]
   },
   {
     "id": "lsp-fpo150-4e4",
@@ -900,7 +1080,13 @@ const RACKS_MOUNTS_DATABASE = [
     ],
     "doorCapacity": 16,
     "panelCapacity": 8,
-    "nemaRating": "NEMA 1 (Indoor)"
+    "nemaRating": "NEMA 1 (Indoor)",
+    "compatibleAccessories": [
+      "LSP-C8",
+      "LSP-D8P",
+      "BT126",
+      "BT1212"
+    ]
   },
   {
     "id": "altelix-nf171408",
@@ -926,7 +1112,12 @@ const RACKS_MOUNTS_DATABASE = [
       "Universal pole and wall mounting hardware included"
     ],
     "nemaRating": "NEMA Type 3R, 3RX / IP24 (Vented w/ Thermostat Fan)",
-    "ipRating": "IP24"
+    "ipRating": "IP24",
+    "compatibleAccessories": [
+      "NDR-120-48",
+      "NDR-240-48",
+      "ETH-SP-G2"
+    ]
   },
   {
     "id": "hoffman-a242008lp",
@@ -953,7 +1144,12 @@ const RACKS_MOUNTS_DATABASE = [
     "datasheetPath": "Datasheets/Infrastructure/Hoffman/Hoffman A242008LP - Datasheet.pdf",
     "image": "assets/images/products/hoffman_a242008lp.webp",
     "nemaRating": "NEMA Type 12, 13 / IP65",
-    "ipRating": "IP65"
+    "ipRating": "IP65",
+    "compatibleAccessories": [
+      "NDR-120-48",
+      "NDR-240-48",
+      "ETH-SP-G2"
+    ]
   },
   {
     "id": "superior-bb-4x8-fr",
@@ -1644,6 +1840,218 @@ const RACKS_MOUNTS_DATABASE = [
     ],
     "datasheetPath": "Datasheets/Network/AMG/AMG2034 4U Rack Datasheet D37121-03.pdf",
     "image": "assets/images/products/amg-2015-dr.webp"
+  },
+  {
+    "id": "panduit-wmpfse",
+    "sku": "WMPFSE",
+    "model": "Panduit PatchRunner 1U Front Horizontal Finger Cable Manager",
+    "name": "Panduit PatchRunner 1U Front Horizontal Duct Cable Manager w/ Cover",
+    "vendor": "Panduit",
+    "category": "cable_management",
+    "type": "accessory",
+    "role": "Cable Management",
+    "mounting": "19\" Rackmount (1U)",
+    "rackUnits": 1,
+    "depthInches": 5.3,
+    "weightLbs": 2.1,
+    "msrp": 72,
+    "description": "1U 19-inch front-only horizontal finger-duct cable manager with snap-on hinged cover for Cat6/Cat6A and fiber patch cords."
+  },
+  {
+    "id": "panduit-wmp1e",
+    "sku": "WMP1E",
+    "model": "Panduit PatchRunner 2U Front & Rear Horizontal Cable Manager",
+    "name": "Panduit PatchRunner 2U High-Capacity Front & Rear Horizontal Cable Manager",
+    "vendor": "Panduit",
+    "category": "cable_management",
+    "type": "accessory",
+    "role": "Cable Management",
+    "mounting": "19\" Rackmount (2U)",
+    "rackUnits": 2,
+    "depthInches": 8.9,
+    "weightLbs": 4.4,
+    "msrp": 108,
+    "description": "2U 19-inch front-and-rear horizontal finger-duct cable manager for high-density 48-port switch closets."
+  },
+  {
+    "id": "panduit-cmphhf1",
+    "sku": "CMPHHF1",
+    "model": "Panduit 1U High-Density Brush Pass-Through Rack Panel",
+    "name": "Panduit 1U Brush Strip Cable Pass-Through Panel",
+    "vendor": "Panduit",
+    "category": "cable_management",
+    "type": "accessory",
+    "role": "Cable Management",
+    "mounting": "19\" Rackmount (1U)",
+    "rackUnits": 1,
+    "depthInches": 1.5,
+    "weightLbs": 0.9,
+    "msrp": 54,
+    "description": "1U 19-inch nylon brush pass-through panel maintaining hot/cold aisle airflow while routing DACs and patch cords."
+  },
+  {
+    "id": "panduit-cagenut-m6-50",
+    "sku": "CAGENUT-M6-50",
+    "model": "Panduit M6 Cage Nuts & Cup-Washer Rack Screws (50-Pack)",
+    "name": "EIA Square-Hole M6 Cage Nut & Black Oxide Screw Kit (50-Pack)",
+    "vendor": "Panduit",
+    "category": "rack_accessory",
+    "type": "accessory",
+    "role": "Mounting Hardware",
+    "mounting": "Square-Hole 4-Post / Wall Cabinet Rails",
+    "rackUnits": 0,
+    "depthInches": 0.5,
+    "weightLbs": 1.2,
+    "msrp": 38,
+    "description": "50-pack of heavy-duty M6 spring-steel cage nuts and M6x16mm Phillips cup-washer mounting screws for 4-post server cabinets."
+  },
+  {
+    "id": "apc-ar8136blk",
+    "sku": "AR8136BLK",
+    "model": "APC 1U Toolless Snap-In Airflow Blanking Panel Kit (10-Pack)",
+    "name": "APC NetShelter 1U Toolless Snap-In Blanking Panels (Pack of 10)",
+    "vendor": "APC",
+    "category": "rack_accessory",
+    "type": "accessory",
+    "role": "Rack Airflow & Dress",
+    "mounting": "19\" Square-Hole Rails (10x 1U)",
+    "rackUnits": 1,
+    "depthInches": 1.1,
+    "weightLbs": 2.4,
+    "msrp": 59,
+    "description": "10-pack of 1U toolless snap-in modular blanking panels preventing hot exhaust recirculation inside 19-inch server enclosures."
+  },
+  {
+    "id": "apc-ar8602a",
+    "sku": "AR8602A",
+    "model": "APC NetShelter 2U Horizontal Finger Duct Cable Manager",
+    "name": "APC NetShelter 2U Horizontal Cable Organizer w/ Sliding Cover",
+    "vendor": "APC",
+    "category": "cable_management",
+    "type": "accessory",
+    "role": "Cable Management",
+    "mounting": "19\" Rackmount (2U)",
+    "rackUnits": 2,
+    "depthInches": 6.5,
+    "weightLbs": 3.1,
+    "msrp": 98,
+    "description": "2U horizontal finger-duct cable manager with smooth radius fingers for APC NetShelter SX cabinets."
+  },
+  {
+    "id": "apc-ar8122blk",
+    "sku": "AR8122BLK",
+    "model": "APC 1U 19-Inch Fixed Vented Cantilever Shelf (50 lb Capacity)",
+    "name": "APC NetShelter 1U Fixed Vented Equipment Shelf (16\" Deep)",
+    "vendor": "APC",
+    "category": "mounting",
+    "type": "rack_shelf",
+    "role": "Mounting Hardware",
+    "mounting": "19\" Rackmount (1U)",
+    "rackUnits": 1,
+    "depthInches": 16,
+    "weightLbs": 8.5,
+    "msrp": 89,
+    "description": "Perforated 1U 19-inch fixed equipment shelf supporting modems, ISP ONTs, compact gateways, and desktop NVR appliances up to 50 lbs."
+  },
+  {
+    "id": "apc-acf501",
+    "sku": "ACF501",
+    "model": "APC NetShelter SX Roof Fan Tray (120VAC, 440 CFM)",
+    "name": "APC NetShelter SX Roof-Mounted Exhaust Fan Tray (120V)",
+    "vendor": "APC",
+    "category": "cooling",
+    "type": "accessory",
+    "role": "Cooling & Fans",
+    "mounting": "APC NetShelter SX Roof Cutout (0U)",
+    "rackUnits": 0,
+    "depthInches": 28,
+    "weightLbs": 21,
+    "msrp": 465,
+    "baseWatts": 65,
+    "powerWatts": 65,
+    "description": "Zero-U top-mounted active exhaust fan tray delivering 440 CFM vertical heat extraction for enclosed MDF/IDF APC NetShelter SX cabinets."
+  },
+  {
+    "id": "tripplite-srfanroof",
+    "sku": "SRFANROOF",
+    "model": "Tripp Lite SmartRack Roof-Mount 6-Fan Exhaust Panel (630 CFM)",
+    "name": "Tripp Lite SmartRack 120V 6-Fan Roof Exhaust Unit (NEMA 5-15P)",
+    "vendor": "Tripp Lite",
+    "category": "cooling",
+    "type": "accessory",
+    "role": "Cooling & Fans",
+    "mounting": "SmartRack Roof Panel (0U)",
+    "rackUnits": 0,
+    "depthInches": 21,
+    "weightLbs": 15.5,
+    "msrp": 295,
+    "baseWatts": 60,
+    "powerWatts": 60,
+    "description": "Toolless roof-mount 6-fan active exhaust panel delivering 630 CFM airflow for Tripp Lite SR24UB and SR42UB enclosures."
+  },
+  {
+    "id": "tripplite-srcableduct1u",
+    "sku": "SRCABLEDUCT1U",
+    "model": "Tripp Lite SmartRack 1U Horizontal Finger Duct Cable Manager",
+    "name": "Tripp Lite SmartRack 1U Horizontal Finger Cable Manager",
+    "vendor": "Tripp Lite",
+    "category": "cable_management",
+    "type": "accessory",
+    "role": "Cable Management",
+    "mounting": "19\" Rackmount (1U)",
+    "rackUnits": 1,
+    "depthInches": 4,
+    "weightLbs": 1.8,
+    "msrp": 49,
+    "description": "1U horizontal finger duct organizer with removable cover for wall-mount and floor-standing SmartRack cabinets."
+  },
+  {
+    "id": "tripplite-sr1ubrush",
+    "sku": "SR1UBRUSH",
+    "model": "Tripp Lite 1U High-Density Cable Pass-Through Brush Strip Plate",
+    "name": "Tripp Lite SmartRack 1U Brush Strip Cable Pass-Through Panel",
+    "vendor": "Tripp Lite",
+    "category": "cable_management",
+    "type": "accessory",
+    "role": "Cable Management",
+    "mounting": "19\" Rackmount (1U)",
+    "rackUnits": 1,
+    "depthInches": 1,
+    "weightLbs": 1.1,
+    "msrp": 42,
+    "description": "1U cold-rolled steel pass-through panel with high-density nylon brush strip to seal cable openings."
+  },
+  {
+    "id": "cpi-30130-719",
+    "sku": "CPI-30130-719",
+    "model": "Chatsworth Evolution 6\" Wide Double-Sided Vertical Cable Manager (45U)",
+    "name": "CPI Evolution g2 6-Inch Double-Sided Vertical Cable Manager (7-Ft / 45U)",
+    "vendor": "Chatsworth",
+    "category": "cable_management",
+    "type": "accessory",
+    "role": "Cable Management",
+    "mounting": "Side-of-Rack 7-Ft Vertical (0U)",
+    "rackUnits": 0,
+    "depthInches": 24.5,
+    "weightLbs": 48,
+    "msrp": 495,
+    "description": "7-foot (45U) 6-inch wide double-sided vertical finger cable manager for CPI 2-post and 4-post open-frame MDF/IDF racks."
+  },
+  {
+    "id": "cpi-40153-019",
+    "sku": "CPI-40153-019",
+    "model": "Chatsworth 19\" Horizontal Telecommunications Grounding Busbar (TGB)",
+    "name": "CPI 19-Inch Copper Rack Grounding Busbar Kit (TIA-607-D)",
+    "vendor": "Chatsworth",
+    "category": "grounding",
+    "type": "accessory",
+    "role": "Rack Grounding",
+    "mounting": "19\" Rack Rail (0U Rear/Bottom)",
+    "rackUnits": 0,
+    "depthInches": 1,
+    "weightLbs": 2.2,
+    "msrp": 92,
+    "description": "Electrolytic tough-pitch copper 19-inch horizontal rack bonding busbar compliant with ANSI/TIA-607-D telecommunications grounding."
   }
 ];
 

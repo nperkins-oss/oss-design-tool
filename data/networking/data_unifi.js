@@ -2757,7 +2757,11 @@ const UNIFI_SWITCHES = [
     "operatingTempMinC": -20,
     "operatingTempMaxC": 60,
     "poeStandard": "802.3at",
-    "poePowered": true
+    "poePowered": true,
+    "compatibleMounts": [
+      "UACC-Ultra-WM",
+      "UACC-DIN-Rail"
+    ]
   },
   {
     "id": "unifi-usw-ultra-60w",
@@ -2828,7 +2832,11 @@ const UNIFI_SWITCHES = [
     "operatingTempMinC": -20,
     "operatingTempMaxC": 45,
     "poeStandard": "802.3at",
-    "poePowered": true
+    "poePowered": true,
+    "compatibleMounts": [
+      "UACC-Ultra-WM",
+      "UACC-DIN-Rail"
+    ]
   },
   {
     "id": "unifi-usw-ultra",
@@ -2901,7 +2909,11 @@ const UNIFI_SWITCHES = [
     "operatingTempMinC": -30,
     "operatingTempMaxC": 60,
     "poeStandard": "802.3at",
-    "poePowered": true
+    "poePowered": true,
+    "compatibleMounts": [
+      "UACC-Ultra-WM",
+      "UACC-DIN-Rail"
+    ]
   },
   {
     "id": "unifi-usw-flex-2-5g-8-poe",
@@ -2975,7 +2987,10 @@ const UNIFI_SWITCHES = [
       "UACC-Flex-Utility-Pro"
     ],
     "poeStandard": "802.3bt",
-    "poePowered": true
+    "poePowered": true,
+    "compatibleMounts": [
+      "UACC-DIN-Rail"
+    ]
   },
   {
     "id": "unifi-usw-flex-2-5g-8",
@@ -3367,8 +3382,13 @@ const UNIFI_SWITCHES = [
     "poePassThrough": false,
     "isDinMounted": true,
     "acousticNoiseDb": 0,
-    "compatibleAccessories": [],
-    "poeStandard": "802.3bt"
+    "compatibleAccessories": [
+      "NDR-240-48"
+    ],
+    "poeStandard": "802.3bt",
+    "compatibleMounts": [
+      "UACC-DIN-Rail"
+    ]
   },
   {
     "id": "unifi-usw-wan",

@@ -464,7 +464,9 @@ const MERAKI_SWITCHES = [
     ],
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
-    "stackPowerLongSku": "CAB-SPWR-150CM-M"
+    "stackPowerLongSku": "CAB-SPWR-150CM-M",
+    "advMgmtLicenseSku": "LIC-C9300X-24A-1YR",
+    "advMgmtLicenseMsrp": 1840
   },
   {
     "id": "cisco-c9300x-12y-m",
@@ -559,7 +561,9 @@ const MERAKI_SWITCHES = [
     ],
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
-    "stackPowerLongSku": "CAB-SPWR-150CM-M"
+    "stackPowerLongSku": "CAB-SPWR-150CM-M",
+    "advMgmtLicenseSku": "LIC-C9300X-24A-1YR",
+    "advMgmtLicenseMsrp": 1840
   },
   {
     "id": "cisco-c9300-24s-m",
@@ -661,7 +665,9 @@ const MERAKI_SWITCHES = [
     ],
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
-    "stackPowerLongSku": "CAB-SPWR-150CM-M"
+    "stackPowerLongSku": "CAB-SPWR-150CM-M",
+    "advMgmtLicenseSku": "LIC-C9300-24A-1YR",
+    "advMgmtLicenseMsrp": 1015
   },
   {
     "id": "cisco-c9300-48s-m",
@@ -763,7 +769,9 @@ const MERAKI_SWITCHES = [
     ],
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
-    "stackPowerLongSku": "CAB-SPWR-150CM-M"
+    "stackPowerLongSku": "CAB-SPWR-150CM-M",
+    "advMgmtLicenseSku": "LIC-C9300-48A-1YR",
+    "advMgmtLicenseMsrp": 1790
   },
   {
     "id": "meraki-ms120-8",
@@ -1021,7 +1029,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_1g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms120-24p",
@@ -1087,7 +1098,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_1g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms120-48",
@@ -1150,7 +1164,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_1g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms120-48lp",
@@ -1216,7 +1233,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_1g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms120-48fp",
@@ -1282,7 +1302,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_1g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms125-24",
@@ -1345,7 +1368,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_plus_10g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms125-24p",
@@ -1411,7 +1437,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_plus_10g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms125-48",
@@ -1474,7 +1503,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_plus_10g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms125-48lp",
@@ -1540,7 +1572,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_plus_10g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms125-48fp",
@@ -1606,7 +1641,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_plus_10g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms130-8",
@@ -1940,7 +1978,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_1g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms130-24p",
@@ -2006,7 +2047,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_1g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms130-24x",
@@ -2073,7 +2117,10 @@ const MERAKI_SWITCHES = [
       "rj45_1g": 18,
       "rj45_2_5g": 6,
       "sfp_plus_10g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms130-48",
@@ -2136,7 +2183,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_1g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms130-48p",
@@ -2202,7 +2252,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_1g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms130-48fp",
@@ -2268,7 +2321,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_1g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms130-48x",
@@ -2335,7 +2391,10 @@ const MERAKI_SWITCHES = [
       "rj45_1g": 40,
       "rj45_2_5g": 8,
       "sfp_plus_10g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms130r-8p",
@@ -2466,7 +2525,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_1g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms150-24p-4g",
@@ -2533,7 +2595,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_1g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms150-24t-4x",
@@ -2597,7 +2662,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_plus_10g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms150-24p-4x",
@@ -2664,7 +2732,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_plus_10g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms150-24mp-4x",
@@ -2734,7 +2805,10 @@ const MERAKI_SWITCHES = [
       "rj45_1g": 16,
       "rj45_5g": 8,
       "sfp_plus_10g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms150-48lp-4g",
@@ -2801,7 +2875,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_1g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms150-48fp-4g",
@@ -2868,7 +2945,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_1g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms150-48lp-4x",
@@ -2935,7 +3015,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_plus_10g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms150-48fp-4x",
@@ -3002,7 +3085,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_plus_10g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms150-48mp",
@@ -3072,7 +3158,10 @@ const MERAKI_SWITCHES = [
       "rj45_1g": 32,
       "rj45_5g": 16,
       "sfp_plus_10g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms210-24p",
@@ -3139,7 +3228,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 24,
       "sfp_1g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms210-48lp",
@@ -3206,7 +3298,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_1g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms210-48fp",
@@ -3273,7 +3368,10 @@ const MERAKI_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 48,
       "sfp_1g": 4
-    }
+    },
+    "compatibleMounts": [
+      "MA-RCKMNT"
+    ]
   },
   {
     "id": "meraki-ms225-24",
@@ -4836,7 +4934,9 @@ const MERAKI_SWITCHES = [
     "stackPowerSupported": true,
     "stackPowerShortSku": "MA-CBL-SPWR-30CM",
     "stackPowerLongSku": "MA-CBL-SPWR-150CM",
-    "maxPoeBudget": 720
+    "maxPoeBudget": 720,
+    "advMgmtLicenseSku": "LIC-MS390-24A-1YR",
+    "advMgmtLicenseMsrp": 1015
   },
   {
     "id": "meraki-ms390-24u",
@@ -4932,7 +5032,9 @@ const MERAKI_SWITCHES = [
     "stackPowerSupported": true,
     "stackPowerShortSku": "MA-CBL-SPWR-30CM",
     "stackPowerLongSku": "MA-CBL-SPWR-150CM",
-    "maxPoeBudget": 1440
+    "maxPoeBudget": 1440,
+    "advMgmtLicenseSku": "LIC-MS390-24A-1YR",
+    "advMgmtLicenseMsrp": 1015
   },
   {
     "id": "meraki-ms390-24ux",
@@ -5028,7 +5130,9 @@ const MERAKI_SWITCHES = [
     "stackPowerSupported": true,
     "stackPowerShortSku": "MA-CBL-SPWR-30CM",
     "stackPowerLongSku": "MA-CBL-SPWR-150CM",
-    "maxPoeBudget": 1440
+    "maxPoeBudget": 1440,
+    "advMgmtLicenseSku": "LIC-MS390-24A-1YR",
+    "advMgmtLicenseMsrp": 1015
   },
   {
     "id": "meraki-ms390-48p",
@@ -5123,7 +5227,9 @@ const MERAKI_SWITCHES = [
     "stackPowerSupported": true,
     "stackPowerShortSku": "MA-CBL-SPWR-30CM",
     "stackPowerLongSku": "MA-CBL-SPWR-150CM",
-    "maxPoeBudget": 1440
+    "maxPoeBudget": 1440,
+    "advMgmtLicenseSku": "LIC-MS390-48A-1YR",
+    "advMgmtLicenseMsrp": 1790
   },
   {
     "id": "meraki-ms390-48u",
@@ -5219,7 +5325,9 @@ const MERAKI_SWITCHES = [
     "stackPowerSupported": true,
     "stackPowerShortSku": "MA-CBL-SPWR-30CM",
     "stackPowerLongSku": "MA-CBL-SPWR-150CM",
-    "maxPoeBudget": 1800
+    "maxPoeBudget": 1800,
+    "advMgmtLicenseSku": "LIC-MS390-48A-1YR",
+    "advMgmtLicenseMsrp": 1790
   },
   {
     "id": "meraki-ms390-48ux",
@@ -5316,7 +5424,9 @@ const MERAKI_SWITCHES = [
     "stackPowerSupported": true,
     "stackPowerShortSku": "MA-CBL-SPWR-30CM",
     "stackPowerLongSku": "MA-CBL-SPWR-150CM",
-    "maxPoeBudget": 1590
+    "maxPoeBudget": 1590,
+    "advMgmtLicenseSku": "LIC-MS390-48A-1YR",
+    "advMgmtLicenseMsrp": 1790
   },
   {
     "id": "meraki-ms390-48ux2",
@@ -5412,7 +5522,9 @@ const MERAKI_SWITCHES = [
     "stackPowerSupported": true,
     "stackPowerShortSku": "MA-CBL-SPWR-30CM",
     "stackPowerLongSku": "MA-CBL-SPWR-150CM",
-    "maxPoeBudget": 1745
+    "maxPoeBudget": 1745,
+    "advMgmtLicenseSku": "LIC-MS390-48A-1YR",
+    "advMgmtLicenseMsrp": 1790
   },
   {
     "id": "cisco-c9200l-24p-4g-m",
@@ -6428,7 +6540,9 @@ const MERAKI_SWITCHES = [
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
     "stackPowerLongSku": "CAB-SPWR-150CM-M",
-    "maxPoeBudget": 720
+    "maxPoeBudget": 720,
+    "advMgmtLicenseSku": "LIC-C9300-24A-1YR",
+    "advMgmtLicenseMsrp": 1015
   },
   {
     "id": "cisco-c9300-24u-m",
@@ -6536,7 +6650,9 @@ const MERAKI_SWITCHES = [
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
     "stackPowerLongSku": "CAB-SPWR-150CM-M",
-    "maxPoeBudget": 1440
+    "maxPoeBudget": 1440,
+    "advMgmtLicenseSku": "LIC-C9300-24A-1YR",
+    "advMgmtLicenseMsrp": 1015
   },
   {
     "id": "cisco-c9300-24ux-m",
@@ -6644,7 +6760,9 @@ const MERAKI_SWITCHES = [
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
     "stackPowerLongSku": "CAB-SPWR-150CM-M",
-    "maxPoeBudget": 1440
+    "maxPoeBudget": 1440,
+    "advMgmtLicenseSku": "LIC-C9300-24A-1YR",
+    "advMgmtLicenseMsrp": 1015
   },
   {
     "id": "cisco-c9300-48p-m",
@@ -6752,7 +6870,9 @@ const MERAKI_SWITCHES = [
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
     "stackPowerLongSku": "CAB-SPWR-150CM-M",
-    "maxPoeBudget": 1440
+    "maxPoeBudget": 1440,
+    "advMgmtLicenseSku": "LIC-C9300-48A-1YR",
+    "advMgmtLicenseMsrp": 1790
   },
   {
     "id": "cisco-c9300-48u-m",
@@ -6860,7 +6980,9 @@ const MERAKI_SWITCHES = [
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
     "stackPowerLongSku": "CAB-SPWR-150CM-M",
-    "maxPoeBudget": 1800
+    "maxPoeBudget": 1800,
+    "advMgmtLicenseSku": "LIC-C9300-48A-1YR",
+    "advMgmtLicenseMsrp": 1790
   },
   {
     "id": "cisco-c9300-48uxm-m",
@@ -6969,7 +7091,9 @@ const MERAKI_SWITCHES = [
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
     "stackPowerLongSku": "CAB-SPWR-150CM-M",
-    "maxPoeBudget": 1800
+    "maxPoeBudget": 1800,
+    "advMgmtLicenseSku": "LIC-C9300-48A-1YR",
+    "advMgmtLicenseMsrp": 1790
   },
   {
     "id": "cisco-c9300-48un-m",
@@ -7077,7 +7201,9 @@ const MERAKI_SWITCHES = [
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
     "stackPowerLongSku": "CAB-SPWR-150CM-M",
-    "maxPoeBudget": 1800
+    "maxPoeBudget": 1800,
+    "advMgmtLicenseSku": "LIC-C9300-48A-1YR",
+    "advMgmtLicenseMsrp": 1790
   },
   {
     "id": "cisco-c9300x-24hx-m",
@@ -7180,7 +7306,9 @@ const MERAKI_SWITCHES = [
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
     "stackPowerLongSku": "CAB-SPWR-150CM-M",
-    "maxPoeBudget": 2160
+    "maxPoeBudget": 2160,
+    "advMgmtLicenseSku": "LIC-C9300X-24A-1YR",
+    "advMgmtLicenseMsrp": 1840
   },
   {
     "id": "cisco-c9300x-48tx-m",
@@ -7281,7 +7409,9 @@ const MERAKI_SWITCHES = [
     ],
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
-    "stackPowerLongSku": "CAB-SPWR-150CM-M"
+    "stackPowerLongSku": "CAB-SPWR-150CM-M",
+    "advMgmtLicenseSku": "LIC-C9300X-48A-1YR",
+    "advMgmtLicenseMsrp": 2950
   },
   {
     "id": "cisco-c9300x-48hx-m",
@@ -7389,7 +7519,9 @@ const MERAKI_SWITCHES = [
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
     "stackPowerLongSku": "CAB-SPWR-150CM-M",
-    "maxPoeBudget": 2880
+    "maxPoeBudget": 2880,
+    "advMgmtLicenseSku": "LIC-C9300X-48A-1YR",
+    "advMgmtLicenseMsrp": 2950
   },
   {
     "id": "cisco-c9300x-48hxn-m",
@@ -7493,7 +7625,9 @@ const MERAKI_SWITCHES = [
     "stackPowerSupported": true,
     "stackPowerShortSku": "CAB-SPWR-30CM-M",
     "stackPowerLongSku": "CAB-SPWR-150CM-M",
-    "maxPoeBudget": 2880
+    "maxPoeBudget": 2880,
+    "advMgmtLicenseSku": "LIC-C9300X-48A-1YR",
+    "advMgmtLicenseMsrp": 2950
   }
 ];
 

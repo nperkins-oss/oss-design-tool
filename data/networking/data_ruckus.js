@@ -76,7 +76,10 @@ const RUCKUS_SWITCHES = [
       "rj45_2_5g": 8,
       "rj45_10g": 2,
       "sfp_plus_10g": 2
-    }
+    },
+    "compatibleMounts": [
+      "ICX-RMK-C"
+    ]
   },
   {
     "id": "ruckus-icx7150-c12p",
@@ -147,7 +150,10 @@ const RUCKUS_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 14,
       "sfp_plus_10g": 2
-    }
+    },
+    "compatibleMounts": [
+      "ICX-RMK-C"
+    ]
   },
   {
     "id": "ruckus-icx7150-24",
@@ -2655,7 +2661,10 @@ const RUCKUS_SWITCHES = [
     "portsBreakdown": {
       "rj45_1g": 8,
       "sfp_plus_10g": 2
-    }
+    },
+    "compatibleMounts": [
+      "ICX-RMK-C"
+    ]
   },
   {
     "id": "ruckus-icx8200-c08zp",
@@ -2728,7 +2737,10 @@ const RUCKUS_SWITCHES = [
       "rj45_2_5g": 4,
       "rj45_10g": 4,
       "sfp28_25g": 2
-    }
+    },
+    "compatibleMounts": [
+      "ICX-RMK-C"
+    ]
   },
   {
     "id": "ruckus-icx8200-24",
@@ -3791,7 +3803,10 @@ const RUCKUS_SWITCHES = [
       "rj45_1g": 8,
       "sfp_plus_10g": 2
     },
-    "layer3": false
+    "layer3": false,
+    "compatibleMounts": [
+      "ICX-RMK-C"
+    ]
   },
   {
     "id": "ruckus-icx8100-c16p",
@@ -3863,7 +3878,10 @@ const RUCKUS_SWITCHES = [
       "rj45_1g": 16,
       "sfp_plus_10g": 2
     },
-    "layer3": false
+    "layer3": false,
+    "compatibleMounts": [
+      "ICX-RMK-C"
+    ]
   },
   {
     "id": "ruckus-icx8100-24",
